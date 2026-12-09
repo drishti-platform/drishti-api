@@ -21,7 +21,7 @@ that wants Arrow files asks the host (`context.tableFiles()`); it never links Ar
   `Worker.call(requestId, op, body, class, control, Progress)` and `Worker.Progress` (default: the call without progress).
 - `engine-host`: `Channel` keeps the latest PROGRESS frame of a call and `WorkerSet` hands it to the callback on the calling engine thread
   (the channel used to drop it); `JavaWorker.Reporting` / `Reporter` let a Java worker send PROGRESS; `HostContext.tableFiles(...)`.
-- New module `engine-host-arrow` (`com.ash.engine.host.arrow`): `ArrowTableFiles`, a thin wrapper over the official Arrow Java IPC writer
+- New module `engine-host-arrow` (`com.ash.drishtiplatform.api.engine.host.arrow`): `ArrowTableFiles`, a thin wrapper over the official Arrow Java IPC writer
   and reader (Arrow 19.0.0, Drishti's; one property in `engine-bom`). One child allocator a call under one capped parent
   (`ArrowTableFiles.Root`, or the host's own via `Allocators`), the limit held on the instance's budget; reads land in the 0.1.2 answer
   image format as in-place tables (spill files beside the file, removed at the end; nothing grows with the rows on the heap). New codes
@@ -122,7 +122,7 @@ figures on the engine card. `Budget` is a floor with a loan inside an engines po
 while leased or unreadable.
 
 Breaking, host and kit surface (engines are not affected; hosts and kit users are): `EngineJar.Registered` is a class (it was a
-record) and loads its engine class lazily; `com.ash.engine.tck.ClassFiles` moved to `engine-host` (one reader of class files);
+record) and loads its engine class lazily; `com.ash.drishtiplatform.api.engine.tck.ClassFiles` moved to `engine-host` (one reader of class files);
 `EngineInstance` lifecycle methods are no longer `synchronized`. The api-surface baselines are regenerated.
 
 Rachana pin: 1.3.0 (`kit.provides.rachana` 1.3; `rachana-core` for the kit's EL oracle).

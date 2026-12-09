@@ -17,18 +17,18 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.ash.drishti</groupId>
+    <groupId>com.ash.drishtiplatform.api</groupId>
     <artifactId>drishti-api-parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
-  <groupId>com.ash.engine</groupId>
+  <groupId>com.ash.drishtiplatform.api.engine</groupId>
   <artifactId>engine-inputs-files</artifactId>
   <name>Drishti Engine: engine-inputs-files</name>
   <description>Inputs with no host: rows in memory delivered as a host would (batch size, order, the viewer's rows, grouped scans through a given evaluator), and a folder of JSONL files read into them. For an engine's tests, the kit and the command line; never inside a host. JDK and engine-api only.</description>
   <properties>
-    <automatic.module.name>com.ash.engine.inputs</automatic.module.name>
+    <automatic.module.name>com.ash.drishtiplatform.api.engine.inputs</automatic.module.name>
   </properties>
   <dependencies>
-    <dependency><groupId>com.ash.engine</groupId><artifactId>engine-api</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId></dependency>
   </dependencies>
 </project>

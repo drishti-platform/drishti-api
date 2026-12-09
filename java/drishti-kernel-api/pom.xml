@@ -17,7 +17,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.ash.drishti</groupId>
+    <groupId>com.ash.drishtiplatform.api</groupId>
     <artifactId>drishti-api-parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
@@ -26,13 +26,13 @@
   <name>drishti-kernel-api</name>
   <description>The kernel API a module compiles against: the SPIs of docs/architecture/KERNEL_AND_MODULES.md section 2.3, versioned 0.x (no implementation).</description>
   <properties>
-    <automatic.module.name>com.ash.drishti.kernel.api</automatic.module.name>
+    <automatic.module.name>com.ash.drishtiplatform.api.kernel.api</automatic.module.name>
   </properties>
   <dependencies>
-    <dependency><groupId>com.ash.tools</groupId><artifactId>tools-codec</artifactId></dependency>
-    <dependency><groupId>com.ash.drishti</groupId><artifactId>drishti-api</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-codec</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-api</artifactId></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
-    <dependency><groupId>com.ash.lake</groupId><artifactId>lake-tck</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.lake</groupId><artifactId>lake-tck</artifactId><scope>test</scope></dependency>
   </dependencies>
 
   <build>
@@ -43,7 +43,7 @@
           <execution>
             <id>enforce-rules</id>
             <configuration>
-              <!-- the Drishti-side modules are not engine modules: com.ash.drishti is theirs; Spring and the servlet API stay out of the API -->
+              <!-- the Drishti-side modules are not engine modules: com.ash.drishtiplatform.framework is theirs; Spring and the servlet API stay out of the API -->
               <rules combine.self="override">
                 <requireJavaVersion><version>[21,)</version></requireJavaVersion>
                 <bannedDependencies>

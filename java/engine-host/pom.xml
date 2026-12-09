@@ -17,18 +17,18 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.ash.drishti</groupId>
+    <groupId>com.ash.drishtiplatform.api</groupId>
     <artifactId>drishti-api-parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
-  <groupId>com.ash.engine</groupId>
+  <groupId>com.ash.drishtiplatform.api.engine</groupId>
   <artifactId>engine-host</artifactId>
   <name>Drishti Engine: engine-host</name>
   <description>What every host shares: EngineJarLoader, the JAR's checks, the lib folder's discovery and states, the compatibility rule and its sentences, parameter normalisation, the budget, the control and the context. JDK and engine-api only.</description>
   <properties>
-    <automatic.module.name>com.ash.engine.host</automatic.module.name>
+    <automatic.module.name>com.ash.drishtiplatform.api.engine.host</automatic.module.name>
   </properties>
   <dependencies>
-    <dependency><groupId>com.ash.engine</groupId><artifactId>engine-api</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId></dependency>
   </dependencies>
 </project>

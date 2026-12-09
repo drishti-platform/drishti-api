@@ -16,7 +16,7 @@
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>com.ash.drishti</groupId>
+  <groupId>com.ash.drishtiplatform.api</groupId>
   <artifactId>drishti-api-parent</artifactId>
   <version>1.0.0-SNAPSHOT</version>
   <packaging>pom</packaging>
@@ -62,22 +62,22 @@
 
   <dependencyManagement>
     <dependencies>
-      <dependency><groupId>com.ash.engine</groupId><artifactId>engine-api</artifactId><version>${engine.api.version}</version></dependency>
-      <dependency><groupId>com.ash.engine</groupId><artifactId>engine-host</artifactId><version>${project.version}</version></dependency>
-      <dependency><groupId>com.ash.engine</groupId><artifactId>engine-host-arrow</artifactId><version>${project.version}</version></dependency>
-      <dependency><groupId>com.ash.engine</groupId><artifactId>engine-inputs-files</artifactId><version>${project.version}</version></dependency>
-      <dependency><groupId>com.ash.engine</groupId><artifactId>engine-tck</artifactId><version>${project.version}</version></dependency>
-      <dependency><groupId>com.ash.engine</groupId><artifactId>engine-cli</artifactId><version>${project.version}</version></dependency>
-      <dependency><groupId>com.ash.tools</groupId><artifactId>tools-bom</artifactId><version>${drishti.tools.version}</version><type>pom</type><scope>import</scope></dependency>
-      <dependency><groupId>com.ash.rachana</groupId><artifactId>rachana-core</artifactId><version>${rachana.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><version>${engine.api.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host-arrow</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-inputs-files</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-tck</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-cli</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-bom</artifactId><version>${drishti.tools.version}</version><type>pom</type><scope>import</scope></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.rachana</groupId><artifactId>rachana-core</artifactId><version>${rachana.version}</version></dependency>
       <dependency><groupId>org.apache.arrow</groupId><artifactId>arrow-vector</artifactId><version>${arrow.version}</version></dependency>
       <dependency><groupId>org.apache.arrow</groupId><artifactId>arrow-memory-core</artifactId><version>${arrow.version}</version></dependency>
       <dependency><groupId>org.apache.arrow</groupId><artifactId>arrow-memory-unsafe</artifactId><version>${arrow.version}</version></dependency>
       <dependency><groupId>org.apache.poi</groupId><artifactId>poi-ooxml</artifactId><version>${poi.version}</version></dependency>
-      <dependency><groupId>com.ash.drishti</groupId><artifactId>drishti-api</artifactId><version>${project.version}</version></dependency>
-      <dependency><groupId>com.ash.drishti</groupId><artifactId>drishti-kernel-api</artifactId><version>${project.version}</version></dependency>
-      <dependency><groupId>com.ash.rachana</groupId><artifactId>rachana-api</artifactId><version>${rachana.api.version}</version></dependency>
-      <dependency><groupId>com.ash.lake</groupId><artifactId>lake-tck</artifactId><version>${lake.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-api</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-kernel-api</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.rachana</groupId><artifactId>rachana-api</artifactId><version>${rachana.api.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.lake</groupId><artifactId>lake-tck</artifactId><version>${lake.version}</version></dependency>
       <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-dependencies</artifactId><version>${spring-boot.version}</version><type>pom</type><scope>import</scope></dependency>
       <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.12.2</version></dependency>
       <dependency><groupId>org.assertj</groupId><artifactId>assertj-core</artifactId><version>3.27.7</version></dependency>
@@ -144,7 +144,7 @@
                 <bannedDependencies>
                   <!-- an engine and the kit name no host: no Drishti artifact, no framework, in any scope (acceptance test A1) -->
                   <excludes>
-                    <exclude>com.ash.drishti*:*</exclude>
+                    <exclude>com.ash.drishtiplatform.framework*:*</exclude>
                     <exclude>org.springframework*:*</exclude>
                     <exclude>jakarta.servlet*:*</exclude>
                   </excludes>

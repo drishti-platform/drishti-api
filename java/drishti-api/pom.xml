@@ -19,7 +19,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.ash.drishti</groupId>
+    <groupId>com.ash.drishtiplatform.api</groupId>
     <artifactId>drishti-api-parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
@@ -28,28 +28,28 @@
   <name>drishti-api</name>
   <description>Plugin SPI and data model (no Spring)</description>
   <dependencies>
-    <dependency><groupId>com.ash.tools</groupId><artifactId>tools-codec</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-codec</artifactId></dependency>
     <!-- G4: DataNode implements Rachana's Node (SPLIT_PLAN 8.5) -->
-    <dependency><groupId>com.ash.rachana</groupId><artifactId>rachana-api</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.rachana</groupId><artifactId>rachana-api</artifactId></dependency>
     <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>
     <dependency><groupId>com.fasterxml.jackson.dataformat</groupId><artifactId>jackson-dataformat-yaml</artifactId></dependency>
     <!-- Drishti Tools (pure Java): the settings files and the one placeholder resolver, TLS and the outbound proxy, single-flight, the load guard -->
-    <dependency><groupId>com.ash.tools</groupId><artifactId>tools-settings</artifactId></dependency>
-    <dependency><groupId>com.ash.tools</groupId><artifactId>tools-net</artifactId></dependency>
-    <dependency><groupId>com.ash.tools</groupId><artifactId>tools-concurrent</artifactId></dependency>
-    <dependency><groupId>com.ash.tools</groupId><artifactId>tools-time</artifactId></dependency>
-    <!-- the one health shape of the family (com.ash.engine.Health, docs/architecture/LIFECYCLE.md section 7): engines, connectors, modules and
+    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-settings</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-net</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-concurrent</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-time</artifactId></dependency>
+    <!-- the one health shape of the family (com.ash.drishtiplatform.api.engine.Health, docs/architecture/LIFECYCLE.md section 7): engines, connectors, modules and
          packs answer it; engine-api is JDK-only, so the SPI stays plain Java -->
-    <dependency><groupId>com.ash.engine</groupId><artifactId>engine-api</artifactId><scope>compile</scope></dependency>
-    <dependency><groupId>com.ash.lake</groupId><artifactId>lake-tck</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><scope>compile</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.lake</groupId><artifactId>lake-tck</artifactId><scope>test</scope></dependency>
   </dependencies>
   <properties>
-    <automatic.module.name>com.ash.drishti.api</automatic.module.name>
+    <automatic.module.name>com.ash.drishtiplatform.api</automatic.module.name>
     <!-- HitIndexTest's search budget: its timing execution (the parent's timing-budget-tests) runs here -->
     <drishti.timing.skip>false</drishti.timing.skip>
     <!-- the API reference (the parent's profile api-docs): all of the plugin SPI -->
     <drishti.apidocs.skip>false</drishti.apidocs.skip>
-    <drishti.apidocs.packages>com.ash.drishti.api</drishti.apidocs.packages>
+    <drishti.apidocs.packages>com.ash.drishtiplatform.api</drishti.apidocs.packages>
   </properties>
 
   <build>
@@ -60,7 +60,7 @@
           <execution>
             <id>enforce-rules</id>
             <configuration>
-              <!-- the Drishti-side modules are not engine modules: com.ash.drishti is theirs; Spring and the servlet API stay out of the API -->
+              <!-- the Drishti-side modules are not engine modules: com.ash.drishtiplatform.framework is theirs; Spring and the servlet API stay out of the API -->
               <rules combine.self="override">
                 <requireJavaVersion><version>[21,)</version></requireJavaVersion>
                 <bannedDependencies>

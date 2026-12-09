@@ -152,7 +152,7 @@ filled, types converted, unknown names refused (`ENG-3001`), values outside what
 therefore receives only declared names with values of the declared types, sorted by name. An engine MUST NOT read a parameter
 it does not declare for the output asked. [K]
 
-### 3.3 Value records (`com.ash.engine`)
+### 3.3 Value records (`com.ash.drishtiplatform.api.engine`)
 
 ```java
 /** The dimensions of the descriptor's snapshot block, each as canonical text. Empty when the descriptor declares none. */
@@ -259,7 +259,7 @@ rows in the declared `order`. [K] A host MAY read the arrays without copying; an
 
 ## 4. Interfaces an engine implements
 
-Package `com.ash.engine`, artifact `com.ash.engine:engine-api`, which depends on the JDK only. An engine with no capability
+Package `com.ash.drishtiplatform.api.engine`, artifact `com.ash.drishtiplatform.api.engine:engine-api`, which depends on the JDK only. An engine with no capability
 implements two interfaces and eight methods. These two serve every way of interacting of 2.1; the three capability interfaces
 of 4.3 are the only others an engine ever implements.
 
@@ -615,7 +615,7 @@ the kit's `links closed`, and one that bundles it fails the scan).
 
 One YAML 1.2 document, read strictly (a repeated key, a tag or an unknown key is an error, `ENG-1001`), in the jar at
 `META-INF/drishti-engine/<id>.engine.yaml`. A jar MAY hold several engines. The first key is `engine: 1`. A descriptor does
-not name the engine's class: the JAR's `META-INF/services/com.ash.engine.Engine` does (17.2).
+not name the engine's class: the JAR's `META-INF/services/com.ash.drishtiplatform.api.engine.Engine` does (17.2).
 
 ### 6.2 Keys
 
@@ -818,7 +818,7 @@ handed through unchanged (a host masks it for a viewer who has that input column
 ### 7.1 Engine instance
 
 Every engine implements five lifecycle methods: `init`, `start`, `suspend`, `resume`, `shutdown`. The host owns the state
-(`com.ash.engine.LifecycleState`) and calls them in order.
+(`com.ash.drishtiplatform.api.engine.LifecycleState`) and calls them in order.
 
 | State | Entered by | Allowed next |
 |---|---|---|
@@ -847,7 +847,7 @@ Every engine implements five lifecycle methods: `init`, `start`, `suspend`, `res
    the word "suspended" and, when given, the reason (an administrator's, a licence's or a version's). The engine is not asked.
 7. A host suspends for an administrator's request and when a licence or a version change makes the engine's `product` or version
    unavailable until it is renewed or replaced; it resumes when the cause is gone. A replaced version is a `shutdown` and a new instance.
-8. `com.ash.engine.EngineBase` (engine-api) implements this section, 7.4 and 7.5 once: the state and the rules of the table (a call out
+8. `com.ash.drishtiplatform.api.engine.EngineBase` (engine-api) implements this section, 7.4 and 7.5 once: the state and the rules of the table (a call out
    of order is `ENG-5020` and changes nothing, also inside the engine), the meter, the descriptor read from the JAR's own file, a hook
    that throws leaving the engine `FAILED` with its words, `health()` and `stats()`, and `requireServing()` (`ENG-5023` when suspended,
    `ENG-5020` otherwise). An engine SHOULD extend it and write only its hooks (`onInit`, `onStart`, `onSuspend`, `onResume`,
@@ -921,7 +921,7 @@ a call may still run on them; `EngineInstance.onQuarantine` is the host's one ho
 
 ### 7.4 Health
 
-Every engine implements `Health health()` (`com.ash.engine.Health`): a verdict `state`, `reasons` in words a person may read (never row
+Every engine implements `Health health()` (`com.ash.drishtiplatform.api.engine.Health`): a verdict `state`, `reasons` in words a person may read (never row
 values), and `checkedAt` read from the context's clock.
 
 | `state` | Means | Accompanies lifecycle state |
@@ -951,7 +951,7 @@ values), and `checkedAt` read from the context's clock.
 
 ### 7.5 Stats
 
-Every engine implements `EngineStats stats()` (`com.ash.engine.EngineStats`): a typed snapshot taken from counters the engine already
+Every engine implements `EngineStats stats()` (`com.ash.drishtiplatform.api.engine.EngineStats`): a typed snapshot taken from counters the engine already
 keeps. It has two views of `Counters`, `sinceStart` (since `start`; kept across `suspend` and `resume`) and `recent` (the last five
 minutes), and the gauges and times below.
 
@@ -1401,7 +1401,7 @@ engine tck run --engine <jar> [--id <engine id>] --cases <dir> [--binding in-pro
 
 writes `results.jsonl` (one line per case and law, doubles as raw-bit hex), `report.md` and `certificate.json`. Exit status
 0 only when every rule marked [K] holds. The command needs a JDK 21 runtime and nothing else: no host, no network. It opens
-the JAR through the loader of 17.3. The kit's artifact also holds a JUnit harness (`com.ash.engine.tck.EngineHarness`): an
+the JAR through the loader of 17.3. The kit's artifact also holds a JUnit harness (`com.ash.drishtiplatform.api.engine.tck.EngineHarness`): an
 engine class, in-memory rows per input, a budget and a temporary work folder give a session to ask, so an author's unit tests
 need no JAR, no case file and no host.
 
@@ -1647,7 +1647,7 @@ ui: { group: Statistics, words: [ WMEAN ] }
 
 ### 16.2 Implementation sketch
 
-`META-INF/services/com.ash.engine.Engine` in the JAR holds one line: `org.example.wmean.WmeanEngine`. The build has
+`META-INF/services/com.ash.drishtiplatform.api.engine.Engine` in the JAR holds one line: `org.example.wmean.WmeanEngine`. The build has
 `engine-api` in scope `provided` and nothing else: this engine uses no family library and has no private one.
 
 ```java
@@ -1909,9 +1909,9 @@ every engine and every host; 17.4, 17.6 and 17.7 are normative for Drishti.
 ### 17.1 What an engine may depend on
 
 1. An engine's build MUST resolve, compile, run its unit tests and pass the kit with no host artifact present. Its sources and
-   build files MUST NOT name a host (for Drishti: `com.ash.drishti`, a `drishti.` setting, Spring, a servlet type). [K, by scan]
-2. The **platform packages** are `com.ash.engine..` and the public packages of `com.ash.tools..`, `com.ash.lake..` (the API and
-   the contract model) and `com.ash.rachana..` (core). An engine MAY compile against them and MUST NOT carry them: a host
+   build files MUST NOT name a host (for Drishti: `com.ash.drishtiplatform.framework`, a `drishti.` setting, Spring, a servlet type). [K, by scan]
+2. The **platform packages** are `com.ash.drishtiplatform.api.engine..` and the public packages of `com.ash.drishtiplatform.tools..`, `com.ash.drishtiplatform.lake..` (the API and
+   the contract model) and `com.ash.drishtiplatform.rachana..` (core). An engine MAY compile against them and MUST NOT carry them: a host
    provides them (17.3). One more package is provided, as a **native library** and not as a family library: `org.bytedeco..`
    (JavaCPP and its OpenBLAS preset). A host that carries it provides one copy per JVM, parent-first like the platform packages, and
    states its versions on its platform page (Drishti: `GET /api/v1/engines/platform`, `native`); an engine MAY compile against it and
@@ -1926,7 +1926,7 @@ every engine and every host; 17.4, 17.6 and 17.7 are normative for Drishti.
 
 1. An engine is delivered as **one JAR file**. It holds the engine's classes, its private libraries merged in (their own
    package names; no relocation is required), and for each engine: a descriptor at `META-INF/drishti-engine/<id>.engine.yaml`
-   and, unless the descriptor carries `worker`, one line naming its class in `META-INF/services/com.ash.engine.Engine`.
+   and, unless the descriptor carries `worker`, one line naming its class in `META-INF/services/com.ash.drishtiplatform.api.engine.Engine`.
 2. A JAR MAY hold several engines; they share the JAR's classes. The registered classes and the descriptors MUST correspond one
    to one: each registered class's `descriptor()` equals exactly one descriptor file of the JAR. [K]
 3. A JAR MUST NOT contain a class of a platform package. [K] Every class reference in the JAR MUST resolve in the JAR itself,
@@ -1946,7 +1946,7 @@ A host MUST load each engine JAR in a class loader of its own, such that:
 4. the thread's context class loader is the engine's loader during every call into the engine;
 5. engines of one JAR share one loader; engines of two JARs share nothing but the platform packages and the JDK.
 
-A host passes an engine only JDK types and `com.ash.engine` types. The loader is `com.ash.engine.host.EngineJarLoader`; the kit
+A host passes an engine only JDK types and `com.ash.drishtiplatform.api.engine` types. The loader is `com.ash.drishtiplatform.api.engine.host.EngineJarLoader`; the kit
 and every host use the same class, so a JAR that loads in the kit loads in a host. The loader separates names. It is **not** a
 security boundary: an engine loaded in process runs with the host's rights (17.6).
 
@@ -1955,7 +1955,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. Engine JARs are the `.jar` files directly in the engine lib folder: `drishti.engine-lib.path`, default
    `<home>/lib/engines`, absolute or anchored to a named root. An engine JAR in another folder (the site's `lib/ext`) MUST NOT
    be loaded, and Health MUST say where it belongs.
-2. At start, for each JAR in name order, the host reads `META-INF/services/com.ash.engine.Engine` and the descriptors **as
+2. At start, for each JAR in name order, the host reads `META-INF/services/com.ash.drishtiplatform.api.engine.Engine` and the descriptors **as
    files**, applies 17.2 and 17.5, and registers each engine by id; it then reads `config/engines/<id>.yaml` (section 9).
    Discovery loads no class of the JAR and so runs none of its code: a registered class is matched to the descriptor whose id its
    class file names as a string constant (an engine names it for `Descriptors.of`), or, when one class and one descriptor are left,
@@ -2024,7 +2024,7 @@ An engine names its `product` in its descriptor (6.2). Whether it may start is t
 which lists the product ids it grants (and, later, optional limits). The check sits beside the version check of 17.5: an engine whose
 product the licence does not grant is `blocked` (`ENG-1014`) with one sentence that names the engine, its version and file, and the
 missing product, and nothing else is affected. The licence file's form and signing are designed with module licensing, so modules and
-engines share one licence file; until then a host plugs its reader in behind `com.ash.engine.host.Licence`, and the kit and the
+engines share one licence file; until then a host plugs its reader in behind `com.ash.drishtiplatform.api.engine.host.Licence`, and the kit and the
 command line grant every product.
 
 ## 18. Zero-copy data access (draft 4; Drishti ENGINE_INTEGRATION_DESIGN section 17, EN-56 to EN-65, accepted 2026-11-22)
@@ -2035,7 +2035,7 @@ Normative. Where this section and an earlier one differ, this one wins and the e
    every engine, session and caller. An engine MUST NOT map a file, allocate direct memory or reach for `Unsafe` (the kit's static scan).
 2. **Leases.** An engine holds views only under a `Lease` (a request lease per `ask`, a session lease per snapshot version). A view used
    after its lease ends MUST refuse ("unloaded, ask again"), never crash; a host releases only what is unleased.
-3. **View types** (`com.ash.engine`, JDK only, Java 21, read-only `java.nio` buffers, little-endian): `Lease`, `RowSet` (row ordinals as
+3. **View types** (`com.ash.drishtiplatform.api.engine`, JDK only, Java 21, read-only `java.nio` buffers, little-endian): `Lease`, `RowSet` (row ordinals as
    runs or a bitmap), `Columns` (a piece of a table's scalar columns: `DoubleBuffer`, `LongBuffer`, dictionary-coded text, bitmaps),
    `FloatVectors` and `DoubleVectors` (fixed-width rows, `row(i)`, `value(i, j)`, `length(i)`, `addInto(acc, rows)`), `TableWriter` (a
    host buffer for one large output). They replace the array `Batch` and the `VectorSink` (one handover, one way). Nothing is widened
