@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test;
 class WorkersNoneTest {
 
     private static WorkerSpec spec(List<String> codePath) {
-        return new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "engine_python.worker", List.of(), codePath, 0, 2, "auto", "standard",
+        return new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "drishti_engine_python.worker", List.of(), codePath, 0, 2, "auto", "standard",
                 256L << 20, 30, 100, Duration.ofMinutes(5), Duration.ofSeconds(20), 0.5);
     }
 
@@ -71,13 +71,13 @@ class WorkersNoneTest {
             assertThatThrownBy(() -> spec(List.of(bad))).as(bad).isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining("work folder");
         }
-        assertThatThrownBy(() -> new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "engine_python.worker", List.of(), List.of(), 3, 2, "auto",
+        assertThatThrownBy(() -> new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "drishti_engine_python.worker", List.of(), List.of(), 3, 2, "auto",
                 "standard", 0, 0, 0, Duration.ofMinutes(5), Duration.ofSeconds(20), 0.5)).hasMessageContaining("min");
-        assertThatThrownBy(() -> new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "engine_python.worker", List.of(), List.of(), 0, 1, "spawn",
+        assertThatThrownBy(() -> new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "drishti_engine_python.worker", List.of(), List.of(), 0, 1, "spawn",
                 "standard", 0, 0, 0, Duration.ofMinutes(5), Duration.ofSeconds(20), 0.5)).hasMessageContaining("auto, fork or warm");
         assertThatThrownBy(() -> new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "rm -rf", List.of(), List.of(), 0, 1, "auto",
                 "standard", 0, 0, 0, Duration.ofMinutes(5), Duration.ofSeconds(20), 0.5)).hasMessageContaining("entry");
-        WorkerSpec d = WorkerSpec.of("pivot-fn", WorkerSpec.Kind.PYTHON, "engine_python.worker");
+        WorkerSpec d = WorkerSpec.of("pivot-fn", WorkerSpec.Kind.PYTHON, "drishti_engine_python.worker");
         assertThat(d.max()).isEqualTo(1);
         assertThat(d.mode()).isEqualTo("auto");
         assertThat(d.isolation()).isEqualTo("standard");

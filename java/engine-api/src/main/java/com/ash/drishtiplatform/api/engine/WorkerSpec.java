@@ -28,7 +28,7 @@ import java.util.Set;
  *
  * @param name the set's name in logs and Admin: lower case, digits and dashes, at most 40
  * @param kind what runs: a Python module or a Java main class
- * @param entry the module ({@code engine_python.worker}) or the main class: a dotted name, nothing else
+ * @param entry the module ({@code drishti_engine_python.worker}) or the main class: a dotted name, nothing else
  * @param args the entry's arguments, as given
  * @param codePath folders or files under {@link EngineContext#workDir()} (relative to it) put on the module or class path
  * @param min processes kept running when idle (0: started at the first call)

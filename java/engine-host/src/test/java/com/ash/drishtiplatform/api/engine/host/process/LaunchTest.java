@@ -32,8 +32,8 @@ class LaunchTest {
     @Test
     void aModuleRunsThroughTheBootScriptInIsolatedMode() {
         Path boot = Path.of("lib", "python", "boot.py");
-        assertThat(Launch.python("python3", boot, "engine_python.worker", List.of("--engines", "a:B")))
-                .containsExactly("python3", "-I", "-B", boot.toString(), "engine_python.worker", "--engines", "a:B");
+        assertThat(Launch.python("python3", boot, "drishti_engine_python.worker", List.of("--engines", "a:B")))
+                .containsExactly("python3", "-I", "-B", boot.toString(), "drishti_engine_python.worker", "--engines", "a:B");
         assertThat(Launch.python("python", boot, Path.of("tools", "drishti.py").toString(), List.of("feed", "run")))
                 .as("a script runs as itself").containsExactly("python", "-I", "-B", Path.of("tools", "drishti.py").toString(), "feed", "run");
     }

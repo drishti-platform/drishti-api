@@ -14,7 +14,7 @@
 
 
 # The supervisor's sandbox entry (review D7, P10): moved here from the python engine's worker package (drishti-engines
-# python/worker/src/engine_python/guard.py, which lane W2 deletes); the supervisor extracts it beside boot.py and channel.py.
+# python/worker/src/drishti_engine_python/guard.py, which lane W2 deletes); the supervisor extracts it beside boot.py and channel.py.
 """The worker's sandbox and limits .
 
 - An audit hook (PEP 578) refuses sockets, new processes (``subprocess``, ``os.system``, ``os.exec*``, ``os.fork``) and any write, rename,

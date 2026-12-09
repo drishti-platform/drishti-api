@@ -278,13 +278,13 @@ class WorkersSeamTest {
             assertThat(linux.workersFor("p", work).offers()).contains(Workers.FORK, Workers.STRICT, Workers.PYTHON);
             assertThat(mac.workersFor("p", work).offers()).contains(Workers.FORK, Workers.STANDARD)
                     .doesNotContain(Workers.STRICT, Workers.PYTHON);
-            WorkerSpec strict = new WorkerSpec("people", WorkerSpec.Kind.PYTHON, "engine_python.worker", List.of(), List.of(), 0, 1, "auto",
+            WorkerSpec strict = new WorkerSpec("people", WorkerSpec.Kind.PYTHON, "drishti_engine_python.worker", List.of(), List.of(), 0, 1, "auto",
                     "strict", 0, 0, 0, Duration.ofMinutes(5), Duration.ofSeconds(20), 0.5);
             assertThatThrownBy(() -> win.start(strict)).isInstanceOfSatisfying(EngineException.class, e -> {
                 assertThat(e.code()).isEqualTo("ENG-7004");
                 assertThat(e.getMessage()).contains("Linux only");
             });
-            WorkerSpec python = new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "engine_python.worker", List.of(), List.of(), 0, 1, "auto",
+            WorkerSpec python = new WorkerSpec("default", WorkerSpec.Kind.PYTHON, "drishti_engine_python.worker", List.of(), List.of(), 0, 1, "auto",
                     "standard", 0, 0, 0, Duration.ofMinutes(5), Duration.ofSeconds(20), 0.5);
             assertThatThrownBy(() -> mac.workersFor("p", work).start(python)).isInstanceOfSatisfying(EngineException.class,
                     e -> assertThat(e.code()).isEqualTo("ENG-7001"));
