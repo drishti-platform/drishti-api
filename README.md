@@ -23,7 +23,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 | Folder | What | Coordinates |
 |---|---|---|
 | `java/drishti-kernel-api` | the module API: what a module codes against (services, module, pivot, home, explain SPIs) | `com.ash.drishti:drishti-kernel-api` |
-| `java/drishti-api` | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `com.ash.drishti.common.Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishti:drishti-api` |
+| `java/drishti-api` | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishti:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.engine:*` |
 | `python/` | the Python SDK: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each | |
 | `spec/` | the engine specification | |

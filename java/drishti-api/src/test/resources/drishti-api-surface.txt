@@ -295,6 +295,16 @@
   EntityRef public java.lang.String com.ash.drishti.api.EntityRef.kind()
   EntityRef public java.lang.String com.ash.drishti.api.EntityRef.toString()
   EntityRef public static com.ash.drishti.api.EntityRef com.ash.drishti.api.EntityRef.of(java.lang.String,java.lang.String)
+  Extensions public static <T> java.lang.Runnable com.ash.drishti.api.Extensions.add(java.lang.Class<T>,java.lang.String,T)
+  Extensions public static <T> java.util.List<T> com.ash.drishti.api.Extensions.of(java.lang.Class<T>)
+  Extensions public static <T> java.util.List<T> com.ash.drishti.api.Extensions.with(java.util.Collection<? extends T>,java.lang.Class<T>)
+  Extensions public static boolean com.ash.drishti.api.Extensions.awaitSettled(long)
+  Extensions public static boolean com.ash.drishti.api.Extensions.settled()
+  Extensions public static java.lang.Runnable com.ash.drishti.api.Extensions.changing()
+  Extensions public static java.lang.Runnable com.ash.drishti.api.Extensions.out(java.util.function.BiPredicate<java.lang.String, java.lang.Class<?>>)
+  Extensions public static java.util.List<java.lang.String> com.ash.drishti.api.Extensions.describe(java.lang.String)
+  Extensions public static long com.ash.drishti.api.Extensions.changes()
+  Extensions public static long com.ash.drishti.api.Extensions.version()
   FileMaps public static com.ash.drishti.api.FileMaps$Mapping com.ash.drishti.api.FileMaps.map(java.nio.channels.FileChannel,long,long) throws java.io.IOException
   FileMaps public static java.lang.String com.ash.drishti.api.FileMaps.method()
   FileMaps$Mapping public com.ash.drishti.api.FileMaps$Mapping(java.nio.ByteBuffer,com.ash.drishti.api.FileMaps$Releaser)
@@ -473,6 +483,7 @@
   NodeType public static final com.ash.drishti.api.NodeType com.ash.drishti.api.NodeType.NUMBER
   NodeType public static final com.ash.drishti.api.NodeType com.ash.drishti.api.NodeType.OBJECT
   NodeType public static final com.ash.drishti.api.NodeType com.ash.drishti.api.NodeType.STRING
+  NumberText public static java.lang.String com.ash.drishti.api.NumberText.grouped(java.lang.Number,int,java.util.Locale)
   OptionalAbsent public com.ash.drishti.api.OptionalAbsent(java.lang.String,java.lang.Throwable)
   PackFolders public static java.nio.file.Path com.ash.drishti.api.PackFolders.of(java.nio.file.Path,java.lang.String)
   PackFolders public static java.util.List<java.nio.file.Path> com.ash.drishti.api.PackFolders.list(java.nio.file.Path)
@@ -1316,17 +1327,6 @@
   lifecycle.Transition public static final com.ash.drishti.api.lifecycle.Transition com.ash.drishti.api.lifecycle.Transition.SHUTDOWN
   lifecycle.Transition public static final com.ash.drishti.api.lifecycle.Transition com.ash.drishti.api.lifecycle.Transition.START
   lifecycle.Transition public static final com.ash.drishti.api.lifecycle.Transition com.ash.drishti.api.lifecycle.Transition.SUSPEND
-  on.Extensions public static <T> java.lang.Runnable com.ash.drishti.common.Extensions.add(java.lang.Class<T>,java.lang.String,T)
-  on.Extensions public static <T> java.util.List<T> com.ash.drishti.common.Extensions.of(java.lang.Class<T>)
-  on.Extensions public static <T> java.util.List<T> com.ash.drishti.common.Extensions.with(java.util.Collection<? extends T>,java.lang.Class<T>)
-  on.Extensions public static boolean com.ash.drishti.common.Extensions.awaitSettled(long)
-  on.Extensions public static boolean com.ash.drishti.common.Extensions.settled()
-  on.Extensions public static java.lang.Runnable com.ash.drishti.common.Extensions.changing()
-  on.Extensions public static java.lang.Runnable com.ash.drishti.common.Extensions.out(java.util.function.BiPredicate<java.lang.String, java.lang.Class<?>>)
-  on.Extensions public static java.util.List<java.lang.String> com.ash.drishti.common.Extensions.describe(java.lang.String)
-  on.Extensions public static long com.ash.drishti.common.Extensions.changes()
-  on.Extensions public static long com.ash.drishti.common.Extensions.version()
-  on.NumberText public static java.lang.String com.ash.drishti.common.NumberText.grouped(java.lang.Number,int,java.util.Locale)
   pool.PoolExhaustedException public com.ash.drishti.api.pool.PoolExhaustedException(java.lang.String)
   pool.PoolSettings public com.ash.drishti.api.pool.PoolSettings com.ash.drishti.api.pool.PoolSettings.withSize(int)
   pool.PoolSettings public com.ash.drishti.api.pool.PoolSettings com.ash.drishti.api.pool.PoolSettings.withWaits(java.time.Duration,java.time.Duration)
@@ -1830,6 +1830,7 @@ EntityDocument
 EntityHit
 EntityReader
 EntityRef
+Extensions
 FileMaps
 FileMaps$Mapping
 FileMaps$Releaser
@@ -1853,6 +1854,7 @@ MappedIdFile$Closed
 MappedIdFile$Handle
 ModuleIdMap
 NodeType
+NumberText
 OptionalAbsent
 PackFolders
 PluginManifest
@@ -1925,8 +1927,6 @@ lifecycle.LifecycleState
 lifecycle.StatsRecorder
 lifecycle.StatsRecorder$Ticket
 lifecycle.Transition
-on.Extensions
-on.NumberText
 pool.PoolExhaustedException
 pool.PoolSettings
 pool.PoolStats

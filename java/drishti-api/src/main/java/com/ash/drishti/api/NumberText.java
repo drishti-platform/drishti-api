@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishti.common;
+package com.ash.drishti.api;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
