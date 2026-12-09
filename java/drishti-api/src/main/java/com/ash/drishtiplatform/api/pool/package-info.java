@@ -14,8 +14,8 @@
  * See the LICENSE file in the root of this repository for the full terms.
  */
 /**
- * Connection pooling for database connectors: the settings every connector shares ({@link com.ash.drishtiplatform.api.pool.PoolSettings},
- * the site default {@link com.ash.drishtiplatform.api.pool.SitePool}), a bounded pool that returns every borrow and reports leaks
- * ({@link com.ash.drishtiplatform.api.pool.ResourcePool}), and the snapshot Admin shows ({@link com.ash.drishtiplatform.api.pool.PoolStats}).
+ * Connection pooling for database connectors: the settings every connector shares ({@code com.ash.drishtiplatform.framework.common.pool.PoolSettings},
+ * the site default {@code com.ash.drishtiplatform.framework.common.pool.SitePool}), a bounded pool that returns every borrow and reports leaks
+ * ({@code com.ash.drishtiplatform.framework.common.pool.ResourcePool}), and the snapshot Admin shows ({@link com.ash.drishtiplatform.api.pool.PoolStats}).
  */
 package com.ash.drishtiplatform.api.pool;

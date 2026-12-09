@@ -13,29 +13,6 @@
   AsOf public java.time.LocalDate com.ash.drishtiplatform.api.AsOf.dateOr(java.time.LocalDate)
   AsOf public static com.ash.drishtiplatform.api.AsOf com.ash.drishtiplatform.api.AsOf.of(java.time.LocalDate)
   AsOf public static final com.ash.drishtiplatform.api.AsOf com.ash.drishtiplatform.api.AsOf.LATEST
-  BrokerWaiting public static boolean com.ash.drishtiplatform.api.BrokerWaiting.reachable(java.util.List<java.lang.String>,int)
-  BrokerWaiting public static com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.BrokerWaiting.lost(java.time.Instant,java.lang.String)
-  BrokerWaiting public static com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.BrokerWaiting.waiting(java.time.Instant,java.lang.String)
-  BrokerWaiting public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.BrokerWaiting.endpoints(java.lang.String)
-  BrokerWaiting public static java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.BrokerWaiting.paused(com.ash.drishtiplatform.api.engine.Health)
-  BrokerWaiting public static long com.ash.drishtiplatform.api.BrokerWaiting.next(long)
-  BrokerWaiting$Watch public com.ash.drishtiplatform.api.BrokerWaiting$Watch(java.lang.String,java.util.function.Consumer<java.lang.String>)
-  BrokerWaiting$Watch public synchronized void com.ash.drishtiplatform.api.BrokerWaiting$Watch.connected(java.lang.String)
-  BrokerWaiting$Watch public synchronized void com.ash.drishtiplatform.api.BrokerWaiting$Watch.waiting(java.lang.String)
-  ChannelIo public static byte[] com.ash.drishtiplatform.api.ChannelIo.readAllBytes(java.nio.file.Path) throws java.io.IOException
-  ChannelIo public static final int com.ash.drishtiplatform.api.ChannelIo.CHUNK_BYTES
-  ChannelIo public static final int com.ash.drishtiplatform.api.ChannelIo.POOL_BUFFERS
-  ChannelIo public static final long com.ash.drishtiplatform.api.ChannelIo.POOL_BYTES
-  ChannelIo public static int com.ash.drishtiplatform.api.ChannelIo.pooledBuffers()
-  ChannelIo public static int com.ash.drishtiplatform.api.ChannelIo.read(java.nio.channels.FileChannel,java.nio.ByteBuffer,long) throws java.io.IOException
-  ChannelIo public static int com.ash.drishtiplatform.api.ChannelIo.read(java.nio.channels.ReadableByteChannel,java.nio.ByteBuffer) throws java.io.IOException
-  ChannelIo public static java.io.InputStream com.ash.drishtiplatform.api.ChannelIo.inputStream(java.nio.channels.FileChannel,long)
-  ChannelIo public static java.io.InputStream com.ash.drishtiplatform.api.ChannelIo.newInputStream(java.nio.file.Path) throws java.io.IOException
-  ChannelIo public static java.io.OutputStream com.ash.drishtiplatform.api.ChannelIo.newOutputStream(java.nio.file.Path,java.nio.file.OpenOption...) throws java.io.IOException
-  ChannelIo public static java.io.OutputStream com.ash.drishtiplatform.api.ChannelIo.outputStream(java.nio.channels.WritableByteChannel)
-  ChannelIo public static long com.ash.drishtiplatform.api.ChannelIo.write(java.nio.channels.FileChannel,java.nio.ByteBuffer,long) throws java.io.IOException
-  ChannelIo public static long com.ash.drishtiplatform.api.ChannelIo.write(java.nio.channels.WritableByteChannel,java.nio.ByteBuffer) throws java.io.IOException
-  ChannelIo public static void com.ash.drishtiplatform.api.ChannelIo.readFully(java.nio.channels.FileChannel,java.nio.ByteBuffer,long) throws java.io.IOException
   ColumnBatch public com.ash.drishtiplatform.api.ColumnBatch$Type[] com.ash.drishtiplatform.api.ColumnBatch.types()
   ColumnBatch public com.ash.drishtiplatform.api.ColumnBatch(java.time.LocalDate,java.lang.String[],java.lang.String[],com.ash.drishtiplatform.api.ColumnBatch$Type[],java.lang.Object[])
   ColumnBatch public final boolean com.ash.drishtiplatform.api.ColumnBatch.equals(java.lang.Object)
@@ -52,8 +29,6 @@
   ColumnBatch$Type public static final com.ash.drishtiplatform.api.ColumnBatch$Type com.ash.drishtiplatform.api.ColumnBatch$Type.BOOLEAN
   ColumnBatch$Type public static final com.ash.drishtiplatform.api.ColumnBatch$Type com.ash.drishtiplatform.api.ColumnBatch$Type.NUMBER
   ColumnBatch$Type public static final com.ash.drishtiplatform.api.ColumnBatch$Type com.ash.drishtiplatform.api.ColumnBatch$Type.TEXT
-  ColumnScans public static final int com.ash.drishtiplatform.api.ColumnScans.MAX_DAYS
-  ColumnScans public static java.util.Optional<com.ash.drishtiplatform.api.ArrowScan> com.ash.drishtiplatform.api.ColumnScans.over(com.ash.drishtiplatform.api.SourcePlugin,com.ash.drishtiplatform.api.ScanRequest)
   ColumnSet public boolean com.ash.drishtiplatform.api.ColumnSet.has(java.lang.String)
   ColumnSet public com.ash.drishtiplatform.api.ColumnSet com.ash.drishtiplatform.api.ColumnSet.select(java.util.Collection<java.lang.String>)
   ColumnSet public com.ash.drishtiplatform.api.ColumnSet(java.lang.String[],java.util.Map<java.lang.String, double[]>,java.util.Map<java.lang.String, java.lang.String[]>,java.time.LocalDate)
@@ -72,10 +47,6 @@
   ColumnSet public java.util.Map<java.lang.String, java.lang.Object[]> com.ash.drishtiplatform.api.ColumnSet.mixed()
   ColumnSet public java.util.Map<java.lang.String, java.lang.String[]> com.ash.drishtiplatform.api.ColumnSet.texts()
   ColumnSet public static com.ash.drishtiplatform.api.ColumnSet com.ash.drishtiplatform.api.ColumnSet.concat(java.util.List<com.ash.drishtiplatform.api.ColumnSet>)
-  DataDir public static final java.lang.String com.ash.drishtiplatform.api.DataDir.ENV
-  DataDir public static final java.lang.String com.ash.drishtiplatform.api.DataDir.PROPERTY
-  DataDir public static java.lang.String com.ash.drishtiplatform.api.DataDir.root()
-  DataDir public static java.lang.String com.ash.drishtiplatform.api.DataDir.under(java.lang.String)
   DataNode public abstract com.ash.drishtiplatform.api.NodeType com.ash.drishtiplatform.api.DataNode.type()
   DataNode public abstract java.lang.Object com.ash.drishtiplatform.api.DataNode.unwrap()
   DataNode public default boolean com.ash.drishtiplatform.api.DataNode.asBoolean()
@@ -135,121 +106,6 @@
   DateCoverage public static final com.ash.drishtiplatform.api.DateCoverage com.ash.drishtiplatform.api.DateCoverage.HELD
   DateCoverage public static final com.ash.drishtiplatform.api.DateCoverage com.ash.drishtiplatform.api.DateCoverage.NOT_HELD
   DateCoverage public static final com.ash.drishtiplatform.api.DateCoverage com.ash.drishtiplatform.api.DateCoverage.UNKNOWN
-  DatedHitIndex public boolean com.ash.drishtiplatform.api.DatedHitIndex.awaitWarm(long) throws java.lang.InterruptedException
-  DatedHitIndex public boolean com.ash.drishtiplatform.api.DatedHitIndex.enabled()
-  DatedHitIndex public boolean com.ash.drishtiplatform.api.DatedHitIndex.has(java.lang.String,java.time.LocalDate)
-  DatedHitIndex public boolean com.ash.drishtiplatform.api.DatedHitIndex.onDisk(java.lang.String,java.time.LocalDate)
-  DatedHitIndex public com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck com.ash.drishtiplatform.api.DatedHitIndex.autoCheckInfo()
-  DatedHitIndex public com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress com.ash.drishtiplatform.api.DatedHitIndex.reloadProgress()
-  DatedHitIndex public com.ash.drishtiplatform.api.DatedHitIndex$Stats com.ash.drishtiplatform.api.DatedHitIndex.stats()
-  DatedHitIndex public com.ash.drishtiplatform.api.DatedHitIndex(java.lang.String,java.nio.file.Path,java.util.Map<java.lang.String, java.lang.String>,com.ash.drishtiplatform.api.DatedHitIndex$DayLoader,com.ash.drishtiplatform.api.DatedHitIndex$Watermark)
-  DatedHitIndex public com.ash.drishtiplatform.api.DatedHitIndex(java.util.Map<java.lang.String, java.lang.String>,com.ash.drishtiplatform.api.DatedHitIndex$DayLoader)
-  DatedHitIndex public com.ash.drishtiplatform.api.DayIndexSettings com.ash.drishtiplatform.api.DatedHitIndex.settingsFor(java.lang.String)
-  DatedHitIndex public int com.ash.drishtiplatform.api.DatedHitIndex.maxDays()
-  DatedHitIndex public int com.ash.drishtiplatform.api.DatedHitIndex.reload(java.lang.String,java.time.LocalDate)
-  DatedHitIndex public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex.summary()
-  DatedHitIndex public java.util.List<com.ash.drishtiplatform.api.DatedHitIndex$DayStatus> com.ash.drishtiplatform.api.DatedHitIndex.status()
-  DatedHitIndex public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.DatedHitIndex.health()
-  DatedHitIndex public java.util.Optional<java.time.LocalDate> com.ash.drishtiplatform.api.DatedHitIndex.newest(java.lang.String)
-  DatedHitIndex public java.util.Optional<java.util.List<com.ash.drishtiplatform.api.EntityHit>> com.ash.drishtiplatform.api.DatedHitIndex.search(java.lang.String,java.lang.String,int,java.time.LocalDate)
-  DatedHitIndex public static final java.time.LocalDate com.ash.drishtiplatform.api.DatedHitIndex.UNDATED
-  DatedHitIndex public static java.nio.file.Path com.ash.drishtiplatform.api.DatedHitIndex.defaultRoot()
-  DatedHitIndex public void com.ash.drishtiplatform.api.DatedHitIndex.dropDay(java.lang.String,java.time.LocalDate)
-  DatedHitIndex public void com.ash.drishtiplatform.api.DatedHitIndex.plan(java.lang.String,java.util.NavigableSet<java.time.LocalDate>)
-  DatedHitIndex public void com.ash.drishtiplatform.api.DatedHitIndex.putDay(java.lang.String,java.time.LocalDate,java.util.Collection<com.ash.drishtiplatform.api.EntityHit>)
-  DatedHitIndex public void com.ash.drishtiplatform.api.DatedHitIndex.reconfigure(java.util.Map<java.lang.String, java.lang.String>)
-  DatedHitIndex public void com.ash.drishtiplatform.api.DatedHitIndex.restated(java.lang.String,java.time.LocalDate)
-  DatedHitIndex public void com.ash.drishtiplatform.api.DatedHitIndex.restatedAll(java.lang.String)
-  DatedHitIndex$AutoCheck public boolean com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.enabled()
-  DatedHitIndex$AutoCheck public com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck(boolean,long,java.time.Instant,java.time.Instant,java.time.Instant,java.lang.String)
-  DatedHitIndex$AutoCheck public final boolean com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.equals(java.lang.Object)
-  DatedHitIndex$AutoCheck public final int com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.hashCode()
-  DatedHitIndex$AutoCheck public final java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.toString()
-  DatedHitIndex$AutoCheck public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.lastChangeWhat()
-  DatedHitIndex$AutoCheck public java.time.Instant com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.lastChange()
-  DatedHitIndex$AutoCheck public java.time.Instant com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.lastCheck()
-  DatedHitIndex$AutoCheck public java.time.Instant com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.nextCheck()
-  DatedHitIndex$AutoCheck public long com.ash.drishtiplatform.api.DatedHitIndex$AutoCheck.everyMillis()
-  DatedHitIndex$DayLoader public abstract java.util.List<com.ash.drishtiplatform.api.EntityHit> com.ash.drishtiplatform.api.DatedHitIndex$DayLoader.load(java.lang.String,java.time.LocalDate) throws java.lang.Exception
-  DatedHitIndex$DayStatus public boolean com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.building()
-  DatedHitIndex$DayStatus public com.ash.drishtiplatform.api.DatedHitIndex$DayStatus(java.lang.String,java.time.LocalDate,int,java.lang.String,long,java.time.Instant,boolean,java.lang.String)
-  DatedHitIndex$DayStatus public final boolean com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.equals(java.lang.Object)
-  DatedHitIndex$DayStatus public final int com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.hashCode()
-  DatedHitIndex$DayStatus public final java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.toString()
-  DatedHitIndex$DayStatus public int com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.ids()
-  DatedHitIndex$DayStatus public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.kind()
-  DatedHitIndex$DayStatus public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.lastError()
-  DatedHitIndex$DayStatus public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.tier()
-  DatedHitIndex$DayStatus public java.time.Instant com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.builtAt()
-  DatedHitIndex$DayStatus public java.time.LocalDate com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.day()
-  DatedHitIndex$DayStatus public long com.ash.drishtiplatform.api.DatedHitIndex$DayStatus.bytes()
-  DatedHitIndex$ReloadProgress public boolean com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.running()
-  DatedHitIndex$ReloadProgress public com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress(boolean,java.lang.String,int,int,java.lang.String,java.time.Instant,java.time.Instant,java.lang.String)
-  DatedHitIndex$ReloadProgress public final boolean com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.equals(java.lang.Object)
-  DatedHitIndex$ReloadProgress public final int com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.hashCode()
-  DatedHitIndex$ReloadProgress public final java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.toString()
-  DatedHitIndex$ReloadProgress public int com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.done()
-  DatedHitIndex$ReloadProgress public int com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.total()
-  DatedHitIndex$ReloadProgress public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.current()
-  DatedHitIndex$ReloadProgress public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.error()
-  DatedHitIndex$ReloadProgress public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.trigger()
-  DatedHitIndex$ReloadProgress public java.time.Instant com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.finishedAt()
-  DatedHitIndex$ReloadProgress public java.time.Instant com.ash.drishtiplatform.api.DatedHitIndex$ReloadProgress.startedAt()
-  DatedHitIndex$Stats public com.ash.drishtiplatform.api.DatedHitIndex$Stats(int,int,int,long,java.lang.String,java.util.List<java.time.LocalDate>,int,long)
-  DatedHitIndex$Stats public final boolean com.ash.drishtiplatform.api.DatedHitIndex$Stats.equals(java.lang.Object)
-  DatedHitIndex$Stats public final int com.ash.drishtiplatform.api.DatedHitIndex$Stats.hashCode()
-  DatedHitIndex$Stats public final java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$Stats.toString()
-  DatedHitIndex$Stats public int com.ash.drishtiplatform.api.DatedHitIndex$Stats.days()
-  DatedHitIndex$Stats public int com.ash.drishtiplatform.api.DatedHitIndex$Stats.diskDays()
-  DatedHitIndex$Stats public int com.ash.drishtiplatform.api.DatedHitIndex$Stats.ids()
-  DatedHitIndex$Stats public int com.ash.drishtiplatform.api.DatedHitIndex$Stats.kinds()
-  DatedHitIndex$Stats public java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$Stats.warm()
-  DatedHitIndex$Stats public java.util.List<java.time.LocalDate> com.ash.drishtiplatform.api.DatedHitIndex$Stats.indexedDays()
-  DatedHitIndex$Stats public long com.ash.drishtiplatform.api.DatedHitIndex$Stats.diskBytes()
-  DatedHitIndex$Stats public long com.ash.drishtiplatform.api.DatedHitIndex$Stats.memoryBytes()
-  DatedHitIndex$Watermark public abstract java.lang.String com.ash.drishtiplatform.api.DatedHitIndex$Watermark.of(java.lang.String,java.time.LocalDate)
-  DatesInUse public static <T> java.lang.Runnable com.ash.drishtiplatform.api.DatesInUse.register(T,java.util.function.Function<T, java.util.Collection<java.time.LocalDate>>)
-  DatesInUse public static boolean com.ash.drishtiplatform.api.DatesInUse.known()
-  DatesInUse public static java.util.Set<java.time.LocalDate> com.ash.drishtiplatform.api.DatesInUse.now()
-  DatesInUse public static void com.ash.drishtiplatform.api.DatesInUse.forget(java.lang.ClassLoader)
-  DayIndexSettings public boolean com.ash.drishtiplatform.api.DayIndexSettings.anyRecentDay()
-  DayIndexSettings public boolean com.ash.drishtiplatform.api.DayIndexSettings.multiDay()
-  DayIndexSettings public com.ash.drishtiplatform.api.DayIndexSettings$Storage com.ash.drishtiplatform.api.DayIndexSettings.storage()
-  DayIndexSettings public com.ash.drishtiplatform.api.DayIndexSettings$Warm com.ash.drishtiplatform.api.DayIndexSettings.warm()
-  DayIndexSettings public com.ash.drishtiplatform.api.DayIndexSettings(int,long,com.ash.drishtiplatform.api.DayIndexSettings$Warm,boolean,com.ash.drishtiplatform.api.DayIndexSettings$Storage,long,long,int)
-  DayIndexSettings public final boolean com.ash.drishtiplatform.api.DayIndexSettings.equals(java.lang.Object)
-  DayIndexSettings public final int com.ash.drishtiplatform.api.DayIndexSettings.hashCode()
-  DayIndexSettings public final java.lang.String com.ash.drishtiplatform.api.DayIndexSettings.toString()
-  DayIndexSettings public int com.ash.drishtiplatform.api.DayIndexSettings.blockCache()
-  DayIndexSettings public int com.ash.drishtiplatform.api.DayIndexSettings.days()
-  DayIndexSettings public long com.ash.drishtiplatform.api.DayIndexSettings.maxDiskBytes()
-  DayIndexSettings public long com.ash.drishtiplatform.api.DayIndexSettings.maxMemoryBytes()
-  DayIndexSettings public long com.ash.drishtiplatform.api.DayIndexSettings.reloadEveryMillis()
-  DayIndexSettings public static com.ash.drishtiplatform.api.DayIndexSettings com.ash.drishtiplatform.api.DayIndexSettings.of(java.util.Map<java.lang.String, java.lang.String>,java.lang.String)
-  DayIndexSettings public static final com.ash.drishtiplatform.api.DayIndexSettings com.ash.drishtiplatform.api.DayIndexSettings.DEFAULT
-  DayIndexSettings$Storage public static com.ash.drishtiplatform.api.DayIndexSettings$Storage com.ash.drishtiplatform.api.DayIndexSettings$Storage.valueOf(java.lang.String)
-  DayIndexSettings$Storage public static com.ash.drishtiplatform.api.DayIndexSettings$Storage[] com.ash.drishtiplatform.api.DayIndexSettings$Storage.values()
-  DayIndexSettings$Storage public static final com.ash.drishtiplatform.api.DayIndexSettings$Storage com.ash.drishtiplatform.api.DayIndexSettings$Storage.HEAP
-  DayIndexSettings$Storage public static final com.ash.drishtiplatform.api.DayIndexSettings$Storage com.ash.drishtiplatform.api.DayIndexSettings$Storage.MMAP
-  DayIndexSettings$Warm public static com.ash.drishtiplatform.api.DayIndexSettings$Warm com.ash.drishtiplatform.api.DayIndexSettings$Warm.valueOf(java.lang.String)
-  DayIndexSettings$Warm public static com.ash.drishtiplatform.api.DayIndexSettings$Warm[] com.ash.drishtiplatform.api.DayIndexSettings$Warm.values()
-  DayIndexSettings$Warm public static final com.ash.drishtiplatform.api.DayIndexSettings$Warm com.ash.drishtiplatform.api.DayIndexSettings$Warm.BACKGROUND
-  DayIndexSettings$Warm public static final com.ash.drishtiplatform.api.DayIndexSettings$Warm com.ash.drishtiplatform.api.DayIndexSettings$Warm.LAZY
-  DaySegment public boolean com.ash.drishtiplatform.api.DaySegment.released()
-  DaySegment public boolean com.ash.drishtiplatform.api.DaySegment.retired()
-  DaySegment public boolean com.ash.drishtiplatform.api.DaySegment.search(java.lang.String,int,java.util.List<com.ash.drishtiplatform.api.EntityHit>)
-  DaySegment public int com.ash.drishtiplatform.api.DaySegment.count()
-  DaySegment public java.lang.String com.ash.drishtiplatform.api.DaySegment.watermark()
-  DaySegment public java.nio.file.Path com.ash.drishtiplatform.api.DaySegment.file()
-  DaySegment public java.util.List<com.ash.drishtiplatform.api.EntityHit> com.ash.drishtiplatform.api.DaySegment.all()
-  DaySegment public long com.ash.drishtiplatform.api.DaySegment.bytes()
-  DaySegment public static com.ash.drishtiplatform.api.DaySegment com.ash.drishtiplatform.api.DaySegment.write(java.nio.file.Path,java.lang.String,java.util.List<com.ash.drishtiplatform.api.EntityHit>)
-  DaySegment public static com.ash.drishtiplatform.api.DaySegment com.ash.drishtiplatform.api.DaySegment.write(java.nio.file.Path,java.lang.String,java.util.List<com.ash.drishtiplatform.api.EntityHit>,int)
-  DaySegment public static final int com.ash.drishtiplatform.api.DaySegment.DEFAULT_CACHE_BLOCKS
-  DaySegment public static java.util.Optional<com.ash.drishtiplatform.api.DaySegment> com.ash.drishtiplatform.api.DaySegment.open(java.nio.file.Path)
-  DaySegment public static java.util.Optional<com.ash.drishtiplatform.api.DaySegment> com.ash.drishtiplatform.api.DaySegment.open(java.nio.file.Path,int)
-  DaySegment public void com.ash.drishtiplatform.api.DaySegment.delete()
-  DaySegment public void com.ash.drishtiplatform.api.DaySegment.retire(boolean)
   DrishtiTools public static com.ash.drishtiplatform.tools.net.TlsMaterial com.ash.drishtiplatform.api.DrishtiTools.tls(com.ash.drishtiplatform.tools.net.TlsSettings)
   DrishtiTools public static com.ash.drishtiplatform.tools.net.TlsMaterial com.ash.drishtiplatform.api.DrishtiTools.tls(com.ash.drishtiplatform.tools.net.TlsSettings,java.util.function.Function<java.lang.String, java.lang.String>,java.time.Clock)
   DrishtiTools public static com.ash.drishtiplatform.tools.net.TlsMaterial com.ash.drishtiplatform.api.DrishtiTools.tlsMaterial(java.util.Map<java.lang.String, java.lang.String>,java.lang.String,java.lang.String)
@@ -295,17 +151,6 @@
   EntityRef public java.lang.String com.ash.drishtiplatform.api.EntityRef.kind()
   EntityRef public java.lang.String com.ash.drishtiplatform.api.EntityRef.toString()
   EntityRef public static com.ash.drishtiplatform.api.EntityRef com.ash.drishtiplatform.api.EntityRef.of(java.lang.String,java.lang.String)
-  FileMaps public static com.ash.drishtiplatform.api.FileMaps$Mapping com.ash.drishtiplatform.api.FileMaps.map(java.nio.channels.FileChannel,long,long) throws java.io.IOException
-  FileMaps public static java.lang.String com.ash.drishtiplatform.api.FileMaps.method()
-  FileMaps$Mapping public com.ash.drishtiplatform.api.FileMaps$Mapping(java.nio.ByteBuffer,com.ash.drishtiplatform.api.FileMaps$Releaser)
-  FileMaps$Mapping public com.ash.drishtiplatform.api.FileMaps$Releaser com.ash.drishtiplatform.api.FileMaps$Mapping.releaser()
-  FileMaps$Mapping public final boolean com.ash.drishtiplatform.api.FileMaps$Mapping.equals(java.lang.Object)
-  FileMaps$Mapping public final int com.ash.drishtiplatform.api.FileMaps$Mapping.hashCode()
-  FileMaps$Mapping public final java.lang.String com.ash.drishtiplatform.api.FileMaps$Mapping.toString()
-  FileMaps$Mapping public java.nio.ByteBuffer com.ash.drishtiplatform.api.FileMaps$Mapping.buffer()
-  FileMaps$Mapping public void com.ash.drishtiplatform.api.FileMaps$Mapping.release()
-  FileMaps$Releaser public abstract void com.ash.drishtiplatform.api.FileMaps$Releaser.release()
-  FileReplace public static void com.ash.drishtiplatform.api.FileReplace.atomically(java.nio.file.Path,java.nio.file.Path) throws java.io.IOException
   HistoryDay public boolean com.ash.drishtiplatform.api.HistoryDay.restated()
   HistoryDay public com.ash.drishtiplatform.api.EntityDocument com.ash.drishtiplatform.api.HistoryDay.document()
   HistoryDay public com.ash.drishtiplatform.api.HistoryDay(java.time.LocalDate,com.ash.drishtiplatform.api.EntityDocument,java.lang.Integer)
@@ -346,56 +191,6 @@
   HistoryRequest public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.HistoryRequest.fields()
   HistoryRequest public static com.ash.drishtiplatform.api.HistoryRequest com.ash.drishtiplatform.api.HistoryRequest.of(com.ash.drishtiplatform.api.EntityRef,java.time.LocalDate,java.time.LocalDate)
   HistoryRequest public static final int com.ash.drishtiplatform.api.HistoryRequest.PARALLEL_DAYS
-  HitIndex public com.ash.drishtiplatform.api.HitIndex()
-  HitIndex public int com.ash.drishtiplatform.api.HitIndex.size()
-  HitIndex public java.util.List<com.ash.drishtiplatform.api.EntityHit> com.ash.drishtiplatform.api.HitIndex.search(java.lang.String,java.lang.String,int)
-  HitIndex public long com.ash.drishtiplatform.api.HitIndex.heapBytes()
-  HitIndex public void com.ash.drishtiplatform.api.HitIndex.add(com.ash.drishtiplatform.api.EntityHit)
-  HitIndex public void com.ash.drishtiplatform.api.HitIndex.remove(com.ash.drishtiplatform.api.EntityRef)
-  HitIndex public void com.ash.drishtiplatform.api.HitIndex.removeKind(java.lang.String)
-  HitIndex public void com.ash.drishtiplatform.api.HitIndex.replaceAll(java.util.List<com.ash.drishtiplatform.api.EntityHit>)
-  HitIndex public void com.ash.drishtiplatform.api.HitIndex.replaceKind(java.lang.String,java.lang.String,java.lang.String[],java.lang.String[])
-  HitIndex public void com.ash.drishtiplatform.api.HitIndex.retainKinds(java.util.Set<java.lang.String>)
-  IdMapFolder public com.ash.drishtiplatform.api.IdMapFolder(java.lang.String,java.nio.file.Path,long,java.time.Duration,java.time.Clock)
-  IdMapFolder public com.ash.drishtiplatform.api.IdMapFolder(java.lang.String,java.nio.file.Path,long,java.time.Duration,java.time.Duration,java.time.Clock)
-  IdMapFolder public int com.ash.drishtiplatform.api.IdMapFolder.expire()
-  IdMapFolder public int com.ash.drishtiplatform.api.IdMapFolder.releaseIdle()
-  IdMapFolder public int com.ash.drishtiplatform.api.IdMapFolder.retryDeletes()
-  IdMapFolder public int com.ash.drishtiplatform.api.IdMapFolder.trim(java.nio.file.Path)
-  IdMapFolder public java.lang.String com.ash.drishtiplatform.api.IdMapFolder.connector()
-  IdMapFolder public java.nio.file.Path com.ash.drishtiplatform.api.IdMapFolder.dir()
-  IdMapFolder public java.time.Duration com.ash.drishtiplatform.api.IdMapFolder.ttl()
-  IdMapFolder public java.util.List<java.util.Map<java.lang.String, java.lang.Object>> com.ash.drishtiplatform.api.IdMapFolder.dates()
-  IdMapFolder public java.util.List<java.util.Map<java.lang.String, java.lang.Object>> com.ash.drishtiplatform.api.IdMapFolder.drops()
-  IdMapFolder public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.IdMapFolder.stats()
-  IdMapFolder public java.util.Map<java.nio.file.Path, java.lang.String> com.ash.drishtiplatform.api.IdMapFolder.warnings()
-  IdMapFolder public java.util.Set<java.nio.file.Path> com.ash.drishtiplatform.api.IdMapFolder.pendingDeletes()
-  IdMapFolder public long com.ash.drishtiplatform.api.IdMapFolder.maxBytes()
-  IdMapFolder public static com.ash.drishtiplatform.api.IdMapFolder com.ash.drishtiplatform.api.IdMapFolder.of(java.lang.String,com.ash.drishtiplatform.api.SourceContext)
-  IdMapFolder public static final java.time.Duration com.ash.drishtiplatform.api.IdMapFolder.IDLE_RELEASE
-  IdMapFolder public static final java.time.Duration com.ash.drishtiplatform.api.IdMapFolder.MIN_IDLE_RELEASE
-  IdMapFolder public static final java.time.Duration com.ash.drishtiplatform.api.IdMapFolder.MIN_TTL
-  IdMapFolder public static final java.time.Duration com.ash.drishtiplatform.api.IdMapFolder.RECENT
-  IdMapFolder public static java.time.Duration com.ash.drishtiplatform.api.IdMapFolder.idleRelease(java.lang.String,java.lang.String)
-  IdMapFolder public static java.time.Duration com.ash.drishtiplatform.api.IdMapFolder.ttl(java.lang.String,java.lang.String)
-  IdMapFolder public static java.util.List<com.ash.drishtiplatform.api.IdMapFolder> com.ash.drishtiplatform.api.IdMapFolder.all()
-  IdMapFolder public void com.ash.drishtiplatform.api.IdMapFolder.close()
-  IdMapFolder public void com.ash.drishtiplatform.api.IdMapFolder.deleter(com.ash.drishtiplatform.api.IdMapFolder$Deleter)
-  IdMapFolder public void com.ash.drishtiplatform.api.IdMapFolder.drop(java.nio.file.Path,com.ash.drishtiplatform.api.IdMapFolder$Drop)
-  IdMapFolder public void com.ash.drishtiplatform.api.IdMapFolder.latestDates(java.util.function.Supplier<? extends java.util.Collection<java.time.LocalDate>>)
-  IdMapFolder public void com.ash.drishtiplatform.api.IdMapFolder.schedule(java.util.concurrent.ScheduledExecutorService,java.util.concurrent.Executor)
-  IdMapFolder public void com.ash.drishtiplatform.api.IdMapFolder.sweep()
-  IdMapFolder$Deleter public abstract void com.ash.drishtiplatform.api.IdMapFolder$Deleter.delete(java.nio.file.Path) throws java.io.IOException
-  IdMapFolder$Drop public java.lang.String com.ash.drishtiplatform.api.IdMapFolder$Drop.text()
-  IdMapFolder$Drop public static com.ash.drishtiplatform.api.IdMapFolder$Drop com.ash.drishtiplatform.api.IdMapFolder$Drop.valueOf(java.lang.String)
-  IdMapFolder$Drop public static com.ash.drishtiplatform.api.IdMapFolder$Drop[] com.ash.drishtiplatform.api.IdMapFolder$Drop.values()
-  IdMapFolder$Drop public static final com.ash.drishtiplatform.api.IdMapFolder$Drop com.ash.drishtiplatform.api.IdMapFolder$Drop.EVICTED
-  IdMapFolder$Drop public static final com.ash.drishtiplatform.api.IdMapFolder$Drop com.ash.drishtiplatform.api.IdMapFolder$Drop.EXPIRED
-  IdMapFolder$Drop public static final com.ash.drishtiplatform.api.IdMapFolder$Drop com.ash.drishtiplatform.api.IdMapFolder$Drop.REPLACED
-  IdText public static boolean com.ash.drishtiplatform.api.IdText.isIdField(java.lang.String)
-  IdText public static java.lang.String com.ash.drishtiplatform.api.IdText.of(double)
-  KernelMemory public static long com.ash.drishtiplatform.api.KernelMemory.heapBytes()
-  KernelMemory public static long com.ash.drishtiplatform.api.KernelMemory.share(java.lang.String,double)
   KeyRange public boolean com.ash.drishtiplatform.api.KeyRange.contains(java.util.List<java.lang.String>)
   KeyRange public boolean com.ash.drishtiplatform.api.KeyRange.mayHold(java.lang.String,java.lang.String,boolean)
   KeyRange public com.ash.drishtiplatform.api.KeyRange(java.util.List<java.lang.String>,java.util.List<java.lang.String>,java.util.List<java.lang.String>)
@@ -406,13 +201,6 @@
   KeyRange public java.util.List<java.lang.String> com.ash.drishtiplatform.api.KeyRange.from()
   KeyRange public java.util.List<java.lang.String> com.ash.drishtiplatform.api.KeyRange.to()
   KeyRange public static int com.ash.drishtiplatform.api.KeyRange.compare(java.util.List<java.lang.String>,java.util.List<java.lang.String>)
-  KindListeners public boolean com.ash.drishtiplatform.api.KindListeners.wanted(com.ash.drishtiplatform.api.EntityRef)
-  KindListeners public boolean com.ash.drishtiplatform.api.KindListeners.watched(com.ash.drishtiplatform.api.EntityRef)
-  KindListeners public boolean com.ash.drishtiplatform.api.KindListeners.watchedKind(java.lang.String)
-  KindListeners public com.ash.drishtiplatform.api.KindListeners()
-  KindListeners public com.ash.drishtiplatform.api.Subscription com.ash.drishtiplatform.api.KindListeners.entity(com.ash.drishtiplatform.api.EntityRef,java.util.function.Consumer<com.ash.drishtiplatform.api.EntityDocument>)
-  KindListeners public com.ash.drishtiplatform.api.Subscription com.ash.drishtiplatform.api.KindListeners.kind(java.lang.String,java.util.function.Consumer<com.ash.drishtiplatform.api.EntityDocument>)
-  KindListeners public void com.ash.drishtiplatform.api.KindListeners.tell(com.ash.drishtiplatform.api.EntityRef,com.ash.drishtiplatform.api.EntityDocument)
   LakeFiles public com.ash.drishtiplatform.api.LakeFiles(java.lang.String,java.util.List<java.lang.String>,java.util.Map<java.lang.String, java.lang.String>,java.lang.String,java.time.LocalDate,long,long)
   LakeFiles public final boolean com.ash.drishtiplatform.api.LakeFiles.equals(java.lang.Object)
   LakeFiles public final int com.ash.drishtiplatform.api.LakeFiles.hashCode()
@@ -424,44 +212,6 @@
   LakeFiles public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.LakeFiles.columns()
   LakeFiles public long com.ash.drishtiplatform.api.LakeFiles.bytes()
   LakeFiles public long com.ash.drishtiplatform.api.LakeFiles.rows()
-  ListValues public static boolean com.ash.drishtiplatform.api.ListValues.isList(java.lang.Object)
-  ListValues public static java.lang.String com.ash.drishtiplatform.api.ListValues.joined(java.lang.Object)
-  ListValues public static java.lang.String com.ash.drishtiplatform.api.ListValues.json(java.util.Collection<?>)
-  ListValues public static java.lang.String com.ash.drishtiplatform.api.ListValues.text(java.lang.Object)
-  ListValues public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.ListValues.of(java.lang.Object)
-  MappedIdFile public boolean com.ash.drishtiplatform.api.MappedIdFile.closed()
-  MappedIdFile public int com.ash.drishtiplatform.api.MappedIdFile.file(java.lang.String)
-  MappedIdFile public int com.ash.drishtiplatform.api.MappedIdFile.size()
-  MappedIdFile public java.lang.String com.ash.drishtiplatform.api.MappedIdFile.id(int)
-  MappedIdFile public java.nio.file.Path com.ash.drishtiplatform.api.MappedIdFile.path()
-  MappedIdFile public long com.ash.drishtiplatform.api.MappedIdFile.fileBytes()
-  MappedIdFile public static boolean com.ash.drishtiplatform.api.MappedIdFile.doomed(java.nio.file.Path)
-  MappedIdFile public static boolean com.ash.drishtiplatform.api.MappedIdFile.isMapped(java.nio.file.Path)
-  MappedIdFile public static boolean com.ash.drishtiplatform.api.MappedIdFile.isReading(java.nio.file.Path)
-  MappedIdFile public static com.ash.drishtiplatform.api.MappedIdFile com.ash.drishtiplatform.api.MappedIdFile.open(java.nio.file.Path)
-  MappedIdFile public static com.ash.drishtiplatform.api.MappedIdFile com.ash.drishtiplatform.api.MappedIdFile.write(int,java.util.function.IntFunction<java.lang.String>,java.util.function.ToIntFunction<java.lang.String>,java.nio.file.Path) throws java.io.IOException
-  MappedIdFile public static int com.ash.drishtiplatform.api.MappedIdFile.trim(java.nio.file.Path,long,java.nio.file.Path)
-  MappedIdFile public static long com.ash.drishtiplatform.api.MappedIdFile.folderBytes(java.nio.file.Path)
-  MappedIdFile public static long com.ash.drishtiplatform.api.MappedIdFile.lastUsed(java.nio.file.Path)
-  MappedIdFile public static long[] com.ash.drishtiplatform.api.MappedIdFile.mapped()
-  MappedIdFile public static long[] com.ash.drishtiplatform.api.MappedIdFile.mapped(java.nio.file.Path)
-  MappedIdFile public static void com.ash.drishtiplatform.api.MappedIdFile.deleted(java.nio.file.Path)
-  MappedIdFile public static void com.ash.drishtiplatform.api.MappedIdFile.doom(java.nio.file.Path)
-  MappedIdFile public static void com.ash.drishtiplatform.api.MappedIdFile.release(java.nio.file.Path,boolean)
-  MappedIdFile public static void com.ash.drishtiplatform.api.MappedIdFile.releaseThen(java.nio.file.Path,java.lang.Runnable)
-  MappedIdFile public void com.ash.drishtiplatform.api.MappedIdFile.close()
-  MappedIdFile public void com.ash.drishtiplatform.api.MappedIdFile.closeThen(java.lang.Runnable)
-  MappedIdFile$Handle public boolean com.ash.drishtiplatform.api.MappedIdFile$Handle.closed()
-  MappedIdFile$Handle public com.ash.drishtiplatform.api.MappedIdFile$Handle(com.ash.drishtiplatform.api.MappedIdFile)
-  MappedIdFile$Handle public int com.ash.drishtiplatform.api.MappedIdFile$Handle.file(java.lang.String)
-  MappedIdFile$Handle public int com.ash.drishtiplatform.api.MappedIdFile$Handle.size()
-  MappedIdFile$Handle public java.lang.String com.ash.drishtiplatform.api.MappedIdFile$Handle.id(int)
-  MappedIdFile$Handle public long com.ash.drishtiplatform.api.MappedIdFile$Handle.fileBytes()
-  MappedIdFile$Handle public void com.ash.drishtiplatform.api.MappedIdFile$Handle.close()
-  ModuleIdMap public static boolean com.ash.drishtiplatform.api.ModuleIdMap.isOld(java.lang.String)
-  ModuleIdMap public static java.lang.String com.ash.drishtiplatform.api.ModuleIdMap.current(java.lang.String)
-  ModuleIdMap public static java.lang.String com.ash.drishtiplatform.api.ModuleIdMap.name(java.lang.String,java.lang.String)
-  ModuleIdMap public static java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.ModuleIdMap.all()
   NodeType public boolean com.ash.drishtiplatform.api.NodeType.isScalar()
   NodeType public char com.ash.drishtiplatform.api.NodeType.code()
   NodeType public static com.ash.drishtiplatform.api.NodeType com.ash.drishtiplatform.api.NodeType.valueOf(java.lang.String)
@@ -473,13 +223,6 @@
   NodeType public static final com.ash.drishtiplatform.api.NodeType com.ash.drishtiplatform.api.NodeType.NUMBER
   NodeType public static final com.ash.drishtiplatform.api.NodeType com.ash.drishtiplatform.api.NodeType.OBJECT
   NodeType public static final com.ash.drishtiplatform.api.NodeType com.ash.drishtiplatform.api.NodeType.STRING
-  OptionalAbsent public com.ash.drishtiplatform.api.OptionalAbsent(java.lang.String,java.lang.Throwable)
-  PackFolders public static java.nio.file.Path com.ash.drishtiplatform.api.PackFolders.of(java.nio.file.Path,java.lang.String)
-  PackFolders public static java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.PackFolders.list(java.nio.file.Path)
-  PackFolders public static java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.PackFolders.roots(java.nio.file.Path)
-  PackFolders public static java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.PackFolders.duplicates(java.nio.file.Path)
-  PackFolders public static java.util.Map<java.lang.String, java.nio.file.Path> com.ash.drishtiplatform.api.PackFolders.all(java.nio.file.Path)
-  PackFolders public static void com.ash.drishtiplatform.api.PackFolders.requireOne(java.util.List<java.nio.file.Path>,java.lang.String)
   PluginManifest public boolean com.ash.drishtiplatform.api.PluginManifest.serves(java.lang.String)
   PluginManifest public com.ash.drishtiplatform.api.PluginManifest(java.lang.String,java.lang.String,java.util.Set<java.lang.String>,com.ash.drishtiplatform.api.SourceCapabilities)
   PluginManifest public com.ash.drishtiplatform.api.SourceCapabilities com.ash.drishtiplatform.api.PluginManifest.capabilities()
@@ -501,48 +244,6 @@
   Provenance public java.time.Instant com.ash.drishtiplatform.api.Provenance.fetchedAt()
   Provenance public java.time.LocalDate com.ash.drishtiplatform.api.Provenance.businessDate()
   Provenance public long com.ash.drishtiplatform.api.Provenance.generation()
-  PythonSetting public static final java.lang.String com.ash.drishtiplatform.api.PythonSetting.ENV
-  PythonSetting public static final java.lang.String com.ash.drishtiplatform.api.PythonSetting.FLOOR
-  PythonSetting public static final java.lang.String com.ash.drishtiplatform.api.PythonSetting.PROPERTY
-  PythonSetting public static java.lang.String com.ash.drishtiplatform.api.PythonSetting.interpreter(java.util.function.UnaryOperator<java.lang.String>,java.util.function.UnaryOperator<java.lang.String>)
-  PythonSetting public static java.lang.String com.ash.drishtiplatform.api.PythonSetting.orDefault(java.lang.String)
-  PythonSetting public static java.lang.String com.ash.drishtiplatform.api.PythonSetting.refusal(java.lang.String)
-  PythonSetting public static java.lang.String com.ash.drishtiplatform.api.PythonSetting.resolve(java.lang.String,java.util.function.UnaryOperator<java.lang.String>,java.util.function.UnaryOperator<java.lang.String>)
-  ReadDeadline public boolean com.ash.drishtiplatform.api.ReadDeadline.abandoned()
-  ReadDeadline public long com.ash.drishtiplatform.api.ReadDeadline.remainingNanos()
-  ReadDeadline public static <T> T com.ash.drishtiplatform.api.ReadDeadline.within(long,java.util.function.BooleanSupplier,java.util.function.Supplier<T>)
-  ReadDeadline public static java.util.Optional<com.ash.drishtiplatform.api.ReadDeadline> com.ash.drishtiplatform.api.ReadDeadline.current()
-  ReadSlots public com.ash.drishtiplatform.api.ReadSlots(java.lang.String,int,int)
-  ReadSlots public int com.ash.drishtiplatform.api.ReadSlots.available()
-  ReadSlots public int com.ash.drishtiplatform.api.ReadSlots.maxWaiting()
-  ReadSlots public int com.ash.drishtiplatform.api.ReadSlots.permits()
-  ReadSlots public int com.ash.drishtiplatform.api.ReadSlots.waiting()
-  ReadSlots public long com.ash.drishtiplatform.api.ReadSlots.abandonedCount()
-  ReadSlots public long com.ash.drishtiplatform.api.ReadSlots.refused()
-  ReadSlots public static final long com.ash.drishtiplatform.api.ReadSlots.SLICE_MILLIS
-  ReadSlots public void com.ash.drishtiplatform.api.ReadSlots.acquire()
-  ReadSlots public void com.ash.drishtiplatform.api.ReadSlots.release()
-  Roots public static boolean com.ash.drishtiplatform.api.Roots.isAbsolute(java.lang.String)
-  Roots public static boolean com.ash.drishtiplatform.api.Roots.siteIsSeparate()
-  Roots public static final java.lang.String com.ash.drishtiplatform.api.Roots.CONFIG
-  Roots public static final java.lang.String com.ash.drishtiplatform.api.Roots.HOME
-  Roots public static final java.lang.String com.ash.drishtiplatform.api.Roots.HOME_ENV
-  Roots public static final java.lang.String com.ash.drishtiplatform.api.Roots.SITE
-  Roots public static final java.lang.String com.ash.drishtiplatform.api.Roots.SITE_ENV
-  Roots public static java.lang.String com.ash.drishtiplatform.api.Roots.anchorValue(java.lang.String,java.lang.String,java.nio.file.Path,java.util.List<java.lang.String>)
-  Roots public static java.lang.String com.ash.drishtiplatform.api.Roots.config()
-  Roots public static java.lang.String com.ash.drishtiplatform.api.Roots.config(java.lang.String)
-  Roots public static java.lang.String com.ash.drishtiplatform.api.Roots.data()
-  Roots public static java.lang.String com.ash.drishtiplatform.api.Roots.data(java.lang.String)
-  Roots public static java.lang.String com.ash.drishtiplatform.api.Roots.home(java.lang.String)
-  Roots public static java.lang.String com.ash.drishtiplatform.api.Roots.site()
-  Roots public static java.lang.String com.ash.drishtiplatform.api.Roots.site(java.lang.String)
-  Roots public static java.nio.file.Path com.ash.drishtiplatform.api.Roots.anchored(java.lang.String)
-  Roots public static java.nio.file.Path com.ash.drishtiplatform.api.Roots.connectors()
-  Roots public static java.nio.file.Path com.ash.drishtiplatform.api.Roots.home()
-  Roots public static java.nio.file.Path com.ash.drishtiplatform.api.Roots.localFile()
-  Roots public static java.nio.file.Path com.ash.drishtiplatform.api.Roots.named(java.lang.String,java.lang.String,java.lang.String)
-  Roots public static void com.ash.drishtiplatform.api.Roots.guardWrite(java.nio.file.Path)
   RowEstimate public com.ash.drishtiplatform.api.RowEstimate(long,java.lang.String)
   RowEstimate public final boolean com.ash.drishtiplatform.api.RowEstimate.equals(java.lang.Object)
   RowEstimate public final int com.ash.drishtiplatform.api.RowEstimate.hashCode()
@@ -579,10 +280,6 @@
   ScanRequest$Op public static final com.ash.drishtiplatform.api.ScanRequest$Op com.ash.drishtiplatform.api.ScanRequest$Op.LE
   ScanRequest$Op public static final com.ash.drishtiplatform.api.ScanRequest$Op com.ash.drishtiplatform.api.ScanRequest$Op.LT
   ScanRequest$Op public static final com.ash.drishtiplatform.api.ScanRequest$Op com.ash.drishtiplatform.api.ScanRequest$Op.NE
-  SearchScope public boolean com.ash.drishtiplatform.api.SearchScope.indexed(java.lang.String)
-  SearchScope public com.ash.drishtiplatform.api.SearchScope(java.util.Map<java.lang.String, java.lang.String>)
-  SearchScope public java.util.List<java.lang.String> com.ash.drishtiplatform.api.SearchScope.typeAhead(java.lang.String)
-  SearchScope public static final java.util.Set<java.lang.String> com.ash.drishtiplatform.api.SearchScope.BULK_KINDS
   SourceCapabilities public boolean com.ash.drishtiplatform.api.SourceCapabilities.dated()
   SourceCapabilities public boolean com.ash.drishtiplatform.api.SourceCapabilities.live()
   SourceCapabilities public boolean com.ash.drishtiplatform.api.SourceCapabilities.reverseLookup()
@@ -629,12 +326,12 @@
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.ArrowScan> com.ash.drishtiplatform.api.SourcePlugin.scan(com.ash.drishtiplatform.api.ScanRequest) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.ColumnSet> com.ash.drishtiplatform.api.SourcePlugin.columns(java.lang.String,java.util.Collection<java.lang.String>,com.ash.drishtiplatform.api.AsOf) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.ColumnSet> com.ash.drishtiplatform.api.SourcePlugin.columns(java.lang.String,java.util.Collection<java.lang.String>,com.ash.drishtiplatform.api.AsOf,java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter>) throws java.lang.Exception
-  SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.DatedHitIndex> com.ash.drishtiplatform.api.SourcePlugin.typeAheadIndex()
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.EntityDocument> com.ash.drishtiplatform.api.SourcePlugin.fetch(com.ash.drishtiplatform.api.EntityRef,com.ash.drishtiplatform.api.AsOf) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.LakeFiles> com.ash.drishtiplatform.api.SourcePlugin.lakeFiles(java.lang.String,com.ash.drishtiplatform.api.AsOf)
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.RowEstimate> com.ash.drishtiplatform.api.SourcePlugin.rowEstimate(java.lang.String,java.time.LocalDate)
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.SourcePlugin$FieldNote> com.ash.drishtiplatform.api.SourcePlugin.describeField(java.lang.String,java.lang.String)
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.SqlTarget> com.ash.drishtiplatform.api.SourcePlugin.sqlTarget()
+  SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.TypeAheadIndex> com.ash.drishtiplatform.api.SourcePlugin.typeAheadIndex()
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.pool.PoolStats> com.ash.drishtiplatform.api.SourcePlugin.poolStats()
   SourcePlugin public default java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.SourcePlugin.dataVersion(java.lang.String)
   SourcePlugin public default java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.SourcePlugin.dataVersion(java.lang.String,java.time.LocalDate)
@@ -674,34 +371,50 @@
   SqlTarget$Relation public java.lang.String com.ash.drishtiplatform.api.SqlTarget$Relation.kindColumn()
   SqlTarget$Relation public java.util.function.Function<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.SqlTarget$Relation.columnOf()
   SqlTarget$Work public abstract T com.ash.drishtiplatform.api.SqlTarget$Work.run(java.sql.Connection) throws java.lang.Exception
-  StartPreparations public static boolean com.ash.drishtiplatform.api.StartPreparations.busy()
-  StartPreparations public static com.ash.drishtiplatform.api.StartPreparations$Ticket com.ash.drishtiplatform.api.StartPreparations.enqueue()
-  StartPreparations$Ticket public void com.ash.drishtiplatform.api.StartPreparations$Ticket.run(java.lang.Runnable)
   Subscription public abstract void com.ash.drishtiplatform.api.Subscription.close()
   Subscription public static final com.ash.drishtiplatform.api.Subscription com.ash.drishtiplatform.api.Subscription.NONE
-  TempEnv public static java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.TempEnv.apply(java.util.Map<java.lang.String, java.lang.String>,java.nio.file.Path)
-  TextEqualities public static java.util.Map<java.lang.String, java.util.Set<java.lang.String>> com.ash.drishtiplatform.api.TextEqualities.of(java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter>,java.util.function.Function<java.lang.String, java.lang.String>)
+  TypeAheadIndex public abstract com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck com.ash.drishtiplatform.api.TypeAheadIndex.autoCheckInfo()
+  TypeAheadIndex public abstract com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress com.ash.drishtiplatform.api.TypeAheadIndex.reloadProgress()
+  TypeAheadIndex public abstract int com.ash.drishtiplatform.api.TypeAheadIndex.reload(java.lang.String,java.time.LocalDate)
+  TypeAheadIndex public abstract java.util.List<com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus> com.ash.drishtiplatform.api.TypeAheadIndex.status()
+  TypeAheadIndex public static final java.time.LocalDate com.ash.drishtiplatform.api.TypeAheadIndex.UNDATED
+  TypeAheadIndex$AutoCheck public boolean com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.enabled()
+  TypeAheadIndex$AutoCheck public com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck(boolean,long,java.time.Instant,java.time.Instant,java.time.Instant,java.lang.String)
+  TypeAheadIndex$AutoCheck public final boolean com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.equals(java.lang.Object)
+  TypeAheadIndex$AutoCheck public final int com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.hashCode()
+  TypeAheadIndex$AutoCheck public final java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.toString()
+  TypeAheadIndex$AutoCheck public java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.lastChangeWhat()
+  TypeAheadIndex$AutoCheck public java.time.Instant com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.lastChange()
+  TypeAheadIndex$AutoCheck public java.time.Instant com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.lastCheck()
+  TypeAheadIndex$AutoCheck public java.time.Instant com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.nextCheck()
+  TypeAheadIndex$AutoCheck public long com.ash.drishtiplatform.api.TypeAheadIndex$AutoCheck.everyMillis()
+  TypeAheadIndex$DayStatus public boolean com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.building()
+  TypeAheadIndex$DayStatus public com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus(java.lang.String,java.time.LocalDate,int,java.lang.String,long,java.time.Instant,boolean,java.lang.String)
+  TypeAheadIndex$DayStatus public final boolean com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.equals(java.lang.Object)
+  TypeAheadIndex$DayStatus public final int com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.hashCode()
+  TypeAheadIndex$DayStatus public final java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.toString()
+  TypeAheadIndex$DayStatus public int com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.ids()
+  TypeAheadIndex$DayStatus public java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.kind()
+  TypeAheadIndex$DayStatus public java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.lastError()
+  TypeAheadIndex$DayStatus public java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.tier()
+  TypeAheadIndex$DayStatus public java.time.Instant com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.builtAt()
+  TypeAheadIndex$DayStatus public java.time.LocalDate com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.day()
+  TypeAheadIndex$DayStatus public long com.ash.drishtiplatform.api.TypeAheadIndex$DayStatus.bytes()
+  TypeAheadIndex$ReloadProgress public boolean com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.running()
+  TypeAheadIndex$ReloadProgress public com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress(boolean,java.lang.String,int,int,java.lang.String,java.time.Instant,java.time.Instant,java.lang.String)
+  TypeAheadIndex$ReloadProgress public final boolean com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.equals(java.lang.Object)
+  TypeAheadIndex$ReloadProgress public final int com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.hashCode()
+  TypeAheadIndex$ReloadProgress public final java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.toString()
+  TypeAheadIndex$ReloadProgress public int com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.done()
+  TypeAheadIndex$ReloadProgress public int com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.total()
+  TypeAheadIndex$ReloadProgress public java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.current()
+  TypeAheadIndex$ReloadProgress public java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.error()
+  TypeAheadIndex$ReloadProgress public java.lang.String com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.trigger()
+  TypeAheadIndex$ReloadProgress public java.time.Instant com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.finishedAt()
+  TypeAheadIndex$ReloadProgress public java.time.Instant com.ash.drishtiplatform.api.TypeAheadIndex$ReloadProgress.startedAt()
   UnreadableData public com.ash.drishtiplatform.api.UnreadableData(java.lang.String,java.lang.Throwable)
   UnreadableData public static java.util.Optional<com.ash.drishtiplatform.api.UnreadableData> com.ash.drishtiplatform.api.UnreadableData.in(java.lang.Throwable)
-  VectorReads public static com.ash.drishtiplatform.api.VectorSink com.ash.drishtiplatform.api.VectorReads.parallel(com.ash.drishtiplatform.api.VectorSink,com.ash.drishtiplatform.api.VectorReads$Options)
-  VectorReads public static int com.ash.drishtiplatform.api.VectorReads.threads(com.ash.drishtiplatform.api.VectorSink)
-  VectorReads public static long com.ash.drishtiplatform.api.VectorReads.partBytes(com.ash.drishtiplatform.api.VectorSink)
-  VectorReads public static void com.ash.drishtiplatform.api.VectorReads.inFileOrder(int[],com.ash.drishtiplatform.api.VectorSink,com.ash.drishtiplatform.api.VectorReads$FileRead)
-  VectorReads$FileRead public abstract void com.ash.drishtiplatform.api.VectorReads$FileRead.read(int,com.ash.drishtiplatform.api.VectorSink) throws java.lang.Exception
-  VectorReads$Options public com.ash.drishtiplatform.api.VectorReads$Options(int,long)
-  VectorReads$Options public final boolean com.ash.drishtiplatform.api.VectorReads$Options.equals(java.lang.Object)
-  VectorReads$Options public final int com.ash.drishtiplatform.api.VectorReads$Options.hashCode()
-  VectorReads$Options public final java.lang.String com.ash.drishtiplatform.api.VectorReads$Options.toString()
-  VectorReads$Options public int com.ash.drishtiplatform.api.VectorReads$Options.threads()
-  VectorReads$Options public long com.ash.drishtiplatform.api.VectorReads$Options.bufferBytes()
-  VectorReads$Options public static com.ash.drishtiplatform.api.VectorReads$Options com.ash.drishtiplatform.api.VectorReads$Options.serial()
-  VectorReads$Parallel public com.ash.drishtiplatform.api.VectorReads$Options com.ash.drishtiplatform.api.VectorReads$Parallel.options()
-  VectorReads$Parallel public void com.ash.drishtiplatform.api.VectorReads$Parallel.row(java.lang.String,double[],int,java.lang.String[])
   VectorSink public abstract void com.ash.drishtiplatform.api.VectorSink.row(java.lang.String,double[],int,java.lang.String[])
-  WorkerCap public com.ash.drishtiplatform.api.WorkerCap(int)
-  WorkerCap public com.ash.drishtiplatform.api.engine.Workers com.ash.drishtiplatform.api.WorkerCap.wrap(com.ash.drishtiplatform.api.engine.Workers)
-  WorkerCap public int com.ash.drishtiplatform.api.WorkerCap.cap()
-  WorkerCap public synchronized int com.ash.drishtiplatform.api.WorkerCap.reserved()
   compute.ComputeEngine public default com.ash.drishtiplatform.api.compute.EngineManifest com.ash.drishtiplatform.api.compute.ComputeEngine.manifest()
   compute.ComputeEngine public default com.ash.drishtiplatform.api.compute.EngineResult com.ash.drishtiplatform.api.compute.ComputeEngine.compute(com.ash.drishtiplatform.api.compute.EngineRequest,com.ash.drishtiplatform.api.compute.EngineInputs,com.ash.drishtiplatform.api.compute.EngineProgress) throws java.lang.Exception
   compute.ComputeEngine public default int com.ash.drishtiplatform.api.compute.ComputeEngine.datesOpen()
@@ -1143,6 +856,8 @@
   lifecycle.ComponentStats public long com.ash.drishtiplatform.api.lifecycle.ComponentStats.inFlight()
   lifecycle.ComponentStats public long com.ash.drishtiplatform.api.lifecycle.ComponentStats.queueDepth()
   lifecycle.ComponentStats public static com.ash.drishtiplatform.api.lifecycle.ComponentStats com.ash.drishtiplatform.api.lifecycle.ComponentStats.empty(java.time.Instant)
+  lifecycle.ComponentStats public static final int com.ash.drishtiplatform.api.lifecycle.ComponentStats.SAMPLES
+  lifecycle.ComponentStats public static final java.time.Duration com.ash.drishtiplatform.api.lifecycle.ComponentStats.WINDOW
   lifecycle.ComponentStats$Counts public com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts.plus(com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts)
   lifecycle.ComponentStats$Counts public com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts(long,long,long,long,long,long,long,long)
   lifecycle.ComponentStats$Counts public final boolean com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts.equals(java.lang.Object)
@@ -1173,54 +888,6 @@
   lifecycle.ComponentSuspended public java.lang.String com.ash.drishtiplatform.api.lifecycle.ComponentSuspended.name()
   lifecycle.ComponentSuspended public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.lifecycle.ComponentSuspended.properties()
   lifecycle.ComponentSuspended public static java.util.Optional<com.ash.drishtiplatform.api.lifecycle.ComponentSuspended> com.ash.drishtiplatform.api.lifecycle.ComponentSuspended.in(java.lang.Throwable)
-  lifecycle.ConnectionNotes public static com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.lifecycle.ConnectionNotes.down(java.time.Instant,com.ash.drishtiplatform.tools.net.ProxySettings,java.lang.String,java.lang.String)
-  lifecycle.ConnectionNotes public static com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.lifecycle.ConnectionNotes.up(java.time.Instant,com.ash.drishtiplatform.tools.net.TlsMaterial,com.ash.drishtiplatform.tools.net.ProxySettings,java.lang.String,java.util.List<java.lang.String>)
-  lifecycle.ConnectionNotes public static com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.lifecycle.ConnectionNotes.up(java.time.Instant,com.ash.drishtiplatform.tools.net.TlsMaterial,java.lang.String...)
-  lifecycle.ConnectionNotes public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.lifecycle.ConnectionNotes.of(com.ash.drishtiplatform.tools.net.TlsMaterial,com.ash.drishtiplatform.tools.net.ProxySettings,java.lang.String,java.time.Instant)
-  lifecycle.DependencyGraph public com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.lifecycle.DependencyGraph.rollUp(java.lang.String,com.ash.drishtiplatform.api.engine.Health,java.util.function.Function<java.lang.String, com.ash.drishtiplatform.api.engine.Health>)
-  lifecycle.DependencyGraph public java.lang.String com.ash.drishtiplatform.api.lifecycle.DependencyGraph.startProblem(java.util.Collection<java.lang.String>)
-  lifecycle.DependencyGraph public java.util.List<com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.dependants(java.lang.String)
-  lifecycle.DependencyGraph public java.util.List<com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.dependencies(java.lang.String)
-  lifecycle.DependencyGraph public java.util.List<com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.edges()
-  lifecycle.DependencyGraph public java.util.List<com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.missing(java.lang.String)
-  lifecycle.DependencyGraph public java.util.List<java.lang.String> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.cycle()
-  lifecycle.DependencyGraph public java.util.List<java.lang.String> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.degraded(java.lang.String)
-  lifecycle.DependencyGraph public java.util.List<java.lang.String> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.runningDependants(java.lang.String,java.util.Set<java.lang.String>)
-  lifecycle.DependencyGraph public java.util.List<java.lang.String> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.shutdownCascade(java.lang.String)
-  lifecycle.DependencyGraph public java.util.List<java.lang.String> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.startOrder(java.util.Collection<java.lang.String>)
-  lifecycle.DependencyGraph public java.util.List<java.lang.String> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.stopOrder(java.util.Collection<java.lang.String>)
-  lifecycle.DependencyGraph public java.util.List<java.lang.String> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.suspendCascade(java.lang.String)
-  lifecycle.DependencyGraph public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.describe()
-  lifecycle.DependencyGraph public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.lifecycle.DependencyGraph.nodes()
-  lifecycle.DependencyGraph public static com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Builder com.ash.drishtiplatform.api.lifecycle.DependencyGraph.builder()
-  lifecycle.DependencyGraph public static java.lang.String com.ash.drishtiplatform.api.lifecycle.DependencyGraph.engine(java.lang.String)
-  lifecycle.DependencyGraph public static java.lang.String com.ash.drishtiplatform.api.lifecycle.DependencyGraph.id(com.ash.drishtiplatform.api.lifecycle.Lifecycle$Type,java.lang.String)
-  lifecycle.DependencyGraph$Builder public com.ash.drishtiplatform.api.lifecycle.DependencyGraph com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Builder.build()
-  lifecycle.DependencyGraph$Builder public com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Builder com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Builder.depends(java.lang.String,java.lang.String,com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge,boolean)
-  lifecycle.DependencyGraph$Builder public com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Builder com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Builder.node(java.lang.String)
-  lifecycle.DependencyGraph$Builder public com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Builder()
-  lifecycle.DependencyGraph$Dependency public boolean com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency.optional()
-  lifecycle.DependencyGraph$Dependency public com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency(java.lang.String,java.lang.String,com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge,boolean)
-  lifecycle.DependencyGraph$Dependency public com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency.edge()
-  lifecycle.DependencyGraph$Dependency public final boolean com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency.equals(java.lang.Object)
-  lifecycle.DependencyGraph$Dependency public final int com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency.hashCode()
-  lifecycle.DependencyGraph$Dependency public final java.lang.String com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency.toString()
-  lifecycle.DependencyGraph$Dependency public java.lang.String com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency.from()
-  lifecycle.DependencyGraph$Dependency public java.lang.String com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Dependency.to()
-  lifecycle.DependencyGraph$Edge public static com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge.valueOf(java.lang.String)
-  lifecycle.DependencyGraph$Edge public static com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge[] com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge.values()
-  lifecycle.DependencyGraph$Edge public static final com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge.CONTAINS
-  lifecycle.DependencyGraph$Edge public static final com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge.EXTENDS
-  lifecycle.DependencyGraph$Edge public static final com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge com.ash.drishtiplatform.api.lifecycle.DependencyGraph$Edge.USES
-  lifecycle.HealthCalls public com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.lifecycle.HealthCalls.bounded(java.lang.String,java.util.function.Supplier<com.ash.drishtiplatform.api.engine.Health>)
-  lifecycle.HealthCalls public com.ash.drishtiplatform.api.lifecycle.HealthCalls()
-  lifecycle.HealthCalls public com.ash.drishtiplatform.api.lifecycle.HealthCalls(java.time.Duration)
-  lifecycle.HealthCalls public com.ash.drishtiplatform.api.lifecycle.HealthCalls(java.time.Duration,java.util.concurrent.Executor)
-  lifecycle.HealthCalls public java.util.concurrent.CompletableFuture<com.ash.drishtiplatform.api.engine.Health> com.ash.drishtiplatform.api.lifecycle.HealthCalls.pending(java.lang.String)
-  lifecycle.HealthCalls public static final java.lang.String com.ash.drishtiplatform.api.lifecycle.HealthCalls.FAILED
-  lifecycle.HealthCalls public static final java.lang.String com.ash.drishtiplatform.api.lifecycle.HealthCalls.LATE
-  lifecycle.HealthCalls public static final java.time.Duration com.ash.drishtiplatform.api.lifecycle.HealthCalls.BOUND
-  lifecycle.HealthCalls public void com.ash.drishtiplatform.api.lifecycle.HealthCalls.forget(java.lang.String)
   lifecycle.HealthView public static java.lang.String com.ash.drishtiplatform.api.lifecycle.HealthView.line(com.ash.drishtiplatform.api.engine.Health)
   lifecycle.HealthView public static java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.lifecycle.HealthView.of(com.ash.drishtiplatform.api.engine.Health)
   lifecycle.HealthView public static java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.lifecycle.HealthView.withState(com.ash.drishtiplatform.api.engine.Health)
@@ -1258,30 +925,6 @@
   lifecycle.LifecycleEvent public java.lang.String com.ash.drishtiplatform.api.lifecycle.LifecycleEvent.target()
   lifecycle.LifecycleEvent public java.lang.String com.ash.drishtiplatform.api.lifecycle.LifecycleEvent.words()
   lifecycle.LifecycleEvent public java.time.Instant com.ash.drishtiplatform.api.lifecycle.LifecycleEvent.at()
-  lifecycle.LifecycleMachine public boolean com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.serving()
-  lifecycle.LifecycleMachine public com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.stateHealth()
-  lifecycle.LifecycleMachine public com.ash.drishtiplatform.api.lifecycle.ComponentStats com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.stats()
-  lifecycle.LifecycleMachine public com.ash.drishtiplatform.api.lifecycle.Lifecycle$Type com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.type()
-  lifecycle.LifecycleMachine public com.ash.drishtiplatform.api.lifecycle.LifecycleMachine(com.ash.drishtiplatform.api.lifecycle.Lifecycle$Type,java.lang.String)
-  lifecycle.LifecycleMachine public com.ash.drishtiplatform.api.lifecycle.LifecycleMachine(com.ash.drishtiplatform.api.lifecycle.Lifecycle$Type,java.lang.String,java.time.Clock,java.time.Duration)
-  lifecycle.LifecycleMachine public com.ash.drishtiplatform.api.lifecycle.LifecycleState com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.state()
-  lifecycle.LifecycleMachine public com.ash.drishtiplatform.api.lifecycle.StatsRecorder com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.recorder()
-  lifecycle.LifecycleMachine public com.ash.drishtiplatform.api.lifecycle.StatsRecorder$Ticket com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.enter()
-  lifecycle.LifecycleMachine public java.lang.String com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.by()
-  lifecycle.LifecycleMachine public java.lang.String com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.failure()
-  lifecycle.LifecycleMachine public java.lang.String com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.name()
-  lifecycle.LifecycleMachine public java.time.Instant com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.since()
-  lifecycle.LifecycleMachine public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.describe()
-  lifecycle.LifecycleMachine public static com.ash.drishtiplatform.api.engine.Health com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.stateHealth(com.ash.drishtiplatform.api.lifecycle.LifecycleState,java.lang.String,java.time.Instant)
-  lifecycle.LifecycleMachine public static final java.time.Duration com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.DRAIN
-  lifecycle.LifecycleMachine public static java.lang.Exception com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.cause(java.lang.RuntimeException)
-  lifecycle.LifecycleMachine public void com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.check()
-  lifecycle.LifecycleMachine public void com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.listen(com.ash.drishtiplatform.api.lifecycle.LifecycleMachine$Listener)
-  lifecycle.LifecycleMachine public void com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.refuse(com.ash.drishtiplatform.api.lifecycle.Transition,java.lang.String,java.lang.String)
-  lifecycle.LifecycleMachine public void com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.transition(com.ash.drishtiplatform.api.lifecycle.Transition,java.lang.String,com.ash.drishtiplatform.api.lifecycle.LifecycleMachine$Step)
-  lifecycle.LifecycleMachine public void com.ash.drishtiplatform.api.lifecycle.LifecycleMachine.transition(com.ash.drishtiplatform.api.lifecycle.Transition,java.lang.String,com.ash.drishtiplatform.api.lifecycle.LifecycleMachine$Step,com.ash.drishtiplatform.api.lifecycle.LifecycleMachine$Step)
-  lifecycle.LifecycleMachine$Listener public abstract void com.ash.drishtiplatform.api.lifecycle.LifecycleMachine$Listener.on(com.ash.drishtiplatform.api.lifecycle.LifecycleEvent)
-  lifecycle.LifecycleMachine$Step public abstract void com.ash.drishtiplatform.api.lifecycle.LifecycleMachine$Step.run() throws java.lang.Exception
   lifecycle.LifecycleRefused public com.ash.drishtiplatform.api.lifecycle.Lifecycle$Type com.ash.drishtiplatform.api.lifecycle.LifecycleRefused.type()
   lifecycle.LifecycleRefused public com.ash.drishtiplatform.api.lifecycle.LifecycleRefused(com.ash.drishtiplatform.api.lifecycle.Lifecycle$Type,java.lang.String,com.ash.drishtiplatform.api.lifecycle.LifecycleState,com.ash.drishtiplatform.api.lifecycle.Transition)
   lifecycle.LifecycleRefused public com.ash.drishtiplatform.api.lifecycle.LifecycleRefused(com.ash.drishtiplatform.api.lifecycle.Lifecycle$Type,java.lang.String,com.ash.drishtiplatform.api.lifecycle.LifecycleState,com.ash.drishtiplatform.api.lifecycle.Transition,java.lang.String)
@@ -1300,23 +943,6 @@
   lifecycle.LifecycleState public static final com.ash.drishtiplatform.api.lifecycle.LifecycleState com.ash.drishtiplatform.api.lifecycle.LifecycleState.RUNNING
   lifecycle.LifecycleState public static final com.ash.drishtiplatform.api.lifecycle.LifecycleState com.ash.drishtiplatform.api.lifecycle.LifecycleState.SHUTDOWN
   lifecycle.LifecycleState public static final com.ash.drishtiplatform.api.lifecycle.LifecycleState com.ash.drishtiplatform.api.lifecycle.LifecycleState.SUSPENDED
-  lifecycle.StatsRecorder public com.ash.drishtiplatform.api.lifecycle.ComponentStats com.ash.drishtiplatform.api.lifecycle.StatsRecorder.snapshot()
-  lifecycle.StatsRecorder public com.ash.drishtiplatform.api.lifecycle.StatsRecorder$Ticket com.ash.drishtiplatform.api.lifecycle.StatsRecorder.begin()
-  lifecycle.StatsRecorder public com.ash.drishtiplatform.api.lifecycle.StatsRecorder()
-  lifecycle.StatsRecorder public com.ash.drishtiplatform.api.lifecycle.StatsRecorder(java.time.Clock)
-  lifecycle.StatsRecorder public long com.ash.drishtiplatform.api.lifecycle.StatsRecorder.inFlight()
-  lifecycle.StatsRecorder public static final int com.ash.drishtiplatform.api.lifecycle.StatsRecorder.SAMPLES
-  lifecycle.StatsRecorder public static final java.time.Duration com.ash.drishtiplatform.api.lifecycle.StatsRecorder.WINDOW
-  lifecycle.StatsRecorder public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder.admitted()
-  lifecycle.StatsRecorder public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder.cache(boolean)
-  lifecycle.StatsRecorder public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder.queueDepth(java.util.function.LongSupplier)
-  lifecycle.StatsRecorder public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder.refused()
-  lifecycle.StatsRecorder public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder.request(long,boolean,long,long)
-  lifecycle.StatsRecorder public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder.rowsRead(long,long)
-  lifecycle.StatsRecorder public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder.rowsWritten(long)
-  lifecycle.StatsRecorder$Ticket public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder$Ticket.close()
-  lifecycle.StatsRecorder$Ticket public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder$Ticket.failed()
-  lifecycle.StatsRecorder$Ticket public void com.ash.drishtiplatform.api.lifecycle.StatsRecorder$Ticket.ok(long,long)
   lifecycle.Transition public java.lang.String com.ash.drishtiplatform.api.lifecycle.Transition.word()
   lifecycle.Transition public static com.ash.drishtiplatform.api.lifecycle.Transition com.ash.drishtiplatform.api.lifecycle.Transition.of(java.lang.String)
   lifecycle.Transition public static com.ash.drishtiplatform.api.lifecycle.Transition com.ash.drishtiplatform.api.lifecycle.Transition.valueOf(java.lang.String)
@@ -1326,22 +952,6 @@
   lifecycle.Transition public static final com.ash.drishtiplatform.api.lifecycle.Transition com.ash.drishtiplatform.api.lifecycle.Transition.SHUTDOWN
   lifecycle.Transition public static final com.ash.drishtiplatform.api.lifecycle.Transition com.ash.drishtiplatform.api.lifecycle.Transition.START
   lifecycle.Transition public static final com.ash.drishtiplatform.api.lifecycle.Transition com.ash.drishtiplatform.api.lifecycle.Transition.SUSPEND
-  pool.PoolExhaustedException public com.ash.drishtiplatform.api.pool.PoolExhaustedException(java.lang.String)
-  pool.PoolSettings public com.ash.drishtiplatform.api.pool.PoolSettings com.ash.drishtiplatform.api.pool.PoolSettings.withSize(int)
-  pool.PoolSettings public com.ash.drishtiplatform.api.pool.PoolSettings com.ash.drishtiplatform.api.pool.PoolSettings.withWaits(java.time.Duration,java.time.Duration)
-  pool.PoolSettings public com.ash.drishtiplatform.api.pool.PoolSettings(int,int,java.time.Duration,java.time.Duration,java.time.Duration,java.time.Duration,java.time.Duration)
-  pool.PoolSettings public final boolean com.ash.drishtiplatform.api.pool.PoolSettings.equals(java.lang.Object)
-  pool.PoolSettings public final int com.ash.drishtiplatform.api.pool.PoolSettings.hashCode()
-  pool.PoolSettings public final java.lang.String com.ash.drishtiplatform.api.pool.PoolSettings.toString()
-  pool.PoolSettings public int com.ash.drishtiplatform.api.pool.PoolSettings.minIdle()
-  pool.PoolSettings public int com.ash.drishtiplatform.api.pool.PoolSettings.size()
-  pool.PoolSettings public java.time.Duration com.ash.drishtiplatform.api.pool.PoolSettings.connectionTimeout()
-  pool.PoolSettings public java.time.Duration com.ash.drishtiplatform.api.pool.PoolSettings.idleTimeout()
-  pool.PoolSettings public java.time.Duration com.ash.drishtiplatform.api.pool.PoolSettings.leakThreshold()
-  pool.PoolSettings public java.time.Duration com.ash.drishtiplatform.api.pool.PoolSettings.maxLifetime()
-  pool.PoolSettings public java.time.Duration com.ash.drishtiplatform.api.pool.PoolSettings.statementTimeout()
-  pool.PoolSettings public static com.ash.drishtiplatform.api.pool.PoolSettings com.ash.drishtiplatform.api.pool.PoolSettings.resolve(java.util.Map<java.lang.String, java.lang.String>)
-  pool.PoolSettings public static final int com.ash.drishtiplatform.api.pool.PoolSettings.DEFAULT_SIZE
   pool.PoolStats public boolean com.ash.drishtiplatform.api.pool.PoolStats.embedded()
   pool.PoolStats public com.ash.drishtiplatform.api.pool.PoolStats(java.lang.String,int,int,int,int,int,long,long,long)
   pool.PoolStats public final boolean com.ash.drishtiplatform.api.pool.PoolStats.equals(java.lang.Object)
@@ -1357,419 +967,6 @@
   pool.PoolStats public long com.ash.drishtiplatform.api.pool.PoolStats.leaksDetected()
   pool.PoolStats public long com.ash.drishtiplatform.api.pool.PoolStats.longestBorrowMillis()
   pool.PoolStats public long com.ash.drishtiplatform.api.pool.PoolStats.timeouts()
-  pool.ResourcePool public com.ash.drishtiplatform.api.pool.PoolSettings com.ash.drishtiplatform.api.pool.ResourcePool.settings()
-  pool.ResourcePool public com.ash.drishtiplatform.api.pool.PoolStats com.ash.drishtiplatform.api.pool.ResourcePool.stats()
-  pool.ResourcePool public com.ash.drishtiplatform.api.pool.ResourcePool(java.lang.String,java.lang.String,com.ash.drishtiplatform.api.pool.PoolSettings,com.ash.drishtiplatform.api.pool.ResourcePool$Factory<T>)
-  pool.ResourcePool public com.ash.drishtiplatform.api.pool.ResourcePool<T>$Lease com.ash.drishtiplatform.api.pool.ResourcePool.borrow() throws java.lang.Exception
-  pool.ResourcePool public void com.ash.drishtiplatform.api.pool.ResourcePool.close()
-  pool.ResourcePool$Factory public abstract T com.ash.drishtiplatform.api.pool.ResourcePool$Factory.open() throws java.lang.Exception
-  pool.ResourcePool$Factory public default boolean com.ash.drishtiplatform.api.pool.ResourcePool$Factory.reset(T)
-  pool.ResourcePool$Factory public default boolean com.ash.drishtiplatform.api.pool.ResourcePool$Factory.valid(T)
-  pool.ResourcePool$Factory public default void com.ash.drishtiplatform.api.pool.ResourcePool$Factory.close(T)
-  pool.ResourcePool$Lease public T com.ash.drishtiplatform.api.pool.ResourcePool$Lease.get()
-  pool.ResourcePool$Lease public void com.ash.drishtiplatform.api.pool.ResourcePool$Lease.close()
-  pool.ResourcePool$Lease public void com.ash.drishtiplatform.api.pool.ResourcePool$Lease.invalidate()
-  pool.SitePool public static void com.ash.drishtiplatform.api.pool.SitePool.configure(java.util.Map<java.lang.String, java.lang.String>)
-  pool.SitePool public static void com.ash.drishtiplatform.api.pool.SitePool.reset()
-  resolution.ConfigResolution public com.ash.drishtiplatform.api.resolution.ConfigResolution(com.ash.drishtiplatform.api.resolution.ResolutionSettings,java.util.function.Predicate<java.lang.String>,com.ash.drishtiplatform.api.resolution.PackResolver$Result,java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template>,java.util.List<com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule>,com.ash.drishtiplatform.api.resolution.ModuleResources$Result,java.util.List<java.lang.String>,long)
-  resolution.ConfigResolution public com.ash.drishtiplatform.api.resolution.ModuleResources$Result com.ash.drishtiplatform.api.resolution.ConfigResolution.resources()
-  resolution.ConfigResolution public com.ash.drishtiplatform.api.resolution.PackResolver$Result com.ash.drishtiplatform.api.resolution.ConfigResolution.packs()
-  resolution.ConfigResolution public com.ash.drishtiplatform.api.resolution.ResolutionSettings com.ash.drishtiplatform.api.resolution.ConfigResolution.settings()
-  resolution.ConfigResolution public final boolean com.ash.drishtiplatform.api.resolution.ConfigResolution.equals(java.lang.Object)
-  resolution.ConfigResolution public final int com.ash.drishtiplatform.api.resolution.ConfigResolution.hashCode()
-  resolution.ConfigResolution public final java.lang.String com.ash.drishtiplatform.api.resolution.ConfigResolution.toString()
-  resolution.ConfigResolution public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ConfigResolution.packDir(java.lang.String)
-  resolution.ConfigResolution public java.util.List<com.ash.drishtiplatform.api.resolution.ModuleResources$Located> com.ash.drishtiplatform.api.resolution.ConfigResolution.scan(java.lang.String)
-  resolution.ConfigResolution public java.util.List<com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule> com.ash.drishtiplatform.api.resolution.ConfigResolution.rules()
-  resolution.ConfigResolution public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ConfigResolution.problems()
-  resolution.ConfigResolution public java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.resolution.ConfigResolution.packDirs()
-  resolution.ConfigResolution public java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template> com.ash.drishtiplatform.api.resolution.ConfigResolution.templates()
-  resolution.ConfigResolution public java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.Object>> com.ash.drishtiplatform.api.resolution.ConfigResolution.templatesForKinds(java.util.Collection<java.lang.String>)
-  resolution.ConfigResolution public java.util.function.Predicate<java.lang.String> com.ash.drishtiplatform.api.resolution.ConfigResolution.active()
-  resolution.ConfigResolution public long com.ash.drishtiplatform.api.resolution.ConfigResolution.version()
-  resolution.ConfigResolution public static boolean com.ash.drishtiplatform.api.resolution.ConfigResolution.install(com.ash.drishtiplatform.api.resolution.ConfigResolution)
-  resolution.ConfigResolution public static com.ash.drishtiplatform.api.resolution.ConfigResolution com.ash.drishtiplatform.api.resolution.ConfigResolution.build(com.ash.drishtiplatform.api.resolution.ResolutionSettings,java.util.function.Predicate<java.lang.String>)
-  resolution.ConfigResolution public static com.ash.drishtiplatform.api.resolution.ConfigResolution com.ash.drishtiplatform.api.resolution.ConfigResolution.current()
-  resolution.ConfigResolution public static com.ash.drishtiplatform.api.resolution.ConfigResolution com.ash.drishtiplatform.api.resolution.ConfigResolution.currentOrOffline()
-  resolution.ConfigResolution public static com.ash.drishtiplatform.api.resolution.ConfigResolution com.ash.drishtiplatform.api.resolution.ConfigResolution.ofProcess()
-  resolution.ConfigResolution public static com.ash.drishtiplatform.api.resolution.ConfigResolution com.ash.drishtiplatform.api.resolution.ConfigResolution.offline(java.util.function.Function<java.lang.String, java.lang.String>)
-  resolution.ConfigResolution public static com.ash.drishtiplatform.api.resolution.ConfigResolution com.ash.drishtiplatform.api.resolution.ConfigResolution.repository(java.nio.file.Path)
-  resolution.ConfigResolution public static java.lang.AutoCloseable com.ash.drishtiplatform.api.resolution.ConfigResolution.onChange(java.util.function.Consumer<com.ash.drishtiplatform.api.resolution.ConfigResolution>)
-  resolution.ConfigResolution public static void com.ash.drishtiplatform.api.resolution.ConfigResolution.release(com.ash.drishtiplatform.api.resolution.ConfigResolution)
-  resolution.ModuleHomes public boolean com.ash.drishtiplatform.api.resolution.ModuleHomes.equals(java.lang.Object)
-  resolution.ModuleHomes public int com.ash.drishtiplatform.api.resolution.ModuleHomes.hashCode()
-  resolution.ModuleHomes public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.fingerprint()
-  resolution.ModuleHomes public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.toProperty()
-  resolution.ModuleHomes public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.toString()
-  resolution.ModuleHomes public java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleHomes$Home> com.ash.drishtiplatform.api.resolution.ModuleHomes.homes()
-  resolution.ModuleHomes public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleHomes.dirProperties()
-  resolution.ModuleHomes public java.util.Optional<com.ash.drishtiplatform.api.resolution.ModuleHomes$Home> com.ash.drishtiplatform.api.resolution.ModuleHomes.home(java.lang.String)
-  resolution.ModuleHomes public java.util.Optional<java.nio.file.Path> com.ash.drishtiplatform.api.resolution.ModuleHomes.dir(java.lang.String)
-  resolution.ModuleHomes public static com.ash.drishtiplatform.api.resolution.ModuleHomes com.ash.drishtiplatform.api.resolution.ModuleHomes.fromProperty(java.lang.String)
-  resolution.ModuleHomes public static com.ash.drishtiplatform.api.resolution.ModuleHomes com.ash.drishtiplatform.api.resolution.ModuleHomes.none()
-  resolution.ModuleHomes public static com.ash.drishtiplatform.api.resolution.ModuleHomes com.ash.drishtiplatform.api.resolution.ModuleHomes.of(java.util.Collection<com.ash.drishtiplatform.api.resolution.ModuleHomes$Home>)
-  resolution.ModuleHomes public static com.ash.drishtiplatform.api.resolution.ModuleHomes com.ash.drishtiplatform.api.resolution.ModuleHomes.resolve(java.util.function.Function<java.lang.String, java.lang.String>)
-  resolution.ModuleHomes public static com.ash.drishtiplatform.api.resolution.ModuleHomes com.ash.drishtiplatform.api.resolution.ModuleHomes.source(java.nio.file.Path)
-  resolution.ModuleHomes public static com.ash.drishtiplatform.api.resolution.ModuleHomes$Home com.ash.drishtiplatform.api.resolution.ModuleHomes.development(java.nio.file.Path)
-  resolution.ModuleHomes public static final com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder com.ash.drishtiplatform.api.resolution.ModuleHomes.HOLDER
-  resolution.ModuleHomes public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.DIR_PROPERTY
-  resolution.ModuleHomes public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.MANIFEST
-  resolution.ModuleHomes public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.NONE
-  resolution.ModuleHomes public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.NO_CONTENT_HASH
-  resolution.ModuleHomes public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.PROPERTY
-  resolution.ModuleHomes public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes.SOURCE_MODULES
-  resolution.ModuleHomes public static java.lang.AutoCloseable com.ash.drishtiplatform.api.resolution.ModuleHomes.listen(java.lang.String,com.ash.drishtiplatform.api.resolution.ModuleHomes$Listener)
-  resolution.ModuleHomes public static java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.resolution.ModuleHomes.folders(java.nio.file.Path)
-  resolution.ModuleHomes public static java.util.Optional<com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot> com.ash.drishtiplatform.api.resolution.ModuleHomes.snapshot()
-  resolution.ModuleHomes public static java.util.Optional<com.ash.drishtiplatform.api.resolution.ModuleHomes> com.ash.drishtiplatform.api.resolution.ModuleHomes.current()
-  resolution.ModuleHomes public static java.util.Optional<com.ash.drishtiplatform.api.resolution.ModuleHomes> com.ash.drishtiplatform.api.resolution.ModuleHomes.of(java.util.function.Function<java.lang.String, java.lang.String>)
-  resolution.ModuleHomes public static long com.ash.drishtiplatform.api.resolution.ModuleHomes.version()
-  resolution.ModuleHomes$Holder public boolean com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder.writing()
-  resolution.ModuleHomes$Holder public com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder$Writer com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder.writer()
-  resolution.ModuleHomes$Holder public com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder()
-  resolution.ModuleHomes$Holder public java.lang.AutoCloseable com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder.listen(java.lang.String,com.ash.drishtiplatform.api.resolution.ModuleHomes$Listener)
-  resolution.ModuleHomes$Holder public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder.listeners()
-  resolution.ModuleHomes$Holder public java.util.Optional<com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot> com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder.snapshot()
-  resolution.ModuleHomes$Holder public java.util.concurrent.CompletableFuture<java.util.List<java.lang.String>> com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder.retell(java.util.Collection<java.lang.String>)
-  resolution.ModuleHomes$Holder public long com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder.version()
-  resolution.ModuleHomes$Holder public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder.THREAD
-  resolution.ModuleHomes$Holder$Writer public com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder$Writer.holder()
-  resolution.ModuleHomes$Holder$Writer public com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder$Writer.publish(com.ash.drishtiplatform.api.resolution.ModuleHomes,java.lang.Object...)
-  resolution.ModuleHomes$Holder$Writer public com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder$Writer.restore(com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot)
-  resolution.ModuleHomes$Holder$Writer public com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped com.ash.drishtiplatform.api.resolution.ModuleHomes$Holder$Writer.swap(long,com.ash.drishtiplatform.api.resolution.ModuleHomes,java.lang.Object...)
-  resolution.ModuleHomes$Home public com.ash.drishtiplatform.api.resolution.ModuleHomes$Home(java.lang.String,java.lang.String,java.nio.file.Path,java.lang.String,com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin)
-  resolution.ModuleHomes$Home public com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.origin()
-  resolution.ModuleHomes$Home public final boolean com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.equals(java.lang.Object)
-  resolution.ModuleHomes$Home public final int com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.hashCode()
-  resolution.ModuleHomes$Home public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.toString()
-  resolution.ModuleHomes$Home public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.contentHash()
-  resolution.ModuleHomes$Home public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.contentHash16()
-  resolution.ModuleHomes$Home public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.id()
-  resolution.ModuleHomes$Home public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.identity()
-  resolution.ModuleHomes$Home public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.version()
-  resolution.ModuleHomes$Home public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleHomes$Home.dir()
-  resolution.ModuleHomes$Listener public abstract void com.ash.drishtiplatform.api.resolution.ModuleHomes$Listener.onModulesChanged(com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot,com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot)
-  resolution.ModuleHomes$Origin public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin.word()
-  resolution.ModuleHomes$Origin public static com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin.valueOf(java.lang.String)
-  resolution.ModuleHomes$Origin public static com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin[] com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin.values()
-  resolution.ModuleHomes$Origin public static final com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin.DEVELOPMENT
-  resolution.ModuleHomes$Origin public static final com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin.FIRST_PARTY
-  resolution.ModuleHomes$Origin public static final com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin com.ash.drishtiplatform.api.resolution.ModuleHomes$Origin.THIRD_PARTY
-  resolution.ModuleHomes$Snapshot public <T> java.util.Optional<T> com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot.part(java.lang.Class<T>)
-  resolution.ModuleHomes$Snapshot public com.ash.drishtiplatform.api.resolution.ModuleHomes com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot.homes()
-  resolution.ModuleHomes$Snapshot public com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot(com.ash.drishtiplatform.api.resolution.ModuleHomes,long,java.lang.Object...)
-  resolution.ModuleHomes$Snapshot public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot.toString()
-  resolution.ModuleHomes$Snapshot public java.util.Collection<java.lang.Object> com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot.parts()
-  resolution.ModuleHomes$Snapshot public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot.properties()
-  resolution.ModuleHomes$Snapshot public long com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot.version()
-  resolution.ModuleHomes$SwapRefused public long com.ash.drishtiplatform.api.resolution.ModuleHomes$SwapRefused.expected()
-  resolution.ModuleHomes$SwapRefused public long com.ash.drishtiplatform.api.resolution.ModuleHomes$SwapRefused.lostTo()
-  resolution.ModuleHomes$Swapped public com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped.after()
-  resolution.ModuleHomes$Swapped public com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped.before()
-  resolution.ModuleHomes$Swapped public com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped(com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot,com.ash.drishtiplatform.api.resolution.ModuleHomes$Snapshot,java.util.concurrent.CompletableFuture<java.util.List<java.lang.String>>)
-  resolution.ModuleHomes$Swapped public final boolean com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped.equals(java.lang.Object)
-  resolution.ModuleHomes$Swapped public final int com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped.hashCode()
-  resolution.ModuleHomes$Swapped public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped.toString()
-  resolution.ModuleHomes$Swapped public java.util.concurrent.CompletableFuture<java.util.List<java.lang.String>> com.ash.drishtiplatform.api.resolution.ModuleHomes$Swapped.notified()
-  resolution.ModuleLayout public static boolean com.ash.drishtiplatform.api.resolution.ModuleLayout.content(java.lang.String)
-  resolution.ModuleLayout public static final java.util.Set<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleLayout.BUILD
-  resolution.ModuleLayout public static final java.util.Set<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleLayout.CONTENT
-  resolution.ModuleLayout public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleLayout.strays(java.nio.file.Path,java.lang.String)
-  resolution.ModuleOverrides public static com.ash.drishtiplatform.api.resolution.ModuleHomes$Home com.ash.drishtiplatform.api.resolution.ModuleOverrides.view(com.ash.drishtiplatform.api.resolution.ModuleHomes$Home,java.nio.file.Path)
-  resolution.ModuleOverrides public static com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result com.ash.drishtiplatform.api.resolution.ModuleOverrides.viewsReport(java.nio.file.Path,java.nio.file.Path,java.util.Set<java.lang.String>)
-  resolution.ModuleOverrides public static com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result com.ash.drishtiplatform.api.resolution.ModuleOverrides.viewsReport(java.util.List<java.nio.file.Path>,java.nio.file.Path,java.util.Set<java.lang.String>)
-  resolution.ModuleOverrides public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleOverrides.LIST
-  resolution.ModuleOverrides public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleOverrides.SETTING
-  resolution.ModuleOverrides public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleOverrides.SOURCE_HOME
-  resolution.ModuleOverrides public static final java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleOverrides.CODE_TYPES
-  resolution.ModuleOverrides public static final java.util.Set<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleOverrides.CODE
-  resolution.ModuleOverrides public static java.util.List<com.ash.drishtiplatform.api.resolution.ModuleOverrides$File> com.ash.drishtiplatform.api.resolution.ModuleOverrides.installedFiles()
-  resolution.ModuleOverrides public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleOverrides.installedRefused()
-  resolution.ModuleOverrides public static java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.resolution.ModuleOverrides.dirs(java.lang.String,java.nio.file.Path)
-  resolution.ModuleOverrides public static void com.ash.drishtiplatform.api.resolution.ModuleOverrides.activate(java.util.List<java.nio.file.Path>,java.nio.file.Path)
-  resolution.ModuleOverrides$File public boolean com.ash.drishtiplatform.api.resolution.ModuleOverrides$File.replaces()
-  resolution.ModuleOverrides$File public com.ash.drishtiplatform.api.resolution.ModuleOverrides$File(java.lang.String,java.nio.file.Path,boolean,java.nio.file.Path)
-  resolution.ModuleOverrides$File public final boolean com.ash.drishtiplatform.api.resolution.ModuleOverrides$File.equals(java.lang.Object)
-  resolution.ModuleOverrides$File public final int com.ash.drishtiplatform.api.resolution.ModuleOverrides$File.hashCode()
-  resolution.ModuleOverrides$File public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleOverrides$File.toString()
-  resolution.ModuleOverrides$File public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleOverrides$File.path()
-  resolution.ModuleOverrides$File public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleOverrides$File.applied()
-  resolution.ModuleOverrides$File public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleOverrides$File.source()
-  resolution.ModuleOverrides$Result public com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result(java.nio.file.Path,java.nio.file.Path,java.util.List<java.nio.file.Path>,java.util.List<com.ash.drishtiplatform.api.resolution.ModuleOverrides$File>,java.util.List<java.lang.String>,java.util.List<java.lang.String>)
-  resolution.ModuleOverrides$Result public com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result(java.nio.file.Path,java.nio.file.Path,java.util.List<java.nio.file.Path>,java.util.List<com.ash.drishtiplatform.api.resolution.ModuleOverrides$File>,java.util.List<java.lang.String>,java.util.List<java.lang.String>,java.util.List<java.nio.file.Path>)
-  resolution.ModuleOverrides$Result public final boolean com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.equals(java.lang.Object)
-  resolution.ModuleOverrides$Result public final int com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.hashCode()
-  resolution.ModuleOverrides$Result public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.toString()
-  resolution.ModuleOverrides$Result public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.report()
-  resolution.ModuleOverrides$Result public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.modulesHome()
-  resolution.ModuleOverrides$Result public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.view()
-  resolution.ModuleOverrides$Result public java.util.List<com.ash.drishtiplatform.api.resolution.ModuleOverrides$File> com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.files()
-  resolution.ModuleOverrides$Result public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.refused()
-  resolution.ModuleOverrides$Result public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.waiting()
-  resolution.ModuleOverrides$Result public java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.dirs()
-  resolution.ModuleOverrides$Result public java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.resolution.ModuleOverrides$Result.modulesHomes()
-  resolution.ModuleResources public static com.ash.drishtiplatform.api.resolution.ModuleResources$Result com.ash.drishtiplatform.api.resolution.ModuleResources.resolve(java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs>,java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Module>,java.util.function.Predicate<java.lang.String>)
-  resolution.ModuleResources public static com.ash.drishtiplatform.api.resolution.ModuleResources$Result com.ash.drishtiplatform.api.resolution.ModuleResources.resolve(java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs>,java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Module>,java.util.function.Predicate<java.lang.String>,java.util.Set<java.lang.String>)
-  resolution.ModuleResources public static final java.util.List<com.ash.drishtiplatform.api.resolution.ModuleResources$Kind> com.ash.drishtiplatform.api.resolution.ModuleResources.KINDS
-  resolution.ModuleResources public static java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources.merged(java.util.List<java.nio.file.Path>) throws java.io.IOException
-  resolution.ModuleResources public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleResources.names()
-  resolution.ModuleResources public static java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs> com.ash.drishtiplatform.api.resolution.ModuleResources.dirs(java.util.function.Function<java.lang.String, java.lang.String>)
-  resolution.ModuleResources public static java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs> com.ash.drishtiplatform.api.resolution.ModuleResources.dirsOf(java.nio.file.Path)
-  resolution.ModuleResources public static java.util.Optional<com.ash.drishtiplatform.api.resolution.ModuleResources$Kind> com.ash.drishtiplatform.api.resolution.ModuleResources.kind(java.lang.String)
-  resolution.ModuleResources$Clash public com.ash.drishtiplatform.api.resolution.ModuleResources$Clash(com.ash.drishtiplatform.api.resolution.ModuleResources$Located,com.ash.drishtiplatform.api.resolution.ModuleResources$Located)
-  resolution.ModuleResources$Clash public com.ash.drishtiplatform.api.resolution.ModuleResources$Located com.ash.drishtiplatform.api.resolution.ModuleResources$Clash.read()
-  resolution.ModuleResources$Clash public com.ash.drishtiplatform.api.resolution.ModuleResources$Located com.ash.drishtiplatform.api.resolution.ModuleResources$Clash.skipped()
-  resolution.ModuleResources$Clash public final boolean com.ash.drishtiplatform.api.resolution.ModuleResources$Clash.equals(java.lang.Object)
-  resolution.ModuleResources$Clash public final int com.ash.drishtiplatform.api.resolution.ModuleResources$Clash.hashCode()
-  resolution.ModuleResources$Clash public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Clash.toString()
-  resolution.ModuleResources$Dirs public com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs(java.nio.file.Path,java.nio.file.Path)
-  resolution.ModuleResources$Dirs public final boolean com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs.equals(java.lang.Object)
-  resolution.ModuleResources$Dirs public final int com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs.hashCode()
-  resolution.ModuleResources$Dirs public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs.toString()
-  resolution.ModuleResources$Dirs public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs.kernel()
-  resolution.ModuleResources$Dirs public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs.site()
-  resolution.ModuleResources$Folder public com.ash.drishtiplatform.api.resolution.ModuleResources$Folder(java.util.List<java.lang.String>,java.lang.String)
-  resolution.ModuleResources$Folder public final boolean com.ash.drishtiplatform.api.resolution.ModuleResources$Folder.equals(java.lang.Object)
-  resolution.ModuleResources$Folder public final int com.ash.drishtiplatform.api.resolution.ModuleResources$Folder.hashCode()
-  resolution.ModuleResources$Folder public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Folder.toString()
-  resolution.ModuleResources$Folder public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Folder.fallback()
-  resolution.ModuleResources$Folder public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleResources$Folder.settings()
-  resolution.ModuleResources$Kind public boolean com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.matches(java.lang.String)
-  resolution.ModuleResources$Kind public com.ash.drishtiplatform.api.resolution.ModuleResources$Folder com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.kernel()
-  resolution.ModuleResources$Kind public com.ash.drishtiplatform.api.resolution.ModuleResources$Folder com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.site()
-  resolution.ModuleResources$Kind public com.ash.drishtiplatform.api.resolution.ModuleResources$Kind(java.lang.String,java.lang.String,com.ash.drishtiplatform.api.resolution.ModuleResources$Folder,com.ash.drishtiplatform.api.resolution.ModuleResources$Folder,java.util.List<java.lang.String>,com.ash.drishtiplatform.api.resolution.ModuleResources$Rule)
-  resolution.ModuleResources$Kind public com.ash.drishtiplatform.api.resolution.ModuleResources$Rule com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.rule()
-  resolution.ModuleResources$Kind public final boolean com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.equals(java.lang.Object)
-  resolution.ModuleResources$Kind public final int com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.hashCode()
-  resolution.ModuleResources$Kind public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.toString()
-  resolution.ModuleResources$Kind public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.module()
-  resolution.ModuleResources$Kind public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.name()
-  resolution.ModuleResources$Kind public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleResources$Kind.files()
-  resolution.ModuleResources$Located public com.ash.drishtiplatform.api.resolution.ModuleResources$Located(java.lang.String,java.lang.String,com.ash.drishtiplatform.api.resolution.PackResolver$Layer,java.lang.String,java.nio.file.Path,java.lang.String)
-  resolution.ModuleResources$Located public com.ash.drishtiplatform.api.resolution.PackResolver$Layer com.ash.drishtiplatform.api.resolution.ModuleResources$Located.layer()
-  resolution.ModuleResources$Located public final boolean com.ash.drishtiplatform.api.resolution.ModuleResources$Located.equals(java.lang.Object)
-  resolution.ModuleResources$Located public final int com.ash.drishtiplatform.api.resolution.ModuleResources$Located.hashCode()
-  resolution.ModuleResources$Located public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Located.toString()
-  resolution.ModuleResources$Located public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Located.kind()
-  resolution.ModuleResources$Located public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Located.module()
-  resolution.ModuleResources$Located public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Located.name()
-  resolution.ModuleResources$Located public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Located.origin()
-  resolution.ModuleResources$Located public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Located.rel()
-  resolution.ModuleResources$Located public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleResources$Located.path()
-  resolution.ModuleResources$Result public com.ash.drishtiplatform.api.resolution.ModuleResources$Result(java.util.Map<java.lang.String, java.util.List<com.ash.drishtiplatform.api.resolution.ModuleResources$Located>>,java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.String>>,java.util.List<com.ash.drishtiplatform.api.resolution.ModuleResources$Clash>,java.util.List<java.lang.String>,java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs>)
-  resolution.ModuleResources$Result public final boolean com.ash.drishtiplatform.api.resolution.ModuleResources$Result.equals(java.lang.Object)
-  resolution.ModuleResources$Result public final int com.ash.drishtiplatform.api.resolution.ModuleResources$Result.hashCode()
-  resolution.ModuleResources$Result public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Result.toString()
-  resolution.ModuleResources$Result public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleResources$Result.why(java.lang.String,java.lang.String)
-  resolution.ModuleResources$Result public java.util.List<com.ash.drishtiplatform.api.resolution.ModuleResources$Clash> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.clashes()
-  resolution.ModuleResources$Result public java.util.List<com.ash.drishtiplatform.api.resolution.ModuleResources$Located> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.all(java.lang.String)
-  resolution.ModuleResources$Result public java.util.List<com.ash.drishtiplatform.api.resolution.ModuleResources$Located> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.layers(java.lang.String,java.lang.String)
-  resolution.ModuleResources$Result public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.problems()
-  resolution.ModuleResources$Result public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.upgrade()
-  resolution.ModuleResources$Result public java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.dirs()
-  resolution.ModuleResources$Result public java.util.Map<java.lang.String, java.util.List<com.ash.drishtiplatform.api.resolution.ModuleResources$Located>> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.read()
-  resolution.ModuleResources$Result public java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.String>> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.off()
-  resolution.ModuleResources$Result public java.util.Optional<com.ash.drishtiplatform.api.resolution.ModuleResources$Located> com.ash.drishtiplatform.api.resolution.ModuleResources$Result.find(java.lang.String,java.lang.String)
-  resolution.ModuleResources$Result public static com.ash.drishtiplatform.api.resolution.ModuleResources$Result com.ash.drishtiplatform.api.resolution.ModuleResources$Result.empty()
-  resolution.ModuleResources$Rule public static com.ash.drishtiplatform.api.resolution.ModuleResources$Rule com.ash.drishtiplatform.api.resolution.ModuleResources$Rule.valueOf(java.lang.String)
-  resolution.ModuleResources$Rule public static com.ash.drishtiplatform.api.resolution.ModuleResources$Rule[] com.ash.drishtiplatform.api.resolution.ModuleResources$Rule.values()
-  resolution.ModuleResources$Rule public static final com.ash.drishtiplatform.api.resolution.ModuleResources$Rule com.ash.drishtiplatform.api.resolution.ModuleResources$Rule.MERGE
-  resolution.ModuleResources$Rule public static final com.ash.drishtiplatform.api.resolution.ModuleResources$Rule com.ash.drishtiplatform.api.resolution.ModuleResources$Rule.UNIQUE
-  resolution.ModuleSwitches public static java.lang.Boolean com.ash.drishtiplatform.api.resolution.ModuleSwitches.parse(java.lang.Object)
-  resolution.ModuleSwitches public static java.lang.Boolean com.ash.drishtiplatform.api.resolution.ModuleSwitches.setting(java.util.function.Function<java.lang.String, java.lang.String>,java.lang.String)
-  resolution.ModuleSwitches public static java.lang.String com.ash.drishtiplatform.api.resolution.ModuleSwitches.firstRequirementOff(java.util.Collection<java.lang.String>,java.util.function.Function<java.lang.String, java.lang.Boolean>)
-  resolution.ModuleSwitches public static java.util.function.Predicate<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleSwitches.decide(java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Module>,java.nio.file.Path,java.nio.file.Path,java.util.function.Function<java.lang.String, java.lang.String>,java.util.function.Function<java.nio.file.Path, java.util.Map<java.lang.String, java.lang.Object>>)
-  resolution.ModuleTemplates public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleTemplates.FROM_MODULE
-  resolution.ModuleTemplates public static final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleTemplates.MODULE_DIR
-  resolution.ModuleTemplates public static java.util.List<com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule> com.ash.drishtiplatform.api.resolution.ModuleTemplates.packRules(java.util.Collection<com.ash.drishtiplatform.api.resolution.PackResolver$Located>,java.util.function.Function<java.nio.file.Path, java.util.Map<java.lang.String, java.lang.Object>>,java.util.List<java.lang.String>)
-  resolution.ModuleTemplates public static java.util.List<com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule> com.ash.drishtiplatform.api.resolution.ModuleTemplates.rules(java.util.Collection<com.ash.drishtiplatform.api.resolution.PackResolver$Module>,java.util.function.Predicate<java.lang.String>,java.util.function.Function<java.nio.file.Path, java.util.Map<java.lang.String, java.lang.Object>>,java.util.List<java.lang.String>)
-  resolution.ModuleTemplates public static java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template> com.ash.drishtiplatform.api.resolution.ModuleTemplates.of(java.util.Collection<com.ash.drishtiplatform.api.resolution.PackResolver$Module>,java.util.function.Predicate<java.lang.String>,java.util.function.Function<java.nio.file.Path, java.util.Map<java.lang.String, java.lang.Object>>,java.util.List<java.lang.String>)
-  resolution.ModuleTemplates public static java.util.function.Predicate<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleTemplates.offline(java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Module>,java.nio.file.Path,java.nio.file.Path,java.util.function.Function<java.lang.String, java.lang.String>,java.util.function.Function<java.nio.file.Path, java.util.Map<java.lang.String, java.lang.Object>>)
-  resolution.ModuleTemplates public static java.util.function.Predicate<java.lang.String> com.ash.drishtiplatform.api.resolution.ModuleTemplates.offline(java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Module>,java.nio.file.Path,java.util.function.Function<java.lang.String, java.lang.String>,java.util.function.Function<java.nio.file.Path, java.util.Map<java.lang.String, java.lang.Object>>)
-  resolution.ModuleTemplates$Rule public com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule(java.lang.String,java.nio.file.Path,java.util.Map<java.lang.String, java.lang.Object>)
-  resolution.ModuleTemplates$Rule public final boolean com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule.equals(java.lang.Object)
-  resolution.ModuleTemplates$Rule public final int com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule.hashCode()
-  resolution.ModuleTemplates$Rule public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule.toString()
-  resolution.ModuleTemplates$Rule public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule.module()
-  resolution.ModuleTemplates$Rule public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule.file()
-  resolution.ModuleTemplates$Rule public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.resolution.ModuleTemplates$Rule.rule()
-  resolution.ModuleTemplates$Template public com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template(java.lang.String,java.lang.String,java.nio.file.Path,java.util.Map<java.lang.String, java.lang.Object>)
-  resolution.ModuleTemplates$Template public final boolean com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template.equals(java.lang.Object)
-  resolution.ModuleTemplates$Template public final int com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template.hashCode()
-  resolution.ModuleTemplates$Template public final java.lang.String com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template.toString()
-  resolution.ModuleTemplates$Template public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template.module()
-  resolution.ModuleTemplates$Template public java.lang.String com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template.name()
-  resolution.ModuleTemplates$Template public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template.file()
-  resolution.ModuleTemplates$Template public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.resolution.ModuleTemplates$Template.definition()
-  resolution.PackResolver public static com.ash.drishtiplatform.api.resolution.PackResolver$Result com.ash.drishtiplatform.api.resolution.PackResolver.resolve(com.ash.drishtiplatform.api.resolution.PackResolver$Layout,java.util.function.Predicate<java.lang.String>,java.util.function.Function<java.nio.file.Path, java.util.Map<java.lang.String, java.lang.Object>>)
-  resolution.PackResolver public static java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Module> com.ash.drishtiplatform.api.resolution.PackResolver.modules(com.ash.drishtiplatform.api.resolution.PackResolver$Layout,java.util.function.Function<java.nio.file.Path, java.util.Map<java.lang.String, java.lang.Object>>,java.util.List<java.lang.String>)
-  resolution.PackResolver$Layer public static com.ash.drishtiplatform.api.resolution.PackResolver$Layer com.ash.drishtiplatform.api.resolution.PackResolver$Layer.valueOf(java.lang.String)
-  resolution.PackResolver$Layer public static com.ash.drishtiplatform.api.resolution.PackResolver$Layer[] com.ash.drishtiplatform.api.resolution.PackResolver$Layer.values()
-  resolution.PackResolver$Layer public static final com.ash.drishtiplatform.api.resolution.PackResolver$Layer com.ash.drishtiplatform.api.resolution.PackResolver$Layer.KERNEL
-  resolution.PackResolver$Layer public static final com.ash.drishtiplatform.api.resolution.PackResolver$Layer com.ash.drishtiplatform.api.resolution.PackResolver$Layer.MODULE
-  resolution.PackResolver$Layer public static final com.ash.drishtiplatform.api.resolution.PackResolver$Layer com.ash.drishtiplatform.api.resolution.PackResolver$Layer.SITE
-  resolution.PackResolver$Layout public com.ash.drishtiplatform.api.resolution.ModuleHomes com.ash.drishtiplatform.api.resolution.PackResolver$Layout.homes()
-  resolution.PackResolver$Layout public com.ash.drishtiplatform.api.resolution.PackResolver$Layout(java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.nio.file.Path)
-  resolution.PackResolver$Layout public com.ash.drishtiplatform.api.resolution.PackResolver$Layout(java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.util.List<java.nio.file.Path>)
-  resolution.PackResolver$Layout public com.ash.drishtiplatform.api.resolution.PackResolver$Layout(java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.util.List<java.nio.file.Path>,com.ash.drishtiplatform.api.resolution.ModuleHomes)
-  resolution.PackResolver$Layout public final boolean com.ash.drishtiplatform.api.resolution.PackResolver$Layout.equals(java.lang.Object)
-  resolution.PackResolver$Layout public final int com.ash.drishtiplatform.api.resolution.PackResolver$Layout.hashCode()
-  resolution.PackResolver$Layout public final java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Layout.toString()
-  resolution.PackResolver$Layout public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Layout.installed()
-  resolution.PackResolver$Layout public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Layout.kernel()
-  resolution.PackResolver$Layout public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Layout.modules()
-  resolution.PackResolver$Layout public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Layout.site()
-  resolution.PackResolver$Layout public java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.resolution.PackResolver$Layout.extra()
-  resolution.PackResolver$Layout public static com.ash.drishtiplatform.api.resolution.PackResolver$Layout com.ash.drishtiplatform.api.resolution.PackResolver$Layout.of(java.nio.file.Path,java.nio.file.Path)
-  resolution.PackResolver$Located public com.ash.drishtiplatform.api.resolution.PackResolver$Layer com.ash.drishtiplatform.api.resolution.PackResolver$Located.layer()
-  resolution.PackResolver$Located public com.ash.drishtiplatform.api.resolution.PackResolver$Located(java.lang.String,java.nio.file.Path,com.ash.drishtiplatform.api.resolution.PackResolver$Layer,java.lang.String)
-  resolution.PackResolver$Located public final boolean com.ash.drishtiplatform.api.resolution.PackResolver$Located.equals(java.lang.Object)
-  resolution.PackResolver$Located public final int com.ash.drishtiplatform.api.resolution.PackResolver$Located.hashCode()
-  resolution.PackResolver$Located public final java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Located.toString()
-  resolution.PackResolver$Located public java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Located.module()
-  resolution.PackResolver$Located public java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Located.name()
-  resolution.PackResolver$Located public java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Located.origin()
-  resolution.PackResolver$Located public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Located.dir()
-  resolution.PackResolver$Module public com.ash.drishtiplatform.api.resolution.PackResolver$Module(java.lang.String,java.nio.file.Path,java.nio.file.Path,java.util.List<java.lang.String>,java.lang.String,java.nio.file.Path,java.nio.file.Path,java.util.List<java.lang.String>)
-  resolution.PackResolver$Module public final boolean com.ash.drishtiplatform.api.resolution.PackResolver$Module.equals(java.lang.Object)
-  resolution.PackResolver$Module public final int com.ash.drishtiplatform.api.resolution.PackResolver$Module.hashCode()
-  resolution.PackResolver$Module public final java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Module.toString()
-  resolution.PackResolver$Module public java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Module.id()
-  resolution.PackResolver$Module public java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Module.source()
-  resolution.PackResolver$Module public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Module.connectors()
-  resolution.PackResolver$Module public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Module.dataload()
-  resolution.PackResolver$Module public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Module.folder()
-  resolution.PackResolver$Module public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Module.home()
-  resolution.PackResolver$Module public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.PackResolver$Module.packs()
-  resolution.PackResolver$Module public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.PackResolver$Module.requires()
-  resolution.PackResolver$Result public com.ash.drishtiplatform.api.resolution.PackResolver$Result(java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Located>,java.util.Map<java.lang.String, java.lang.String>,java.util.List<java.lang.String>,java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Module>)
-  resolution.PackResolver$Result public final boolean com.ash.drishtiplatform.api.resolution.PackResolver$Result.equals(java.lang.Object)
-  resolution.PackResolver$Result public final int com.ash.drishtiplatform.api.resolution.PackResolver$Result.hashCode()
-  resolution.PackResolver$Result public final java.lang.String com.ash.drishtiplatform.api.resolution.PackResolver$Result.toString()
-  resolution.PackResolver$Result public java.nio.file.Path com.ash.drishtiplatform.api.resolution.PackResolver$Result.dir(java.lang.String)
-  resolution.PackResolver$Result public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.PackResolver$Result.names()
-  resolution.PackResolver$Result public java.util.List<java.lang.String> com.ash.drishtiplatform.api.resolution.PackResolver$Result.problems()
-  resolution.PackResolver$Result public java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Located> com.ash.drishtiplatform.api.resolution.PackResolver$Result.packs()
-  resolution.PackResolver$Result public java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.PackResolver$Module> com.ash.drishtiplatform.api.resolution.PackResolver$Result.modules()
-  resolution.PackResolver$Result public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.resolution.PackResolver$Result.off()
-  resolution.ResolutionSettings public com.ash.drishtiplatform.api.resolution.ModuleHomes com.ash.drishtiplatform.api.resolution.ResolutionSettings.homes()
-  resolution.ResolutionSettings public com.ash.drishtiplatform.api.resolution.PackResolver$Layout com.ash.drishtiplatform.api.resolution.ResolutionSettings.layout()
-  resolution.ResolutionSettings public com.ash.drishtiplatform.api.resolution.ResolutionSettings com.ash.drishtiplatform.api.resolution.ResolutionSettings.withHomes(com.ash.drishtiplatform.api.resolution.ModuleHomes)
-  resolution.ResolutionSettings public com.ash.drishtiplatform.api.resolution.ResolutionSettings(java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.util.List<java.nio.file.Path>)
-  resolution.ResolutionSettings public com.ash.drishtiplatform.api.resolution.ResolutionSettings(java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.util.List<java.nio.file.Path>,com.ash.drishtiplatform.api.resolution.ModuleHomes)
-  resolution.ResolutionSettings public com.ash.drishtiplatform.api.resolution.ResolutionSettings(java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.nio.file.Path,java.util.List<java.nio.file.Path>,com.ash.drishtiplatform.api.resolution.ModuleHomes,java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs>)
-  resolution.ResolutionSettings public final boolean com.ash.drishtiplatform.api.resolution.ResolutionSettings.equals(java.lang.Object)
-  resolution.ResolutionSettings public final int com.ash.drishtiplatform.api.resolution.ResolutionSettings.hashCode()
-  resolution.ResolutionSettings public final java.lang.String com.ash.drishtiplatform.api.resolution.ResolutionSettings.toString()
-  resolution.ResolutionSettings public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ResolutionSettings.installedDir()
-  resolution.ResolutionSettings public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ResolutionSettings.kernelDir()
-  resolution.ResolutionSettings public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ResolutionSettings.modulesHome()
-  resolution.ResolutionSettings public java.nio.file.Path com.ash.drishtiplatform.api.resolution.ResolutionSettings.siteDir()
-  resolution.ResolutionSettings public java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.resolution.ResolutionSettings.extraDirs()
-  resolution.ResolutionSettings public java.util.Map<java.lang.String, com.ash.drishtiplatform.api.resolution.ModuleResources$Dirs> com.ash.drishtiplatform.api.resolution.ResolutionSettings.resources()
-  resolution.ResolutionSettings public static com.ash.drishtiplatform.api.resolution.ResolutionSettings com.ash.drishtiplatform.api.resolution.ResolutionSettings.of(java.util.function.Function<java.lang.String, java.lang.String>)
-  resolution.ResolutionSettings public static java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.resolution.ResolutionSettings.yaml(java.nio.file.Path)
-  resolution.SwitchPrecedence public static com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective com.ash.drishtiplatform.api.resolution.SwitchPrecedence.decide(com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels)
-  resolution.SwitchPrecedence$Effective public boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.differs()
-  resolution.SwitchPrecedence$Effective public boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.on()
-  resolution.SwitchPrecedence$Effective public com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective(boolean,com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source,com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry,java.lang.Boolean,boolean,java.lang.String)
-  resolution.SwitchPrecedence$Effective public com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.source()
-  resolution.SwitchPrecedence$Effective public com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.ledger()
-  resolution.SwitchPrecedence$Effective public final boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.equals(java.lang.Object)
-  resolution.SwitchPrecedence$Effective public final int com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.hashCode()
-  resolution.SwitchPrecedence$Effective public final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.toString()
-  resolution.SwitchPrecedence$Effective public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.file()
-  resolution.SwitchPrecedence$Effective public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Effective.overriddenBy()
-  resolution.SwitchPrecedence$Levels public com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels(java.lang.Boolean,java.lang.String,com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry,com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry,java.lang.Boolean,java.lang.Boolean,java.lang.Boolean)
-  resolution.SwitchPrecedence$Levels public com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.all()
-  resolution.SwitchPrecedence$Levels public com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.node()
-  resolution.SwitchPrecedence$Levels public final boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.equals(java.lang.Object)
-  resolution.SwitchPrecedence$Levels public final int com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.hashCode()
-  resolution.SwitchPrecedence$Levels public final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.toString()
-  resolution.SwitchPrecedence$Levels public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.releaseFile()
-  resolution.SwitchPrecedence$Levels public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.setting()
-  resolution.SwitchPrecedence$Levels public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.shipped()
-  resolution.SwitchPrecedence$Levels public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.siteFile()
-  resolution.SwitchPrecedence$Levels public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Levels.settingWhere()
-  resolution.SwitchPrecedence$Source public boolean com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.ledger()
-  resolution.SwitchPrecedence$Source public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.words()
-  resolution.SwitchPrecedence$Source public static com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.valueOf(java.lang.String)
-  resolution.SwitchPrecedence$Source public static com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source[] com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.values()
-  resolution.SwitchPrecedence$Source public static final com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.LEDGER_ALL
-  resolution.SwitchPrecedence$Source public static final com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.LEDGER_NODE
-  resolution.SwitchPrecedence$Source public static final com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.RELEASE_FILE
-  resolution.SwitchPrecedence$Source public static final com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.SETTING
-  resolution.SwitchPrecedence$Source public static final com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.SHIPPED
-  resolution.SwitchPrecedence$Source public static final com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source com.ash.drishtiplatform.api.resolution.SwitchPrecedence$Source.SITE_FILE
-  resolution.SwitchSnapshot public com.ash.drishtiplatform.api.resolution.SwitchSnapshot(java.lang.String,java.lang.String,java.util.List<com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry>)
-  resolution.SwitchSnapshot public com.ash.drishtiplatform.api.resolution.SwitchSnapshot(java.lang.String,java.lang.String,java.util.List<com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry>,java.util.List<com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document>)
-  resolution.SwitchSnapshot public final boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot.equals(java.lang.Object)
-  resolution.SwitchSnapshot public final int com.ash.drishtiplatform.api.resolution.SwitchSnapshot.hashCode()
-  resolution.SwitchSnapshot public final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.toString()
-  resolution.SwitchSnapshot public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot.connector(java.lang.String)
-  resolution.SwitchSnapshot public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot.engine(java.lang.String)
-  resolution.SwitchSnapshot public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot.module(java.lang.String)
-  resolution.SwitchSnapshot public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.node()
-  resolution.SwitchSnapshot public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.where()
-  resolution.SwitchSnapshot public java.util.List<com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.overrides()
-  resolution.SwitchSnapshot public java.util.List<com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.entries()
-  resolution.SwitchSnapshot public java.util.Map<java.lang.String, java.lang.Boolean> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.modules()
-  resolution.SwitchSnapshot public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.engineSettings()
-  resolution.SwitchSnapshot public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.settingOverrides(java.lang.String...)
-  resolution.SwitchSnapshot public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.overrideTexts(java.lang.String)
-  resolution.SwitchSnapshot public java.util.Optional<com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.all(java.lang.String,java.lang.String)
-  resolution.SwitchSnapshot public java.util.Optional<com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.mine(java.lang.String,java.lang.String)
-  resolution.SwitchSnapshot public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.resolution.SwitchSnapshot.hiddenNames(java.lang.String)
-  resolution.SwitchSnapshot public static final com.ash.drishtiplatform.api.resolution.SwitchSnapshot com.ash.drishtiplatform.api.resolution.SwitchSnapshot.EMPTY
-  resolution.SwitchSnapshot public static final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.CONNECTOR
-  resolution.SwitchSnapshot public static final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.CONNECTOR_OVERRIDE
-  resolution.SwitchSnapshot public static final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.ENGINE
-  resolution.SwitchSnapshot public static final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.EVERYONE
-  resolution.SwitchSnapshot public static final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.MODULE
-  resolution.SwitchSnapshot public static final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.PROPERTY_SOURCE
-  resolution.SwitchSnapshot public static final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot.SETTING_OVERRIDE
-  resolution.SwitchSnapshot$Carrier public abstract com.ash.drishtiplatform.api.resolution.SwitchSnapshot com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Carrier.switchSnapshot()
-  resolution.SwitchSnapshot$Document public boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.hidden()
-  resolution.SwitchSnapshot$Document public boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.removed()
-  resolution.SwitchSnapshot$Document public com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document(java.lang.String,java.lang.String,java.lang.String,boolean)
-  resolution.SwitchSnapshot$Document public final boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.equals(java.lang.Object)
-  resolution.SwitchSnapshot$Document public final int com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.hashCode()
-  resolution.SwitchSnapshot$Document public final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.toString()
-  resolution.SwitchSnapshot$Document public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.document()
-  resolution.SwitchSnapshot$Document public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.name()
-  resolution.SwitchSnapshot$Document public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.scope()
-  resolution.SwitchSnapshot$Document public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Document.text()
-  resolution.SwitchSnapshot$Entry public boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.reset()
-  resolution.SwitchSnapshot$Entry public com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry(java.lang.String,java.lang.String,java.lang.String,java.lang.Boolean,java.lang.String,java.lang.String,long,java.lang.String,java.time.Instant)
-  resolution.SwitchSnapshot$Entry public final boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.equals(java.lang.Object)
-  resolution.SwitchSnapshot$Entry public final int com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.hashCode()
-  resolution.SwitchSnapshot$Entry public final java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.toString()
-  resolution.SwitchSnapshot$Entry public java.lang.Boolean com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.on()
-  resolution.SwitchSnapshot$Entry public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.actor()
-  resolution.SwitchSnapshot$Entry public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.grantee()
-  resolution.SwitchSnapshot$Entry public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.key()
-  resolution.SwitchSnapshot$Entry public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.name()
-  resolution.SwitchSnapshot$Entry public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.origin()
-  resolution.SwitchSnapshot$Entry public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.reason()
-  resolution.SwitchSnapshot$Entry public java.lang.String com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.scope()
-  resolution.SwitchSnapshot$Entry public java.time.Instant com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.at()
-  resolution.SwitchSnapshot$Entry public long com.ash.drishtiplatform.api.resolution.SwitchSnapshot$Entry.stamp()
-  resolution.TableCatalogue public static com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved com.ash.drishtiplatform.api.resolution.TableCatalogue.of(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>,java.lang.String,java.lang.String,boolean)
-  resolution.TableCatalogue public static final java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue.BY_CONVENTION
-  resolution.TableCatalogue public static final java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue.CONFIGURED
-  resolution.TableCatalogue public static java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue.join(java.lang.String,java.lang.String,java.lang.String)
-  resolution.TableCatalogue public static java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue.locate(java.lang.String,java.lang.String,java.lang.String)
-  resolution.TableCatalogue public static java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue.namespaceFolder(java.lang.String)
-  resolution.TableCatalogue public static java.nio.file.Path com.ash.drishtiplatform.api.resolution.TableCatalogue.locateLocal(java.lang.String,java.lang.String)
-  resolution.TableCatalogue$Resolved public com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)
-  resolution.TableCatalogue$Resolved public final boolean com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.equals(java.lang.Object)
-  resolution.TableCatalogue$Resolved public final int com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.hashCode()
-  resolution.TableCatalogue$Resolved public final java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.toString()
-  resolution.TableCatalogue$Resolved public java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.contract()
-  resolution.TableCatalogue$Resolved public java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.format()
-  resolution.TableCatalogue$Resolved public java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.how()
-  resolution.TableCatalogue$Resolved public java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.name()
-  resolution.TableCatalogue$Resolved public java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.uri()
   text.NumberText public static java.lang.String com.ash.drishtiplatform.api.text.NumberText.grouped(java.lang.Number,int,java.util.Locale)
   write.WriteCommand public com.ash.drishtiplatform.api.write.WriteCommand(java.lang.String,java.util.Map<java.lang.String, java.lang.Object>,java.util.Map<java.lang.String, java.lang.Object>)
   write.WriteCommand public final boolean com.ash.drishtiplatform.api.write.WriteCommand.equals(java.lang.Object)
@@ -1799,77 +996,34 @@
   write.WriteResult$Status public static final com.ash.drishtiplatform.api.write.WriteResult$Status com.ash.drishtiplatform.api.write.WriteResult$Status.SENT
 ArrowScan
 AsOf
-BrokerWaiting
-BrokerWaiting$Watch
-ChannelIo
 ColumnBatch
 ColumnBatch$Type
-ColumnScans
 ColumnSet
-DataDir
 DataNode
 DataNode$Arr
 DataNode$Missing
 DataNode$Obj
 DataNode$Val
 DateCoverage
-DatedHitIndex
-DatedHitIndex$AutoCheck
-DatedHitIndex$DayLoader
-DatedHitIndex$DayStatus
-DatedHitIndex$ReloadProgress
-DatedHitIndex$Stats
-DatedHitIndex$Watermark
-DatesInUse
-DayIndexSettings
-DayIndexSettings$Storage
-DayIndexSettings$Warm
-DaySegment
 DrishtiTools
 EntityDocument
 EntityHit
 EntityReader
 EntityRef
-FileMaps
-FileMaps$Mapping
-FileMaps$Releaser
-FileReplace
 HistoryDay
 HistoryRead
 HistoryReads
 HistoryRequest
-HitIndex
-IdMapFolder
-IdMapFolder$Deleter
-IdMapFolder$Drop
-IdText
-KernelMemory
 KeyRange
-KindListeners
 LakeFiles
-ListValues
-MappedIdFile
-MappedIdFile$Closed
-MappedIdFile$Handle
-ModuleIdMap
 NodeType
-OptionalAbsent
-PackFolders
 PluginManifest
 PluginNotConfigured
 Provenance
-PythonSetting
-ReadDeadline
-ReadSlots
-ReadSlots$Abandoned
-ReadSlots$Busy
-Roots
-Roots$ReleaseFolderWriteException
 RowEstimate
 ScanRequest
 ScanRequest$Filter
 ScanRequest$Op
-SearchScope
 SourceCapabilities
 SourceContext
 SourcePlugin
@@ -1877,18 +1031,13 @@ SourcePlugin$FieldNote
 SqlTarget
 SqlTarget$Relation
 SqlTarget$Work
-StartPreparations
-StartPreparations$Ticket
 Subscription
-TempEnv
-TextEqualities
+TypeAheadIndex
+TypeAheadIndex$AutoCheck
+TypeAheadIndex$DayStatus
+TypeAheadIndex$ReloadProgress
 UnreadableData
-VectorReads
-VectorReads$FileRead
-VectorReads$Options
-VectorReads$Parallel
 VectorSink
-WorkerCap
 compute.ComputeEngine
 compute.ComputeEvent
 compute.ComputeRef
@@ -1907,75 +1056,14 @@ lifecycle.ComponentStats
 lifecycle.ComponentStats$Counts
 lifecycle.ComponentStats$Latency
 lifecycle.ComponentSuspended
-lifecycle.ConnectionNotes
-lifecycle.DependencyGraph
-lifecycle.DependencyGraph$Builder
-lifecycle.DependencyGraph$Dependency
-lifecycle.DependencyGraph$Edge
-lifecycle.HealthCalls
 lifecycle.HealthView
 lifecycle.Lifecycle
 lifecycle.Lifecycle$Type
 lifecycle.LifecycleEvent
-lifecycle.LifecycleMachine
-lifecycle.LifecycleMachine$Listener
-lifecycle.LifecycleMachine$Step
-lifecycle.LifecycleMachine$StepFailed
 lifecycle.LifecycleRefused
 lifecycle.LifecycleState
-lifecycle.StatsRecorder
-lifecycle.StatsRecorder$Ticket
 lifecycle.Transition
-pool.PoolExhaustedException
-pool.PoolSettings
 pool.PoolStats
-pool.ResourcePool
-pool.ResourcePool$Factory
-pool.ResourcePool$Lease
-pool.SitePool
-resolution.ConfigResolution
-resolution.ModuleHomes
-resolution.ModuleHomes$Holder
-resolution.ModuleHomes$Holder$Writer
-resolution.ModuleHomes$Home
-resolution.ModuleHomes$Listener
-resolution.ModuleHomes$Origin
-resolution.ModuleHomes$Snapshot
-resolution.ModuleHomes$SwapRefused
-resolution.ModuleHomes$Swapped
-resolution.ModuleLayout
-resolution.ModuleOverrides
-resolution.ModuleOverrides$File
-resolution.ModuleOverrides$Result
-resolution.ModuleResources
-resolution.ModuleResources$Clash
-resolution.ModuleResources$Dirs
-resolution.ModuleResources$Folder
-resolution.ModuleResources$Kind
-resolution.ModuleResources$Located
-resolution.ModuleResources$Result
-resolution.ModuleResources$Rule
-resolution.ModuleSwitches
-resolution.ModuleTemplates
-resolution.ModuleTemplates$Rule
-resolution.ModuleTemplates$Template
-resolution.PackResolver
-resolution.PackResolver$Layer
-resolution.PackResolver$Layout
-resolution.PackResolver$Located
-resolution.PackResolver$Module
-resolution.PackResolver$Result
-resolution.ResolutionSettings
-resolution.SwitchPrecedence
-resolution.SwitchPrecedence$Effective
-resolution.SwitchPrecedence$Levels
-resolution.SwitchPrecedence$Source
-resolution.SwitchSnapshot
-resolution.SwitchSnapshot$Carrier
-resolution.SwitchSnapshot$Document
-resolution.SwitchSnapshot$Entry
-resolution.TableCatalogue
-resolution.TableCatalogue$Resolved
 text.NumberText
 write.WriteCommand
 write.WriteResult

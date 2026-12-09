@@ -45,6 +45,9 @@ public final class DrishtiTools {
     /** How a message names the site's proxy settings. */
     public static final String SITE_PROXY_PREFIX = "drishti.http.proxy.";
 
+    /** The system property that names the install folder (the same name as {@code Roots.HOME} of the framework's helpers). */
+    private static final String HOME = "drishti.home";
+
     /** The prefix of the environment variable that names the business zone of a load ({@code LAKE_BUSINESS_ZONE}: the loaders are the lake's). */
     public static final String ENV_PREFIX = "LAKE_";
 
@@ -57,7 +60,7 @@ public final class DrishtiTools {
 
     /** Applies the settings files named by {@link #SETTINGS_FILE}; {@code ${drishti.home}} in a value is the install folder. */
     public static List<String> applySettingsFile() {
-        return SettingsFile.applyFrom(SETTINGS_FILE, Roots.HOME);
+        return SettingsFile.applyFrom(SETTINGS_FILE, HOME);
     }
 
     /** The site-wide proxy ({@code drishti.http.proxy.*}), handed over by the server at start. */

@@ -17,10 +17,10 @@
  * The one lifecycle every runtime part of Drishti follows (docs/architecture/LIFECYCLE.md): modules, packs and connectors here, engines in
  * the engine specification (drishti-engine spec/1/SPEC.md section 7.1), with the same states and the same five transitions:
  * {@link com.ash.drishtiplatform.api.lifecycle.Lifecycle} (the contract), {@link com.ash.drishtiplatform.api.lifecycle.LifecycleState} and
- * {@link com.ash.drishtiplatform.api.lifecycle.Transition} (the table), {@link com.ash.drishtiplatform.api.lifecycle.LifecycleMachine} (the one
+ * {@link com.ash.drishtiplatform.api.lifecycle.Transition} (the table), {@code com.ash.drishtiplatform.framework.common.lifecycle.LifecycleMachine} (the one
  * implementation of the table, with the request gate and the drain), {@link com.ash.drishtiplatform.api.engine.Health} (the family's one health shape, through
- * {@link com.ash.drishtiplatform.api.lifecycle.HealthCalls} and written by {@link com.ash.drishtiplatform.api.lifecycle.HealthView}) and
- * {@link com.ash.drishtiplatform.api.lifecycle.ComponentStats} (what every part reports, cheaply), {@link com.ash.drishtiplatform.api.lifecycle.StatsRecorder}
+ * {@code com.ash.drishtiplatform.framework.common.lifecycle.HealthCalls} and written by {@link com.ash.drishtiplatform.api.lifecycle.HealthView}) and
+ * {@link com.ash.drishtiplatform.api.lifecycle.ComponentStats} (what every part reports, cheaply), {@code com.ash.drishtiplatform.framework.common.lifecycle.StatsRecorder}
  * (how it counts).
  */
 package com.ash.drishtiplatform.api.lifecycle;

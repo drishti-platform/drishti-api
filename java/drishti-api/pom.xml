@@ -26,17 +26,14 @@
   </parent>
   <artifactId>drishti-plugin-api</artifactId>
   <name>drishti-api</name>
-  <description>Plugin SPI and data model (no Spring)</description>
+  <description>Plugin SPI and data model: the contract only (no Spring, no Jackson, no implementations)</description>
   <dependencies>
-    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-codec</artifactId></dependency>
     <!-- G4: DataNode implements Rachana's Node (SPLIT_PLAN 8.5) -->
     <dependency><groupId>com.ash.drishtiplatform.rachana</groupId><artifactId>rachana-api</artifactId></dependency>
-    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>
-    <dependency><groupId>com.fasterxml.jackson.dataformat</groupId><artifactId>jackson-dataformat-yaml</artifactId></dependency>
-    <!-- Drishti Tools (pure Java): the settings files and the one placeholder resolver, TLS and the outbound proxy, single-flight, the load guard -->
+    <!-- Drishti Tools (pure Java): SettingSpec (the plugin's declared settings) and DrishtiTools, the names Drishti hands the tools: settings file and placeholders, TLS and the outbound proxy, the load guard.
+         The contract carries nothing else: no Jackson, no codec, no helpers (they live in the framework's drishti-common, i10 W3) -->
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-settings</artifactId></dependency>
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-net</artifactId></dependency>
-    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-concurrent</artifactId></dependency>
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-time</artifactId></dependency>
     <!-- the one health shape of the family (com.ash.drishtiplatform.api.engine.Health, docs/architecture/LIFECYCLE.md section 7): engines, connectors, modules and
          packs answer it; engine-api is JDK-only, so the SPI stays plain Java -->

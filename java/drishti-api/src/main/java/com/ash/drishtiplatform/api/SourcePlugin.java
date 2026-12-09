@@ -328,9 +328,9 @@ public interface SourcePlugin extends AutoCloseable {
 
     /**
      * This source's multi-day type-ahead index ({@code index.days} above 1), for the admin's index page and reload; empty when
-     * it keeps one day or has none. Reload is by {@link DatedHitIndex#reload}.
+     * it keeps one day or has none. Reload is by {@link TypeAheadIndex#reload}.
      */
-    default Optional<DatedHitIndex> typeAheadIndex() {
+    default Optional<TypeAheadIndex> typeAheadIndex() {
         return Optional.empty();
     }
 
@@ -412,7 +412,7 @@ public interface SourcePlugin extends AutoCloseable {
     /**
      * The connector's health, the family's one shape (docs/architecture/LIFECYCLE.md section 7): UP, DEGRADED with one reason per failed
      * check (each starting with the check's name), or DOWN. A field read: never I/O, never blocking. The kernel asks it only through
-     * {@link com.ash.drishtiplatform.api.lifecycle.HealthCalls} (bounded; a throw or a late answer is DEGRADED), never on a request path.
+     * {@code com.ash.drishtiplatform.framework.common.lifecycle.HealthCalls} (bounded; a throw or a late answer is DEGRADED), never on a request path.
      */
     default com.ash.drishtiplatform.api.engine.Health health() {
         return com.ash.drishtiplatform.api.engine.Health.up(java.time.Instant.now());

@@ -26,7 +26,7 @@ import java.time.Instant;
  * @param since when the counting began (the part's start; a resume does not reset it)
  * @param total the counters since {@code since}
  * @param window the counters over the last {@code windowLength}
- * @param windowLength the recent window ({@link StatsRecorder#WINDOW}, five minutes)
+ * @param windowLength the recent window ({@link #WINDOW}, five minutes)
  * @param latency request latency over the window
  * @param queueDepth requests waiting now (in flight for a pack or a connector; a live connector's backlog where it knows one)
  * @param inFlight requests running now
@@ -59,7 +59,7 @@ public record ComponentStats(Instant since, Counts total, Counts window, Duratio
     }
 
     /**
-     * Latency percentiles in milliseconds over the window (from at most {@link StatsRecorder#SAMPLES} recent requests); all zero with no samples.
+     * Latency percentiles in milliseconds over the window (from at most {@link #SAMPLES} recent requests); all zero with no samples.
      *
      * @param samples how many requests the percentiles are taken from
      */
@@ -68,8 +68,13 @@ public record ComponentStats(Instant since, Counts total, Counts window, Duratio
         public static final Latency NONE = new Latency(0, 0, 0, 0, 0);
     }
 
+    /** The recent window the windowed counters and the latency cover (five minutes). */
+    public static final Duration WINDOW = Duration.ofMinutes(5);
+    /** The latest request latencies kept for the percentiles. */
+    public static final int SAMPLES = 1024;
+
     /** No activity (a part that is not started). */
     public static ComponentStats empty(Instant since) {
-        return new ComponentStats(since, Counts.ZERO, Counts.ZERO, StatsRecorder.WINDOW, Latency.NONE, 0, 0, null);
+        return new ComponentStats(since, Counts.ZERO, Counts.ZERO, WINDOW, Latency.NONE, 0, 0, null);
     }
 }
