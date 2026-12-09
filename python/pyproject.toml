@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# This file is the confidential and proprietary property of Ashutosh Sinha.
+# Unauthorised copying, use, modification, distribution or disclosure of this
+# file, via any medium, is strictly prohibited except with the express prior
+# written permission of the copyright holder.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drishti-client"
+version = "1.0.0.dev0"
+description = "Drishti API: the Python client"
+readme = "README.md"
+requires-python = ">=3.10"
+# drishti_client is standard library only; nothing is required at install time.
+dependencies = []
+
+[project.optional-dependencies]
+# drishti_flight (Arrow Flight) needs pyarrow.
+flight = ["pyarrow"]
+# Drishti.to_pandas needs pandas.
+pandas = ["pandas"]
+
+[tool.setuptools]
+py-modules = ["drishti_client", "drishti_flight"]

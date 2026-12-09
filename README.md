@@ -25,8 +25,10 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 | `java/drishti-kernel-api` | the module API: what a module codes against (services, module, pivot, home, explain SPIs) | `com.ash.drishti:drishti-kernel-api` |
 | `java/drishti-api` | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishti:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.engine:*` |
-| `python/` | the Python SDK: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each | |
+| `python/` | the Python SDK: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; package metadata in `pyproject.toml` (`drishti-client`) | |
 | `spec/` | the engine specification | |
+
+Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
 
 Every artefact is version `1.0.0-SNAPSHOT`. The engine API contract version that descriptors name (`api:`) stays 0.1.3 until the owner decides its number.
 Not here: the Lake storage API, the Rachana Sutra and Data Protocol, Elements and Drishti AI (each stays with its product), and the implementation of the
