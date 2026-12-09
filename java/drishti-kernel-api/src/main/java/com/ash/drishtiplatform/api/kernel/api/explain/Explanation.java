@@ -256,7 +256,7 @@ public final class Explanation {
         if (Double.isNaN(v) || Double.isInfinite(v)) {
             return "—";
         }
-        return com.ash.drishtiplatform.api.NumberText.grouped(v, Math.abs(v) >= 100 ? 0 : 4, Locale.US);
+        return com.ash.drishtiplatform.api.text.NumberText.grouped(v, Math.abs(v) >= 100 ? 0 : 4, Locale.US);
     }
 
     /** A signed amount (+1,234 or −1,234). */

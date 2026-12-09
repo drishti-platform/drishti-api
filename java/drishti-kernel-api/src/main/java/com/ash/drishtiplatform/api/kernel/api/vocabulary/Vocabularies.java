@@ -26,7 +26,7 @@ final class Vocabularies {
 
     /** The class path's vocabularies, then a loaded module's. */
     static List<DomainVocabulary> all() {
-        return com.ash.drishtiplatform.api.Extensions.with(ALL, DomainVocabulary.class);
+        return com.ash.drishtiplatform.api.extension.Extensions.with(ALL, DomainVocabulary.class);
     }
 
     private Vocabularies() {

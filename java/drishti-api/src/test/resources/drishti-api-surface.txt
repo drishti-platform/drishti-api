@@ -295,16 +295,6 @@
   EntityRef public java.lang.String com.ash.drishtiplatform.api.EntityRef.kind()
   EntityRef public java.lang.String com.ash.drishtiplatform.api.EntityRef.toString()
   EntityRef public static com.ash.drishtiplatform.api.EntityRef com.ash.drishtiplatform.api.EntityRef.of(java.lang.String,java.lang.String)
-  Extensions public static <T> java.lang.Runnable com.ash.drishtiplatform.api.Extensions.add(java.lang.Class<T>,java.lang.String,T)
-  Extensions public static <T> java.util.List<T> com.ash.drishtiplatform.api.Extensions.of(java.lang.Class<T>)
-  Extensions public static <T> java.util.List<T> com.ash.drishtiplatform.api.Extensions.with(java.util.Collection<? extends T>,java.lang.Class<T>)
-  Extensions public static boolean com.ash.drishtiplatform.api.Extensions.awaitSettled(long)
-  Extensions public static boolean com.ash.drishtiplatform.api.Extensions.settled()
-  Extensions public static java.lang.Runnable com.ash.drishtiplatform.api.Extensions.changing()
-  Extensions public static java.lang.Runnable com.ash.drishtiplatform.api.Extensions.out(java.util.function.BiPredicate<java.lang.String, java.lang.Class<?>>)
-  Extensions public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.Extensions.describe(java.lang.String)
-  Extensions public static long com.ash.drishtiplatform.api.Extensions.changes()
-  Extensions public static long com.ash.drishtiplatform.api.Extensions.version()
   FileMaps public static com.ash.drishtiplatform.api.FileMaps$Mapping com.ash.drishtiplatform.api.FileMaps.map(java.nio.channels.FileChannel,long,long) throws java.io.IOException
   FileMaps public static java.lang.String com.ash.drishtiplatform.api.FileMaps.method()
   FileMaps$Mapping public com.ash.drishtiplatform.api.FileMaps$Mapping(java.nio.ByteBuffer,com.ash.drishtiplatform.api.FileMaps$Releaser)
@@ -483,7 +473,6 @@
   NodeType public static final com.ash.drishtiplatform.api.NodeType com.ash.drishtiplatform.api.NodeType.NUMBER
   NodeType public static final com.ash.drishtiplatform.api.NodeType com.ash.drishtiplatform.api.NodeType.OBJECT
   NodeType public static final com.ash.drishtiplatform.api.NodeType com.ash.drishtiplatform.api.NodeType.STRING
-  NumberText public static java.lang.String com.ash.drishtiplatform.api.NumberText.grouped(java.lang.Number,int,java.util.Locale)
   OptionalAbsent public com.ash.drishtiplatform.api.OptionalAbsent(java.lang.String,java.lang.Throwable)
   PackFolders public static java.nio.file.Path com.ash.drishtiplatform.api.PackFolders.of(java.nio.file.Path,java.lang.String)
   PackFolders public static java.util.List<java.nio.file.Path> com.ash.drishtiplatform.api.PackFolders.list(java.nio.file.Path)
@@ -1131,6 +1120,16 @@
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.VEGA_FAILED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.VIEW_FAILED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.WEAK_PASSWORD
+  extension.Extensions public static <T> java.lang.Runnable com.ash.drishtiplatform.api.extension.Extensions.add(java.lang.Class<T>,java.lang.String,T)
+  extension.Extensions public static <T> java.util.List<T> com.ash.drishtiplatform.api.extension.Extensions.of(java.lang.Class<T>)
+  extension.Extensions public static <T> java.util.List<T> com.ash.drishtiplatform.api.extension.Extensions.with(java.util.Collection<? extends T>,java.lang.Class<T>)
+  extension.Extensions public static boolean com.ash.drishtiplatform.api.extension.Extensions.awaitSettled(long)
+  extension.Extensions public static boolean com.ash.drishtiplatform.api.extension.Extensions.settled()
+  extension.Extensions public static java.lang.Runnable com.ash.drishtiplatform.api.extension.Extensions.changing()
+  extension.Extensions public static java.lang.Runnable com.ash.drishtiplatform.api.extension.Extensions.out(java.util.function.BiPredicate<java.lang.String, java.lang.Class<?>>)
+  extension.Extensions public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.extension.Extensions.describe(java.lang.String)
+  extension.Extensions public static long com.ash.drishtiplatform.api.extension.Extensions.changes()
+  extension.Extensions public static long com.ash.drishtiplatform.api.extension.Extensions.version()
   lifecycle.ComponentStats public com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts com.ash.drishtiplatform.api.lifecycle.ComponentStats.total()
   lifecycle.ComponentStats public com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts com.ash.drishtiplatform.api.lifecycle.ComponentStats.window()
   lifecycle.ComponentStats public com.ash.drishtiplatform.api.lifecycle.ComponentStats$Latency com.ash.drishtiplatform.api.lifecycle.ComponentStats.latency()
@@ -1771,6 +1770,7 @@
   resolution.TableCatalogue$Resolved public java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.how()
   resolution.TableCatalogue$Resolved public java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.name()
   resolution.TableCatalogue$Resolved public java.lang.String com.ash.drishtiplatform.api.resolution.TableCatalogue$Resolved.uri()
+  text.NumberText public static java.lang.String com.ash.drishtiplatform.api.text.NumberText.grouped(java.lang.Number,int,java.util.Locale)
   write.WriteCommand public com.ash.drishtiplatform.api.write.WriteCommand(java.lang.String,java.util.Map<java.lang.String, java.lang.Object>,java.util.Map<java.lang.String, java.lang.Object>)
   write.WriteCommand public final boolean com.ash.drishtiplatform.api.write.WriteCommand.equals(java.lang.Object)
   write.WriteCommand public final int com.ash.drishtiplatform.api.write.WriteCommand.hashCode()
@@ -1830,7 +1830,6 @@ EntityDocument
 EntityHit
 EntityReader
 EntityRef
-Extensions
 FileMaps
 FileMaps$Mapping
 FileMaps$Releaser
@@ -1854,7 +1853,6 @@ MappedIdFile$Closed
 MappedIdFile$Handle
 ModuleIdMap
 NodeType
-NumberText
 OptionalAbsent
 PackFolders
 PluginManifest
@@ -1904,6 +1902,7 @@ compute.Viewer
 error.DrishtiException
 error.EnginePreparing
 error.ErrorCode
+extension.Extensions
 lifecycle.ComponentStats
 lifecycle.ComponentStats$Counts
 lifecycle.ComponentStats$Latency
@@ -1977,6 +1976,7 @@ resolution.SwitchSnapshot$Document
 resolution.SwitchSnapshot$Entry
 resolution.TableCatalogue
 resolution.TableCatalogue$Resolved
+text.NumberText
 write.WriteCommand
 write.WriteResult
 write.WriteResult$Status
