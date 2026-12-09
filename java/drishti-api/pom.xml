@@ -64,6 +64,12 @@
                   <excludes>
                     <exclude>org.springframework*:*:*:*:compile</exclude>
                     <exclude>jakarta.servlet*:*:*:*:compile</exclude>
+                    <!-- the contract is light (i10 W3): no Jackson and no Drishti Tools artefact beyond settings, net and time; the helpers live in the framework -->
+                    <exclude>com.fasterxml.jackson*:*:*:*:compile</exclude>
+                    <exclude>com.ash.drishtiplatform.tools:tools-codec:*:*:compile</exclude>
+                    <exclude>com.ash.drishtiplatform.tools:tools-concurrent:*:*:compile</exclude>
+                    <exclude>com.ash.drishtiplatform.tools:tools-files:*:*:compile</exclude>
+                    <exclude>com.ash.drishtiplatform.framework*:*:*:*:compile</exclude>
                   </excludes>
                 </bannedDependencies>
               </rules>
