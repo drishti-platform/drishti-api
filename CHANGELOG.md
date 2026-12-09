@@ -8,6 +8,8 @@ commit 8640cea), the framework's `kernel/drishti-api` and `kernel/drishti-kernel
 `drishti-common`, and the Python SDK client (`clients/python`) with its tests. One version, 1.0.0-SNAPSHOT, for every artefact; the engine API
 contract version a descriptor names (`api:`) stays 0.1.3 (`engine.api.contract.version`).
 
+**i10 W3: `drishti-plugin-api` is the contract only.** Its helpers (FileReplace, FileMaps, MappedIdFile, IdMapFolder, DatedHitIndex, HitIndex, DaySegment, ChannelIo, Roots, KernelMemory and the rest of the root helpers; the pool, the lifecycle machine and the resolution implementations) moved to the framework's `drishti-common` with their tests. `SourcePlugin.typeAheadIndex()` answers the new `TypeAheadIndex` (the admin's reload surface). `ComponentStats` carries the window constants. Compile dependencies: rachana-api, engine-api, tools-settings, tools-net, tools-time (before: also tools-codec, tools-concurrent, Jackson databind and YAML); an enforcer rule and `ContractIsLightTest` hold it.
+
 ## 0.1.3 (2026-12-03)
 
 Table files and worker progress (i9c, Fable plan i9c-engine-013-arrow). Additive; a 0.1.3 host runs engines built for 0.1.0, 0.1.1 and
