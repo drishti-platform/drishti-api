@@ -1,2 +1,2 @@
-com.ash.drishtiplatform.api.engine.sample.engines.WmeanEngine
-com.ash.drishtiplatform.api.engine.sample.engines.GroupTotalsEngine
+com.ash.drishtiplatform.api.sample.engines.WmeanEngine
+com.ash.drishtiplatform.api.sample.engines.GroupTotalsEngine

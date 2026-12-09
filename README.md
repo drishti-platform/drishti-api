@@ -8,9 +8,9 @@ summary: >-
 status: 1.0.0-SNAPSHOT, in preparation for Drishti i10 (branch i10/api-split)
 coordinates:
   groupId: "com.ash.drishtiplatform.framework (drishti-api, drishti-kernel-api), com.ash.drishtiplatform.api.engine (engine-*)"
-  bom: com.ash.drishtiplatform.api.engine:engine-bom
+  bom: com.ash.drishtiplatform.api.engine:drishti-api-bom
 java: 21
-modules: [drishti-api, drishti-kernel-api, engine-api, engine-host, engine-host-arrow, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, engine-bom]
+modules: [drishti-plugin-api, drishti-kernel-api, engine-api, engine-host, engine-host-arrow, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, drishti-api-bom]
 commands: {build: "cd java && ./mvnw clean install", python: "cd python && python3 -m pytest tests"}
 consumers: [Drishti (the framework), Drishti Risk, drishti-platform-engines, Banking, Genomics, every module project]
 licence: proprietary (LICENSE)
@@ -23,7 +23,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 | Folder | What | Coordinates |
 |---|---|---|
 | `java/drishti-kernel-api` | the module API: what a module codes against (services, module, pivot, home, explain SPIs) | `com.ash.drishtiplatform.framework:drishti-kernel-api` |
-| `java/drishti-api` | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
+| `java/drishti-api` (artefact `drishti-plugin-api`) | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.drishtiplatform.api.engine:*` |
 | `python/` | the Python SDK: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; package metadata in `pyproject.toml` (`drishti-client`) | |
 | `spec/` | the engine specification | |
@@ -59,9 +59,9 @@ Author: Ashutosh Sinha. Proprietary. All rights reserved (see [LICENSE](LICENSE)
 | `engine-inputs-files` | `com.ash.drishtiplatform.api.engine.inputs` | inputs with no host, for tests, the kit and the command line (never inside a host): `RowInputs` (rows in memory delivered as a host would: batch size, order, the viewer's rows, grouped scans through a given evaluator, reused and poisoned arrays) and `JsonlFiles` (a folder of `<input>.jsonl[.gz]`, with a column map) | `engine-api` |
 | `engine-tck` | `com.ash.drishtiplatform.api.engine.tck` | the kit: case files (`Cases`), the kit's host and in-memory inputs, the delivery group and static scan (`Delivery`, `ClassFiles`), the descriptor, contracts and lifecycle groups (`Checks`), the sixteen laws (`Laws`), explanations recomputed by Rachana's evaluator and workbooks recalculated by Apache POI (`ExplainCheck`), the gates (`Gates`), the run and its files (`KitRun`: `results.jsonl`, `report.md`, the certificate), the benchmark run (`Bench`), the command (`Main`), and the JUnit harness (`EngineHarness`). Also built as `engine-tck-<v>-cli.jar`, runnable with a JDK only | `engine-host`, drishti-tools, Rachana core, Apache POI |
 | `engine-cli` | `com.ash.drishtiplatform.api.engine.cli` | `engine run`: any engine JAR over a folder of JSONL files with no host; tables as JSONL, the answer and its stamp, an explanation and the workbook out. Also built as `engine-cli-<v>-cli.jar` | `engine-host`, `engine-inputs-files`, `tools-xlsx` |
-| `engine-sample` | `com.ash.drishtiplatform.api.engine.sample.engines` | one JAR, two example engines built the way any engine is: `wmean` (the specification's worked example: explain, workbook, incremental, partition, what-if, progressive) and `group-totals` (read as the caller, grouped at the source, `force-fixed-order`); its kit cases under `tck/cases`; its kit and the drop-in tests run on the packaged JAR in this build | `engine-api`, `tools-xlsx` (both provided) |
-| `engine-guards` | | the repository's rules, as tests (below); not published | |
-| `engine-bom` | | the versions of every module, `engine-api` included: 1.0.0-SNAPSHOT (the artefact version; the engine API contract version, 0.1.3, is `engine.api.contract.version`) and Arrow 19.0.0 for the host side | |
+| `engine-sample` | `com.ash.drishtiplatform.api.sample.engines` | one JAR, two example engines built the way any engine is: `wmean` (the specification's worked example: explain, workbook, incremental, partition, what-if, progressive) and `group-totals` (read as the caller, grouped at the source, `force-fixed-order`); its kit cases under `tck/cases`; its kit and the drop-in tests run on the packaged JAR in this build | `engine-api`, `tools-xlsx` (both provided) |
+| `engine-guards` | | the repository's rules, as tests (below), and the two architecture scans the framework calls too (`OneHealthShapeScan`, `EngineTablesReadInPlaceScan`: one scan, called from both repositories) | |
+| `engine-bom` (artefact `drishti-api-bom`) | | the versions of every module, `engine-api` included: 1.0.0-SNAPSHOT (the artefact version; the engine API contract version, 0.1.3, is `engine.api.contract.version`) and Arrow 19.0.0 for the host side | |
 
 ## The kit
 
@@ -108,6 +108,7 @@ group but delivery on the class path.
 | `EngineApiHasNoDependencyTest` | engine-api's POM names no dependency and its sources import the JDK and `com.ash.drishtiplatform.api.engine` only; engine-host adds engine-api and nothing else |
 | `NamesNoHostTest` | no source, resource or case names `com.ash.drishtiplatform.framework`, a `drishti.` setting, Spring or a servlet type (the kit's list of host types it refuses is the one exemption) |
 | `ApiSurfaceTest` | `java/<module>/api-surface.txt` is the module's public surface; it only grows within a major (`-Dengine.api.surface.write=true` rewrites it in the same commit) |
+| `OneHealthShapeGuardTest`, `EngineTablesReadInPlaceGuardTest` | one health shape (`Health`, always through `HealthCalls`); no whole-column array read of a table outside the engine library. The scans (`guards.scan`) are the framework's too |
 | `NoMutableStaticsTest` | no static field that is not final, and no static final array or mutable collection, in any module |
 | `LicenceHeaderAndLineCapTest` | the copyright header on every source; 2,500 lines at most (the family's one constant, from the tools guard kit) |
 | `LaunchersTest` | the IDE launchers follow the platform launcher standard and the workspace mirrors them |

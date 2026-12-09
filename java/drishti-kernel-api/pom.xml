@@ -26,11 +26,11 @@
   <name>drishti-kernel-api</name>
   <description>The kernel API a module compiles against: the SPIs of docs/architecture/KERNEL_AND_MODULES.md section 2.3, versioned 0.x (no implementation).</description>
   <properties>
-    <automatic.module.name>com.ash.drishtiplatform.api.kernel.api</automatic.module.name>
+    <automatic.module.name>com.ash.drishtiplatform.api.kernel</automatic.module.name>
   </properties>
   <dependencies>
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-codec</artifactId></dependency>
-    <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-api</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-plugin-api</artifactId></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.ash.drishtiplatform.lake</groupId><artifactId>lake-tck</artifactId><scope>test</scope></dependency>
   </dependencies>

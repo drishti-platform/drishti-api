@@ -23,7 +23,7 @@
   </parent>
   <groupId>com.ash.drishtiplatform.api.engine</groupId>
   <artifactId>engine-guards</artifactId>
-  <name>Drishti Engine: the repository's guards (engine-api has no dependency, names no host, public surface, no mutable statics, header, file cap, launchers)</name>
+  <name>Drishti API: the repository's guards and the guard scans the framework calls too (engine-api has no dependency, names no host, public surface, no mutable statics, header, file cap, launchers)</name>
   <properties>
     <automatic.module.name>com.ash.drishtiplatform.api.engine.guards</automatic.module.name>
     <engine.api.surface.write>false</engine.api.surface.write>
@@ -31,8 +31,12 @@
   <dependencies>
     <!-- the shared guard kit (header and line cap, API surface), published by drishti-tools as a test jar -->
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-guards</artifactId><type>test-jar</type><scope>test</scope></dependency>
+    <!-- the scans other repositories call (OneHealthShapeScan, EngineTablesReadInPlaceScan): the API types they name and the architecture-test library -->
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-plugin-api</artifactId></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-kernel-api</artifactId></dependency>
+    <dependency><groupId>com.tngtech.archunit</groupId><artifactId>archunit</artifactId></dependency>
     <!-- test scope: the surface and statics guards load the modules' compiled classes; the kit's class-file reader -->
-    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host-arrow</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-inputs-files</artifactId><scope>test</scope></dependency>

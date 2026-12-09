@@ -24,7 +24,7 @@
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
-  <artifactId>drishti-api</artifactId>
+  <artifactId>drishti-plugin-api</artifactId>
   <name>drishti-api</name>
   <description>Plugin SPI and data model (no Spring)</description>
   <dependencies>

@@ -26,7 +26,7 @@
   <name>Drishti Engine: engine-sample (the example engines, delivered as one JAR)</name>
   <description>Two small deterministic engines in one JAR, built the way any engine is: wmean (the specification's worked example) and group-totals (read as the caller, grouped at the source). engine-api and drishti-tools are provided by the host; nothing else. Its kit runs on the packaged JAR in this build.</description>
   <properties>
-    <automatic.module.name>com.ash.drishtiplatform.api.engine.sample.engines</automatic.module.name>
+    <automatic.module.name>com.ash.drishtiplatform.api.sample.engines</automatic.module.name>
     <!-- the engine API this JAR is compiled against: the manifest says it, the descriptors' api must equal it (the kit checks) -->
     <engine.api.built>0.1.1</engine.api.built>
   </properties>
