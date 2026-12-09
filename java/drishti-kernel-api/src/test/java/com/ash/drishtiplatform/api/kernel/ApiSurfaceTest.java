@@ -42,8 +42,7 @@ import org.junit.jupiter.api.Test;
 class ApiSurfaceTest {
 
     /** The classes an SPI's signatures carry that are values rather than contracts (records would do; today's shape is kept). */
-    private static final Set<String> VALUE_CLASSES = Set.of("pivot.AggFunction", "pivot.AggregationPlan", "pivot.Batch", "pivot.CellKey", "pivot.CellSet",
-            "pivot.Dim", "pivot.Partials", "pivot.PivotView", "pivot.Windows", "explain.Explanation", "official.OfficialResults", "shard.ShardGather",
+    private static final Set<String> VALUE_CLASSES = Set.of("explain.Explanation", "official.OfficialResults", "shard.ShardGather",
             "home.HomeFigures");   // HomeFigures: the Homes' one set of figure-writing functions, shared by the server and the modules
 
     private static final String ROOT = "com.ash.drishtiplatform.api.kernel";

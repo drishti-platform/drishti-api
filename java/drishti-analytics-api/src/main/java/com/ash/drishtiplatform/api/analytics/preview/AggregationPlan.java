@@ -13,8 +13,9 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.pivot;
+package com.ash.drishtiplatform.api.analytics.preview;
 
+import com.ash.drishtiplatform.api.analytics.AggFunction;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;

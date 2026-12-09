@@ -10,7 +10,7 @@ coordinates:
   groupId: "com.ash.drishtiplatform.framework (drishti-api, drishti-kernel-api), com.ash.drishtiplatform.api.engine (engine-*)"
   bom: com.ash.drishtiplatform.api.engine:drishti-api-bom
 java: 21
-modules: [drishti-plugin-api, drishti-kernel-api, engine-api, engine-host, engine-host-arrow, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, drishti-api-bom]
+modules: [drishti-plugin-api, drishti-kernel-api, drishti-analytics-api, engine-api, engine-host, engine-host-arrow, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, drishti-api-bom]
 commands: {build: "cd java && ./mvnw clean install", python: "cd python && python3 -m pytest tests"}
 consumers: [Drishti (the framework), Drishti Risk, drishti-platform-engines, Banking, Genomics, every module project]
 licence: proprietary (LICENSE)
@@ -22,7 +22,8 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 
 | Folder | What | Coordinates |
 |---|---|---|
-| `java/drishti-kernel-api` | the module API: what a module codes against (services, module, pivot, home, explain SPIs) | `com.ash.drishtiplatform.framework:drishti-kernel-api` |
+| `java/drishti-analytics-api` | the Analytics API: the aggregation function, the model query and its port (frozen at 1.0); the pivot view, plan and provider SPI (package `preview`, outside the promise) | `com.ash.drishtiplatform.api:drishti-analytics-api` |
+| `java/drishti-kernel-api` | the module API: what a module codes against (services, module, home, explain SPIs) | `com.ash.drishtiplatform.framework:drishti-kernel-api` |
 | `java/drishti-api` (artefact `drishti-plugin-api`) | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.drishtiplatform.api.engine:*` |
 | `python/` | the Python SDK: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; package metadata in `pyproject.toml` (`drishti-client`) | |

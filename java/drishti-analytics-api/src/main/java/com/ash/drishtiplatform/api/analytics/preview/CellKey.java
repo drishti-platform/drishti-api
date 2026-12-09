@@ -13,10 +13,13 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.pivot;
+package com.ash.drishtiplatform.api.analytics.preview;
 
-import com.ash.drishtiplatform.tools.codec.Hashes;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Collections;
+import java.util.HexFormat;
 import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
@@ -68,7 +71,11 @@ public record CellKey(SortedMap<String, String> coords) implements Comparable<Ce
     }
 
     public static String hash(String s) {
-        return Hashes.sha256Hex(s);
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 is a required JDK algorithm", e);
+        }
     }
 
     @Override

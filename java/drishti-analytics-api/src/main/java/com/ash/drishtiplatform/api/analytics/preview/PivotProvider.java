@@ -13,8 +13,10 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.pivot;
+package com.ash.drishtiplatform.api.analytics.preview;
 
+import com.ash.drishtiplatform.api.analytics.AggFunction;
+import com.ash.drishtiplatform.api.analytics.Kind;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -61,7 +63,7 @@ public interface PivotProvider {
      * paths ({@code $.LEGS[*].NOTIONAL}) into its field ids, takes the view's grain and counts a coarser figure once per parent. Refuses in
      * words ({@code DRS-5701}) what cannot be answered honestly (two separate lists crossed). The default: the view as it is.
      */
-    default com.ash.drishtiplatform.api.kernel.pivot.PivotView prepare(Viewer v, com.ash.drishtiplatform.api.kernel.pivot.PivotView view) {
+    default PivotView prepare(Viewer v, PivotView view) {
         return view;
     }
 

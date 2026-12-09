@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.pivot;
+package com.ash.drishtiplatform.api.analytics.preview;
 
 
 /**

@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.pivot;
+package com.ash.drishtiplatform.api.analytics.preview;
 
 import com.ash.drishtiplatform.api.error.DrishtiException;
 import com.ash.drishtiplatform.api.error.ErrorCode;
@@ -123,13 +123,13 @@ public record PivotView(String source, String date, String asOf, List<Dim> rows,
      * @param showAs a show-as transform of the finished figure: {@code pct-grand}, {@code pct-row}, {@code pct-column},
      *     {@code pct-parent-row}, {@code rank}, {@code ntile:<n>}, {@code diff:<n>:<dimension>}, {@code pct-change:<n>:<dimension>}
      *     (null: the figure). A measure written as a share, rank or window around an aggregate ({@code pct_of_total(sum(NOTIONAL))},
-     *     {@link com.ash.drishtiplatform.api.kernel.pivot.Windows}) is read here into the aggregate and its show-as, its header the text as
+     *     {@link Windows}) is read here into the aggregate and its show-as, its header the text as
      *     written.
      */
     public record Value(String measure, String as, String showAs) {
         public Value {
             showAs = showAs == null || showAs.isBlank() ? null : showAs.strip();
-            com.ash.drishtiplatform.api.kernel.pivot.Windows.Wrapped w = com.ash.drishtiplatform.api.kernel.pivot.Windows.unwrap(measure);
+            Windows.Wrapped w = Windows.unwrap(measure);
             if (w != null) {
                 if (showAs != null) {
                     throw bad(measure.strip() + " is already a share, rank or window: leave its show-as out");
@@ -139,7 +139,7 @@ public record PivotView(String source, String date, String asOf, List<Dim> rows,
                 showAs = w.showAs();
             }
             if (showAs != null) {
-                com.ash.drishtiplatform.api.kernel.pivot.Windows.check(showAs);
+                Windows.check(showAs);
             }
         }
 
