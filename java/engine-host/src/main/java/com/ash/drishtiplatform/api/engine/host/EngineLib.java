@@ -76,6 +76,16 @@ public final class EngineLib implements AutoCloseable {
 
     /** As {@link #scan(Path, ClassLoader, Provided, Map)}, with the installation's licence: an engine whose product it does not grant is blocked ({@code ENG-1014}). */
     public static EngineLib scan(Path folder, ClassLoader host, Provided provided, Map<String, Boolean> engineFiles, Licence licence) throws IOException {
+        return scan(folder, host, provided, engineFiles, licence, null);
+    }
+
+    /**
+     * As {@link #scan(Path, ClassLoader, Provided, Map, Licence)}, with the class-path source ({@link EngineJar#classPath}, or null for
+     * none) read alongside the folder's JARs: its engines go through the same states and checks. An engine id the class path and a
+     * JAR of the folder both register is blocked ({@code ENG-1006}, both sources named): an engine's classes exist once.
+     */
+    public static EngineLib scan(Path folder, ClassLoader host, Provided provided, Map<String, Boolean> engineFiles, Licence licence,
+            EngineJar classPath) throws IOException {
         List<EngineJar> jars = new ArrayList<>();
         if (Files.isDirectory(folder)) {
             try (Stream<Path> s = Files.list(folder)) {
@@ -83,6 +93,9 @@ public final class EngineLib implements AutoCloseable {
                     jars.add(EngineJar.open(p, host, provided));
                 }
             }
+        }
+        if (classPath != null) {
+            jars.add(0, classPath);
         }
         Map<String, List<EngineJar>> owners = new TreeMap<>();
         for (EngineJar j : jars) {
@@ -96,9 +109,12 @@ public final class EngineLib implements AutoCloseable {
         for (Map.Entry<String, List<EngineJar>> o : owners.entrySet()) {
             String id = o.getKey();
             if (o.getValue().size() > 1) {
-                String files = String.join(" and ", o.getValue().stream().map(j -> j.path().getFileName().toString()).toList());
-                entries.put(id, new Entry(id, State.BLOCKED, "two JARs register " + id + ": " + files + ". An upgrade replaces the file: keep one.",
-                        "ENG-1006", null, null));
+                String files = String.join(" and ", o.getValue().stream().map(EngineLib::sourceName).toList());
+                boolean both = o.getValue().stream().anyMatch(EngineJar::isClassPath);
+                entries.put(id, new Entry(id, State.BLOCKED, both
+                        ? "the engine " + id + " is registered on the class path and by a JAR in the lib folder: " + files
+                                + ". An engine's classes exist once: remove the JAR (or the class-path copy)."
+                        : "two JARs register " + id + ": " + files + ". An upgrade replaces the file: keep one.", "ENG-1006", null, null));
                 continue;
             }
             EngineJar j = o.getValue().get(0);
@@ -125,6 +141,12 @@ public final class EngineLib implements AutoCloseable {
         }
         List<JarLine> lines = new ArrayList<>();
         for (EngineJar j : jars) {
+            if (j.isClassPath()) {
+                lines.add(new JarLine(EngineJar.CLASS_PATH, null, j.engines().stream().map(r -> r.id() + " " + r.version()).toList(),
+                        j.engines().stream().map(EngineJar.Registered::publisher).distinct().toList(), false,
+                        List.copyOf(j.problems().stream().map(Problem::toString).toList())));
+                continue;
+            }
             List<String> notes = new ArrayList<>();
             j.problems().forEach(p -> notes.add(p.toString()));
             if (!j.bundledPlatformClasses().isEmpty()) {
@@ -136,6 +158,11 @@ public final class EngineLib implements AutoCloseable {
                     Files.isRegularFile(j.path().resolveSibling(file + ".certificate.json")), List.copyOf(notes)));
         }
         return new EngineLib(folder, List.copyOf(jars), entries, List.copyOf(lines));
+    }
+
+    /** How a source reads in words: the JAR's file name, or {@code the class path}. */
+    static String sourceName(EngineJar j) {
+        return j.isClassPath() ? "the class path" : j.path().getFileName().toString();
     }
 
     public Path folder() {

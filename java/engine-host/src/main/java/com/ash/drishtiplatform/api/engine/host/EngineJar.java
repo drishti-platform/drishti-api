@@ -152,6 +152,9 @@ public final class EngineJar implements AutoCloseable {
     private final Path path;
     private final String sha384;
     private final EngineJarLoader loader;
+    /** What loads and runs the engine classes: {@link #loader} for a JAR, the host's own loader for the class-path source. */
+    private final ClassLoader code;
+    private final boolean classPath;
     private final List<String> classes;
     private final List<String> bundled;
     private final List<String> services;
@@ -159,11 +162,13 @@ public final class EngineJar implements AutoCloseable {
     private final List<Registered> engines;
     private final List<Problem> problems;
 
-    private EngineJar(Path path, String sha384, EngineJarLoader loader, List<String> classes, List<String> bundled, List<String> services,
-            Map<String, String> descriptorFiles, List<Registered> engines, List<Problem> problems) {
+    private EngineJar(Path path, String sha384, EngineJarLoader loader, ClassLoader code, boolean classPath, List<String> classes,
+            List<String> bundled, List<String> services, Map<String, String> descriptorFiles, List<Registered> engines, List<Problem> problems) {
         this.path = path;
         this.sha384 = sha384;
         this.loader = loader;
+        this.code = code;
+        this.classPath = classPath;
         this.classes = classes;
         this.bundled = bundled;
         this.services = services;
@@ -222,7 +227,7 @@ public final class EngineJar implements AutoCloseable {
             }
         } catch (IOException | SecurityException e) {
             problems.add(new Problem("ENG-1007", file + " is not readable as an engine JAR: " + e.getClass().getSimpleName()));
-            return new EngineJar(jar, null, null, List.of(), List.of(), List.of(), Map.of(), List.of(), problems);
+            return new EngineJar(jar, null, null, null, false, List.of(), List.of(), List.of(), Map.of(), List.of(), problems);
         }
         Collections.sort(classes);
         if (!exits.isEmpty()) {
@@ -234,6 +239,63 @@ public final class EngineJar implements AutoCloseable {
         if (descriptors.isEmpty() && services.isEmpty()) {
             problems.add(new Problem("ENG-1007", file + " holds no engine: no " + SERVICES + " and no " + Descriptors.FOLDER + "<id>.engine.yaml"));
         }
+        EngineJarLoader loader = new EngineJarLoader(jar, host);
+        List<Registered> engines = registrations(file, services, literals, descriptors, loader, provided, problems);
+        return new EngineJar(jar, sha, loader, loader, false, List.copyOf(classes), List.copyOf(bundled), List.copyOf(services), descriptors,
+                List.copyOf(engines), problems);
+    }
+
+    /** The name the class-path source goes by in words and in {@link #path()}. */
+    public static final String CLASS_PATH = "class-path";
+
+    /**
+     * The class-path source: the engines registered by {@value #SERVICES} files on {@code host}'s own class path, read as files and
+     * checked exactly as a JAR's engines are (descriptor, codes, API and platform versions); no class is loaded. Each registered class is
+     * matched to the descriptor {@code META-INF/drishti-engine/<id>.engine.yaml} that its class file names as a string constant. The
+     * engines run in {@code host} itself, the one copy of their classes (there is no second loader), under the same lifecycle, budgets
+     * and health as an engine of a JAR. It holds no SHA-384 and takes no certificate, so a host that pins trust blocks these engines.
+     * The {@code ENG-1018} scan of a JAR's own classes does not apply: the host's class path is the host's own code.
+     */
+    public static EngineJar classPath(ClassLoader host, Provided provided) {
+        List<String> services = new ArrayList<>();
+        Map<String, Set<String>> literals = new LinkedHashMap<>();
+        Map<String, String> descriptors = new TreeMap<>();
+        List<Problem> problems = new ArrayList<>();
+        try {
+            Enumeration<java.net.URL> found = host.getResources(SERVICES);
+            while (found.hasMoreElements()) {
+                try (InputStream in = found.nextElement().openStream()) {
+                    new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().map(l -> l.replaceAll("#.*", "").strip())
+                            .filter(l -> !l.isEmpty() && !services.contains(l)).forEach(services::add);
+                }
+            }
+            for (String cn : services) {
+                try (InputStream in = host.getResourceAsStream(cn.replace('.', '/') + ".class")) {
+                    if (in != null) {
+                        Set<String> strings = ClassConstants.strings(in.readAllBytes());
+                        literals.put(cn, strings);
+                        for (String lit : strings) {
+                            String name = Descriptors.FOLDER + lit + ".engine.yaml";
+                            try (InputStream d = host.getResourceAsStream(name)) {
+                                if (d != null && !descriptors.containsKey(name)) {
+                                    descriptors.put(name, new String(d.readAllBytes(), StandardCharsets.UTF_8));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (IOException | SecurityException e) {
+            problems.add(new Problem("ENG-1007", CLASS_PATH + " is not readable as an engine source: " + e.getClass().getSimpleName()));
+        }
+        List<Registered> engines = registrations(CLASS_PATH, services, literals, descriptors, host, provided, problems);
+        return new EngineJar(Path.of(CLASS_PATH), null, null, host, true, List.of(), List.of(), List.copyOf(services), descriptors,
+                List.copyOf(engines), problems);
+    }
+
+    /** The registrations of {@code services} matched to their descriptors, each checked against {@code provided}; findings about the whole source go to {@code problems}. */
+    private static List<Registered> registrations(String file, List<String> services, Map<String, Set<String>> literals,
+            Map<String, String> descriptors, ClassLoader loader, Provided provided, List<Problem> problems) {
         Map<String, Descriptor> byId = new LinkedHashMap<>();
         for (Map.Entry<String, String> d : descriptors.entrySet()) {
             try {
@@ -247,7 +309,6 @@ public final class EngineJar implements AutoCloseable {
                 problems.add(new Problem("ENG-1001", file + ": " + d.getKey() + ": " + e.getMessage().replaceFirst("^ENG-1001 ", "")));
             }
         }
-        EngineJarLoader loader = new EngineJarLoader(jar, host);
         Map<String, String> pairs = pair(services, literals, byId);
         List<Registered> engines = new ArrayList<>();
         for (String cn : services) {
@@ -270,8 +331,7 @@ public final class EngineJar implements AutoCloseable {
                 problems.add(new Problem("ENG-1007", file + ": the descriptor " + id + " has no registered class in " + SERVICES));
             }
         });
-        return new EngineJar(jar, sha, loader, List.copyOf(classes), List.copyOf(bundled), List.copyOf(services), descriptors,
-                List.copyOf(engines), problems);
+        return engines;
     }
 
     /** Adds {@code cn} to {@code exits} when its class file references System.exit, Runtime.exit or Runtime.halt (an unreadable class is not this check's finding). */
@@ -366,9 +426,19 @@ public final class EngineJar implements AutoCloseable {
         return sha384;
     }
 
-    /** The JAR's loader (null when the JAR could not be read). */
+    /** The JAR's loader (null when the JAR could not be read, and for the class-path source: see {@link #classLoader()}). */
     public EngineJarLoader loader() {
         return loader;
+    }
+
+    /** The loader that runs the engine classes: the JAR's own, or the host's for the class-path source (null when the JAR could not be read). */
+    public ClassLoader classLoader() {
+        return code;
+    }
+
+    /** True for the class-path source ({@link #classPath(ClassLoader, Provided)}): engines of the host's own class path, not of a file in a lib folder. */
+    public boolean isClassPath() {
+        return classPath;
     }
 
     /** Every class in the JAR, dotted, sorted. */
@@ -413,11 +483,11 @@ public final class EngineJar implements AutoCloseable {
         }
         Thread t = Thread.currentThread();
         ClassLoader before = t.getContextClassLoader();
-        t.setContextClassLoader(loader);
+        t.setContextClassLoader(code);
         try {
             Engine e;
             try {
-                e = Class.forName(r.className(), true, loader).asSubclass(Engine.class).getConstructor().newInstance();
+                e = Class.forName(r.className(), true, code).asSubclass(Engine.class).getConstructor().newInstance();
             } catch (ReflectiveOperationException | LinkageError | RuntimeException x) {
                 throw new Refused(new Problem("ENG-1003", file + ": " + r.className() + " cannot be loaded or created: " + rootWords(x)), x);
             }
