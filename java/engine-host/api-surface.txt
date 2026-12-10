@@ -370,8 +370,10 @@ com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase :: public static fi
 com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase :: public static final com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase.SHUTDOWN
 com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase :: public static final com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase.STARTING
 com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase :: public static final com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase.SUSPENDED
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public boolean com.ash.drishtiplatform.api.engine.host.EngineJar.isClassPath()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public com.ash.drishtiplatform.api.engine.Engine com.ash.drishtiplatform.api.engine.host.EngineJar.create(com.ash.drishtiplatform.api.engine.host.EngineJar$Registered) throws java.lang.ReflectiveOperationException
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public com.ash.drishtiplatform.api.engine.host.EngineJarLoader com.ash.drishtiplatform.api.engine.host.EngineJar.loader()
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.lang.ClassLoader com.ash.drishtiplatform.api.engine.host.EngineJar.classLoader()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineJar.sha384()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.nio.file.Path com.ash.drishtiplatform.api.engine.host.EngineJar.path()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<com.ash.drishtiplatform.api.engine.host.EngineJar$Registered> com.ash.drishtiplatform.api.engine.host.EngineJar.engines()
@@ -380,7 +382,9 @@ com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.classes()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.services()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.descriptorFiles()
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public static com.ash.drishtiplatform.api.engine.host.EngineJar com.ash.drishtiplatform.api.engine.host.EngineJar.classPath(java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided)
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static com.ash.drishtiplatform.api.engine.host.EngineJar com.ash.drishtiplatform.api.engine.host.EngineJar.open(java.nio.file.Path,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided)
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public static final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineJar.CLASS_PATH
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineJar.SERVICES
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static java.util.List<com.ash.drishtiplatform.api.engine.host.Problem> com.ash.drishtiplatform.api.engine.host.EngineJar.compatibility(java.lang.String,com.ash.drishtiplatform.api.engine.Descriptor,com.ash.drishtiplatform.api.engine.host.Provided)
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public void com.ash.drishtiplatform.api.engine.host.EngineJar.close()
@@ -406,6 +410,7 @@ com.ash.drishtiplatform.api.engine.host.EngineLib :: public java.util.List<com.a
 com.ash.drishtiplatform.api.engine.host.EngineLib :: public java.util.List<com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine> com.ash.drishtiplatform.api.engine.host.EngineLib.jars()
 com.ash.drishtiplatform.api.engine.host.EngineLib :: public static com.ash.drishtiplatform.api.engine.host.EngineLib com.ash.drishtiplatform.api.engine.host.EngineLib.scan(java.nio.file.Path,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided,java.util.Map<java.lang.String, java.lang.Boolean>) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.EngineLib :: public static com.ash.drishtiplatform.api.engine.host.EngineLib com.ash.drishtiplatform.api.engine.host.EngineLib.scan(java.nio.file.Path,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided,java.util.Map<java.lang.String, java.lang.Boolean>,com.ash.drishtiplatform.api.engine.host.Licence) throws java.io.IOException
+com.ash.drishtiplatform.api.engine.host.EngineLib :: public static com.ash.drishtiplatform.api.engine.host.EngineLib com.ash.drishtiplatform.api.engine.host.EngineLib.scan(java.nio.file.Path,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided,java.util.Map<java.lang.String, java.lang.Boolean>,com.ash.drishtiplatform.api.engine.host.Licence,com.ash.drishtiplatform.api.engine.host.EngineJar) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.EngineLib :: public void com.ash.drishtiplatform.api.engine.host.EngineLib.close()
 com.ash.drishtiplatform.api.engine.host.EngineLib$Entry :: public com.ash.drishtiplatform.api.engine.host.EngineJar com.ash.drishtiplatform.api.engine.host.EngineLib$Entry.jar()
 com.ash.drishtiplatform.api.engine.host.EngineLib$Entry :: public com.ash.drishtiplatform.api.engine.host.EngineJar$Registered com.ash.drishtiplatform.api.engine.host.EngineLib$Entry.engine()

@@ -39,7 +39,8 @@ final class Repo {
     }
 
     static List<Path> files(Path root, String... suffixes) {
-        return GuardFiles.files(root, suffixes);
+        // the Module SDK's templates (archetype-resources) carry their publisher's header once a module is generated
+        return GuardFiles.files(root, suffixes).stream().filter(p -> !p.toString().contains("/archetype-resources/")).toList();
     }
 
     static String read(Path p) {
