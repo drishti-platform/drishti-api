@@ -25,6 +25,7 @@
   <modules>
     <module>engine-bom</module>
     <module>drishti-api</module>
+    <module>drishti-plugin-kit</module>
     <module>drishti-kernel-api</module>
     <module>drishti-analytics-api</module>
     <module>engine-api</module>
@@ -80,6 +81,7 @@
       <dependency><groupId>com.tngtech.archunit</groupId><artifactId>archunit</artifactId><version>${archunit.version}</version></dependency>
       <dependency><groupId>org.apache.poi</groupId><artifactId>poi-ooxml</artifactId><version>${poi.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-plugin-api</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-plugin-kit</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-kernel-api</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-analytics-api</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.rachana</groupId><artifactId>rachana-api</artifactId><version>${rachana.api.version}</version></dependency>

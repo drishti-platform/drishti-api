@@ -106,21 +106,6 @@
   DateCoverage public static final com.ash.drishtiplatform.api.DateCoverage com.ash.drishtiplatform.api.DateCoverage.HELD
   DateCoverage public static final com.ash.drishtiplatform.api.DateCoverage com.ash.drishtiplatform.api.DateCoverage.NOT_HELD
   DateCoverage public static final com.ash.drishtiplatform.api.DateCoverage com.ash.drishtiplatform.api.DateCoverage.UNKNOWN
-  DrishtiTools public static com.ash.drishtiplatform.tools.net.TlsMaterial com.ash.drishtiplatform.api.DrishtiTools.tls(com.ash.drishtiplatform.tools.net.TlsSettings)
-  DrishtiTools public static com.ash.drishtiplatform.tools.net.TlsMaterial com.ash.drishtiplatform.api.DrishtiTools.tls(com.ash.drishtiplatform.tools.net.TlsSettings,java.util.function.Function<java.lang.String, java.lang.String>,java.time.Clock)
-  DrishtiTools public static com.ash.drishtiplatform.tools.net.TlsMaterial com.ash.drishtiplatform.api.DrishtiTools.tlsMaterial(java.util.Map<java.lang.String, java.lang.String>,java.lang.String,java.lang.String)
-  DrishtiTools public static com.ash.drishtiplatform.tools.time.LoadGuard com.ash.drishtiplatform.api.DrishtiTools.loadGuard(java.lang.String[])
-  DrishtiTools public static final java.lang.String com.ash.drishtiplatform.api.DrishtiTools.ALLOW_INSECURE_TLS
-  DrishtiTools public static final java.lang.String com.ash.drishtiplatform.api.DrishtiTools.ENV_PREFIX
-  DrishtiTools public static final java.lang.String com.ash.drishtiplatform.api.DrishtiTools.SETTINGS_FILE
-  DrishtiTools public static final java.lang.String com.ash.drishtiplatform.api.DrishtiTools.SITE_PROXY_PREFIX
-  DrishtiTools public static java.net.http.HttpClient$Builder com.ash.drishtiplatform.api.DrishtiTools.httpBuilder()
-  DrishtiTools public static java.net.http.HttpClient$Builder com.ash.drishtiplatform.api.DrishtiTools.httpBuilder(com.ash.drishtiplatform.tools.net.ProxySettings)
-  DrishtiTools public static java.net.http.HttpClient$Builder com.ash.drishtiplatform.api.DrishtiTools.httpBuilder(com.ash.drishtiplatform.tools.net.ProxySettings,com.ash.drishtiplatform.tools.net.TlsMaterial)
-  DrishtiTools public static java.net.http.HttpClient$Builder com.ash.drishtiplatform.api.DrishtiTools.httpBuilder(java.util.Map<java.lang.String, java.lang.String>,java.lang.String,java.lang.String)
-  DrishtiTools public static java.util.List<com.ash.drishtiplatform.tools.settings.SettingSpec> com.ash.drishtiplatform.api.DrishtiTools.tlsSettingSpecs(java.lang.String)
-  DrishtiTools public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.DrishtiTools.applySettingsFile()
-  DrishtiTools public static void com.ash.drishtiplatform.api.DrishtiTools.siteProxy(java.util.Map<java.lang.String, java.lang.String>,boolean)
   EntityDocument public boolean com.ash.drishtiplatform.api.EntityDocument.deleted()
   EntityDocument public com.ash.drishtiplatform.api.DataNode com.ash.drishtiplatform.api.EntityDocument.data()
   EntityDocument public com.ash.drishtiplatform.api.EntityDocument(com.ash.drishtiplatform.api.EntityRef,com.ash.drishtiplatform.api.DataNode,com.ash.drishtiplatform.api.Provenance)
@@ -1005,7 +990,6 @@ DataNode$Missing
 DataNode$Obj
 DataNode$Val
 DateCoverage
-DrishtiTools
 EntityDocument
 EntityHit
 EntityReader

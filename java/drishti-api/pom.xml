@@ -30,11 +30,9 @@
   <dependencies>
     <!-- G4: DataNode implements Rachana's Node (SPLIT_PLAN 8.5) -->
     <dependency><groupId>com.ash.drishtiplatform.rachana</groupId><artifactId>rachana-api</artifactId></dependency>
-    <!-- Drishti Tools (pure Java): SettingSpec (the plugin's declared settings) and DrishtiTools, the names Drishti hands the tools: settings file and placeholders, TLS and the outbound proxy, the load guard.
-         The contract carries nothing else: no Jackson, no codec, no helpers (they live in the framework's drishti-common, i10 W3) -->
+    <!-- Drishti Tools (pure Java): SettingSpec, the plugin's declared settings. The contract carries nothing else: no Jackson, no codec, no net or time tools
+         (DrishtiTools lives in drishti-plugin-kit, i10 W7), no helpers (they live in the framework's drishti-common, i10 W3) -->
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-settings</artifactId></dependency>
-    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-net</artifactId></dependency>
-    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-time</artifactId></dependency>
     <!-- the one health shape of the family (com.ash.drishtiplatform.api.engine.Health, docs/architecture/LIFECYCLE.md section 7): engines, connectors, modules and
          packs answer it; engine-api is JDK-only, so the SPI stays plain Java -->
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><scope>compile</scope></dependency>
@@ -42,8 +40,6 @@
   </dependencies>
   <properties>
     <automatic.module.name>com.ash.drishtiplatform.api</automatic.module.name>
-    <!-- HitIndexTest's search budget: its timing execution (the parent's timing-budget-tests) runs here -->
-    <drishti.timing.skip>false</drishti.timing.skip>
     <!-- the API reference (the parent's profile api-docs): all of the plugin SPI -->
     <drishti.apidocs.skip>false</drishti.apidocs.skip>
     <drishti.apidocs.packages>com.ash.drishtiplatform.api</drishti.apidocs.packages>
@@ -64,9 +60,11 @@
                   <excludes>
                     <exclude>org.springframework*:*:*:*:compile</exclude>
                     <exclude>jakarta.servlet*:*:*:*:compile</exclude>
-                    <!-- the contract is light (i10 W3): no Jackson and no Drishti Tools artefact beyond settings, net and time; the helpers live in the framework -->
+                    <!-- the contract is light (i10 W3): no Jackson and no Drishti Tools artefact beyond settings; the helpers live in the framework or in drishti-plugin-kit -->
                     <exclude>com.fasterxml.jackson*:*:*:*:compile</exclude>
                     <exclude>com.ash.drishtiplatform.tools:tools-codec:*:*:compile</exclude>
+                    <exclude>com.ash.drishtiplatform.tools:tools-net:*:*:compile</exclude>
+                    <exclude>com.ash.drishtiplatform.tools:tools-time:*:*:compile</exclude>
                     <exclude>com.ash.drishtiplatform.tools:tools-concurrent:*:*:compile</exclude>
                     <exclude>com.ash.drishtiplatform.tools:tools-files:*:*:compile</exclude>
                     <exclude>com.ash.drishtiplatform.framework*:*:*:*:compile</exclude>

@@ -10,7 +10,7 @@ coordinates:
   groupId: "com.ash.drishtiplatform.framework (drishti-api, drishti-kernel-api), com.ash.drishtiplatform.api.engine (engine-*)"
   bom: com.ash.drishtiplatform.api.engine:drishti-api-bom
 java: 21
-modules: [drishti-plugin-api, drishti-kernel-api, drishti-analytics-api, engine-api, engine-host, engine-host-arrow, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, drishti-api-bom]
+modules: [drishti-plugin-api, drishti-kernel-api, drishti-analytics-api, drishti-plugin-kit, engine-api, engine-host, engine-host-arrow, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, drishti-api-bom]
 commands: {build: "cd java && ./mvnw clean install", python: "cd python && python3 -m pytest tests"}
 consumers: [Drishti (the framework), Drishti Risk, drishti-platform-engines, Banking, Genomics, every module project]
 licence: proprietary (LICENSE)
@@ -62,6 +62,7 @@ Author: Ashutosh Sinha. Proprietary. All rights reserved (see [LICENSE](LICENSE)
 | `engine-cli` | `com.ash.drishtiplatform.api.engine.cli` | `engine run`: any engine JAR over a folder of JSONL files with no host; tables as JSONL, the answer and its stamp, an explanation and the workbook out. Also built as `engine-cli-<v>-cli.jar` | `engine-host`, `engine-inputs-files`, `tools-xlsx` |
 | `engine-sample` | `com.ash.drishtiplatform.api.sample.engines` | one JAR, two example engines built the way any engine is: `wmean` (the specification's worked example: explain, workbook, incremental, partition, what-if, progressive) and `group-totals` (read as the caller, grouped at the source, `force-fixed-order`); its kit cases under `tck/cases`; its kit and the drop-in tests run on the packaged JAR in this build | `engine-api`, `tools-xlsx` (both provided) |
 | `engine-guards` | | the repository's rules, as tests (below), and the two architecture scans the framework calls too (`OneHealthShapeScan`, `EngineTablesReadInPlaceScan`: one scan, called from both repositories) | |
+| `java/drishti-plugin-kit` (artefact `drishti-plugin-kit`) | **implementation kit, outside the 1.0 promise**: the helpers a plugin author needs without the framework: `HitIndex`, `DatedHitIndex`, `DaySegment`, `DayIndexSettings` (the type-ahead and day index), the helpers they need (`Roots`, `DataDir`, `ChannelIo`, `FileReplace`) and `DrishtiTools` (the settings file, TLS, outbound proxy and load guard, on Drishti Tools). Depends on the plugin API and Drishti Tools only; package `api.pluginkit` | |
 | `engine-bom` (artefact `drishti-api-bom`) | | the versions of every module, `engine-api` included: 1.0.0-SNAPSHOT (the artefact version; the engine API contract version, 0.1.3, is `engine.api.contract.version`) and Arrow 19.0.0 for the host side | |
 
 ## The kit

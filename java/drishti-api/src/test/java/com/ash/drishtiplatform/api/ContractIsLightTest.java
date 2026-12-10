@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Guard (i10 W3, contract/helper split): {@code drishti-plugin-api} is the contract plugins, modules and applications import. It holds no helper
  * (files, mapped-file code, pools, the lifecycle machine, resolution implementations: those live in the framework's drishti-common) and its
- * sources import nothing of the framework, Jackson, Spring or Drishti Tools beyond settings, net and time. The pom's enforcer rule holds the same
+ * sources import nothing of the framework, Jackson, Spring or Drishti Tools beyond settings (no net, no time, no plugin kit). The pom's enforcer rule holds the same
  * for the compile dependencies.
  */
 @Tag("kernel")
@@ -39,9 +39,10 @@ class ContractIsLightTest {
 
     private static final Pattern IMPORT = Pattern.compile("(?m)^\\s*import\\s+(?:static\\s+)?([\\w.]+)");
     private static final List<String> FORBIDDEN = List.of("com.ash.drishtiplatform.framework.", "com.fasterxml.", "org.springframework.", "jakarta.",
-            "com.ash.drishtiplatform.tools.codec.", "com.ash.drishtiplatform.tools.concurrent.", "com.ash.drishtiplatform.tools.files.");
+            "com.ash.drishtiplatform.tools.codec.", "com.ash.drishtiplatform.tools.concurrent.", "com.ash.drishtiplatform.tools.files.",
+            "com.ash.drishtiplatform.tools.net.", "com.ash.drishtiplatform.tools.time.", "com.ash.drishtiplatform.api.pluginkit.");
     /** The helpers that moved out; none may come back. */
-    private static final List<String> HELPERS = List.of("FileReplace", "FileMaps", "MappedIdFile", "IdMapFolder", "DatedHitIndex", "HitIndex", "DaySegment", "ChannelIo",
+    private static final List<String> HELPERS = List.of("FileReplace", "FileMaps", "MappedIdFile", "IdMapFolder", "DatedHitIndex", "HitIndex", "DaySegment", "DayIndexSettings", "DataDir", "DrishtiTools", "ChannelIo",
             "Roots", "ResourcePool", "SitePool", "PoolSettings", "LifecycleMachine", "DependencyGraph", "HealthCalls", "StatsRecorder", "ConfigResolution", "ModuleHomes",
             "ModuleResources", "PackResolver", "TableCatalogue", "SwitchSnapshot");
 
@@ -63,7 +64,7 @@ class ContractIsLightTest {
                 }
             }
         }
-        assertThat(out).as("the contract stays light: helpers and their libraries belong to the framework").isEmpty();
+        assertThat(out).as("the contract stays light: helpers and their libraries belong to the framework or to drishti-plugin-kit").isEmpty();
     }
 
     @Test
