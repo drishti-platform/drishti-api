@@ -27,6 +27,8 @@
     <module>drishti-api</module>
     <module>drishti-plugin-kit</module>
     <module>drishti-kernel-api</module>
+    <module>drishti-module-parent</module>
+    <module>drishti-module-archetype</module>
     <module>drishti-analytics-api</module>
     <module>engine-api</module>
     <module>engine-host</module>

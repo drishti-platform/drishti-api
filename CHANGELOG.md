@@ -3,6 +3,8 @@
 
 ## 1.0.0-SNAPSHOT (i10 groundwork, branch i10/api-split)
 
+- **W7: the Module SDK moves here.** `drishti-module-parent` and `drishti-module-archetype` (from the framework's `drishti-sdk/`; coordinates `com.ash.drishtiplatform.framework:...` unchanged). The parent's version is the property `revision` (1.0.0-SNAPSHOT, flipped to 1.0.0 with the freeze); the server jar and the test kit a module is packed and tested with come from `drishti.server.version` and `drishti.testkit.version` (default `drishti.framework.version`, written by the framework's `build sdk`).
+
 The repository is Drishti API: the former `drishti-engine` repository (engine API, host, kit, command line, sample, guards; history below, last
 commit 8640cea), the framework's `kernel/drishti-api` and `kernel/drishti-kernel-api` modules, `Extensions` and `NumberText` of
 `drishti-common`, and the Python SDK client (`clients/python`) with its tests. One version, 1.0.0-SNAPSHOT, for every artefact; the engine API
