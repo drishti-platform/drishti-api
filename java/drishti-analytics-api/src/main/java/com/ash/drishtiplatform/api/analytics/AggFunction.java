@@ -15,16 +15,12 @@
  */
 package com.ash.drishtiplatform.api.analytics;
 
-import java.util.List;
-
 /**
  * An aggregation function (ARCHITECTURE.md section 26.5): four steps, start, add (a columnar batch), merge, finish, and a {@link Kind}. A
  * state crosses threads, nodes and the cache, so it is serialisable ({@link #encode}, {@link #decode}) and weighed ({@link #bytes}).
  *
- * <p>A function may also say how a SQL engine makes its state ({@link #sqlState}, {@link #fromSql}): the tabular provider then computes the
- * states of every cell and total in one {@code GROUP BY GROUPING SETS} query, and the core merges and finishes them exactly as it would the
- * states {@link #add} made. A holistic function's SQL form is its final figure for that grouping set, computed by the engine from the
- * set's own rows (never a merge of other sets).
+ * <p>A function that a SQL engine can also compute says so by implementing the preview sub-interface {@code
+ * SqlAggFunction}; the SQL form is outside this frozen interface.
  *
  * @param <S> the state
  */
@@ -92,19 +88,5 @@ public interface AggFunction<S> {
      */
     default boolean plainSum() {
         return false;
-    }
-
-    /**
-     * The SQL aggregate expressions whose values make the state for one grouping set ({@code inputs}: the quoted input expressions);
-     * empty when the function cannot be computed in SQL.
-     */
-    List<String> sqlState(List<String> inputs);
-
-    /** The state from the values of {@link #sqlState}'s expressions, in order. */
-    S fromSql(Object[] parts);
-
-    /** True when the state made by {@link #fromSql} may be merged with another (false for a holistic function's final figure). */
-    default boolean sqlStateMergeable() {
-        return kind() != Kind.HOLISTIC;
     }
 }

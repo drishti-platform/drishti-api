@@ -1,6 +1,5 @@
   AggFunction public abstract S com.ash.drishtiplatform.api.analytics.AggFunction.add(S,com.ash.drishtiplatform.api.analytics.Batch)
   AggFunction public abstract S com.ash.drishtiplatform.api.analytics.AggFunction.decode(byte[])
-  AggFunction public abstract S com.ash.drishtiplatform.api.analytics.AggFunction.fromSql(java.lang.Object[])
   AggFunction public abstract S com.ash.drishtiplatform.api.analytics.AggFunction.merge(S,S)
   AggFunction public abstract S com.ash.drishtiplatform.api.analytics.AggFunction.start()
   AggFunction public abstract byte[] com.ash.drishtiplatform.api.analytics.AggFunction.encode(S)
@@ -8,11 +7,9 @@
   AggFunction public abstract int com.ash.drishtiplatform.api.analytics.AggFunction.inputs()
   AggFunction public abstract java.lang.Double com.ash.drishtiplatform.api.analytics.AggFunction.finish(S)
   AggFunction public abstract java.lang.String com.ash.drishtiplatform.api.analytics.AggFunction.name()
-  AggFunction public abstract java.util.List<java.lang.String> com.ash.drishtiplatform.api.analytics.AggFunction.sqlState(java.util.List<java.lang.String>)
   AggFunction public abstract long com.ash.drishtiplatform.api.analytics.AggFunction.bytes(S)
   AggFunction public default boolean com.ash.drishtiplatform.api.analytics.AggFunction.numeric()
   AggFunction public default boolean com.ash.drishtiplatform.api.analytics.AggFunction.plainSum()
-  AggFunction public default boolean com.ash.drishtiplatform.api.analytics.AggFunction.sqlStateMergeable()
   AggFunction public default java.lang.Object com.ash.drishtiplatform.api.analytics.AggFunction.result(S)
   AggFunction public default java.lang.String com.ash.drishtiplatform.api.analytics.AggFunction.emptyNote()
   AggFunction public default java.lang.String com.ash.drishtiplatform.api.analytics.AggFunction.resultUnit()
@@ -296,6 +293,9 @@
   preview.PivotView$Value public java.lang.String com.ash.drishtiplatform.api.analytics.preview.PivotView$Value.label()
   preview.PivotView$Value public java.lang.String com.ash.drishtiplatform.api.analytics.preview.PivotView$Value.measure()
   preview.PivotView$Value public java.lang.String com.ash.drishtiplatform.api.analytics.preview.PivotView$Value.showAs()
+  preview.SqlAggFunction public abstract S com.ash.drishtiplatform.api.analytics.preview.SqlAggFunction.fromSql(java.lang.Object[])
+  preview.SqlAggFunction public abstract java.util.List<java.lang.String> com.ash.drishtiplatform.api.analytics.preview.SqlAggFunction.sqlState(java.util.List<java.lang.String>)
+  preview.SqlAggFunction public default boolean com.ash.drishtiplatform.api.analytics.preview.SqlAggFunction.sqlStateMergeable()
   preview.Viewer public final boolean com.ash.drishtiplatform.api.analytics.preview.Viewer.equals(java.lang.Object)
   preview.Viewer public final int com.ash.drishtiplatform.api.analytics.preview.Viewer.hashCode()
   preview.Viewer public final java.lang.String com.ash.drishtiplatform.api.analytics.preview.Viewer.toString()
@@ -357,6 +357,7 @@ preview.PivotView$Format
 preview.PivotView$Sort
 preview.PivotView$Top
 preview.PivotView$Value
+preview.SqlAggFunction
 preview.Viewer
 preview.Windows
 preview.Windows$Info

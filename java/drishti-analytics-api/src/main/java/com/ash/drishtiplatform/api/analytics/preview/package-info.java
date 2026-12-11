@@ -14,7 +14,7 @@
  * See the LICENSE file in the root of this repository for the full terms.
  */
 /**
- * Analytics types outside the 1.0 promise (preview): the pivot view and its plan, the provider SPI, the partial states, the window functions and
- * the viewer. A preview type may change in any minor with a CHANGELOG line; nothing frozen imports this package.
+ * Analytics types outside the 1.0 promise (preview): the pivot view and its plan, the provider SPI, the partial states, the window functions, the
+ * viewer and the SQL form of an aggregation function. A preview type may change in any minor with a CHANGELOG line; nothing frozen imports this package.
  */
 package com.ash.drishtiplatform.api.analytics.preview;
