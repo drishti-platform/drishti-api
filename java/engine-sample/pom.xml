@@ -19,7 +19,7 @@
   <parent>
     <groupId>com.ash.drishtiplatform.api</groupId>
     <artifactId>drishti-api-parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>0.9.0</version>
   </parent>
   <groupId>com.ash.drishtiplatform.api.engine</groupId>
   <artifactId>engine-sample</artifactId>

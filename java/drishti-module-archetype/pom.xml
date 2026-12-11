@@ -19,7 +19,7 @@
   <parent>
     <groupId>com.ash.drishtiplatform.api</groupId>
     <artifactId>drishti-api-parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>0.9.0</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <!-- the group a module project's parent already names: the SDK keeps the coordinates, only the home and the version change -->

@@ -1,13 +1,13 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## 1.0.0-SNAPSHOT (i10 groundwork, branch i10/api-split)
+## 0.9.0 (2026-12-11): the extension API, first release (pre-1.0)
 
 - **W7: the Module SDK moves here.** `drishti-module-parent` and `drishti-module-archetype` (from the framework's `drishti-sdk/`; coordinates `com.ash.drishtiplatform.framework:...` unchanged). The parent's version is the property `revision` (1.0.0-SNAPSHOT, flipped to 1.0.0 with the freeze); the server jar and the test kit a module is packed and tested with come from `drishti.server.version` and `drishti.testkit.version` (default `drishti.framework.version`, written by the framework's `build sdk`).
 
 The repository is Drishti API: the former `drishti-engine` repository (engine API, host, kit, command line, sample, guards; history below, last
 commit 8640cea), the framework's `kernel/drishti-api` and `kernel/drishti-kernel-api` modules, `Extensions` and `NumberText` of
-`drishti-common`, and the Python SDK client (`clients/python`) with its tests. One version, 1.0.0-SNAPSHOT, for every artefact; the engine API
+`drishti-common`, and the Python SDK client (`clients/python`) with its tests. One version, 0.9.0, for every artefact (API 1.0.0 is the final i10 release; until then names may still move); the engine API
 contract version a descriptor names (`api:`) stays 0.1.3 (`engine.api.contract.version`).
 
 **i10 W5 step 11: a class-path source in `engine-host` (implementation, outside the 1.0 promise; no frozen type changes).** `EngineJar.classPath(host, provided)` reads the engines registered by `META-INF/services/...Engine` files on the host's own class path as files (no class loaded), each matched to the descriptor its class file names, with the same codes and API/platform checks as a JAR; `EngineLib.scan(..., classPath)` puts them through the same states. An engine id registered both on the class path and by a JAR of the lib folder is blocked, `ENG-1006`, both sources named. `EngineJar.classLoader()` is the loader that runs the engine classes (the JAR's own, or the host's); `ClassPathSourceTest`.
@@ -19,6 +19,29 @@ contract version a descriptor names (`api:`) stays 0.1.3 (`engine.api.contract.v
 `api.analytics.preview`: `CellKey`, `CellSet`, `Partials`, `AggregationPlan`, `Dim`, `PivotView`, `PivotProvider`, `PivotSourceProvider`, `FigureSource`, `Viewer`, `Windows`.
 
 **i10 W3: `drishti-plugin-api` is the contract only.** Its helpers (FileReplace, FileMaps, MappedIdFile, IdMapFolder, DatedHitIndex, HitIndex, DaySegment, ChannelIo, Roots, KernelMemory and the rest of the root helpers; the pool, the lifecycle machine and the resolution implementations) moved to the framework's `drishti-common` with their tests. `SourcePlugin.typeAheadIndex()` answers the new `TypeAheadIndex` (the admin's reload surface). `ComponentStats` carries the window constants. Compile dependencies: rachana-api, engine-api, tools-settings, tools-net, tools-time (before: also tools-codec, tools-concurrent, Jackson databind and YAML); an enforcer rule and `ContractIsLightTest` hold it.
+
+**Part of Drishti i10a, the structure release (2026-12-11).** The extension API, Drishti AI, the platform engines and Rūpaka are products of their own, the server is carved into capability jars, and every Maven coordinate is `com.ash.drishtiplatform.<product>`. The versions that go together (the index repository's `COMPATIBILITY.md`, row `i10a`):
+
+| Product | Version | Tag |
+|---|---|---|
+| Drishti (framework) | i10a | `v2.9.11.i_10a` |
+| Drishti API | 0.9.0 | `v0.9.0` |
+| Drishti AI | 0.9.0 | `v0.9.0` |
+| Drishti Platform Engines | 0.2.0 | `v0.2.0` |
+| Rachana | 1.7.0 | `v1.7.0` |
+| Drishti Elements | 3.8.1 | `v3.8.1` |
+| Drishti Lake | 0.9.5 | `v0.9.5` |
+| Drishti Tools | 1.2.0 | `v1.2.0` |
+| GenUI sample | 1.2.2 | `v1.2.2` |
+| Drishti Rūpaka | 0.9.0 | `v0.9.0` |
+| Drishti Banking | 1.1.0 | `v1.1.0` |
+| Drishti Risk | 0.2.5 | `v0.2.5` |
+| Drishti Genomics | 0.1.2 | `v0.1.2` |
+
+Known items of i10a (all products): some Python tools tests that start a JVM are load-sensitive (they pass alone); the Rūpaka standalone host is not in i10a (Rūpaka 0.9.0 is the `rupaka` module);
+twelve framework mechanisms are covered only through Banking's tests; the Analytics engine is off by default until measured; the cluster Net tests are parked for Drill B (the final i10).
+
+Upgrade: take the i10a tags with `python clone_all.py --release i10a` and `build_all.py` of the index repository (the install order is Tools, Rachana, Lake, Drishti API, Drishti AI, Drishti Platform Engines, then the framework); the steps are in the framework's [Deployment and QA guide](https://github.com/drishti-platform/drishti/blob/v2.9.11.i_10a/docs/DEPLOYMENT_AND_QA_GUIDE.md) (section 4.1) and, on Windows, [WINDOWS_DEPLOYMENT_i10a.md](https://github.com/drishti-platform/drishti/blob/v2.9.11.i_10a/docs/WINDOWS_DEPLOYMENT_i10a.md).
 
 ## 0.1.3 (2026-12-03)
 

@@ -31,7 +31,7 @@
 
   <properties>
     <!-- the version of this parent and of the archetype: the drishti-api reactor's -->
-    <revision>1.0.0-SNAPSHOT</revision>
+    <revision>0.9.0</revision>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
     <!-- the framework build a module runs on (its server jar, its test kit): written by the SDK build; a project may set it, or either of the two below, itself -->
@@ -39,7 +39,7 @@
     <drishti.server.version>${drishti.framework.version}</drishti.server.version>
     <drishti.testkit.version>${drishti.framework.version}</drishti.testkit.version>
     <!-- the module API (drishti-kernel-api) is this repository's: the version of this parent. Written out, not ${revision}: a module project may set its own -Drevision, which must not move the API it compiles against. Change it with revision (one commit, at the freeze). -->
-    <drishti.api.version>1.0.0-SNAPSHOT</drishti.api.version>
+    <drishti.api.version>0.9.0</drishti.api.version>
     <argLine></argLine>
     <drishti.test.heap>1g</drishti.test.heap>
     <!-- drishti.home, the Drishti install the module is packed and verified with (its lib/ server jar), comes ONLY from -Ddrishti.home=<folder>

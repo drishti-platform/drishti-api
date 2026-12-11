@@ -5,7 +5,7 @@ summary: >-
   How to extend Drishti, one API 1.0 with one version: the module API (drishti-kernel-api) and the plugin/connector SPI (drishti-api) a module or
   connector compiles against, the engine API with its kit (TCK) and reference host, and the Python SDK client. The HTTP API specification (OpenAPI)
   is not generated or checked in yet.
-status: 1.0.0-SNAPSHOT, in preparation for Drishti i10 (branch i10/api-split)
+status: 0.9.0 (pre-1.0), released with Drishti i10a; API 1.0.0 is the final i10 release
 coordinates:
   groupId: "com.ash.drishtiplatform.framework (drishti-api, drishti-kernel-api), com.ash.drishtiplatform.api.engine (engine-*)"
   bom: com.ash.drishtiplatform.api.engine:drishti-api-bom
@@ -31,7 +31,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 
 Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
 
-Every artefact is version `1.0.0-SNAPSHOT`. The engine API contract version that descriptors name (`api:`) stays 0.1.3 until the owner decides its number.
+Every artefact is version `0.9.0` (pre-1.0: names may still move before 1.0.0). The engine API contract version that descriptors name (`api:`) stays 0.1.3 until the owner decides its number.
 Not here: the Lake storage API, the Rachana Sutra and Data Protocol, Elements and Drishti AI (each stays with its product), and the implementation of the
 module runtime, the data engine and the engine binding (they stay in the framework).
 
@@ -63,13 +63,13 @@ Author: Ashutosh Sinha. Proprietary. All rights reserved (see [LICENSE](LICENSE)
 | `engine-sample` | `com.ash.drishtiplatform.api.sample.engines` | one JAR, two example engines built the way any engine is: `wmean` (the specification's worked example: explain, workbook, incremental, partition, what-if, progressive) and `group-totals` (read as the caller, grouped at the source, `force-fixed-order`); its kit cases under `tck/cases`; its kit and the drop-in tests run on the packaged JAR in this build | `engine-api`, `tools-xlsx` (both provided) |
 | `engine-guards` | | the repository's rules, as tests (below), and the two architecture scans the framework calls too (`OneHealthShapeScan`, `EngineTablesReadInPlaceScan`: one scan, called from both repositories) | |
 | `java/drishti-plugin-kit` (artefact `drishti-plugin-kit`) | **implementation kit, outside the 1.0 promise**: the helpers a plugin author needs without the framework: `HitIndex`, `DatedHitIndex`, `DaySegment`, `DayIndexSettings` (the type-ahead and day index), the helpers they need (`Roots`, `DataDir`, `ChannelIo`, `FileReplace`) and `DrishtiTools` (the settings file, TLS, outbound proxy and load guard, on Drishti Tools). Depends on the plugin API and Drishti Tools only; package `api.pluginkit` | |
-| `engine-bom` (artefact `drishti-api-bom`) | | the versions of every module, `engine-api` included: 1.0.0-SNAPSHOT (the artefact version; the engine API contract version, 0.1.3, is `engine.api.contract.version`) and Arrow 19.0.0 for the host side | |
+| `engine-bom` (artefact `drishti-api-bom`) | | the versions of every module, `engine-api` included: 0.9.0 (the artefact version; the engine API contract version, 0.1.3, is `engine.api.contract.version`) and Arrow 19.0.0 for the host side | |
 
 ## The kit
 
 ```text
-java -jar engine-tck-1.0.0-SNAPSHOT-cli.jar tck run   --engine engine-sample-1.0.0-SNAPSHOT.jar --cases java/engine-sample/tck/cases --out target/kit
-java -jar engine-tck-1.0.0-SNAPSHOT-cli.jar tck bench --engine engine-sample-1.0.0-SNAPSHOT.jar --cases java/engine-sample/tck/cases --out target/bench.jsonl
+java -jar engine-tck-0.9.0-cli.jar tck run   --engine engine-sample-0.9.0.jar --cases java/engine-sample/tck/cases --out target/kit
+java -jar engine-tck-0.9.0-cli.jar tck bench --engine engine-sample-0.9.0.jar --cases java/engine-sample/tck/cases --out target/bench.jsonl
 ```
 
 It needs a JDK 21 and nothing else: no host, no network, no Drishti artifact. It opens the JAR through the same `EngineJarLoader` a host
