@@ -41,6 +41,8 @@
   </modules>
 
   <properties>
+    <drishti.apidocs.skip>true</drishti.apidocs.skip>
+    <drishti.apidocs.packages></drishti.apidocs.packages>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.build.outputTimestamp>2026-11-22T00:00:00Z</project.build.outputTimestamp>
@@ -167,4 +169,43 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>api-docs</id>
+      <properties>
+        <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId><version>3.12.0</version>
+            <executions>
+              <execution>
+                <id>api-docs</id>
+                <phase>process-classes</phase>
+                <goals><goal>javadoc-no-fork</goal></goals>
+                <configuration>
+                  <skip>${drishti.apidocs.skip}</skip>
+                  <subpackages>${drishti.apidocs.packages}</subpackages>
+                  <doclint>all,-missing</doclint>
+                  <failOnWarnings>true</failOnWarnings>
+                  <failOnError>true</failOnError>
+                  <quiet>true</quiet>
+                  <show>protected</show>
+                  <detectJavaApiLink>false</detectJavaApiLink>
+                  <detectLinks>false</detectLinks>
+                  <detectOfflineLinks>false</detectOfflineLinks>
+                  <windowtitle>${project.name} ${project.version} API</windowtitle>
+                  <doctitle>${project.name} ${project.version}: ${project.description}</doctitle>
+                  <additionalOptions><additionalOption>-Xmaxwarns</additionalOption><additionalOption>10000</additionalOption></additionalOptions>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

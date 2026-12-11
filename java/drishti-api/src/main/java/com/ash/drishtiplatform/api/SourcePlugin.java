@@ -256,7 +256,7 @@ public interface SourcePlugin extends AutoCloseable {
     /**
      * Bulk read for analytics (ARCHITECTURE.md §28 › Rūpaka: the original design and every phase as built, section 6.1): the chosen paths of a kind over a business-date range, filters applied, as column
      * batches. Empty when the source cannot answer it as columns (the caller then reads records and warns that a large table will be slow).
-     * Sources that promote columns implement it with {@link ColumnScans#over}.
+     * Sources that promote columns implement it with {@code ColumnScans#over}.
      */
     default Optional<ArrowScan> scan(ScanRequest request) throws Exception {
         return Optional.empty();
@@ -419,7 +419,7 @@ public interface SourcePlugin extends AutoCloseable {
     }
 
     /**
-     * Whether this connector's live updates are paused, and why ({@link BrokerWaiting}): a stream connector whose broker is absent serves
+     * Whether this connector's live updates are paused, and why ({@code BrokerWaiting}): a stream connector whose broker is absent serves
      * the data already loaded, and the page of its kind says that only its live updates wait. Its own fact, beside {@link #health} (which is
      * then DEGRADED for that one reason, and skipped by every roll-up). Empty by default.
      */

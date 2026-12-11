@@ -87,7 +87,7 @@ public interface Lifecycle {
 
     /**
      * UP, DEGRADED, DOWN or SUSPENDED with the reasons in words and when it was checked: the one shape ({@link com.ash.drishtiplatform.api.engine.Health}); cheap,
-     * never blocks (a part's own check is asked through {@link HealthCalls}).
+     * never blocks (a part's own check is asked through {@code HealthCalls}).
      */
     com.ash.drishtiplatform.api.engine.Health health();
 
