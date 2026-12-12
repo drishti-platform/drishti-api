@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## Unreleased (i10b)
+
+- **`SqlAggFunction` split (preview).** `sqlState`, `fromSql` and `sqlStateMergeable` leave the frozen `AggFunction` for the new preview sub-interface `api.analytics.preview.SqlAggFunction extends AggFunction`. A function with a SQL form implements it; a caller that needs the SQL form checks `instanceof SqlAggFunction`. No behaviour change.
+
 ## 0.9.0 (2026-12-11): the extension API, first release (pre-1.0)
 
 - **W7: the Module SDK moves here.** `drishti-module-parent` and `drishti-module-archetype` (from the framework's `drishti-sdk/`; coordinates `com.ash.drishtiplatform.framework:...` unchanged). The parent's version is the property `revision` (1.0.0-SNAPSHOT, flipped to 1.0.0 with the freeze); the server jar and the test kit a module is packed and tested with come from `drishti.server.version` and `drishti.testkit.version` (default `drishti.framework.version`, written by the framework's `build sdk`).
