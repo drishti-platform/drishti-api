@@ -1,7 +1,14 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## Unreleased (i10b)
+## 0.10.0 (2026-12-12): i10b, pre-1.0
+
+Every artefact and the Python SDK are at 0.10.0 (pre-1.0). API 1.0.0 follows the i11a breaking release: the published HTTP surface and the preview types (`Freshness`, `SqlAggFunction`, the declared-table endpoints) settle there, and 1.0.0 is a promise of no further break. The engine API contract version a descriptor names (`api:`) stays 0.1.3. The pins move with the release: Rachana 1.8.0, Lake 0.9.6.
+
+**Release notes: the two changes a plug-in author must read.**
+
+- **A break: the SQL form of an aggregate function.** A plug-in jar built on 0.9.0 whose `AggFunction` has a SQL form (`sqlState`, `fromSql`, `sqlStateMergeable`) must implement `api.analytics.preview.SqlAggFunction` (see below) and be rebuilt against 0.10.0; without it the SQL form is not used.
+- **`top` with `having` (model queries, a change of meaning in the server's query compiler).** A `top` combined with `having` now ranks the top N among the groups that pass the `having`; before, `top` picked first and `having` was applied after, which gave fewer than N rows, or none. No wire change.
 
 - **`TableScope` (kernel-api `data`, for the 1.0 freeze).** The owner scope of a table: shared (`<domain>.<name>`) or personal (`personal:<name>`, one owner's, resolved per viewer). `personal:` is reserved; `of(tableId, viewer)` and `of(tableIds, viewer)` give a request's scope (a join of personal and shared data is personal); `visibleTo(viewer)`; `key()` is the part every cache of table data or catalogue answers puts in its key (`shared` or `personal:<length>:<owner>`, unambiguous). `TableScope` is a final class with factories (`SHARED`, `personal(owner)`), no public constructor, so a later kind of scope is not a break; `owner` is the host's stable, opaque principal id. Additive: the kernel-api surface pin gains the type.
 
