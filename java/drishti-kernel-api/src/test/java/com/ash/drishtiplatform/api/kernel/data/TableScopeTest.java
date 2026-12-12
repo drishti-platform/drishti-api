@@ -76,4 +76,15 @@ class TableScopeTest {
         assertThat(TableScope.personal("shared").key()).isNotEqualTo(TableScope.SHARED.key());
         assertThatThrownBy(() -> TableScope.personal(" ")).isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void isAFinalClassWithFactoriesOnly() {
+        assertThat(java.lang.reflect.Modifier.isFinal(TableScope.class.getModifiers())).isTrue();
+        assertThat(TableScope.class.isRecord()).isFalse();
+        assertThat(TableScope.class.getConstructors()).isEmpty();
+        assertThat(TableScope.personal("u1")).isEqualTo(TableScope.personal("u1")).hasSameHashCodeAs(TableScope.personal("u1"));
+        assertThat(TableScope.personal("u1")).isNotEqualTo(TableScope.personal("u2")).isNotEqualTo(TableScope.SHARED);
+        assertThat(TableScope.SHARED.owner()).isNull();
+        assertThat(TableScope.personal("u1").owner()).isEqualTo("u1");
+    }
 }

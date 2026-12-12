@@ -43,7 +43,8 @@ class ApiSurfaceTest {
 
     /** The classes an SPI's signatures carry that are values rather than contracts (records would do; today's shape is kept). */
     private static final Set<String> VALUE_CLASSES = Set.of("explain.Explanation", "official.OfficialResults", "shard.ShardGather",
-            "home.HomeFigures");   // HomeFigures: the Homes' one set of figure-writing functions, shared by the server and the modules
+            "home.HomeFigures",
+            "data.TableScope");   // HomeFigures: the Homes' one set of figure-writing functions, shared by the server and the modules; TableScope: an immutable value with factories
 
     private static final String ROOT = "com.ash.drishtiplatform.api.kernel";
 

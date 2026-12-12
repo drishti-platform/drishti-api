@@ -40,9 +40,13 @@ import java.util.Objects;
  *       personal table, or a join of personal and shared data, never lands in an entry another viewer can read.</li>
  * </ol>
  *
- * @param owner the user name of the owner of a personal scope, or null for the shared scope
+ * <p>The scope is a final class with factories, not a record: a later kind of scope (a table shared with named users, a workspace, a tenant) can
+ * be added without breaking a caller. Build one with {@link #SHARED} or {@link #personal(String)}; there is no public constructor.
+ *
+ * <p>The {@code owner} of a personal scope is the host's stable, opaque principal id. Today a host may use the user name; the design says user id.
+ * A caller never parses it or builds one from display text: it passes on what the host's identity gave it.
  */
-public record TableScope(String owner) {
+public final class TableScope {
 
     /** The reserved scheme of a personal table's id: {@code personal:<name>}. */
     public static final String PERSONAL_PREFIX = "personal:";
@@ -50,10 +54,15 @@ public record TableScope(String owner) {
     /** The shared scope: the governed tables, one for everyone who may see them. */
     public static final TableScope SHARED = new TableScope(null);
 
-    public TableScope {
-        if (owner != null && owner.isBlank()) {
-            throw new IllegalArgumentException("a personal scope has an owner: a signed-in user's name");
-        }
+    private final String owner;
+
+    private TableScope(String owner) {
+        this.owner = owner;
+    }
+
+    /** The host's stable, opaque principal id of the owner of a personal scope; null for the shared scope. */
+    public String owner() {
+        return owner;
     }
 
     /** The personal scope of {@code owner}. */
@@ -140,6 +149,16 @@ public record TableScope(String owner) {
      */
     public String key() {
         return isShared() ? "shared" : PERSONAL_PREFIX + owner.length() + ":" + owner;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o == this || (o instanceof TableScope t && Objects.equals(owner, t.owner));
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(owner);
     }
 
     @Override
