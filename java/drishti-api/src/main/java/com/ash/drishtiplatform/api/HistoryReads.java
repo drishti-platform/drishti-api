@@ -35,7 +35,7 @@ import java.util.concurrent.TimeoutException;
  * The default {@link SourcePlugin#history}: one {@link SourcePlugin#fetch(EntityRef, AsOf) dated read} per date, newest first, at most
  * {@link HistoryRequest#parallelDays()} at once on virtual threads, within the request's budget. A date answered by an earlier date (a
  * snapshot source's lookback, an effective kind carrying a change forward) is not a day of the entity: only reads whose provenance names the
- * date asked are kept, as {@link ColumnScans} skips such days. Connectors whose layout can do better override {@code history}; every
+ * date asked are kept, as {@code ColumnScans} skips such days. Connectors whose layout can do better override {@code history}; every
  * connector gives the same answers (the testkit's {@code DatedSourceContract} holds them to it).
  */
 public final class HistoryReads {
