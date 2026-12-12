@@ -393,6 +393,7 @@
   services.Engines public abstract com.ash.drishtiplatform.api.kernel.services.EngineAnswer com.ash.drishtiplatform.api.kernel.services.Engines.ask(com.ash.drishtiplatform.api.kernel.services.Person,java.lang.String,java.util.List<java.lang.String>,java.util.Map<java.lang.String, java.lang.Object>,java.util.Map<java.lang.String, java.lang.String>)
   services.Engines public default int com.ash.drishtiplatform.api.kernel.services.Engines.inputsChanged(java.lang.String)
   services.Engines public default java.lang.String com.ash.drishtiplatform.api.kernel.services.Engines.preparing(java.lang.String)
+  services.Freshness public abstract java.util.Optional<java.time.Instant> com.ash.drishtiplatform.api.kernel.services.Freshness.staleSince(java.lang.String)
   services.History public abstract com.ash.drishtiplatform.api.kernel.services.Series com.ash.drishtiplatform.api.kernel.services.History.series(com.ash.drishtiplatform.api.kernel.services.Person,com.ash.drishtiplatform.api.EntityRef,java.lang.String,int,java.time.LocalDate)
   services.InlineRequest public final boolean com.ash.drishtiplatform.api.kernel.services.InlineRequest.equals(java.lang.Object)
   services.InlineRequest public final int com.ash.drishtiplatform.api.kernel.services.InlineRequest.hashCode()
@@ -418,6 +419,7 @@
   services.Kernel public abstract com.ash.drishtiplatform.api.kernel.services.Pivots com.ash.drishtiplatform.api.kernel.services.Kernel.pivots()
   services.Kernel public abstract com.ash.drishtiplatform.api.kernel.services.Records com.ash.drishtiplatform.api.kernel.services.Kernel.records()
   services.Kernel public default com.ash.drishtiplatform.api.kernel.services.Engines com.ash.drishtiplatform.api.kernel.services.Kernel.engines()
+  services.Kernel public default com.ash.drishtiplatform.api.kernel.services.Freshness com.ash.drishtiplatform.api.kernel.services.Kernel.freshness()
   services.Kernel$Refused public int com.ash.drishtiplatform.api.kernel.services.Kernel$Refused.status()
   services.Kernel$Refused public java.lang.String com.ash.drishtiplatform.api.kernel.services.Kernel$Refused.code()
   services.Kernel$Refused public java.lang.String com.ash.drishtiplatform.api.kernel.services.Kernel$Refused.say()
@@ -589,6 +591,7 @@ services.EngineAnswer$Sized
 services.EngineColumn
 services.EngineTable
 services.Engines
+services.Freshness
 services.History
 services.InlineRequest
 services.InlineRequest$Field

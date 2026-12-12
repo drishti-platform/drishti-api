@@ -42,6 +42,11 @@ public interface Kernel {
     /** The business dates ({@code /business-date}). */
     BusinessDates dates();
 
+    /** PREVIEW. How fresh the data of a kind is ({@code stale-after} of its sources): nothing is stale on a kernel that does not say. */
+    default Freshness freshness() {
+        return kind -> java.util.Optional.empty();
+    }
+
     /** A person's own settings ({@code /me/settings}). */
     PersonSettings settings();
 
