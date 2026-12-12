@@ -20,7 +20,7 @@ built and proven with no host, delivered as one JAR, found by `ServiceLoader`, c
 (section 17). Draft 3 widens the scope to every computation (the owner's direction of the same day): query, live, what-if and
 explain run on the same two interfaces, with the declarations and host methods of sections 2.1, 3.2, 5 and 8.8 added and no
 engine interface added. Keys of draft 1 that are superseded are marked DELETED where they stood. Normative once the owner approves it and the first kit is cut. The
-design it is made from is [../plans/ENGINE_INTEGRATION_DESIGN.md](../plans/ENGINE_INTEGRATION_DESIGN.md); where the two differ,
+design it is made from is the framework's `docs/plans/ENGINE_INTEGRATION_DESIGN.md`; where the two differ,
 this text wins. It moves to the `drishti-engine` repository (`spec/1/`) when that repository exists, with the machine-readable
 files beside it.
 
