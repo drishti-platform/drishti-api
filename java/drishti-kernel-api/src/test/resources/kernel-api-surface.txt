@@ -61,6 +61,21 @@
   data.KindProvider public default java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.kernel.data.KindProvider.stats()
   data.KindProvider public default java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.kernel.data.KindProvider.dataVersion(java.lang.String,java.time.LocalDate)
   data.KindProvider public default java.util.Optional<java.time.LocalDate> com.ash.drishtiplatform.api.kernel.data.KindProvider.latestDate(java.lang.String)
+  data.TableScope public boolean com.ash.drishtiplatform.api.kernel.data.TableScope.isPersonal()
+  data.TableScope public boolean com.ash.drishtiplatform.api.kernel.data.TableScope.isShared()
+  data.TableScope public boolean com.ash.drishtiplatform.api.kernel.data.TableScope.visibleTo(java.lang.String)
+  data.TableScope public com.ash.drishtiplatform.api.kernel.data.TableScope com.ash.drishtiplatform.api.kernel.data.TableScope.and(com.ash.drishtiplatform.api.kernel.data.TableScope)
+  data.TableScope public final boolean com.ash.drishtiplatform.api.kernel.data.TableScope.equals(java.lang.Object)
+  data.TableScope public final int com.ash.drishtiplatform.api.kernel.data.TableScope.hashCode()
+  data.TableScope public java.lang.String com.ash.drishtiplatform.api.kernel.data.TableScope.key()
+  data.TableScope public java.lang.String com.ash.drishtiplatform.api.kernel.data.TableScope.owner()
+  data.TableScope public java.lang.String com.ash.drishtiplatform.api.kernel.data.TableScope.toString()
+  data.TableScope public static boolean com.ash.drishtiplatform.api.kernel.data.TableScope.isPersonal(java.lang.String)
+  data.TableScope public static com.ash.drishtiplatform.api.kernel.data.TableScope com.ash.drishtiplatform.api.kernel.data.TableScope.of(java.lang.String,java.lang.String)
+  data.TableScope public static com.ash.drishtiplatform.api.kernel.data.TableScope com.ash.drishtiplatform.api.kernel.data.TableScope.of(java.util.Collection<java.lang.String>,java.lang.String)
+  data.TableScope public static com.ash.drishtiplatform.api.kernel.data.TableScope com.ash.drishtiplatform.api.kernel.data.TableScope.personal(java.lang.String)
+  data.TableScope public static java.lang.String com.ash.drishtiplatform.api.kernel.data.TableScope.localName(java.lang.String)
+  data.TableScope public static java.lang.String com.ash.drishtiplatform.api.kernel.data.TableScope.personalId(java.lang.String)
   explain.ExplainRequest public boolean com.ash.drishtiplatform.api.kernel.explain.ExplainRequest.wants(java.lang.String)
   explain.ExplainRequest public final boolean com.ash.drishtiplatform.api.kernel.explain.ExplainRequest.equals(java.lang.Object)
   explain.ExplainRequest public final int com.ash.drishtiplatform.api.kernel.explain.ExplainRequest.hashCode()
@@ -525,6 +540,7 @@ approvals.ApprovalSource$Item
 capacity.CapacityFigures
 data.BindingState
 data.KindProvider
+data.TableScope
 explain.ExplainRequest
 explain.Explainer
 explain.Explanation
