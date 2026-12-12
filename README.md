@@ -3,14 +3,13 @@
 name: Drishti API
 summary: >-
   How to extend Drishti, one API 1.0 with one version: the module API (drishti-kernel-api) and the plugin/connector SPI (drishti-api) a module or
-  connector compiles against, the engine API with its kit (TCK) and reference host, and the Python SDK client. The HTTP API specification (OpenAPI)
-  is not generated or checked in yet.
-status: 0.10.0 (pre-1.0), released with Drishti i10b; API 1.0.0 follows the i11a breaking release
+  connector compiles against, the Module SDK (parent and archetype), the engine API with its kit (TCK) and reference host, and the Python SDK client.
+status: 0.10.0 (pre-1.0); API 1.0.0 follows the i11a breaking release
 coordinates:
   groupId: "com.ash.drishtiplatform.framework (drishti-api, drishti-kernel-api), com.ash.drishtiplatform.api.engine (engine-*)"
   bom: com.ash.drishtiplatform.api.engine:drishti-api-bom
 java: 21
-modules: [drishti-plugin-api, drishti-kernel-api, drishti-analytics-api, drishti-plugin-kit, engine-api, engine-host, engine-host-arrow, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, drishti-api-bom]
+modules: [drishti-plugin-api, drishti-kernel-api, drishti-analytics-api, drishti-plugin-kit, drishti-module-parent, drishti-module-archetype, engine-api, engine-host, engine-host-arrow, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, drishti-api-bom]
 commands: {build: "cd java && ./mvnw clean install", python: "cd python && python3 -m pytest tests"}
 consumers: [Drishti (the framework), Drishti Risk, drishti-platform-engines, Banking, Genomics, every module project]
 licence: proprietary (LICENSE)
@@ -24,6 +23,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 |---|---|---|
 | `java/drishti-analytics-api` | the Analytics API: the aggregation function, the model query and its port (frozen at 1.0); the pivot view, plan and provider SPI (package `preview`, outside the promise) | `com.ash.drishtiplatform.api:drishti-analytics-api` |
 | `java/drishti-kernel-api` | the module API: what a module codes against (services, module, home, explain SPIs) | `com.ash.drishtiplatform.framework:drishti-kernel-api` |
+| `java/drishti-module-parent`, `java/drishti-module-archetype` | the Module SDK: the parent POM a module project inherits and the archetype that starts one | `com.ash.drishtiplatform.framework:*` |
 | `java/drishti-api` (artefact `drishti-plugin-api`) | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.drishtiplatform.api.engine:*` |
 | `python/` | the Python SDK: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; package metadata in `pyproject.toml` (`drishti-client`) | |
@@ -31,14 +31,16 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 
 Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
 
-Every artefact is version `0.10.0` (pre-1.0: names may still move before 1.0.0). The engine API contract version that descriptors name (`api:`) stays 0.1.3 until the owner decides its number.
+Every artefact is version `0.10.0` (pre-1.0: names may still move before 1.0.0; 1.0.0 follows the i11a breaking release). The engine API contract version that descriptors name (`api:`) is 0.1.3 (`engine.api.contract.version`).
 Not here: the Lake storage API, the Rachana Sutra and Data Protocol, Elements and Drishti AI (each stays with its product), and the implementation of the
 module runtime, the data engine and the engine binding (they stay in the framework).
+
+Pins (`java/pom.xml`): Drishti Tools 1.2.0, Rachana 1.8.0, Lake 0.9.6, Arrow 19.0.0, Apache POI 5.4.1. Release notes: [CHANGELOG.md](CHANGELOG.md).
 
 Build order: tools, Rachana, Lake, **drishti-api**, then the framework (`mvnw` in `java/` installs every artefact).
 
 
-## Engine API and kit (was the drishti-engine repository)
+## Engine API and kit
 
 **Engines by contract, proven with a JDK only.**
 
@@ -47,8 +49,6 @@ family libraries; its kit runs on a laptop with a JDK; a host built before it lo
 the versions it was built against, refuses in one sentence what does not fit, and binds it by configuration. No engine is compiled
 into a host, and adding or upgrading one needs no host build. The normative text is [spec/1/SPEC.md](spec/1/SPEC.md) (draft 3); the
 reasoning and the Drishti side are in Drishti's `docs/plans/ENGINE_INTEGRATION_DESIGN.md`.
-
-Author: Ashutosh Sinha. Proprietary. All rights reserved (see [LICENSE](LICENSE)).
 
 ## Modules
 
@@ -119,7 +119,7 @@ The reactor also bans, in any scope, `com.ash.drishtiplatform.framework*`, Sprin
 
 ## Install and build
 
-The family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Drishti Lake (tag) -> Drishti Engine -> Drishti**. A
+The family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Drishti Lake (tag) -> Drishti API -> Drishti**. A
 consumer builds against a released tag installed into `~/.m2/repository/com/ash/drishtiplatform/api/engine/`, never against a branch.
 
 ```text
@@ -129,7 +129,7 @@ git checkout vX.Y.Z && cd java && ./mvnw clean install -DskipTests     # install
 
 ## Build and run in the IDE
 
-Launchers live in `run-configs/` (IntelliJ: open the repository root and link `java/pom.xml`; VS Code: open `drishti-engine.code-workspace`).
+Launchers live in `run-configs/` (IntelliJ: open the repository root and link `java/pom.xml`; VS Code: open `drishti-api.code-workspace`).
 
 | Launcher | What it does |
 |---|---|
@@ -147,10 +147,14 @@ Every engine, and every pack and connector the host runs, implements the five li
 `shutdown`; specification 7.1) and two observability methods: `health()` (UP, DEGRADED, DOWN or SUSPENDED, in agreement with the lifecycle,
 reasons in words; 7.4) and `stats()` (typed counters: requests by outcome, latency p50/p95/p99, rows, bytes, caches, sessions, queue,
 last activity; 7.5). Both are cheap, never block and never do I/O; `EngineMeter` records the counters. The kit's observability law
-proves them. Every engine in drishti-engines and in drishti-risk MUST implement both before its next release.
+proves them. Every engine in drishti-engines and in drishti-risk implements both.
 
-## Not in 0.1
+## Python client
 
-`engine-gen` (generated pages, screens, workbooks from steps), `engine-inputs-lake` (needs Lake's read API), the binder by contract and the triggers' firing (Drishti's side, H2), the process
-binding and its law, supplier ports and peers in the kit, a case's `file:` inputs, and `memoryBytes()` against a heap measurement. Each
-is named in the kit's report where it would apply.
+```text
+cd python && python3 -m pytest tests     # the REST and Arrow Flight clients
+```
+
+## Licence
+
+See [LICENSE](LICENSE).
