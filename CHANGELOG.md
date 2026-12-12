@@ -3,6 +3,8 @@
 
 ## Unreleased (i10b)
 
+- **`TableScope` (kernel-api `data`, for the 1.0 freeze).** The owner scope of a table: shared (`<domain>.<name>`) or personal (`personal:<name>`, one owner's, resolved per viewer). `personal:` is reserved; `of(tableId, viewer)` and `of(tableIds, viewer)` give a request's scope (a join of personal and shared data is personal); `visibleTo(viewer)`; `key()` is the part every cache of table data or catalogue answers puts in its key (`shared` or `personal:<length>:<owner>`, unambiguous). `TableScope` is a final class with factories (`SHARED`, `personal(owner)`), no public constructor, so a later kind of scope is not a break; `owner` is the host's stable, opaque principal id. Additive: the kernel-api surface pin gains the type.
+
 - **`SqlAggFunction` split (preview).** `sqlState`, `fromSql` and `sqlStateMergeable` leave the frozen `AggFunction` for the new preview sub-interface `api.analytics.preview.SqlAggFunction extends AggFunction`. A function with a SQL form implements it; a caller that needs the SQL form checks `instanceof SqlAggFunction`. No behaviour change.
 
 ## 0.9.0 (2026-12-11): the extension API, first release (pre-1.0)
