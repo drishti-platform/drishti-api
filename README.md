@@ -4,7 +4,7 @@ name: Drishti API
 summary: >-
   How to extend Drishti, one API 1.0 with one version: the module API (drishti-kernel-api) and the plugin/connector SPI (drishti-api) a module or
   connector compiles against, the Module SDK (parent and archetype), the engine API with its kit (TCK) and reference host, and the Python SDK client.
-status: 0.10.0 (pre-1.0); API 1.0.0 follows the i11a breaking release
+status: pre-1.0 (names may still move before 1.0.0)
 coordinates:
   groupId: "com.ash.drishtiplatform.framework (drishti-api, drishti-kernel-api), com.ash.drishtiplatform.api.engine (engine-*)"
   bom: com.ash.drishtiplatform.api.engine:drishti-api-bom
@@ -31,11 +31,11 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 
 Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
 
-Every artefact is version `0.10.0` (pre-1.0: names may still move before 1.0.0; 1.0.0 follows the i11a breaking release). The engine API contract version that descriptors name (`api:`) is 0.1.3 (`engine.api.contract.version`).
+Every artefact carries one version (pre-1.0: names may still move before 1.0.0). The engine API contract version that descriptors name (`api:`) is a separate number (`engine.api.contract.version` in `java/pom.xml`).
 Not here: the Lake storage API, the Rachana Sutra and Data Protocol, Elements and Drishti AI (each stays with its product), and the implementation of the
 module runtime, the data engine and the engine binding (they stay in the framework).
 
-Pins (`java/pom.xml`): Drishti Tools 1.2.0, Rachana 1.8.0, Lake 0.9.6, Arrow 19.0.0, Apache POI 5.4.1. Release notes: [CHANGELOG.md](CHANGELOG.md).
+The pins of Drishti Tools, Rachana, Lake, Arrow and Apache POI are in `java/pom.xml`; the versions that go together are in the index repository's [COMPATIBILITY.md](https://github.com/drishti-platform/drishti-platform/blob/main/COMPATIBILITY.md). What changed when: [CHANGELOG.md](CHANGELOG.md).
 
 Build order: tools, Rachana, Lake, **drishti-api**, then the framework (`mvnw` in `java/` installs every artefact).
 
@@ -47,7 +47,7 @@ Build order: tools, Rachana, Lake, **drishti-api**, then the framework (`mvnw` i
 An engine is a JAR made somewhere else. It compiles against `engine-api` (no dependency but the JDK) and, if it wants them, the
 family libraries; its kit runs on a laptop with a JDK; a host built before it loads it from its lib folder by `ServiceLoader`, checks
 the versions it was built against, refuses in one sentence what does not fit, and binds it by configuration. No engine is compiled
-into a host, and adding or upgrading one needs no host build. The normative text is [spec/1/SPEC.md](spec/1/SPEC.md) (draft 3); the
+into a host, and adding or upgrading one needs no host build. The normative text is [spec/1/SPEC.md](spec/1/SPEC.md) (draft 4); the
 reasoning and the Drishti side are in Drishti's `docs/plans/ENGINE_INTEGRATION_DESIGN.md`.
 
 ## Modules
@@ -56,20 +56,20 @@ reasoning and the Drishti side are in Drishti's `docs/plans/ENGINE_INTEGRATION_D
 |---|---|---|---|
 | `engine-api` | `com.ash.drishtiplatform.api.engine`, `com.ash.drishtiplatform.api.engine.text` | `Engine` and `Session` (two interfaces, eight methods); the capabilities `Explaining`, `Incremental`, `Partitioned`, `Assembling`; what a host provides: `EngineContext` (with `peer` and `stamp`), `Inputs` (open tables, the grouped scan), `InputTable`, `Batch` (column arrays by reference), `VectorSink`, `Control` (with `interim`), `MemoryBudget`, `Supplier`; values (`Request`, `Visibility`, `Filter`, `Answer`, `Missing`, `Stamp`, `Explanation`, `Step`, `Changes`, `Shard`, `Partial`); `Table` and `Tables`; `EngineException` with `ENG-` codes; the descriptor model and its strict reader (`Descriptor`, `Descriptors`, `StrictYaml`, `Canonical`) | the JDK only |
 | `engine-host` | `com.ash.drishtiplatform.api.engine.host` | what every host shares: `EngineJarLoader` (one loader per JAR, platform packages parent-first, everything else child-only), `EngineJar` (registrations matched to descriptors, built-against checks), `EngineLib` (a lib folder read at start: `running`, `off`, `not configured`, `not installed`, `blocked`, each with its words), `Versions` and `Provided` (the one compatibility rule), `Params` (normalisation, `ENG-3001` to `ENG-3003`), `Budget`, `HostControl`, `HostContext`, `Stamping`; the host runtime's generic parts: `EngineFile` (the engine file of section 9, read strictly and held against the descriptor), `StartChecks` (section 9.4: pin, trust, certificate, isolation), `Certificate`, `EngineInstance` (the lifecycle), `Sessions` (one per key, hot, least recently used, stale), `Admission` (`ENG-5001`), `AnswerCache` (by stamp), `Coalescer` (quiet, max-wait), `EngineTemplate` | `engine-api` |
-| `engine-host-arrow` | `com.ash.drishtiplatform.api.engine.host.arrow` | the host's table files (`TableFiles`, engine API 0.1.3): `ArrowTableFiles`, a thin wrapper over the official Arrow Java IPC writer and reader (Arrow 19.0.0); one child allocator a call under one capped parent, the limit held on the instance's budget; reads land in the answer image format as in-place tables. Host side only: an engine never links Arrow | `engine-api`, `engine-host`, Arrow |
+| `engine-host-arrow` | `com.ash.drishtiplatform.api.engine.host.arrow` | the host's table files (`TableFiles`): `ArrowTableFiles`, a thin wrapper over the official Arrow Java IPC writer and reader; one child allocator a call under one capped parent, the limit held on the instance's budget; reads land in the answer image format as in-place tables. Host side only: an engine never links Arrow | `engine-api`, `engine-host`, Arrow |
 | `engine-inputs-files` | `com.ash.drishtiplatform.api.engine.inputs` | inputs with no host, for tests, the kit and the command line (never inside a host): `RowInputs` (rows in memory delivered as a host would: batch size, order, the viewer's rows, grouped scans through a given evaluator, reused and poisoned arrays) and `JsonlFiles` (a folder of `<input>.jsonl[.gz]`, with a column map) | `engine-api` |
 | `engine-tck` | `com.ash.drishtiplatform.api.engine.tck` | the kit: case files (`Cases`), the kit's host and in-memory inputs, the delivery group and static scan (`Delivery`, `ClassFiles`), the descriptor, contracts and lifecycle groups (`Checks`), the sixteen laws (`Laws`), explanations recomputed by Rachana's evaluator and workbooks recalculated by Apache POI (`ExplainCheck`), the gates (`Gates`), the run and its files (`KitRun`: `results.jsonl`, `report.md`, the certificate), the benchmark run (`Bench`), the command (`Main`), and the JUnit harness (`EngineHarness`). Also built as `engine-tck-<v>-cli.jar`, runnable with a JDK only | `engine-host`, drishti-tools, Rachana core, Apache POI |
 | `engine-cli` | `com.ash.drishtiplatform.api.engine.cli` | `engine run`: any engine JAR over a folder of JSONL files with no host; tables as JSONL, the answer and its stamp, an explanation and the workbook out. Also built as `engine-cli-<v>-cli.jar` | `engine-host`, `engine-inputs-files`, `tools-xlsx` |
 | `engine-sample` | `com.ash.drishtiplatform.api.sample.engines` | one JAR, two example engines built the way any engine is: `wmean` (the specification's worked example: explain, workbook, incremental, partition, what-if, progressive) and `group-totals` (read as the caller, grouped at the source, `force-fixed-order`); its kit cases under `tck/cases`; its kit and the drop-in tests run on the packaged JAR in this build | `engine-api`, `tools-xlsx` (both provided) |
 | `engine-guards` | | the repository's rules, as tests (below), and the two architecture scans the framework calls too (`OneHealthShapeScan`, `EngineTablesReadInPlaceScan`: one scan, called from both repositories) | |
 | `java/drishti-plugin-kit` (artefact `drishti-plugin-kit`) | **implementation kit, outside the 1.0 promise**: the helpers a plugin author needs without the framework: `HitIndex`, `DatedHitIndex`, `DaySegment`, `DayIndexSettings` (the type-ahead and day index), the helpers they need (`Roots`, `DataDir`, `ChannelIo`, `FileReplace`) and `DrishtiTools` (the settings file, TLS, outbound proxy and load guard, on Drishti Tools). Depends on the plugin API and Drishti Tools only; package `api.pluginkit` | |
-| `engine-bom` (artefact `drishti-api-bom`) | | the versions of every module, `engine-api` included: 0.10.0 (the artefact version; the engine API contract version, 0.1.3, is `engine.api.contract.version`) and Arrow 19.0.0 for the host side | |
+| `engine-bom` (artefact `drishti-api-bom`) | | the versions of every module, `engine-api` included: the artefact version, and Arrow for the host side (the engine API contract version is `engine.api.contract.version`) | |
 
 ## The kit
 
 ```text
-java -jar engine-tck-0.10.0-cli.jar tck run   --engine engine-sample-0.10.0.jar --cases java/engine-sample/tck/cases --out target/kit
-java -jar engine-tck-0.10.0-cli.jar tck bench --engine engine-sample-0.10.0.jar --cases java/engine-sample/tck/cases --out target/bench.jsonl
+java -jar engine-tck-<version>-cli.jar tck run   --engine engine-sample-<version>.jar --cases java/engine-sample/tck/cases --out target/kit
+java -jar engine-tck-<version>-cli.jar tck bench --engine engine-sample-<version>.jar --cases java/engine-sample/tck/cases --out target/bench.jsonl
 ```
 
 It needs a JDK 21 and nothing else: no host, no network, no Drishti artifact. It opens the JAR through the same `EngineJarLoader` a host
@@ -94,12 +94,12 @@ group but delivery on the class path.
 
 ## Writing an engine
 
-1. Write the descriptor at `src/main/resources/META-INF/drishti-engine/<id>.engine.yaml` (`product:` the product id a licence grants; `api: "0.1.1"`; `platform:` for each family
+1. Write the descriptor at `src/main/resources/META-INF/drishti-engine/<id>.engine.yaml` (`product:` the product id a licence grants; `api:` the engine API version it is built against (`engine.api.contract.version`); `platform:` for each family
    library the JAR references).
 2. Implement `Engine` and `Session` (and a capability per need); register the class in
    `META-INF/services/com.ash.drishtiplatform.api.engine.Engine`. The constructor does no work; `descriptor()` is `Descriptors.of(MyEngine.class, "<id>")`.
 3. Build with `engine-api` (and any family library) in scope `provided`, private libraries merged into the JAR, and the manifest entry
-   `Engine-Api: 0.1.1`. `engine-sample/pom.xml` is the template.
+   `Engine-Api:` the same version. `engine-sample/pom.xml` is the template.
 4. Unit-test on the harness; write cases under `tck/cases/<id>/`; run the kit on the packaged JAR (`engine-sample` does it with
    failsafe: `SampleKitIT`).
 
