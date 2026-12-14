@@ -33,6 +33,8 @@
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host-arrow</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-math</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-processor</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-inputs-files</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-cli</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api</groupId><artifactId>drishti-plugin-api</artifactId><version>${project.version}</version></dependency>

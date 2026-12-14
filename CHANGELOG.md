@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+- **Drishti Math access (engine API 0.1.5; i11 M3).** New module `engine-math`: `MathViews` (`row`, `rows`, `numbers`, `lease`) reads host vectors and columns as Drishti Math views without a copy, following the engine lease
+  (`ENG-5024` for a new view, a Drishti Math exception in words for a span made before the close). New module `engine-processor`: the annotation processor of declared functions (SPEC 19.7), which writes
+  `META-INF/drishti-engine/functions.idx` and refuses a malformed declaration at compile time. `engine-host`: `DeclaredFunctions` (`read` loads no class; `bind` to the session class; `call` and `merge` as one request of the
+  instance), `DeclaredFunction`, `EngineJar.functionIndex()`, `ClassFiles.annotatedMethods`; new codes `ENG-1019`, `ENG-3006`, `ENG-3007`. `engine-tck`: the group `functions` (index matches annotations, every function
+  available, session class declared). Tests: `MathViewsTest`, `FunctionIndexProcessorTest`, `DeclaredFunctionsTest`, `FunctionsKitTest`, `VectorStatsKitIT` (the fixture engine vector-stats), the guard for the adapter's imports.
 - **Drishti Math is the host's fourth family library (engine API 0.1.4).** `Platform` gains the prefix `com.ash.drishtiplatform.math.` (family library `math`: shared, parent-first, a JAR that carries a class of it is refused); `Provided` gains the `math` version (`Provided.of(tools, lake, rachana, math)`; the three-argument forms keep meaning "no Drishti Math"); a descriptor's `platform` may state `math: "<major.minor>"` (the kit proves it is stated exactly when a class references Drishti Math, and that `api` is 0.1.4 or later); a host that provides none or an older one blocks the engine, `ENG-1005`, naming Drishti Math. The kit (`engine-tck`) and the command line (`engine-cli`) depend on `math-core` and `math-native-openblas`, so their runnable JARs carry Drishti Math and its natives (`org.bytedeco`, still no descriptor entry and no version check) and an engine runs stand-alone as under a host. The engine API contract version a descriptor names (`api:`) is 0.1.4. A Java worker's class path (engine code, engine API, host) is unchanged: like the tools, Lake and Rachana libraries, Drishti Math is the host process's.
 
 ## 0.10.0 (2026-12-12): i10b, pre-1.0

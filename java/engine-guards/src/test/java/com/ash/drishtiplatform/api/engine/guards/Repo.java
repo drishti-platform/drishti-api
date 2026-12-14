@@ -31,6 +31,8 @@ final class Repo {
             List.of("engine-api", "com.ash.drishtiplatform.api.engine", "com.ash.drishtiplatform.api.engine.text"),
             List.of("engine-host", "com.ash.drishtiplatform.api.engine.host", "com.ash.drishtiplatform.api.engine.host.process"),
             List.of("engine-host-arrow", "com.ash.drishtiplatform.api.engine.host.arrow"),
+            List.of("engine-math", "com.ash.drishtiplatform.api.engine.math"),
+            List.of("engine-processor", "com.ash.drishtiplatform.api.engine.processor"),
             List.of("engine-inputs-files", "com.ash.drishtiplatform.api.engine.inputs"),
             List.of("engine-cli", "com.ash.drishtiplatform.api.engine.cli"),
             List.of("engine-tck", "com.ash.drishtiplatform.api.engine.tck"));

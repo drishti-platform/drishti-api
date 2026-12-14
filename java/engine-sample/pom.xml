@@ -37,9 +37,27 @@
     <!-- the kit and its harness, for this build's own tests only -->
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-tck</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-cli</artifactId><scope>test</scope></dependency>
+    <!-- the engine-kit adapter and Drishti Math: the host provides them; the test fixture engine (vector-stats) uses them, and the processor indexes its declared functions -->
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-math</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.math</groupId><artifactId>math-core</artifactId><version>${drishti.math.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-processor</artifactId><scope>test</scope></dependency>
   </dependencies>
   <build>
     <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <proc>full</proc>
+              <annotationProcessorPaths>
+                <path><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-processor</artifactId><version>${project.version}</version></path>
+              </annotationProcessorPaths>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <artifactId>maven-jar-plugin</artifactId>
         <configuration>

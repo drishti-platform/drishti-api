@@ -56,6 +56,20 @@ public final class ClassFiles {
 
     /** Reads one class file; IOException when the bytes are not one. */
     public static Info read(byte[] bytes) throws IOException {
+        return parse(bytes, null);
+    }
+
+    /** A method with a runtime-visible annotation: the method's name and descriptor, and the annotation's type as a descriptor ({@code Lpkg/Name;}). */
+    public record Annotated(String name, String descriptor, String annotation) {}
+
+    /** The runtime-visible annotations of the methods of one class file, read without loading the class; IOException when the bytes are not one. */
+    public static List<Annotated> annotatedMethods(byte[] bytes) throws IOException {
+        List<Annotated> out = new ArrayList<>();
+        parse(bytes, out);
+        return out;
+    }
+
+    private static Info parse(byte[] bytes, List<Annotated> annotated) throws IOException {
         DataInputStream in = new DataInputStream(new ByteArrayInputStream(bytes));
         if (in.readInt() != 0xCAFEBABE) {
             throw new IOException("not a class file");
@@ -123,16 +137,56 @@ public final class ClassFiles {
         int mc = in.readUnsignedShort();
         for (int i = 0; i < mc; i++) {
             in.readUnsignedShort();
-            in.readUnsignedShort();
-            addDescriptor(classes, (String) cp[in.readUnsignedShort()]);
+            String mname = (String) cp[in.readUnsignedShort()];
+            String mdesc = (String) cp[in.readUnsignedShort()];
+            addDescriptor(classes, mdesc);
             int ac = in.readUnsignedShort();
             for (int a = 0; a < ac; a++) {
-                in.readUnsignedShort();
-                in.skipNBytes(in.readInt() & 0xFFFFFFFFL);
+                String attribute = (String) cp[in.readUnsignedShort()];
+                int length = in.readInt();
+                if (annotated != null && "RuntimeVisibleAnnotations".equals(attribute)) {
+                    byte[] body = new byte[length];
+                    in.readFully(body);
+                    DataInputStream ai = new DataInputStream(new ByteArrayInputStream(body));
+                    int count = ai.readUnsignedShort();
+                    for (int k = 0; k < count; k++) {
+                        annotated.add(new Annotated(mname, mdesc, (String) cp[ai.readUnsignedShort()]));
+                        skipPairs(ai);
+                    }
+                } else {
+                    in.skipNBytes(length & 0xFFFFFFFFL);
+                }
             }
         }
         classes.remove(self);
         return new Info(self, classes, refs, fields);
+    }
+
+    /** Skips the element-value pairs of one annotation. */
+    private static void skipPairs(DataInputStream in) throws IOException {
+        int pairs = in.readUnsignedShort();
+        for (int p = 0; p < pairs; p++) {
+            in.readUnsignedShort();
+            skipValue(in);
+        }
+    }
+
+    private static void skipValue(DataInputStream in) throws IOException {
+        int tag = in.readUnsignedByte();
+        switch (tag) {
+            case 'e' -> in.skipNBytes(4);
+            case '@' -> {
+                in.readUnsignedShort();
+                skipPairs(in);
+            }
+            case '[' -> {
+                int n = in.readUnsignedShort();
+                for (int i = 0; i < n; i++) {
+                    skipValue(in);
+                }
+            }
+            default -> in.readUnsignedShort();
+        }
     }
 
     private static void addClass(Set<String> out, String internal) {

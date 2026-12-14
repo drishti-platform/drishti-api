@@ -161,9 +161,10 @@ public final class EngineJar implements AutoCloseable {
     private final Map<String, String> descriptorFiles;
     private final List<Registered> engines;
     private final List<Problem> problems;
+    private final List<String> functionIndex;
 
     private EngineJar(Path path, String sha384, EngineJarLoader loader, ClassLoader code, boolean classPath, List<String> classes,
-            List<String> bundled, List<String> services, Map<String, String> descriptorFiles, List<Registered> engines, List<Problem> problems) {
+            List<String> bundled, List<String> services, Map<String, String> descriptorFiles, List<Registered> engines, List<Problem> problems, List<String> functionIndex) {
         this.path = path;
         this.sha384 = sha384;
         this.loader = loader;
@@ -175,6 +176,7 @@ public final class EngineJar implements AutoCloseable {
         this.descriptorFiles = descriptorFiles;
         this.engines = engines;
         this.problems = problems;
+        this.functionIndex = functionIndex;
     }
 
     /**
@@ -190,6 +192,7 @@ public final class EngineJar implements AutoCloseable {
         Map<String, Set<String>> literals = new LinkedHashMap<>();
         List<Problem> problems = new ArrayList<>();
         List<String> exits = new ArrayList<>();
+        List<String> index = new ArrayList<>();
         String sha;
         try {
             sha = Canonical.sha384(Files.readAllBytes(jar));
@@ -209,6 +212,10 @@ public final class EngineJar implements AutoCloseable {
                         try (InputStream in = jf.getInputStream(e)) {
                             descriptors.put(n, new String(in.readAllBytes(), StandardCharsets.UTF_8));
                         }
+                    } else if (n.equals(DeclaredFunctions.INDEX)) {
+                        try (InputStream in = jf.getInputStream(e)) {
+                            new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().forEach(index::add);
+                        }
                     } else if (n.equals(SERVICES)) {
                         try (InputStream in = jf.getInputStream(e)) {
                             new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().map(l -> l.replaceAll("#.*", "").strip())
@@ -227,7 +234,7 @@ public final class EngineJar implements AutoCloseable {
             }
         } catch (IOException | SecurityException e) {
             problems.add(new Problem("ENG-1007", file + " is not readable as an engine JAR: " + e.getClass().getSimpleName()));
-            return new EngineJar(jar, null, null, null, false, List.of(), List.of(), List.of(), Map.of(), List.of(), problems);
+            return new EngineJar(jar, null, null, null, false, List.of(), List.of(), List.of(), Map.of(), List.of(), problems, List.of());
         }
         Collections.sort(classes);
         if (!exits.isEmpty()) {
@@ -242,7 +249,7 @@ public final class EngineJar implements AutoCloseable {
         EngineJarLoader loader = new EngineJarLoader(jar, host);
         List<Registered> engines = registrations(file, services, literals, descriptors, loader, provided, problems);
         return new EngineJar(jar, sha, loader, loader, false, List.copyOf(classes), List.copyOf(bundled), List.copyOf(services), descriptors,
-                List.copyOf(engines), problems);
+                List.copyOf(engines), problems, List.copyOf(index));
     }
 
     /** The name the class-path source goes by in words and in {@link #path()}. */
@@ -288,9 +295,18 @@ public final class EngineJar implements AutoCloseable {
         } catch (IOException | SecurityException e) {
             problems.add(new Problem("ENG-1007", CLASS_PATH + " is not readable as an engine source: " + e.getClass().getSimpleName()));
         }
+        try {
+            Enumeration<java.net.URL> idx = host.getResources(DeclaredFunctions.INDEX);
+            if (idx.hasMoreElements()) {
+                problems.add(new Problem("ENG-1019", "class-path engines declare no functions: " + idx.nextElement()
+                        + " is visible, but only an engine JAR's declared functions are bound"));
+            }
+        } catch (IOException | SecurityException e) {
+            problems.add(new Problem("ENG-1007", CLASS_PATH + " is not readable as an engine source: " + e.getClass().getSimpleName()));
+        }
         List<Registered> engines = registrations(CLASS_PATH, services, literals, descriptors, host, provided, problems);
         return new EngineJar(Path.of(CLASS_PATH), null, null, host, true, List.of(), List.of(), List.copyOf(services), descriptors,
-                List.copyOf(engines), problems);
+                List.copyOf(engines), problems, List.of());
     }
 
     /** The registrations of {@code services} matched to their descriptors, each checked against {@code provided}; findings about the whole source go to {@code problems}. */
@@ -460,6 +476,11 @@ public final class EngineJar implements AutoCloseable {
     /** The descriptor files, path to text. */
     public Map<String, String> descriptorFiles() {
         return descriptorFiles;
+    }
+
+    /** The lines of {@value DeclaredFunctions#INDEX} (the declared functions' index), empty when the JAR has none and for the class-path source. */
+    public List<String> functionIndex() {
+        return functionIndex;
     }
 
     /** The engines it registers, with what blocks each. */

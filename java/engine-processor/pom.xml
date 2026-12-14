@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Drishti Engine · engines by contract, proven with a JDK only.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  This file is the confidential and proprietary property of Ashutosh Sinha.
+  Unauthorised copying, use, modification, distribution or disclosure of this
+  file, via any medium, is strictly prohibited except with the express prior
+  written permission of the copyright holder.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ash.drishtiplatform.api</groupId>
+    <artifactId>drishti-api-parent</artifactId>
+    <version>0.10.0</version>
+  </parent>
+  <groupId>com.ash.drishtiplatform.api.engine</groupId>
+  <artifactId>engine-processor</artifactId>
+  <name>Drishti Engine: engine-processor</name>
+  <description>The annotation processor of declared engine functions (specification 19.7): it writes META-INF/drishti-engine/functions.idx at compile time and refuses a malformed declaration with the element named. JDK only; used through annotationProcessorPaths, never on an engine class path.</description>
+  <properties>
+    <automatic.module.name>com.ash.drishtiplatform.api.engine.processor</automatic.module.name>
+  </properties>
+  <dependencies>
+    <!-- tests compile engine sources that name the annotations -->
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <!-- the processor must not run on itself: its own services file is not built yet -->
+          <proc>none</proc>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <argLine>@{argLine} -Djava.io.tmpdir=${project.build.directory}/tmp</argLine>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

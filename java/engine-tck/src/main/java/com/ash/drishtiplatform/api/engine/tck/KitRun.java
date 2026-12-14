@@ -92,7 +92,8 @@ public final class KitRun {
                     continue;
                 }
                 KitHost.Subject subject = KitHost.of(ej, reg);
-                List<Result> delivery = Delivery.check(ej, reg.descriptor(), KitRun.class.getClassLoader());
+                List<Result> delivery = new ArrayList<>(Delivery.check(ej, reg.descriptor(), KitRun.class.getClassLoader()));
+                delivery.addAll(Functions.check(ej, reg));
                 Report r = run(subject, s, delivery, ej.loader());
                 out.add(r);
                 write(s, r, jar, ej);

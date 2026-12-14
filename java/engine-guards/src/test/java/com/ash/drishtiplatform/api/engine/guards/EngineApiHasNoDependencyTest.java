@@ -56,12 +56,25 @@ class EngineApiHasNoDependencyTest {
     /** Arrow is the host's (API 0.1.3): only engine-host-arrow names it; an engine reaches table files through EngineContext.tableFiles(). */
     @Test
     void noModuleButTheArrowHostNamesArrow() {
-        for (String m : List.of("engine-api", "engine-host", "engine-inputs-files", "engine-sample")) {
+        for (String m : List.of("engine-api", "engine-host", "engine-inputs-files", "engine-math", "engine-sample")) {
             assertEquals(List.of(), importsOf(m, "org.apache.arrow."), m + " imports Arrow");
             String pom = Repo.read(Repo.JAVA.resolve(m + "/pom.xml")).replaceAll("(?s)<!--.*?-->", "");
             assertTrue(!pom.contains("org.apache.arrow"), m + "/pom.xml names Arrow");
         }
         assertEquals(List.of(), imports("engine-host-arrow", "java.", "com.ash.drishtiplatform.api.engine.", "org.apache.arrow."));
+    }
+
+    /** engine-math (API 0.1.5) is the adapter to Drishti Math: the JDK, the engine API and Drishti Math, and nothing else. */
+    @Test
+    void theMathAdapterImportsTheJdkTheApiAndDrishtiMathOnly() {
+        assertEquals(List.of(), imports("engine-math", "java.", "com.ash.drishtiplatform.api.engine.", "com.ash.drishtiplatform.math."));
+        String pom = Repo.read(Repo.JAVA.resolve("engine-math/pom.xml")).replaceAll("(?s)<!--.*?-->", "");
+        Matcher m = Pattern.compile("<artifactId>([^<]+)</artifactId>(?:<version>[^<]*</version>)?<scope>provided</scope></dependency>").matcher(pom);
+        List<String> deps = new ArrayList<>();
+        while (m.find()) {
+            deps.add(m.group(1));
+        }
+        assertEquals(List.of("engine-api", "math-core"), deps);
     }
 
     @Test

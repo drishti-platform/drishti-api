@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Drishti Engine · engines by contract, proven with a JDK only.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  This file is the confidential and proprietary property of Ashutosh Sinha.
+  Unauthorised copying, use, modification, distribution or disclosure of this
+  file, via any medium, is strictly prohibited except with the express prior
+  written permission of the copyright holder.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ash.drishtiplatform.api</groupId>
+    <artifactId>drishti-api-parent</artifactId>
+    <version>0.10.0</version>
+  </parent>
+  <groupId>com.ash.drishtiplatform.api.engine</groupId>
+  <artifactId>engine-math</artifactId>
+  <name>Drishti Engine: engine-math</name>
+  <description>The engine kit adapter to Drishti Math (engine API 0.1.5): MathViews reads host vectors and columns as Drishti Math views, zero copy, following the engine lease. Host provided (a platform package); an engine JAR never carries it.</description>
+  <properties>
+    <automatic.module.name>com.ash.drishtiplatform.api.engine.math</automatic.module.name>
+  </properties>
+  <dependencies>
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><scope>provided</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.math</groupId><artifactId>math-core</artifactId><version>${drishti.math.version}</version><scope>provided</scope></dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <argLine>@{argLine} -Djava.io.tmpdir=${project.build.directory}/tmp</argLine>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

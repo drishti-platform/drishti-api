@@ -1338,6 +1338,7 @@ public final class EngineException extends Exception {
 | `ENG-1016` | REFUSED | an engine's explicit `limits.memory-mb` does not fit the engines pool (or the explicit slices sum over it): the engine is switched off, with the figures in the words (8.5 rule 6) |
 | `ENG-1017` | UNAVAILABLE | a lifecycle call (creation, `init`, `start`; `suspend`, `resume`, `shutdown`) did not return within `limits.start-timeout` (7.1 rule 9): the step and the bound in the words; the instance is `FAILED` (`SHUTDOWN` for a late shutdown) |
 | `ENG-1018` | REFUSED | a class of the JAR references `System.exit`, `Runtime.exit` or `Runtime.halt`: found at discovery (the JAR is blocked, nothing of it runs); the classes are named |
+| `ENG-1019` | REFUSED | a declared function cannot be bound (the index and the class differ, a type is outside the lists, no merge) or the index line is malformed; the class-path source declares none: the function is off, the reason in words |
 | `ENG-2001` | REFUSED | an input name the descriptor does not declare |
 | `ENG-2003` | REFUSED | a column the input does not declare was asked for |
 | `ENG-2010` | UNAVAILABLE | a kept image (18 rule 8) was released while a session leased it, or cannot be read or written (the image and the cause in the words); ask again |
@@ -1350,6 +1351,8 @@ public final class EngineException extends Exception {
 | `ENG-3003` | REFUSED | an unknown output, or a parameter the output does not accept |
 | `ENG-3004` | REFUSED | the snapshot lacks a declared dimension or has a value of another type |
 | `ENG-3005` | REFUSED | `explain` asked for a cell that is not a measure or not in the answer |
+| `ENG-3006` | REFUSED | a declared function that is unknown or off, or called on a session of another class |
+| `ENG-3007` | REFUSED | a declared function called with the wrong number or type of argument, the position and the type named |
 | `ENG-4001` | NOT_PERMITTED | a request without a visibility |
 | `ENG-4002` | NOT_PERMITTED | the visibility has no filter for an input with scope columns |
 | `ENG-4003` | NOT_PERMITTED | the caller has a mask on an input column the output is computed from |
@@ -1911,7 +1914,7 @@ every engine and every host; 17.4, 17.6 and 17.7 are normative for Drishti.
 1. An engine's build MUST resolve, compile, run its unit tests and pass the kit with no host artifact present. Its sources and
    build files MUST NOT name a host (for Drishti: `com.ash.drishtiplatform.framework`, a `drishti.` setting, Spring, a servlet type). [K, by scan]
 2. The **platform packages** are `com.ash.drishtiplatform.api.engine..` and the public packages of `com.ash.drishtiplatform.tools..`, `com.ash.drishtiplatform.lake..` (the API and
-   the contract model), `com.ash.drishtiplatform.rachana..` (core) and `com.ash.drishtiplatform.math..` (Drishti Math, API 0.1.4). An engine MAY
+   the contract model), `com.ash.drishtiplatform.rachana..` (core) and `com.ash.drishtiplatform.math..` (Drishti Math, API 0.1.4). The kit's adapter to Drishti Math, `com.ash.drishtiplatform.api.engine.math` (module `engine-math`, API 0.1.5), is part of the platform package `api.engine`, so a host provides it too. An engine MAY
    compile against them and MUST NOT carry them: a host provides them (17.3). Drishti Math is the host's because its native BLAS
    and its guard (one breaker, one canary, one live switch) are one service per JVM: a copy per engine would run a second breaker
    over the one native library. One more package is provided, as a **native library** and not as a family library: `org.bytedeco..`
@@ -1984,7 +1987,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
    for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor
@@ -2087,6 +2090,17 @@ Normative. Where this section and an earlier one differ, this one wins and the e
    lives on until the collector finds it unreachable, so an answer already handed to a caller reads to the end. A file is never rewritten
    or truncated, and a name is not reused while its file exists.
 
+### 18.4 Drishti Math views (API 0.1.5)
+
+1. `com.ash.drishtiplatform.api.engine.math.MathViews` (module `engine-math`, depends on `engine-api` and Drishti Math, both provided by the host) reads host data as
+   Drishti Math views **without a copy**: `row(DoubleVectors, i)` is a `Vec` over the row's buffer, `rows(DoubleVectors, RowSet)` is one `Span` of the rows in ascending
+   order (one chunk a row), `numbers(Columns, column)` is a `Vec` over a numeric column (a null cell reads NaN, 18.3).
+2. **The lease rule.** Each call first checks the engine lease and refuses with `ENG-5024` when it closed. A `Span` made by `rows` follows the engine lease: its next access after the
+   lease closed fails with a Drishti Math exception in words (`Lease.watching`, which polls the owner's lease at every access; Drishti Math names no engine type). A view MUST NOT
+   be kept past the call that received it (18.2).
+3. `FloatVectors` are not adapted: Drishti Math is float64. A function on float rows adds them into double storage in the host's order.
+4. An engine that uses `MathViews` says `api: "0.1.5"` and states `platform.math`. [K]
+
 ## 19. The computation contract (draft 4; Drishti ENGINE_INTEGRATION_DESIGN section 18, EN-66 to EN-74, accepted 2026-11-22)
 
 1. **Scope is the host's.** Every scope kind (node, basket, expression, ad-hoc or personal set, a position) reaches the engine as a
@@ -2105,11 +2119,25 @@ Normative. Where this section and an earlier one differ, this one wins and the e
    the `query` engine over the same contract.
 6. **Laws the kit proves**: scope-kind blindness, grouping, merge order, split anywhere (through the chain inside a unit), incremental at
    unit grain.
-7. **Declared engine functions (EN-66).** A public method of the engine's session class marked `@EngineFunction(name, version,
-   description)` with parameters among `RowSet`, `FloatVectors`, `DoubleVectors`, `Columns` and plain values, and a plain value, a
-   `Table` or a `TableWriter` as result; optionally mergeable with a method marked `@EngineFunction.Merge`. A host MUST: (a) at JAR load
-   **scan the engine's registered classes for `@EngineFunction`**; (b) read the **function index an annotation processor of
-   `engine-api` writes into the JAR** (`META-INF/drishti-engine/functions.idx`) first and verify it against the real annotations, a
-   mismatch turning that one function off in words; (c) **list every discovered function automatically** (its administration screen,
-   the generated API documents, the tool list an agent reads) and keep it **off until an administrator or the engine file enables and
-   maps it**. Every call goes through the host's access, licence and audit; the kit checks types, zero copy, version and the merge laws.
+7. **Declared engine functions (EN-66).** A public, non-static method of the engine's session class (a `public` top-level or `public static` nested class) marked
+   `@EngineFunction(name, version, description)`; optionally mergeable with a method marked `@EngineFunction.Merge` of the same name and version.
+   - **Types.** Parameters among `RowSet`, `FloatVectors`, `DoubleVectors`, `Columns`, `int`, `long`, `double`, `boolean`, `String`; result among `int`, `long`, `double`,
+     `boolean`, `String`, `double[]`, `Table`. A `Merge` method takes exactly one `java.util.List<R>` and returns `R`, `R` the function's result type (boxed in the list).
+   - **The index** (`META-INF/drishti-engine/functions.idx`, UTF-8, LF) is written at compile time by the annotation processor of the module `engine-processor`
+     (named in the build's `annotationProcessorPaths`; JDK only, it reads the annotations by name). First line `# drishti-engine functions 1`; then, sorted by class, method and
+     descriptor, `function<TAB>class<TAB>method<TAB>descriptor<TAB>name<TAB>version<TAB>mergeable<TAB>description` (tabs and line breaks of the description are one space) and
+     `merge<TAB>class<TAB>method<TAB>descriptor<TAB>name<TAB>version`. The processor refuses at compile time, with the element named: a method not public or static, a class
+     not public, a type outside the lists, a blank name, version or description, a name and version declared twice, `mergeable` without its `Merge`, a `Merge` without its
+     function or of the wrong shape.
+   - **Binding (host).** The host reads the index as a file (no class loaded), then binds each entry against the engine's **session class**, the declared return type of its
+     `session(Snapshot, Inputs, Control)` (a covariant return; an engine whose `session(...)` returns plain `Session` has every function off, in words). A function is
+     `AVAILABLE` when its class loads, its method is found by name and descriptor, its annotation equals the index line and its types are within the lists; otherwise it is
+     `OFF` with the reason (`ENG-1019`). An index entry of a class that is no engine's session class is `OFF`. The class-path source declares no functions: an index visible
+     there is an explicit `ENG-1019` problem.
+   - **Calling.** A call runs as one request of the engine instance (admission, in-flight count, watchdog; a suspended instance is `ENG-5023`). An unknown or off function is
+     `ENG-3006`; a wrong number or type of argument is `ENG-3007` naming the position and the expected type; a view whose lease closed is `ENG-5024`; any other failure of the
+     method is `ENG-9000`. A merge is called with the partials in the host's order.
+   - **The host's.** Listing the functions in its administration screen and the generated API documents, enabling and mapping them, and the access, licence and audit of every
+     call are the host's and are not specified by the library; the library gives `DeclaredFunctions.list()` for it.
+   - **The kit's group `functions`** checks that the index matches the annotations the class files carry, that every function is available and that the session class is declared.
+     The merge laws and zero copy of declared functions are the kit's next step, with the first real declared functions of a platform engine.

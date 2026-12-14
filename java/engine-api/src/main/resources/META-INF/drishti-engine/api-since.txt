@@ -29,3 +29,4 @@ com.ash.drishtiplatform.api.engine.TableFiles 0.1.3
 com.ash.drishtiplatform.api.engine.EngineContext tableFiles 0.1.3
 com.ash.drishtiplatform.api.engine.Worker$Progress 0.1.3
 # 0.1.4 adds the descriptor key platform.math (Drishti Math, the 4th family library): no type or member, so no line; the kit proves a descriptor that states it says api 0.1.4 or later (Delivery, "built against").
+com.ash.drishtiplatform.api.engine.math.MathViews 0.1.5

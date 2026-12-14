@@ -30,5 +30,7 @@
   </properties>
   <dependencies>
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId></dependency>
+    <!-- the tests compile engines whose declared functions the processor indexes -->
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-processor</artifactId><scope>test</scope></dependency>
   </dependencies>
 </project>

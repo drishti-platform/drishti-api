@@ -33,6 +33,8 @@
     <module>engine-api</module>
     <module>engine-host</module>
     <module>engine-host-arrow</module>
+    <module>engine-math</module>
+    <module>engine-processor</module>
     <module>engine-inputs-files</module>
     <module>engine-tck</module>
     <module>engine-cli</module>
@@ -49,7 +51,7 @@
     <!-- the family libraries, released tags installed in the local repository (never a branch) -->
     <engine.api.version>${project.version}</engine.api.version>
     <!-- the engine API CONTRACT version (what descriptors name in api:, EngineApi.VERSION); the artefacts all carry the one drishti-api version -->
-    <engine.api.contract.version>0.1.4</engine.api.contract.version>
+    <engine.api.contract.version>0.1.5</engine.api.contract.version>
     <!-- the Drishti-side modules (drishti-api, drishti-kernel-api) compile against Rachana's API at the framework's pin and the Lake test kit -->
     <rachana.api.version>1.8.0</rachana.api.version>
     <lake.version>0.9.6</lake.version>
@@ -76,6 +78,8 @@
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><version>${engine.api.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host-arrow</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-math</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-processor</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-inputs-files</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-guards</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-tck</artifactId><version>${project.version}</version></dependency>
