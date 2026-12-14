@@ -58,7 +58,7 @@ class ChannelLogTest {
     void aFunctionLineGoesToTheLoggerOfItsPack() {
         Capture pack = on("drishti.fn.pk");
         Capture worker = on("com.ash.drishtiplatform.api.engine.host.process");
-        Channel.logLine("w#1", "fn|pk|f|r1|hello");
+        Channel.logLine("w#1", "fn|drishti.fn.pk|f|r1|hello");
         assertThat(pack.lines).containsExactly("r1 f: hello");
         assertThat(worker.lines).noneMatch(x -> x.contains("hello"));
     }
@@ -66,7 +66,7 @@ class ChannelLogTest {
     @Test
     void aMessageMayHoldTheSeparator() {
         Capture pack = on("drishti.fn.pq");
-        Channel.logLine("w#1", "fn|pq|f|r2|a|b|c");
+        Channel.logLine("w#1", "fn|drishti.fn.pq|f|r2|a|b|c");
         assertThat(pack.lines).containsExactly("r2 f: a|b|c");
     }
 
@@ -85,14 +85,22 @@ class ChannelLogTest {
     }
 
     @Test
+    void aLoggerNameThatIsNotDottedLowerCaseWordsIsLoggedAsAPlainLine() {
+        Capture worker = on("com.ash.drishtiplatform.api.engine.host.process");
+        Channel.logLine("w#7", "fn|Com.Evil|f|r|x");
+        Channel.logLine("w#7", "fn||f|r|y");
+        assertThat(worker.lines).contains("worker w#7: fn|Com.Evil|f|r|x", "worker w#7: fn||f|r|y");
+    }
+
+    @Test
     void theTailKeepsTheRawLines() throws Exception {
-        Process p = new ProcessBuilder("sh", "-c", "echo 'fn|pk|f|r1|hello' >&2; echo plain >&2").start();
+        Process p = new ProcessBuilder("sh", "-c", "echo 'fn|drishti.fn.pk|f|r1|hello' >&2; echo plain >&2").start();
         Channel ch = new Channel("w#t", p, c -> {
         });
         long until = System.nanoTime() + 10_000_000_000L;
         while (!ch.tail().contains("plain") && System.nanoTime() < until) {
             Thread.sleep(20);
         }
-        assertThat(ch.tail()).isEqualTo("fn|pk|f|r1|hello | plain");
+        assertThat(ch.tail()).isEqualTo("fn|drishti.fn.pk|f|r1|hello | plain");
     }
 }

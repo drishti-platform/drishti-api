@@ -349,16 +349,20 @@ final class Channel implements AutoCloseable {
         }
     }
 
+    /** A logger name a worker may ask for: dotted lower-case words, so a line cannot pose as any other part of the host's log. */
+    private static final java.util.regex.Pattern LOGGER = java.util.regex.Pattern.compile("[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+){0,6}");
+
     /**
-     * Logs one line of a worker's standard error. A function's own line ({@code fn|<pack>|<function>|<request>|<message>}) goes to the
-     * logger {@code drishti.fn.<pack>} as {@code <request> <function>: <message>}, so an operator sets a level per pack; any other line
-     * (or a malformed one) is logged under the worker's name as before.
+     * Logs one line of a worker's standard error. A function's own line ({@code fn|<logger>|<function>|<request>|<message>}) goes to the
+     * logger the worker names, as {@code <request> <function>: <message>}, so an operator sets a level per pack (the Python engine names
+     * its logger per pack); any other line, a malformed one, or one naming a logger that is not dotted lower-case words, is logged under the
+     * worker's name as before.
      */
     static void logLine(String worker, String line) {
         if (line.startsWith("fn|")) {
             String[] p = line.split("\\|", 5);
-            if (p.length == 5 && !p[1].isEmpty()) {
-                System.getLogger("drishti.fn." + p[1]).log(System.Logger.Level.INFO, "{0} {1}: {2}", p[3], p[2], p[4]);
+            if (p.length == 5 && LOGGER.matcher(p[1]).matches()) {
+                System.getLogger(p[1]).log(System.Logger.Level.INFO, "{0} {1}: {2}", p[3], p[2], p[4]);
                 return;
             }
         }
