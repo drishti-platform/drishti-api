@@ -25,12 +25,20 @@
   network namespace of its own, with no interface: no connection to anything, whatever library tries), and each request's fork child is
   held by the kernel (Landlock) to reading the Python installation, the system libraries and its scratch folder, and to writing its
   scratch folder only, before any of the request's code runs. Where either is missing the worker does not start, and says why.
-- Limits: on POSIX the fork child gets ``RLIMIT_AS`` (memory) and ``RLIMIT_CPU`` (CPU seconds); a warm worker (Windows) watches its own
-  working set every 250 ms and exits with :data:`EXIT_MEMORY` above the limit. The supervisor also enforces the wall time from outside.
+- Limits: the memory limit is **resident private memory** (anonymous and shared-memory pages; clean pages of mapped files never count, so
+  a worker may map a store far larger than its limit). A fork child is watched from outside by its parent (:class:`ChildWatch`: a pidfd
+  or kqueue wait, a read every 250 ms, SIGKILL above the limit); a warm worker (Windows) watches itself every 250 ms and exits with
+  :data:`EXIT_MEMORY`. ``RLIMIT_AS`` stays in the fork child only as a backstop (:func:`backstop`), as does ``RLIMIT_CPU`` for CPU seconds.
+  The supervisor also enforces the wall time from outside.
+- Leases: a request may name host-owned files to map read-only. The fork child opens them (:func:`open_leases`) before the strict
+  sandbox closes, checks their identity, and keeps the descriptors; the sandbox then holds no rule for those paths.
 """
 from __future__ import annotations
 
 import os
+import select
+import signal
+import stat
 import sys
 import threading
 
@@ -94,64 +102,245 @@ class Sandbox:
             self.installed = True
 
 
-def set_limits(memory: int, cpu_seconds: int) -> None:
-    """POSIX limits for the process (the fork child): address space and CPU time. Nothing on Windows (the watchdog covers memory)."""
+def backstop(memory: int, mapped: int) -> int:
+    """The address-space ceiling kept only as a last fence behind the resident watch: 0 (none) when there is no memory limit, else
+    ``max(4 * memory, 8 GiB)`` plus the bytes of the files the request maps (a mapping counts in the address space, never in the limit)."""
+    if memory <= 0:
+        return 0
+    return max(4 * memory, 8 << 30) + max(0, mapped)
+
+
+def set_limits(memory: int, cpu_seconds: int, mapped: int = 0) -> None:
+    """POSIX limits for the process (the fork child): the address-space backstop and CPU time. Nothing on Windows (the watchdog covers
+    memory). The limit itself (``memory``, resident private bytes) is watched from outside, by :class:`ChildWatch`."""
+    if sys.platform.startswith("linux"):
+        try:                                                            # if the machine runs out, the kernel picks this child, not the server
+            with open("/proc/self/oom_score_adj", "w", encoding="ascii") as f:
+                f.write("1000")
+        except OSError:
+            pass
     try:
         import resource  # noqa: WPS433 (POSIX only)
     except ImportError:
         return
-    if memory > 0:
-        resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
+    fence = backstop(memory, mapped)
+    if fence > 0:
+        resource.setrlimit(resource.RLIMIT_AS, (fence, fence))
     if cpu_seconds > 0:
         resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 5))
 
 
-def resident_bytes() -> int:
-    """The process's working set now (0 when it cannot be read)."""
-    if sys.platform.startswith("linux"):
-        try:
-            with open("/proc/self/statm", "rb") as f:
-                return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
-        except (OSError, ValueError, IndexError):
-            return 0
-    if os.name == "nt":
-        import ctypes  # noqa: WPS433 (Windows: psapi through the standard library, no extra package)
-        from ctypes import wintypes
+# ---- the resident private measure -----------------------------------------------------------------------------------------------------
 
-        class _Counters(ctypes.Structure):
-            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD), ("PeakWorkingSetSize", ctypes.c_size_t),
-                        ("WorkingSetSize", ctypes.c_size_t), ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
-                        ("QuotaPagedPoolUsage", ctypes.c_size_t), ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
-                        ("QuotaNonPagedPoolUsage", ctypes.c_size_t), ("PagefileUsage", ctypes.c_size_t),
-                        ("PeakPagefileUsage", ctypes.c_size_t)]
-        c = _Counters()
-        c.cb = ctypes.sizeof(c)
-        handle = ctypes.windll.kernel32.GetCurrentProcess()
-        if ctypes.windll.psapi.GetProcessMemoryInfo(handle, ctypes.byref(c), c.cb):
-            return int(c.WorkingSetSize)
-        return 0
+_said_unreadable = False
+
+
+def _say_unreadable(why: str) -> None:
+    """Says once, on standard error, that the memory limit cannot be measured here (the backstop alone applies): never a silent zero."""
+    global _said_unreadable
+    if not _said_unreadable:
+        _said_unreadable = True
+        sys.stderr.write(f"engine-python: the resident memory of a process cannot be read here ({why}); only the address-space backstop applies\n")
+        sys.stderr.flush()
+
+
+def parse_status(text: str) -> int | None:
+    """``RssAnon + RssShmem + VmSwap`` (+ ``HugetlbPages`` when present) of a ``/proc/<pid>/status`` text, in bytes. Swapped-out pages
+    stay in the measure, so a leak is not hidden by swap or zram. None when there is no ``RssAnon`` line (the process has just ended).
+    Raises ValueError for a line that is not a number."""
+    got = {}
+    for line in text.splitlines():
+        key, _, rest = line.partition(":")
+        if key in ("RssAnon", "RssShmem", "VmSwap", "HugetlbPages"):
+            parts = rest.split()
+            if not parts:
+                raise ValueError(key)
+            got[key] = int(parts[0]) * 1024
+    if "RssAnon" not in got:
+        return None
+    return got["RssAnon"] + got.get("RssShmem", 0) + got.get("VmSwap", 0) + got.get("HugetlbPages", 0)
+
+
+#: ``ri_phys_footprint`` is the 8th 64-bit word after the 16-byte uuid of ``rusage_info_v2`` (macOS ``proc_pid_rusage``).
+_RUSAGE_V2_FOOTPRINT_WORD = 2 + 7
+
+
+def footprint_of(words) -> int:
+    """The physical footprint out of the 64-bit words of a ``rusage_info_v2`` record (uuid first, two words)."""
+    return int(words[_RUSAGE_V2_FOOTPRINT_WORD])
+
+
+def _windows_private(pid) -> int | None:
+    import ctypes  # noqa: WPS433 (Windows: psapi through the standard library, no extra package)
+    from ctypes import wintypes
+
+    class _Counters(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD), ("PeakWorkingSetSize", ctypes.c_size_t),
+                    ("WorkingSetSize", ctypes.c_size_t), ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPagedPoolUsage", ctypes.c_size_t), ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaNonPagedPoolUsage", ctypes.c_size_t), ("PagefileUsage", ctypes.c_size_t),
+                    ("PeakPagefileUsage", ctypes.c_size_t), ("PrivateUsage", ctypes.c_size_t)]
+    c = _Counters()
+    c.cb = ctypes.sizeof(c)
+    kernel32 = ctypes.windll.kernel32
+    handle = kernel32.GetCurrentProcess() if pid is None else kernel32.OpenProcess(0x1000, False, pid)   # PROCESS_QUERY_LIMITED_INFORMATION
+    if not handle:
+        return None
     try:
-        import resource  # noqa: WPS433
-        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
-    except (ImportError, OSError):
-        return 0
+        ok = ctypes.windll.psapi.GetProcessMemoryInfo(handle, ctypes.byref(c), c.cb)
+    finally:
+        if pid is not None:
+            kernel32.CloseHandle(handle)
+    return int(c.PrivateUsage) if ok else None
+
+
+def _macos_footprint(pid) -> int | None:
+    import ctypes  # noqa: WPS433 (macOS: libproc is a system library)
+    import ctypes.util
+    lib = ctypes.CDLL(ctypes.util.find_library("proc"), use_errno=True)
+    buf = (ctypes.c_uint64 * 32)()                                      # rusage_info_v2 is 21 words; room to spare
+    if lib.proc_pid_rusage(ctypes.c_int(os.getpid() if pid is None else pid), ctypes.c_int(2), ctypes.byref(buf)) != 0:
+        return None
+    return footprint_of(buf)
+
+
+def resident_private_bytes(pid: int | None = None) -> int | None:
+    """The private resident memory of a process (this one when ``pid`` is None): the anonymous and shared-memory pages it holds. Clean
+    pages of mapped files never count, so a worker may map a store far larger than its limit. Linux: ``RssAnon + RssShmem + VmSwap``; Windows:
+    ``PrivateUsage``; macOS: ``ri_phys_footprint``. None when it cannot be read (said once on standard error)."""
+    try:
+        if sys.platform.startswith("linux"):
+            with open("/proc/self/status" if pid is None else f"/proc/{pid}/status", "r", encoding="ascii", errors="replace") as f:
+                return parse_status(f.read())                                   # None: the process has just ended
+        if os.name == "nt":
+            got = _windows_private(pid)
+        elif sys.platform == "darwin":
+            got = _macos_footprint(pid)
+        else:
+            _say_unreadable(f"no measure for {sys.platform}")
+            return None
+        if got is None:
+            _say_unreadable("the system call failed")
+        return got
+    except (OSError, ValueError, AttributeError, TypeError) as e:
+        if isinstance(e, FileNotFoundError) and pid is not None:
+            return None                                                 # the process has just ended: nothing to say
+        _say_unreadable(type(e).__name__)
+        return None
 
 
 def start_watchdog(memory: int, interval: float = 0.25) -> None:
-    """A daemon thread that ends the process with EXIT_MEMORY when its working set passes ``memory`` (warm workers)."""
+    """A daemon thread that ends the process with EXIT_MEMORY when its resident private memory passes ``memory`` (warm workers)."""
     if memory <= 0:
         return
 
     def watch():
         ev = threading.Event()
         while not ev.wait(interval):
-            used = resident_bytes()
-            if used > memory:
-                sys.stderr.write(f"engine-python: memory limit passed ({used} > {memory} bytes); the worker stops\n")
+            used = resident_private_bytes()
+            if used is not None and used > memory:
+                sys.stderr.write(f"engine-python: resident memory above the limit of {memory >> 20} MB; the worker stops\n")
                 sys.stderr.flush()
                 os._exit(EXIT_MEMORY)
 
     threading.Thread(target=watch, name="drishti-memory-watchdog", daemon=True).start()
+
+
+class ChildWatch:
+    """Waits for one fork child from its PARENT and kills it (SIGKILL) when its resident private memory passes ``memory``. No thread, and
+    no latency: it waits on the child's pidfd (Linux 5.3+), else on ``exit_fd``, the read end of the pipe whose write end only the child
+    holds (it turns readable or hung up the moment the child answers or dies), and returns as soon as either does; the memory is read
+    every ``interval`` seconds while it runs. ``memory <= 0``, or neither a pidfd nor an ``exit_fd``, is a plain ``waitpid`` (without a
+    watch, said once on standard error)."""
+
+    def __init__(self, pid: int, memory: int, interval: float = 0.25, exit_fd: int = -1):
+        self.pid, self.memory, self.interval, self.exit_fd = pid, memory, interval, exit_fd
+        self.killed = False
+
+    def _over(self) -> None:
+        used = resident_private_bytes(self.pid)
+        if used is not None and used > self.memory:
+            self.killed = True
+            try:
+                os.kill(self.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+
+    def _pidfd(self) -> int:
+        if hasattr(os, "pidfd_open"):
+            try:
+                return os.pidfd_open(self.pid)
+            except OSError:                                             # ENOSYS (before 5.3), EPERM: the pipe does the same
+                return -1
+        return -1
+
+    def wait(self) -> tuple[int, bool]:
+        """Returns ``(waitpid status, killed by this watch)``."""
+        if self.memory <= 0:
+            return os.waitpid(self.pid, 0)[1], False
+        pidfd = self._pidfd()
+        fd = pidfd if pidfd >= 0 else self.exit_fd
+        if fd < 0:
+            _say_unreadable("no pidfd and no exit pipe to wait on, so the child is not watched")
+            return os.waitpid(self.pid, 0)[1], False
+        try:
+            poller = select.poll()
+            poller.register(fd, select.POLLIN | select.POLLHUP)
+            while not poller.poll(int(self.interval * 1000)):
+                if not self.killed:
+                    self._over()
+        finally:
+            if pidfd >= 0:
+                os.close(pidfd)
+        return os.waitpid(self.pid, 0)[1], self.killed
+
+
+def cgroup_v2_delegated() -> bool:
+    """True when this process's cgroup (v2) is one it may write: reported in the ready line only, never used."""
+    try:
+        with open("/proc/self/cgroup", "r", encoding="ascii") as f:
+            for line in f:
+                if line.startswith("0::"):
+                    control = os.path.join("/sys/fs/cgroup", line[3:].strip().lstrip("/"), "cgroup.subtree_control")
+                    return os.access(control, os.W_OK)
+    except OSError:
+        return False
+    return False
+
+
+def open_leases(leases: dict) -> dict:
+    """Opens each leased file (name -> ``{path, size, mtime_ns, dev, ino}``) read-only, without following a link, and checks that it is
+    the very file the host looked at: device, inode, size and modification time. Returns name -> descriptor. The fork child calls this
+    BEFORE :func:`restrict_files`, so the sandbox needs no rule for the path and the request's code cannot open it again. Raises
+    PermissionError (closing what it opened) when a file changed."""
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fds: dict = {}
+    try:
+        for name, lease in leases.items():
+            fd = os.open(lease["path"], flags)
+            fds[name] = fd
+            st = os.fstat(fd)
+            if not stat.S_ISREG(st.st_mode):
+                raise PermissionError(f"the leased file {name} is not a regular file")
+            same = st.st_size == lease["size"] and st.st_mtime_ns == lease["mtime_ns"]
+            if lease.get("dev") or lease.get("ino"):                    # Windows: the host sends 0 and 0
+                same = same and st.st_dev == lease["dev"] and st.st_ino == lease["ino"]
+            if not same:
+                raise PermissionError(f"the leased file {name} changed after the host checked it")
+    except BaseException:
+        for fd in fds.values():
+            os.close(fd)
+        raise
+    return fds
+
+
+def check_leases(leases: dict, fds: dict) -> None:
+    """Asks each open lease descriptor again: size and modification time must still be what the host sent. A store rewritten in place
+    while the request read it must never give a silent wrong number. Raises PermissionError."""
+    for name, lease in leases.items():
+        st = os.fstat(fds[name])
+        if st.st_size != lease["size"] or st.st_mtime_ns != lease["mtime_ns"]:
+            raise PermissionError(f"the leased file {name} changed while it was read")
 
 
 # ---- the strict sandbox (Linux): a network namespace for the worker, a Landlock rule per request -------------------------------------
@@ -161,7 +350,6 @@ _LANDLOCK_CREATE_RULESET_VERSION = 1
 _RULE_PATH_BENEATH = 1
 _PR_SET_NO_NEW_PRIVS = 38
 _FS_EXECUTE, _FS_WRITE_FILE, _FS_READ_FILE, _FS_READ_DIR = 1 << 0, 1 << 1, 1 << 2, 1 << 3
-_FS_FILE_ONLY = _FS_EXECUTE | _FS_WRITE_FILE | _FS_READ_FILE | (1 << 14) | (1 << 15)   # the rights a rule on a file (not a folder) may carry
 #: Folders and files a request may read besides its scratch folder: system libraries, time zones, and what the interpreter and numeric
 #: libraries read about the machine. Python's own folders and the module path are added at run time.
 READ_ROOTS = ("/usr/lib", "/lib", "/lib64", "/usr/lib64", "/usr/local/lib", "/usr/share/zoneinfo", "/etc/localtime", "/etc/ld.so.cache",
@@ -264,7 +452,12 @@ def restrict_files(scratch: str, extra_read: tuple = ()) -> int:
         roots = {os.path.realpath(p) for p in sys.path if p and os.path.isabs(p)}
         roots |= {os.path.realpath(p) for p in (sys.prefix, sys.base_prefix, sys.exec_prefix, sys.base_exec_prefix)}
         roots |= {os.path.realpath(os.path.dirname(sys.executable))}
-        rules = [(p, read) for p in sorted(roots | set(READ_ROOTS) | set(extra_read))] + [(os.path.realpath(scratch), fs)]
+        extra = {os.path.realpath(p) for p in extra_read}
+        where = os.path.realpath(scratch)
+        for root in sorted(roots | extra):
+            if where == root or where.startswith(root.rstrip(os.sep) + os.sep):
+                raise OSError(f"the module path {root} contains the scratch folder")
+        rules = [(p, read) for p in sorted(roots | set(READ_ROOTS) | extra)] + [(os.path.realpath(scratch), fs)]
         for path, rights in rules:
             try:
                 fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
@@ -272,7 +465,8 @@ def restrict_files(scratch: str, extra_read: tuple = ()) -> int:
                 continue                                                # a root this machine does not have
             try:
                 if not os.path.isdir(path):
-                    rights &= _FS_FILE_ONLY
+                    # a file rule reads (EXECUTE only governs execve; dlopen and mmap need READ_FILE); /dev/null is also written, as the hook allows
+                    rights = _FS_READ_FILE | (_FS_WRITE_FILE if path == "/dev/null" else 0)
                 rule = _PathBeneath(rights & fs, fd)
                 if libc.syscall(ctypes.c_long(_SYS_LANDLOCK_ADD_RULE), ctypes.c_int(rs), ctypes.c_int(_RULE_PATH_BENEATH), ctypes.byref(rule),
                                 ctypes.c_uint32(0)) < 0:
