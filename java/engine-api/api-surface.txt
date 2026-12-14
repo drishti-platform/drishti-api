@@ -576,6 +576,8 @@ com.ash.drishtiplatform.api.engine.FunctionInfo$State :: public static final com
 com.ash.drishtiplatform.api.engine.FunctionInfo$State :: public static final com.ash.drishtiplatform.api.engine.FunctionInfo$State com.ash.drishtiplatform.api.engine.FunctionInfo$State.OFF
 com.ash.drishtiplatform.api.engine.FunctionResult :: public abstract java.lang.Object com.ash.drishtiplatform.api.engine.FunctionResult.value()
 com.ash.drishtiplatform.api.engine.FunctionResult :: public abstract java.util.Map<java.lang.String, com.ash.drishtiplatform.api.engine.Table> com.ash.drishtiplatform.api.engine.FunctionResult.tables()
+com.ash.drishtiplatform.api.engine.FunctionResult :: public default com.ash.drishtiplatform.api.engine.MappedInput com.ash.drishtiplatform.api.engine.FunctionResult.input(java.lang.String)
+com.ash.drishtiplatform.api.engine.FunctionResult :: public default java.util.List<com.ash.drishtiplatform.api.engine.Columns> com.ash.drishtiplatform.api.engine.FunctionResult.columns(java.lang.String)
 com.ash.drishtiplatform.api.engine.FunctionResult :: public default void com.ash.drishtiplatform.api.engine.FunctionResult.close()
 com.ash.drishtiplatform.api.engine.FunctionResult :: public static com.ash.drishtiplatform.api.engine.FunctionResult com.ash.drishtiplatform.api.engine.FunctionResult.ofTables(java.util.Map<java.lang.String, com.ash.drishtiplatform.api.engine.Table>)
 com.ash.drishtiplatform.api.engine.FunctionResult :: public static com.ash.drishtiplatform.api.engine.FunctionResult com.ash.drishtiplatform.api.engine.FunctionResult.ofValue(java.lang.Object)
@@ -587,6 +589,7 @@ com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.dri
 com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions$Call.forRequest(com.ash.drishtiplatform.api.engine.Request)
 com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions$Call.input(java.lang.String,com.ash.drishtiplatform.api.engine.Table)
 com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions$Call.param(java.lang.String,java.lang.Object)
+com.ash.drishtiplatform.api.engine.Functions$Call :: public default com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions$Call.mapped(java.lang.String,com.ash.drishtiplatform.api.engine.MappedInput) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.GroupScan :: public com.ash.drishtiplatform.api.engine.GroupScan(java.util.List<java.util.List<java.lang.String>>,java.util.List<com.ash.drishtiplatform.api.engine.Aggregate>,java.lang.String,int)
 com.ash.drishtiplatform.api.engine.GroupScan :: public final boolean com.ash.drishtiplatform.api.engine.GroupScan.equals(java.lang.Object)
 com.ash.drishtiplatform.api.engine.GroupScan :: public final int com.ash.drishtiplatform.api.engine.GroupScan.hashCode()

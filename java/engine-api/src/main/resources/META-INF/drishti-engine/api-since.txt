@@ -35,3 +35,6 @@ com.ash.drishtiplatform.api.engine.FunctionInfo 0.1.6
 com.ash.drishtiplatform.api.engine.FunctionResult 0.1.6
 com.ash.drishtiplatform.api.engine.MappedInput 0.1.7
 com.ash.drishtiplatform.api.engine.Columns listValues 0.1.7
+com.ash.drishtiplatform.api.engine.Functions$Call mapped 0.1.7
+com.ash.drishtiplatform.api.engine.FunctionResult columns 0.1.7
+com.ash.drishtiplatform.api.engine.FunctionResult input 0.1.7

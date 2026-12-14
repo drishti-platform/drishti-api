@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+- **Mapped inputs and results for pack functions (engine API 0.1.7; i11 M8 phase 2).** `engine-api`: `Functions.Call.mapped(name, MappedInput)` (default `ENG-3007` "this host takes no mapped inputs"), `FunctionResult.columns(table)` and `input(table)` (default null: a mapped answer as `Columns` views, and as the next call's lease). SPEC 5.4 and 19.8 say how the request carries leases and how the worker checks them again before it answers.
+
 - **A function's log lines are logged by pack (i11 M9 P5).** `engine-host` `Channel`: a standard-error line `fn|<logger>|<function>|<request>|<message>` is logged under the logger it names (dotted lower-case words only; the Python engine names `drishti.fn.<pack>`, so the API names no host) as `<request> <function>: <message>`; any other line is logged as before. No contract change.
 
 - **Resident memory limit, leases opened before the sandbox, mapped columns (engine API 0.1.7; i11 M8 phase 1).** `engine-host` `guard.py`: the memory limit of a worker is resident private memory (mapped files no longer count: looser than before); `ChildWatch` kills a fork child from its parent without a thread or added latency; `RLIMIT_AS` is a backstop only; `open_leases` / `check_leases`; every Landlock file rule is read-only; the module path may not contain the scratch folder; the child's `oom_score_adj` is 1000. `engine-api`: `MappedInput`, `Columns.listValues`. `engine-host-arrow`: `MappedColumns` (a mapped Arrow file as `Columns`, in place; needs Drishti Math's `math-arrow`, host-provided). SPEC 5.4 rules 8 and 9.
