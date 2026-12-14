@@ -42,6 +42,6 @@ public final class VectorStatsEngine extends EngineBase {
 
     @Override
     public VectorStatsSession session(Snapshot snapshot, Inputs inputs, Control control) {
-        return new VectorStatsSession(snapshot);
+        return new VectorStatsSession(context(), descriptor(), snapshot);
     }
 }

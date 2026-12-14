@@ -16,6 +16,10 @@
 package com.ash.drishtiplatform.api.sample.fixtures;
 
 import com.ash.drishtiplatform.api.engine.Answer;
+import com.ash.drishtiplatform.api.engine.Answers;
+import com.ash.drishtiplatform.api.engine.Descriptor;
+import com.ash.drishtiplatform.api.engine.EngineContext;
+import com.ash.drishtiplatform.api.engine.Tables;
 import com.ash.drishtiplatform.api.engine.Control;
 import com.ash.drishtiplatform.api.engine.DoubleVectors;
 import com.ash.drishtiplatform.api.engine.EngineException;
@@ -31,9 +35,13 @@ import java.util.List;
 
 /** The fixture's session: it answers no output; its value is its two declared functions. */
 public final class VectorStatsSession implements Session {
+    private final EngineContext context;
+    private final Descriptor descriptor;
     private final Snapshot snapshot;
 
-    VectorStatsSession(Snapshot snapshot) {
+    VectorStatsSession(EngineContext context, Descriptor descriptor, Snapshot snapshot) {
+        this.context = context;
+        this.descriptor = descriptor;
         this.snapshot = snapshot;
     }
 
@@ -49,7 +57,8 @@ public final class VectorStatsSession implements Session {
 
     @Override
     public Answer ask(Request request, Control control) throws EngineException {
-        throw new EngineException("ENG-3003", EngineException.Kind.REFUSED, "vector-stats answers through its declared functions only");
+        // one fixed row, so the kit has a case that answers on which to run its function laws; the functions are the engine's work
+        return Answers.complete(context, this, request, List.of(Tables.of(descriptor.schema("none")).row(1.0).build()));
     }
 
     @Override
