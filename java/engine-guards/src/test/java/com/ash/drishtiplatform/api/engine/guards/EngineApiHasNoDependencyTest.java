@@ -61,7 +61,7 @@ class EngineApiHasNoDependencyTest {
             String pom = Repo.read(Repo.JAVA.resolve(m + "/pom.xml")).replaceAll("(?s)<!--.*?-->", "");
             assertTrue(!pom.contains("org.apache.arrow"), m + "/pom.xml names Arrow");
         }
-        assertEquals(List.of(), imports("engine-host-arrow", "java.", "com.ash.drishtiplatform.api.engine.", "org.apache.arrow."));
+        assertEquals(List.of(), imports("engine-host-arrow", "java.", "com.ash.drishtiplatform.api.engine.", "org.apache.arrow.", "com.ash.drishtiplatform.math.arrow."));   // M8: the mapped-file reader is Drishti Math's (owner-approved 2026-12-14)
     }
 
     /** engine-math (API 0.1.5) is the adapter to Drishti Math: the JDK, the engine API and Drishti Math, and nothing else. */
