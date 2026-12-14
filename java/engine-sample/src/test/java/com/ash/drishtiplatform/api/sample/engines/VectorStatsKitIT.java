@@ -94,7 +94,9 @@ class VectorStatsKitIT {
         try (EngineJar j = EngineJar.open(jar, getClass().getClassLoader(), com.ash.drishtiplatform.api.engine.tck.Kit.provided())) {
             Engine e = j.create(j.engines().get(0));
             EngineInstance inst = new EngineInstance("vector-stats", e, j.classLoader());
-            inst.boot(null);
+            java.util.concurrent.ExecutorService ex = java.util.concurrent.Executors.newSingleThreadExecutor();
+            inst.boot(new com.ash.drishtiplatform.api.engine.host.HostContext(e.descriptor(), new java.util.TreeMap<>(), dir, java.time.Clock.systemUTC(), ex,
+                    new com.ash.drishtiplatform.api.engine.host.Budget(64L << 20), Map.of(), x -> java.util.Optional.empty(), x -> new java.util.TreeMap<>()));
             DeclaredFunctions f = DeclaredFunctions.bind(j, j.engines().get(0));
             assertThat(f.list()).extracting(DeclaredFunction::state).containsOnly(DeclaredFunction.State.AVAILABLE);
             Session s = e.session(Snapshot.of(Map.of()), null, null);

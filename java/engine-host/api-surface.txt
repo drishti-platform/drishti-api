@@ -18,6 +18,7 @@ class public final class com.ash.drishtiplatform.api.engine.host.Budget implemen
 class public final class com.ash.drishtiplatform.api.engine.host.BudgetPool
 class public final class com.ash.drishtiplatform.api.engine.host.ClassFiles
 class public final class com.ash.drishtiplatform.api.engine.host.Coalescer
+class public final class com.ash.drishtiplatform.api.engine.host.DeclaredFunctions
 class public final class com.ash.drishtiplatform.api.engine.host.EngineInstance implements java.lang.AutoCloseable
 class public final class com.ash.drishtiplatform.api.engine.host.EngineJar implements java.lang.AutoCloseable
 class public final class com.ash.drishtiplatform.api.engine.host.EngineJarLoader extends java.net.URLClassLoader
@@ -39,6 +40,7 @@ class public final class com.ash.drishtiplatform.api.engine.host.Watchdog
 class public final class com.ash.drishtiplatform.api.engine.host.process.JavaWorker
 class public final class com.ash.drishtiplatform.api.engine.host.process.Supervisor implements java.lang.AutoCloseable
 class public final record com.ash.drishtiplatform.api.engine.host.Certificate
+class public final record com.ash.drishtiplatform.api.engine.host.DeclaredFunction
 class public final record com.ash.drishtiplatform.api.engine.host.EngineFile
 class public final record com.ash.drishtiplatform.api.engine.host.Problem
 class public final record com.ash.drishtiplatform.api.engine.host.Provided
@@ -49,13 +51,17 @@ class public static final class com.ash.drishtiplatform.api.engine.host.EngineJa
 class public static final class com.ash.drishtiplatform.api.engine.host.EngineJar$Registered
 class public static final class com.ash.drishtiplatform.api.engine.host.ImageFile$Mapped
 class public static final class com.ash.drishtiplatform.api.engine.host.Watchdog$Ticket
+class public static final enum com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State
 class public static final enum com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase
 class public static final enum com.ash.drishtiplatform.api.engine.host.EngineLib$State
 class public static final enum com.ash.drishtiplatform.api.engine.host.StartChecks$Trust
 class public static final enum com.ash.drishtiplatform.api.engine.host.process.Supervisor$Os
+class public static final record com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated
 class public static final record com.ash.drishtiplatform.api.engine.host.ClassFiles$Field
 class public static final record com.ash.drishtiplatform.api.engine.host.ClassFiles$Info
 class public static final record com.ash.drishtiplatform.api.engine.host.ClassFiles$Ref
+class public static final record com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry
+class public static final record com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index
 class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$Access
 class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$Binding
 class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$Limits
@@ -166,6 +172,14 @@ com.ash.drishtiplatform.api.engine.host.Certificate :: public java.lang.String c
 com.ash.drishtiplatform.api.engine.host.Certificate :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.Certificate.lawsPassed()
 com.ash.drishtiplatform.api.engine.host.Certificate :: public static java.util.Optional<com.ash.drishtiplatform.api.engine.host.Certificate> com.ash.drishtiplatform.api.engine.host.Certificate.beside(java.nio.file.Path)
 com.ash.drishtiplatform.api.engine.host.ClassFiles :: public static com.ash.drishtiplatform.api.engine.host.ClassFiles$Info com.ash.drishtiplatform.api.engine.host.ClassFiles.read(byte[]) throws java.io.IOException
+com.ash.drishtiplatform.api.engine.host.ClassFiles :: public static java.util.List<com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated> com.ash.drishtiplatform.api.engine.host.ClassFiles.annotatedMethods(byte[]) throws java.io.IOException
+com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated :: public com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated(java.lang.String,java.lang.String,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated :: public final boolean com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated :: public final int com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated.hashCode()
+com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated.toString()
+com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated :: public java.lang.String com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated.annotation()
+com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated :: public java.lang.String com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated.descriptor()
+com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated :: public java.lang.String com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated.name()
 com.ash.drishtiplatform.api.engine.host.ClassFiles$Field :: public boolean com.ash.drishtiplatform.api.engine.host.ClassFiles$Field.isFinal()
 com.ash.drishtiplatform.api.engine.host.ClassFiles$Field :: public boolean com.ash.drishtiplatform.api.engine.host.ClassFiles$Field.isStatic()
 com.ash.drishtiplatform.api.engine.host.ClassFiles$Field :: public boolean com.ash.drishtiplatform.api.engine.host.ClassFiles$Field.isSynthetic()
@@ -194,6 +208,48 @@ com.ash.drishtiplatform.api.engine.host.ClassFiles$Ref :: public java.lang.Strin
 com.ash.drishtiplatform.api.engine.host.Coalescer :: public com.ash.drishtiplatform.api.engine.host.Coalescer(java.util.concurrent.ScheduledExecutorService,java.time.Duration,java.time.Duration,java.time.Clock,java.lang.Runnable)
 com.ash.drishtiplatform.api.engine.host.Coalescer :: public static java.time.Duration com.ash.drishtiplatform.api.engine.host.Coalescer.duration(java.lang.String,java.time.Duration)
 com.ash.drishtiplatform.api.engine.host.Coalescer :: public synchronized void com.ash.drishtiplatform.api.engine.host.Coalescer.signal()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public boolean com.ash.drishtiplatform.api.engine.host.DeclaredFunction.mergeable()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State com.ash.drishtiplatform.api.engine.host.DeclaredFunction.state()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public com.ash.drishtiplatform.api.engine.host.DeclaredFunction(java.lang.String,java.lang.String,java.lang.String,java.lang.String,boolean,java.lang.String,java.lang.String,java.lang.String,com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public final boolean com.ash.drishtiplatform.api.engine.host.DeclaredFunction.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public final int com.ash.drishtiplatform.api.engine.host.DeclaredFunction.hashCode()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.toString()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.className()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.description()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.descriptor()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.engine()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.method()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.name()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.reason()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunction.version()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State :: public static com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State.valueOf(java.lang.String)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State :: public static com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State[] com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State.values()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State :: public static final com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State.AVAILABLE
+com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State :: public static final com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State com.ash.drishtiplatform.api.engine.host.DeclaredFunction$State.OFF
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions :: public java.lang.Object com.ash.drishtiplatform.api.engine.host.DeclaredFunctions.call(com.ash.drishtiplatform.api.engine.host.EngineInstance,com.ash.drishtiplatform.api.engine.Session,java.lang.String,java.lang.String,java.util.List<java.lang.Object>) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions :: public java.lang.Object com.ash.drishtiplatform.api.engine.host.DeclaredFunctions.merge(com.ash.drishtiplatform.api.engine.host.EngineInstance,com.ash.drishtiplatform.api.engine.Session,java.lang.String,java.lang.String,java.util.List<java.lang.Object>) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions :: public java.util.List<com.ash.drishtiplatform.api.engine.host.DeclaredFunction> com.ash.drishtiplatform.api.engine.host.DeclaredFunctions.list()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions :: public static com.ash.drishtiplatform.api.engine.host.DeclaredFunctions com.ash.drishtiplatform.api.engine.host.DeclaredFunctions.bind(com.ash.drishtiplatform.api.engine.host.EngineJar,com.ash.drishtiplatform.api.engine.host.EngineJar$Registered)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions :: public static com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index com.ash.drishtiplatform.api.engine.host.DeclaredFunctions.read(com.ash.drishtiplatform.api.engine.host.EngineJar)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions :: public static final java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions.INDEX
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public boolean com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.mergeable()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,boolean,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public final boolean com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public final int com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.hashCode()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.toString()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.className()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.description()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.descriptor()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.method()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.name()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry :: public java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry.version()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index :: public com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index(java.util.List<com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry>,java.util.List<com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry>,java.util.List<com.ash.drishtiplatform.api.engine.host.Problem>)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index :: public final boolean com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index :: public final int com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index.hashCode()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index.toString()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index :: public java.util.List<com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry> com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index.functions()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index :: public java.util.List<com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Entry> com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index.merges()
+com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index :: public java.util.List<com.ash.drishtiplatform.api.engine.host.Problem> com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index.problems()
 com.ash.drishtiplatform.api.engine.host.EngineFile :: public boolean com.ash.drishtiplatform.api.engine.host.EngineFile.enabled()
 com.ash.drishtiplatform.api.engine.host.EngineFile :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Access com.ash.drishtiplatform.api.engine.host.EngineFile.access()
 com.ash.drishtiplatform.api.engine.host.EngineFile :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Limits com.ash.drishtiplatform.api.engine.host.EngineFile.limits()
@@ -380,6 +436,7 @@ com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<com.a
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<com.ash.drishtiplatform.api.engine.host.Problem> com.ash.drishtiplatform.api.engine.host.EngineJar.problems()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.bundledPlatformClasses()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.classes()
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.functionIndex()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.services()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.descriptorFiles()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static com.ash.drishtiplatform.api.engine.host.EngineJar com.ash.drishtiplatform.api.engine.host.EngineJar.classPath(java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided)
