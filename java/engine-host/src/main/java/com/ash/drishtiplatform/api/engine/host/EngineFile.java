@@ -138,7 +138,10 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
      * not stop at once quarantine the instance (min 1; {@link #STUCK_REQUESTS}).
      */
     public record Limits(long memoryMb, int threads, int requestSeconds, int diskGb, int refusalTtlSeconds, Map<String, Integer> concurrent,
-            int openWaitSeconds, int startTimeoutSeconds, double memoryShare, int stuckRequests) {
+            int openWaitSeconds, int startTimeoutSeconds, double memoryShare, int stuckRequests, int diskDates) {
+
+        /** The most business dates of kept images an engine keeps on disk when the file names none ({@code limits.disk-dates}). */
+        public static final int DISK_DATES = 60;
 
         /** The most an interactive request waits for a session that is opening before ENG-5025 "preparing" (7.2 rule 5). */
         public static final int OPEN_WAIT_SECONDS = 2;
@@ -167,6 +170,12 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
                 int openWaitSeconds, int startTimeoutSeconds, double memoryShare) {
             this(memoryMb, threads, requestSeconds, diskGb, refusalTtlSeconds, concurrent, openWaitSeconds, startTimeoutSeconds, memoryShare,
                     STUCK_REQUESTS);
+        }
+
+        public Limits(long memoryMb, int threads, int requestSeconds, int diskGb, int refusalTtlSeconds, Map<String, Integer> concurrent,
+                int openWaitSeconds, int startTimeoutSeconds, double memoryShare, int stuckRequests) {
+            this(memoryMb, threads, requestSeconds, diskGb, refusalTtlSeconds, concurrent, openWaitSeconds, startTimeoutSeconds, memoryShare,
+                    stuckRequests, DISK_DATES);
         }
 
         /** The bound of each lifecycle call ({@code limits.start-timeout}). */
@@ -352,7 +361,7 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
         if (m.get("limits") != null) {
             Map<String, Object> l = map(id, "limits", m.get("limits"));
             keys(id, "limits", l, Set.of("memory-mb", "threads", "request-seconds", "concurrent", "disk-gb", "refusal-ttl-seconds",
-                    "open-wait-seconds", "start-timeout", "memory-share", "stuck-requests"));
+                    "open-wait-seconds", "start-timeout", "memory-share", "stuck-requests", "disk-dates"));
             Map<String, Integer> conc = new TreeMap<>();
             if (l.get("concurrent") != null) {
                 for (Map.Entry<String, Object> e : map(id, "limits.concurrent", l.get("concurrent")).entrySet()) {
@@ -368,7 +377,8 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
                     (int) whole(id, "limits.open-wait-seconds", l.getOrDefault("open-wait-seconds", (long) Limits.OPEN_WAIT_SECONDS), 0),
                     seconds(id, "limits.start-timeout", l.get("start-timeout"), Limits.START_TIMEOUT_SECONDS),
                     share(id, "limits.memory-share", l.get("memory-share")),
-                    (int) whole(id, "limits.stuck-requests", l.getOrDefault("stuck-requests", (long) Limits.STUCK_REQUESTS), 1));
+                    (int) whole(id, "limits.stuck-requests", l.getOrDefault("stuck-requests", (long) Limits.STUCK_REQUESTS), 1),
+                    (int) whole(id, "limits.disk-dates", l.getOrDefault("disk-dates", (long) Limits.DISK_DATES), 0));
         }
         return new EngineFile(id, enabled(id, m.get("enabled")), m.get("changed") == null ? Map.of() : map(id, "changed", m.get("changed")), pin, snap,
                 Collections.unmodifiableMap(inputs), m.get("options") == null ? Map.of() : map(id, "options", m.get("options")), List.copyOf(triggers),

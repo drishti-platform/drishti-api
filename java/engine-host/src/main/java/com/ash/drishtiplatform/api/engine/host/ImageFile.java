@@ -71,6 +71,19 @@ public final class ImageFile {
     private ImageFile() {
     }
 
+    /**
+     * The header of the image in {@code file} by plain I/O (no mapping): the fields its writer named and {@code parts}. Null when the file
+     * is shorter than its 24-byte prefix, is not of this form (another magic) or its header does not parse.
+     */
+    public static Map<String, Object> readHeader(Path file) throws IOException {
+        try (FileChannel ch = FileChannel.open(file, StandardOpenOption.READ)) {
+            Head head = header(ch, ch.size(), h -> true);
+            return head == null ? null : Collections.unmodifiableMap(head.header());
+        } catch (RuntimeException e) {
+            return null;                                                // a header that does not parse
+        }
+    }
+
     /** A part as the header names it. */
     public record Part(String name, String kind, int rows, int width, long offset, long length) {}
 

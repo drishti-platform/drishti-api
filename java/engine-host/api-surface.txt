@@ -3,6 +3,7 @@
 class public abstract interface com.ash.drishtiplatform.api.engine.host.Licence
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.Admission$Permit implements java.lang.AutoCloseable
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.Budget$Yield
+class public abstract static interface com.ash.drishtiplatform.api.engine.host.KeptDisk$Holder
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.KeptImages$Mapper
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.Sessions$Lease implements java.lang.AutoCloseable
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.Watchdog$Handle
@@ -16,6 +17,8 @@ class public final class com.ash.drishtiplatform.api.engine.host.AnswerSpill
 class public final class com.ash.drishtiplatform.api.engine.host.AskPool implements java.lang.AutoCloseable
 class public final class com.ash.drishtiplatform.api.engine.host.Budget implements com.ash.drishtiplatform.api.engine.MemoryBudget
 class public final class com.ash.drishtiplatform.api.engine.host.BudgetPool
+class public final class com.ash.drishtiplatform.api.engine.host.BuildQueue
+class public final class com.ash.drishtiplatform.api.engine.host.BuildQueue$Ticket implements java.lang.AutoCloseable
 class public final class com.ash.drishtiplatform.api.engine.host.ClassFiles
 class public final class com.ash.drishtiplatform.api.engine.host.Coalescer
 class public final class com.ash.drishtiplatform.api.engine.host.DeclaredFunctions
@@ -28,6 +31,7 @@ class public final class com.ash.drishtiplatform.api.engine.host.HealthBoard
 class public final class com.ash.drishtiplatform.api.engine.host.HostContext implements com.ash.drishtiplatform.api.engine.EngineContext
 class public final class com.ash.drishtiplatform.api.engine.host.HostControl implements com.ash.drishtiplatform.api.engine.Control
 class public final class com.ash.drishtiplatform.api.engine.host.ImageFile
+class public final class com.ash.drishtiplatform.api.engine.host.KeptDisk
 class public final class com.ash.drishtiplatform.api.engine.host.KeptImages implements com.ash.drishtiplatform.api.engine.Kept implements java.lang.AutoCloseable
 class public final class com.ash.drishtiplatform.api.engine.host.Lifecycles implements java.lang.AutoCloseable
 class public final class com.ash.drishtiplatform.api.engine.host.Params
@@ -56,6 +60,8 @@ class public static final enum com.ash.drishtiplatform.api.engine.host.EngineIns
 class public static final enum com.ash.drishtiplatform.api.engine.host.EngineLib$State
 class public static final enum com.ash.drishtiplatform.api.engine.host.StartChecks$Trust
 class public static final enum com.ash.drishtiplatform.api.engine.host.process.Supervisor$Os
+class public static final record com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings
+class public static final record com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter
 class public static final record com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated
 class public static final record com.ash.drishtiplatform.api.engine.host.ClassFiles$Field
 class public static final record com.ash.drishtiplatform.api.engine.host.ClassFiles$Info
@@ -78,6 +84,7 @@ class public static final record com.ash.drishtiplatform.api.engine.host.HealthB
 class public static final record com.ash.drishtiplatform.api.engine.host.HealthBoard$PackHealth
 class public static final record com.ash.drishtiplatform.api.engine.host.HealthBoard$Report
 class public static final record com.ash.drishtiplatform.api.engine.host.ImageFile$Part
+class public static final record com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings
 class public static final record com.ash.drishtiplatform.api.engine.host.KeptImages$Keyed
 class public static final record com.ash.drishtiplatform.api.engine.host.KeptImages$Listed
 class public static final record com.ash.drishtiplatform.api.engine.host.KeptImages$Region
@@ -142,6 +149,7 @@ com.ash.drishtiplatform.api.engine.host.Budget :: public long com.ash.drishtipla
 com.ash.drishtiplatform.api.engine.host.Budget :: public long com.ash.drishtiplatform.api.engine.host.Budget.limit()
 com.ash.drishtiplatform.api.engine.host.Budget :: public long com.ash.drishtiplatform.api.engine.host.Budget.peak()
 com.ash.drishtiplatform.api.engine.host.Budget :: public long com.ash.drishtiplatform.api.engine.host.Budget.refusals()
+com.ash.drishtiplatform.api.engine.host.Budget :: public long com.ash.drishtiplatform.api.engine.host.Budget.room()
 com.ash.drishtiplatform.api.engine.host.Budget :: public long com.ash.drishtiplatform.api.engine.host.Budget.used()
 com.ash.drishtiplatform.api.engine.host.Budget :: public long com.ash.drishtiplatform.api.engine.host.Budget.yields()
 com.ash.drishtiplatform.api.engine.host.Budget :: public void com.ash.drishtiplatform.api.engine.host.Budget.leave()
@@ -157,6 +165,34 @@ com.ash.drishtiplatform.api.engine.host.BudgetPool :: public long com.ash.drisht
 com.ash.drishtiplatform.api.engine.host.BudgetPool :: public long com.ash.drishtiplatform.api.engine.host.BudgetPool.total()
 com.ash.drishtiplatform.api.engine.host.BudgetPool :: public long com.ash.drishtiplatform.api.engine.host.BudgetPool.used()
 com.ash.drishtiplatform.api.engine.host.BudgetPool :: public void com.ash.drishtiplatform.api.engine.host.BudgetPool.total(long)
+com.ash.drishtiplatform.api.engine.host.BuildQueue :: public com.ash.drishtiplatform.api.engine.host.BuildQueue$Ticket com.ash.drishtiplatform.api.engine.host.BuildQueue.enter(java.lang.String,com.ash.drishtiplatform.api.engine.host.Budget,com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.host.BuildQueue :: public com.ash.drishtiplatform.api.engine.host.BuildQueue(com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings,java.util.function.IntSupplier,java.time.Clock,java.lang.Runnable)
+com.ash.drishtiplatform.api.engine.host.BuildQueue :: public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.engine.host.BuildQueue.describe()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings(int,int,int,java.time.Duration)
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings(int,int,int,java.time.Duration,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public final boolean com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public final int com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings.hashCode()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings.toString()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public int com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings.coresPerBuild()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public int com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings.force()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public int com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings.max()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public java.lang.String com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings.keys()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings :: public java.time.Duration com.ash.drishtiplatform.api.engine.host.BuildQueue$Settings.hold()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Ticket :: public void com.ash.drishtiplatform.api.engine.host.BuildQueue$Ticket.close()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Ticket :: public void com.ash.drishtiplatform.api.engine.host.BuildQueue$Ticket.failed()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public com.ash.drishtiplatform.api.engine.RequestClass com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.requestClass()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.withName(java.lang.String)
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter(java.lang.String,com.ash.drishtiplatform.api.engine.RequestClass,java.time.Duration,java.util.function.Consumer<java.lang.String>,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter(java.lang.String,com.ash.drishtiplatform.api.engine.RequestClass,java.time.Duration,java.util.function.Consumer<java.lang.String>,java.lang.String,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public final boolean com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public final int com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.hashCode()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.toString()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public java.lang.String com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.engine()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public java.lang.String com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.name()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public java.lang.String com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.snapshot()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public java.time.Duration com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.maxWait()
+com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter :: public java.util.function.Consumer<java.lang.String> com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter.words()
 com.ash.drishtiplatform.api.engine.host.Certificate :: public boolean com.ash.drishtiplatform.api.engine.host.Certificate.allowsShared()
 com.ash.drishtiplatform.api.engine.host.Certificate :: public boolean com.ash.drishtiplatform.api.engine.host.Certificate.certifies(java.lang.String,java.lang.String)
 com.ash.drishtiplatform.api.engine.host.Certificate :: public com.ash.drishtiplatform.api.engine.host.Certificate(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.List<java.lang.String>)
@@ -296,10 +332,12 @@ com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public com.ash.dris
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Limits(long,int,int,int,int,java.util.Map<java.lang.String, java.lang.Integer>,int,int)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Limits(long,int,int,int,int,java.util.Map<java.lang.String, java.lang.Integer>,int,int,double)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Limits(long,int,int,int,int,java.util.Map<java.lang.String, java.lang.Integer>,int,int,double,int)
+com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Limits(long,int,int,int,int,java.util.Map<java.lang.String, java.lang.Integer>,int,int,double,int,int)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public double com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.memoryShare()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public final boolean com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.equals(java.lang.Object)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public final int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.hashCode()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.toString()
+com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.diskDates()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.diskGb()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.openWaitSeconds()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.refusalTtlSeconds()
@@ -310,6 +348,7 @@ com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public int com.ash.
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public java.time.Duration com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.startTimeout()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public java.util.Map<java.lang.String, java.lang.Integer> com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.concurrent()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public long com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.memoryMb()
+com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public static final int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.DISK_DATES
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public static final int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.OPEN_WAIT_SECONDS
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public static final int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.START_TIMEOUT_SECONDS
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public static final int com.ash.drishtiplatform.api.engine.host.EngineFile$Limits.STUCK_REQUESTS
@@ -572,6 +611,7 @@ com.ash.drishtiplatform.api.engine.host.HostControl :: public void com.ash.drish
 com.ash.drishtiplatform.api.engine.host.ImageFile :: public static com.ash.drishtiplatform.api.engine.host.ImageFile$Mapped com.ash.drishtiplatform.api.engine.host.ImageFile.open(java.nio.file.Path,com.ash.drishtiplatform.api.engine.host.KeptImages$Mapper,java.util.function.Predicate<java.util.Map<java.lang.String, java.lang.Object>>) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.ImageFile :: public static com.ash.drishtiplatform.api.engine.host.ImageFile$Mapped com.ash.drishtiplatform.api.engine.host.ImageFile.openWhole(java.nio.file.Path,com.ash.drishtiplatform.api.engine.host.KeptImages$Mapper,java.util.function.Predicate<java.util.Map<java.lang.String, java.lang.Object>>) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.ImageFile :: public static final long com.ash.drishtiplatform.api.engine.host.ImageFile.PIECE_BYTES
+com.ash.drishtiplatform.api.engine.host.ImageFile :: public static java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.engine.host.ImageFile.readHeader(java.nio.file.Path) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.ImageFile :: public static void com.ash.drishtiplatform.api.engine.host.ImageFile.write(java.nio.file.Path,java.util.Map<java.lang.String, java.lang.Object>,com.ash.drishtiplatform.api.engine.Kept$ImageBuilder) throws java.io.IOException,com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.host.ImageFile :: public static void com.ash.drishtiplatform.api.engine.host.ImageFile.write(java.nio.file.Path,java.util.Map<java.lang.String, java.lang.Object>,com.ash.drishtiplatform.api.engine.Kept$ImageBuilder,boolean) throws java.io.IOException,com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.host.ImageFile$Mapped :: public com.ash.drishtiplatform.api.engine.DoubleVectors com.ash.drishtiplatform.api.engine.host.ImageFile$Mapped.doubles(java.lang.String,java.lang.String,com.ash.drishtiplatform.api.engine.Lease)
@@ -592,14 +632,50 @@ com.ash.drishtiplatform.api.engine.host.ImageFile$Part :: public java.lang.Strin
 com.ash.drishtiplatform.api.engine.host.ImageFile$Part :: public java.lang.String com.ash.drishtiplatform.api.engine.host.ImageFile$Part.name()
 com.ash.drishtiplatform.api.engine.host.ImageFile$Part :: public long com.ash.drishtiplatform.api.engine.host.ImageFile$Part.length()
 com.ash.drishtiplatform.api.engine.host.ImageFile$Part :: public long com.ash.drishtiplatform.api.engine.host.ImageFile$Part.offset()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public com.ash.drishtiplatform.api.engine.host.KeptDisk(java.nio.file.Path,java.util.Map<java.lang.String, java.lang.Object>,com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings,java.time.Clock,boolean)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public java.nio.file.Path com.ash.drishtiplatform.api.engine.host.KeptDisk.root()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized int com.ash.drishtiplatform.api.engine.host.KeptDisk.files()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized int com.ash.drishtiplatform.api.engine.host.KeptDisk.snapshots()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized java.lang.String com.ash.drishtiplatform.api.engine.host.KeptDisk.oldest()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized java.lang.String com.ash.drishtiplatform.api.engine.host.KeptDisk.summary()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized java.util.List<long[]> com.ash.drishtiplatform.api.engine.host.KeptDisk.candidates()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized java.util.Map<java.lang.String, java.lang.Long> com.ash.drishtiplatform.api.engine.host.KeptDisk.deleted()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.engine.host.KeptDisk.describe()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized long com.ash.drishtiplatform.api.engine.host.KeptDisk.diskBytes()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized long com.ash.drishtiplatform.api.engine.host.KeptDisk.dropOldest(java.lang.String)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized long com.ash.drishtiplatform.api.engine.host.KeptDisk.touches()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized long com.ash.drishtiplatform.api.engine.host.KeptDisk.trimTo(long,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized void com.ash.drishtiplatform.api.engine.host.KeptDisk.gone(java.nio.file.Path,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized void com.ash.drishtiplatform.api.engine.host.KeptDisk.holder(com.ash.drishtiplatform.api.engine.host.KeptDisk$Holder)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized void com.ash.drishtiplatform.api.engine.host.KeptDisk.instance(java.util.Map<java.lang.String, java.lang.Object>)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized void com.ash.drishtiplatform.api.engine.host.KeptDisk.leave(com.ash.drishtiplatform.api.engine.host.KeptDisk$Holder)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized void com.ash.drishtiplatform.api.engine.host.KeptDisk.settings(com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized void com.ash.drishtiplatform.api.engine.host.KeptDisk.superseded(java.nio.file.Path)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized void com.ash.drishtiplatform.api.engine.host.KeptDisk.sweep()
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public synchronized void com.ash.drishtiplatform.api.engine.host.KeptDisk.written(java.nio.file.Path,long,java.lang.String,java.lang.String,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.KeptDisk :: public void com.ash.drishtiplatform.api.engine.host.KeptDisk.used(java.nio.file.Path)
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Holder :: public abstract boolean com.ash.drishtiplatform.api.engine.host.KeptDisk$Holder.drop(java.nio.file.Path)
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Holder :: public abstract boolean com.ash.drishtiplatform.api.engine.host.KeptDisk$Holder.holds(java.nio.file.Path)
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings :: public com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings(long,int,java.time.Duration)
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings :: public final boolean com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings :: public final int com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings.hashCode()
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings.toString()
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings :: public int com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings.maxSnapshots()
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings :: public java.time.Duration com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings.partAge()
+com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings :: public long com.ash.drishtiplatform.api.engine.host.KeptDisk$Settings.limitBytes()
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public com.ash.drishtiplatform.api.engine.Image com.ash.drishtiplatform.api.engine.host.KeptImages.build(com.ash.drishtiplatform.api.engine.Session,java.lang.String,com.ash.drishtiplatform.api.engine.Kept$ImageBuilder) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.host.KeptImages :: public com.ash.drishtiplatform.api.engine.host.KeptDisk com.ash.drishtiplatform.api.engine.host.KeptImages.disk()
+com.ash.drishtiplatform.api.engine.host.KeptImages :: public com.ash.drishtiplatform.api.engine.host.KeptImages(com.ash.drishtiplatform.api.engine.host.KeptDisk,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.function.Function<com.ash.drishtiplatform.api.engine.Session, com.ash.drishtiplatform.api.engine.host.KeptImages$Keyed>,com.ash.drishtiplatform.api.engine.host.KeptImages$Mapper,com.ash.drishtiplatform.api.engine.host.BuildQueue,java.util.function.Supplier<com.ash.drishtiplatform.api.engine.host.BuildQueue$Waiter>,java.util.function.Supplier<com.ash.drishtiplatform.api.engine.host.Budget>)
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public com.ash.drishtiplatform.api.engine.host.KeptImages(java.nio.file.Path,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.function.Function<com.ash.drishtiplatform.api.engine.Session, com.ash.drishtiplatform.api.engine.host.KeptImages$Keyed>,com.ash.drishtiplatform.api.engine.host.KeptImages$Mapper,long)
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public int com.ash.drishtiplatform.api.engine.host.KeptImages.purge()
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public java.util.List<com.ash.drishtiplatform.api.engine.host.KeptImages$Listed> com.ash.drishtiplatform.api.engine.host.KeptImages.list()
+com.ash.drishtiplatform.api.engine.host.KeptImages :: public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.engine.host.KeptImages.describe()
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public java.util.Optional<com.ash.drishtiplatform.api.engine.Image> com.ash.drishtiplatform.api.engine.host.KeptImages.find(com.ash.drishtiplatform.api.engine.Session,java.lang.String) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public long com.ash.drishtiplatform.api.engine.host.KeptImages.bytes()
+com.ash.drishtiplatform.api.engine.host.KeptImages :: public long com.ash.drishtiplatform.api.engine.host.KeptImages.leasedBytes()
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public long com.ash.drishtiplatform.api.engine.host.KeptImages.pinnedBytes()
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public static java.lang.String com.ash.drishtiplatform.api.engine.host.KeptImages.safe(java.lang.String)
+com.ash.drishtiplatform.api.engine.host.KeptImages :: public static java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.engine.host.KeptImages.instance(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public void com.ash.drishtiplatform.api.engine.host.KeptImages.close()
 com.ash.drishtiplatform.api.engine.host.KeptImages :: public void com.ash.drishtiplatform.api.engine.host.KeptImages.release(com.ash.drishtiplatform.api.engine.Session)
 com.ash.drishtiplatform.api.engine.host.KeptImages$Keyed :: public com.ash.drishtiplatform.api.engine.host.KeptImages$Keyed(java.lang.String,java.util.SortedMap<java.lang.String, java.lang.String>,java.lang.String)

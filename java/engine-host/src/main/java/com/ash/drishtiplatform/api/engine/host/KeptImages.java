@@ -40,8 +40,15 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
+import java.time.Clock;
+import java.time.Duration;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * The host's kept images of one engine instance (specification 18 rule 8; {@link Kept}): files under {@code root}
@@ -84,33 +91,78 @@ public final class KeptImages implements Kept, AutoCloseable {
     /** One kept image as Admin lists it. */
     public record Listed(String snapshot, String name, String digest, long bytes, int leases, boolean current) {}
 
+    /** A build in progress: what followers wait for. */
+    private static final class Build extends CompletableFuture<Void> {
+        final long since = System.currentTimeMillis();
+    }
+
+    private final KeptDisk disk;
     private final Path root;
+    private final String engineId;
     private final Map<String, Object> engine;
     private final Function<Session, Keyed> keyOf;
     private final Mapper mapper;
-    private final long limitBytes;
+    private final BuildQueue queue;
+    private final Supplier<BuildQueue.Waiter> waiter;
+    private final Supplier<Budget> budget;
     private final Map<String, Entry> entries = new ConcurrentHashMap<>();
-    private final Map<String, Object> building = new ConcurrentHashMap<>();
+    private final Map<String, Build> building = new ConcurrentHashMap<>();
+    private final KeptDisk.Holder holder = new KeptDisk.Holder() {
+        @Override
+        public boolean holds(Path file) {
+            return entries.values().stream().anyMatch(e -> e.file.equals(file));
+        }
+
+        @Override
+        public boolean drop(Path file) {
+            for (Entry e : List.copyOf(entries.values())) {
+                if (e.file.equals(file)) {
+                    return KeptImages.this.drop(e, true, "bytes");
+                }
+            }
+            return false;
+        }
+    };
     private volatile boolean closed;
 
     /**
      * @param root the instance's folder of images (under the host's data folder)
      * @param engineId the engine's id; {@code version}, {@code descriptorHash}, {@code optionsHash}: the rest of the instance's part of a key
      * @param keyOf the host's key parts of a session it opened
-     * @param limitBytes the most bytes the folder keeps of images no session leases (0: no limit)
+     * @param limitBytes the most bytes the folder keeps on disk (0: no limit); images in use are never deleted
      */
     public KeptImages(Path root, String engineId, String version, String descriptorHash, String optionsHash, Function<Session, Keyed> keyOf,
             Mapper mapper, long limitBytes) {
-        this.root = root;
+        this(new KeptDisk(root, instance(engineId, version, descriptorHash, optionsHash), new KeptDisk.Settings(limitBytes, 0, Duration.ofMinutes(10)),
+                Clock.systemUTC(), false), engineId, version, descriptorHash, optionsHash, keyOf, mapper, null, null, null);
+    }
+
+    /**
+     * @param disk the engine's files on disk (its inventory, limits and start scan; one for all the engine's generations)
+     * @param queue the host's build queue (null: builds are not queued); {@code waiter} says who is asking, {@code budget} the engine's
+     */
+    public KeptImages(KeptDisk disk, String engineId, String version, String descriptorHash, String optionsHash, Function<Session, Keyed> keyOf,
+            Mapper mapper, BuildQueue queue, Supplier<BuildQueue.Waiter> waiter, Supplier<Budget> budget) {
+        this.disk = disk;
+        this.root = disk.root();
+        this.engineId = engineId;
+        this.engine = instance(engineId, version, descriptorHash, optionsHash);
+        this.keyOf = keyOf;
+        this.mapper = mapper;
+        this.queue = queue;
+        this.waiter = waiter;
+        this.budget = budget;
+        disk.holder(holder);
+    }
+
+    /** The parts of an instance an image's header names: engine, version, descriptor and options. */
+    public static Map<String, Object> instance(String engineId, String version, String descriptorHash, String optionsHash) {
         Map<String, Object> e = new LinkedHashMap<>();
         e.put("engine", engineId);
         e.put("version", version);
         e.put("descriptor", descriptorHash);
         e.put("options", optionsHash);
-        this.engine = Collections.unmodifiableMap(e);
-        this.keyOf = keyOf;
-        this.mapper = mapper;
-        this.limitBytes = limitBytes;
+        return Collections.unmodifiableMap(e);
     }
 
     /** One mapped image and the sessions that lease it. */
@@ -123,11 +175,13 @@ public final class KeptImages implements Kept, AutoCloseable {
         final Set<Session> readers = ConcurrentHashMap.newKeySet();
         volatile boolean released;
         volatile boolean superseded;
+        final String visibility;
         /** Closed while a session leased it: unmapped when the last lease ends. */
         volatile boolean pinned;
 
-        Entry(String digest, String group, Path file, ImageFile.Mapped mapped) {
+        Entry(String digest, String group, String visibility, Path file, ImageFile.Mapped mapped) {
             this.digest = digest;
+            this.visibility = visibility;
             this.group = group;
             this.file = file;
             this.size = mapped.size();
@@ -151,7 +205,8 @@ public final class KeptImages implements Kept, AutoCloseable {
         String digest = digest(k, name);
         for (int attempt = 0; attempt < 3; attempt++) {
             Entry e = entries.get(digest);
-            if (e == null) {
+            boolean opened = e == null;
+            if (opened) {
                 e = openFile(k, name, digest);
             }
             if (e == null) {
@@ -159,6 +214,9 @@ public final class KeptImages implements Kept, AutoCloseable {
             }
             Image img = lease(e, session, name);
             if (img != null) {
+                if (opened) {
+                    sweep();
+                }
                 return Optional.of(img);
             }                                                           // dropped between the look-up and the lease: mapped again
         }
@@ -169,32 +227,81 @@ public final class KeptImages implements Kept, AutoCloseable {
     public Image build(Session session, String name, ImageBuilder builder) throws EngineException {
         Keyed k = keyed(session);
         String digest = digest(k, name);
-        Object lock = building.computeIfAbsent(digest, d -> new Object());
-        synchronized (lock) {                                           // one builder per key; the others wait, then map its file
-            try {
-                Entry e = entries.get(digest);
-                if (e == null) {
-                    e = openFile(k, name, digest);
-                }
-                if (e == null) {
-                    write(k, name, digest, builder);
-                    e = openFile(k, name, digest);
-                    if (e == null) {
-                        throw new EngineException("ENG-9000", Kind.FAILED, "the kept image " + name + " was written but cannot be read back");
-                    }
-                }
-                Image img = lease(e, session, name);
-                if (img == null) {                                      // dropped between the look-up and the lease: mapped again
-                    e = openFile(k, name, digest);
-                    img = e == null ? null : lease(e, session, name);
-                }
-                if (img == null) {
-                    throw new EngineException("ENG-2010", Kind.UNAVAILABLE, "the kept image " + name + " was released while it was leased; ask again");
-                }
-                return img;
-            } finally {
-                building.remove(digest, lock);
+        BuildQueue.Waiter w = waiter == null ? null : waiter.get();
+        for (int dropped = 0; dropped < 3; ) {
+            Entry e = entries.get(digest);
+            if (e == null) {
+                e = openFile(k, name, digest);
             }
+            if (e == null) {
+                Build mine = new Build();
+                Build other = building.putIfAbsent(digest, mine);
+                if (other != null) {
+                    follow(other, name, w);                             // a build of this key is going on: wait for it, then map its file
+                    continue;
+                }
+                try {
+                    e = built(k, name, digest, builder, w);
+                    mine.complete(null);
+                } catch (EngineException | RuntimeException | Error x) {
+                    mine.completeExceptionally(x);
+                    throw x;
+                } finally {
+                    building.remove(digest, mine);
+                }
+            }
+            Image img = lease(e, session, name);
+            if (img != null) {
+                sweep();
+                return img;
+            }
+            dropped++;                                                  // dropped between the look-up and the lease: mapped again
+        }
+        throw new EngineException("ENG-2010", Kind.UNAVAILABLE, "the kept image " + name + " was released while it was leased; ask again");
+    }
+
+    /** Writes the image under a slot of the host's queue, then maps it. */
+    private Entry built(Keyed k, String name, String digest, ImageBuilder builder, BuildQueue.Waiter w) throws EngineException {
+        BuildQueue.Ticket t = queue == null || w == null ? null : queue.enter(engineId + "/" + digest, budget.get(), w.withName(name));
+        try {
+            write(k, name, digest, builder);
+        } catch (EngineException | RuntimeException | Error x) {
+            if (t != null) {
+                t.failed();
+            }
+            throw x;
+        } finally {
+            if (t != null) {
+                t.close();
+            }
+        }
+        Entry e = openFile(k, name, digest);
+        if (e == null) {
+            throw new EngineException("ENG-9000", Kind.FAILED, "the kept image " + name + " was written but cannot be read back");
+        }
+        return e;
+    }
+
+    /** Waits for another caller's build of the same key, interruptibly, at most the waiter's bound (then ENG-5025 with the stage). */
+    private void follow(Build other, String name, BuildQueue.Waiter w) throws EngineException {
+        Duration max = w == null ? null : w.maxWait();
+        try {
+            if (max == null) {
+                other.get();
+            } else {
+                other.get(max.toMillis(), TimeUnit.MILLISECONDS);
+            }
+        } catch (InterruptedException x) {
+            Thread.currentThread().interrupt();
+            throw new EngineException("ENG-5010", Kind.CANCELLED, "interrupted while the kept image " + name + " was built");
+        } catch (TimeoutException x) {
+            String since = java.time.LocalTime.ofInstant(java.time.Instant.ofEpochMilli(other.since), java.time.ZoneId.systemDefault()).withNano(0).toString();
+            String stage = name + " is being built since " + since;
+            String snapshot = w.snapshot() == null ? "" : w.snapshot();
+            throw new EngineException("ENG-5025", Kind.UNAVAILABLE, "preparing " + snapshot + " since " + since + ": " + stage + "; ask again in a few seconds",
+                    Map.of("snapshot", snapshot, "since", since, "stage", stage, "retry-after-seconds", "2"), null);
+        } catch (ExecutionException x) {
+            // the builder failed: this caller tries the build itself
         }
     }
 
@@ -204,6 +311,27 @@ public final class KeptImages implements Kept, AutoCloseable {
             e.readers.remove(session);
         }
         sweep();
+    }
+
+    /** Bytes of the images mapped and leased to a session now. */
+    public long leasedBytes() {
+        return entries.values().stream().filter(e -> !e.readers.isEmpty()).mapToLong(e -> e.size).sum();
+    }
+
+    /** The files on disk of this engine (its inventory, shared by its generations). */
+    public KeptDisk disk() {
+        return disk;
+    }
+
+    /** What the engine card and Health show: mapped, leased and pinned bytes, the images and the disk. */
+    public Map<String, Object> describe() {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("mappedBytes", bytes());
+        m.put("leasedBytes", leasedBytes());
+        m.put("pinnedBytes", pinnedBytes());
+        m.put("images", entries.size());
+        m.put("disk", disk.describe());
+        return m;
     }
 
     /** The images kept now (Admin, Caches: {@code engines.kept}). */
@@ -233,7 +361,7 @@ public final class KeptImages implements Kept, AutoCloseable {
     public int purge() {
         int n = 0;
         for (Entry e : List.copyOf(entries.values())) {
-            if (drop(e, !e.pinned)) {
+            if (drop(e, !e.pinned, "purge")) {
                 n++;
             }
         }
@@ -278,6 +406,7 @@ public final class KeptImages implements Kept, AutoCloseable {
             }
             e.readers.add(session);
         }
+        disk.used(e.file);                                              // outside the image's lock: the disk never waits under it
         return new Image() {
             @Override
             public String name() {
@@ -336,18 +465,18 @@ public final class KeptImages implements Kept, AutoCloseable {
                 if (m == null) {
                     return null;                                        // not an image of this form or this key: built again
                 }
-                Entry e = new Entry(digest, k.snapshot() + "/" + name, file, m);
+                Entry e = new Entry(digest, k.snapshot() + "/" + name + "/" + k.visibility(), k.visibility(), file, m);
                 for (Entry other : entries.values()) {
                     if (other.group.equals(e.group)) {
-                        other.superseded = true;                        // a newer image of the same snapshot and name: the older is not current
+                        other.superseded = true;                        // a newer image of the same snapshot, name and visibility
                     }
                 }
                 entries.put(digest, e);
+                disk.superseded(file);                                  // and the files of the same group no holder holds
+                dropSuperseded();
                 return e;
             } catch (IOException | RuntimeException x) {
                 throw new EngineException("ENG-2010", Kind.UNAVAILABLE, "the kept image " + name + " cannot be read: " + x.getMessage(), Map.of(), x);
-            } finally {
-                sweep();
             }
         }
     }
@@ -358,38 +487,35 @@ public final class KeptImages implements Kept, AutoCloseable {
         header.put("digest", digest);
         header.put("snapshot", k.snapshot());
         header.put("name", name);
+        header.put("visibility", k.visibility());
         try {
-            ImageFile.write(fileOf(k, name, digest), header, builder);
+            Path file = fileOf(k, name, digest);
+            ImageFile.write(file, header, builder);
+            disk.written(file, Files.size(file), file.getParent().toString(), safe(name), k.visibility());
         } catch (IOException | UncheckedIOException e) {
             throw new EngineException("ENG-2010", Kind.UNAVAILABLE, "the kept image " + name + " cannot be written: " + e.getMessage(), Map.of(), e);
         }
     }
 
-    /**
-     * Drops what no session leases and is no longer current, then the oldest unleased while over the limit; once closed, every image no
-     * session leases any more (a pinned image whose last reader ended), its file kept.
-     */
+    /** Drops what no session leases and is no longer current, then keeps the files on disk within their limits (the disk's sweep). */
     private void sweep() {
         if (closed) {
             for (Entry e : List.copyOf(entries.values())) {
-                drop(e, false);
+                drop(e, false, "");                                     // a pinned image whose last reader ended: unmapped, its file kept
+            }
+            if (entries.isEmpty()) {
+                disk.leave(holder);
             }
             return;
         }
+        dropSuperseded();
+        disk.sweep();
+    }
+
+    private void dropSuperseded() {
         for (Entry e : List.copyOf(entries.values())) {
             if (e.superseded) {
-                drop(e, true);
-            }
-        }
-        if (limitBytes > 0) {
-            long total = bytes();
-            for (Entry e : List.copyOf(entries.values())) {
-                if (total <= limitBytes) {
-                    break;
-                }
-                if (drop(e, true)) {
-                    total -= e.size;
-                }
+                drop(e, true, "superseded");
             }
         }
     }
@@ -398,7 +524,7 @@ public final class KeptImages implements Kept, AutoCloseable {
      * Unmaps {@code e} (and deletes its file when {@code delete}) only when no session leases it: the one place an image is unmapped,
      * checked under the image's lock so no lease is taken between the check and the unmap. False when a session leases it or it is gone.
      */
-    private boolean drop(Entry e, boolean delete) {
+    private boolean drop(Entry e, boolean delete, String why) {
         synchronized (e) {
             if (!e.readers.isEmpty() || !entries.remove(e.digest, e)) {
                 return false;
@@ -412,6 +538,7 @@ public final class KeptImages implements Kept, AutoCloseable {
             } catch (IOException x) {
                 // removed with the folder
             }
+            disk.gone(e.file, why);
         }
         return true;
     }
@@ -424,7 +551,7 @@ public final class KeptImages implements Kept, AutoCloseable {
     public void close() {
         closed = true;
         for (Entry e : List.copyOf(entries.values())) {
-            if (!drop(e, false)) {
+            if (!drop(e, false, "")) {
                 e.pinned = true;
             }
         }

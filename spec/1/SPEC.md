@@ -1151,11 +1151,11 @@ Normative for Drishti; another host MAY use the same schema.
 | `inputs.<name>` | | binding left open by contracts (10.2): `kinds: [..]` or `table: <lake table>`; `columns: { <contract column>: <table column> }`; `where:` one Rachana-EL expression over a row (`@.`), hermetic; `as-of: date` (the default: the snapshot date's rows) or `on-or-before` (each record's latest version on or before the date: a reference kind loaded once, not every day); `field: <list field>` (the input's rows are the items of each record's list-of-records field, the record's own columns beside them) |
 | `options` | | the engine's options; checked against the descriptor |
 | `triggers` | | list (9.3); default `[ { on: request } ]`; a trigger's `ask` is one named ask or a list of them, run in order |
-| `asks.<name>` | | a named request for triggers: `{ outputs, params, snapshot, as, prepare }`; `prepare: true` opens and caches without publishing (9.3 rule 4) |
+| `asks.<name>` | | a named request for triggers: `{ outputs, params, snapshot, as, prepare }`; `prepare: true` opens and caches without publishing (9.3 rule 4). The snapshot's date may be the word `recent-<n>` (0 to 366; 0 runs nothing): the ask runs for each of the `n` newest dates its inputs hold, newest first, each date one preparation |
 | `outputs.<name>` | | `enabled`, `serve: [protocol, flight]`, `live: true`, `store: { lake, table, mode }`, `access` |
 | `uses.<port>` | | `{ engine, output }` |
 | `access` | yes | `opens: [..]`, `visibility: <host rule>`, `isolation`: `per-viewer` or `shared` (8.6 rule 7). Default: `shared` when a certificate beside the JAR lists the `filter-equivalence` and `interleaving` laws, else `per-viewer`; `shared` without that certificate refuses the start |
-| `limits` | | `memory-mb`, `threads`, `request-seconds`, `concurrent: { interactive, event, batch }`, `disk-gb` (the kept images' folder, 18 rule 8), `stuck-requests` (default 2, min 1: requests stuck at once that quarantine the instance, 5.3), `refusal-ttl-seconds`, `open-wait-seconds` (default 2: how long an interactive request waits for an opening session before `ENG-5025`, 7.2 rule 5), `start-timeout` (seconds or a duration such as `2m`, default 60: the bound of each lifecycle call, 7.1 rule 9), `memory-share` (a fraction of the heap in (0, 1]: the engine's floor in the engines pool, 8.5 rule 6; with it `memory-mb` is a ceiling, alone `memory-mb` is the slice) |
+| `limits` | | `memory-mb`, `threads`, `request-seconds`, `concurrent: { interactive, event, batch }`, `disk-gb` (the kept images' bytes on disk, 18 rule 8; 0: the host's own bound), `disk-dates` (the most business dates of kept images on disk; default 60, 0 none; 18 rule 8), `stuck-requests` (default 2, min 1: requests stuck at once that quarantine the instance, 5.3), `refusal-ttl-seconds`, `open-wait-seconds` (default 2: how long an interactive request waits for an opening session before `ENG-5025`, 7.2 rule 5), `start-timeout` (seconds or a duration such as `2m`, default 60: the bound of each lifecycle call, 7.1 rule 9), `memory-share` (a fraction of the heap in (0, 1]: the engine's floor in the engines pool, 8.5 rule 6; with it `memory-mb` is a ceiling, alone `memory-mb` is the slice) |
 | `placement` | | `roles`, `nodes`, `shards: { count }` |
 
 ### 9.2 JSON Schema (the value of `drishti.engines.<id>`)
@@ -1206,7 +1206,7 @@ Normative for Drishti; another host MAY use the same schema.
       "isolation": { "enum": ["per-viewer", "shared"] } } },
     "limits": { "type": "object", "additionalProperties": false, "properties": {
       "memory-mb": { "type": "integer", "minimum": 0 }, "threads": { "type": "integer", "minimum": 0 },
-      "request-seconds": { "type": "integer", "minimum": 1 }, "stuck-requests": { "type": "integer", "minimum": 1 }, "disk-gb": { "type": "integer", "minimum": 0 },
+      "request-seconds": { "type": "integer", "minimum": 1 }, "stuck-requests": { "type": "integer", "minimum": 1 }, "disk-gb": { "type": "integer", "minimum": 0 }, "disk-dates": { "type": "integer", "minimum": 0 },
       "refusal-ttl-seconds": { "type": "integer", "minimum": 0 }, "open-wait-seconds": { "type": "integer", "minimum": 0 },
       "start-timeout": { "oneOf": [ { "type": "integer", "minimum": 1 }, { "type": "string", "pattern": "^[0-9]+(ms|s|m)$" } ] },
       "memory-share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
@@ -2100,7 +2100,15 @@ Normative. Where this section and an earlier one differ, this one wins and the e
    image, never a path, and cannot reach another key. One builder per key on a server (others wait); a file found after a restart, an
    eviction or on another node with the same storage is mapped, never built again. The host leases an image to each session that found
    or built it and ends the lease when the session closes; an image no session leases is released and deleted once a newer image of
-   the same snapshot and name exists, or while the folder is over its byte limit (`limits.disk-gb`). An image a session leases is
+   the same snapshot, name and visibility exists (one viewer's image never supersedes another viewer's), or while the files on disk are
+   over a limit: the bytes on disk, mapped or not (`limits.disk-gb`, and the host's own bound for all its engines), and the business
+   dates kept (`limits.disk-dates`, default 60). What goes is the least recently used file over every file on disk; an image a
+   session leases or that is pinned is never deleted, and when such images alone pass a limit the host says so. At its first start of
+   an engine the host deletes the part files a hard kill left, the images of another engine version, descriptor or options and files that
+   are not images, adopts the others by age and counts them against the limits; files it does not know are left. A host may bound the
+   builds that run at once across its engines (by cores, by each engine's memory fit): there is one build per key, and a request that
+   waits for a build or for a place in the queue waits at most as 7.2 rule 5 says for an interactive request, then is told `ENG-5025`
+   with the stage in words (and its place in the queue is kept for a short while). An image a session leases is
    never unmapped: when the host closes its images while a call of an abandoned session still reads one (7.1 rule 5), that image is
    pinned (mapped, its file kept) until the session's leases end or the node exits. A view read after its lease ended
    refuses with `ENG-5024`, never crashes. An engine keeps nothing of an image beyond its session; a session's heap holds the skeleton
