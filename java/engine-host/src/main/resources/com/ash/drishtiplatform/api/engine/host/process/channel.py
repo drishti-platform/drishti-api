@@ -175,6 +175,10 @@ class Channel:
     def started(self, id_: int, pid: int) -> None:
         self.send(STARTED, id_, "", str(pid).encode("ascii"))
 
+    def fileno(self) -> int:
+        """The descriptor frames are written to: a fork child makes its HOSTCALL on it (:func:`host_call_fd`)."""
+        return self._out.fileno()
+
     def host_call(self, id_: int, name: str, body: bytes, timeout: float) -> tuple[str, bytes]:
         """Warm mode: asks the host for ``name`` during call ``id_`` and waits for its HOSTANSWER; ``(code, body)``, code ``""`` on success."""
         q: queue.Queue = queue.Queue()
@@ -199,7 +203,10 @@ class Channel:
         fd = self._relays.get(f.id)
         if fd is not None:
             o = f.op.encode("utf-8")
-            _write_all(fd, _HEAD.pack(f.type, f.id, f.deadline, len(o)) + o + _LEN.pack(len(f.body)) + f.body)
+            try:
+                _write_all(fd, _HEAD.pack(f.type, f.id, f.deadline, len(o)) + o + _LEN.pack(len(f.body)) + f.body)
+            except OSError:  # the child has gone: nobody waits for the answer
+                pass
             return
         q = self._answers.get(f.id)
         if q is not None:
