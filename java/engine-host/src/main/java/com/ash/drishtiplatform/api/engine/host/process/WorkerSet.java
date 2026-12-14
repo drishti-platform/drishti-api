@@ -22,6 +22,7 @@ import com.ash.drishtiplatform.api.engine.RequestClass;
 import com.ash.drishtiplatform.api.engine.Worker;
 import com.ash.drishtiplatform.api.engine.WorkerSpec;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
@@ -53,6 +54,9 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 final class WorkerSet implements Worker {
 
+    /** How often a waiting call looks for progress and host calls: 20 ms, 2 ms for a call that answers host calls. */
+    private static final long POLL_MILLIS = 20;
+    private static final long POLL_HOST_MILLIS = 2;
     static final Duration CANCEL_GRACE = Duration.ofSeconds(2);
     private static final long SLICE = TimeUnit.MILLISECONDS.toNanos(50);
 
@@ -140,6 +144,12 @@ final class WorkerSet implements Worker {
 
     @Override
     public byte[] call(String requestId, String op, byte[] body, RequestClass c, Control control, Progress progress) throws EngineException {
+        return call(requestId, op, body, c, control, progress, null);
+    }
+
+    @Override
+    public byte[] call(String requestId, String op, byte[] body, RequestClass c, Control control, Progress progress, HostCalls hostCalls)
+            throws EngineException {
         RequestClass cls = c == null ? RequestClass.INTERACTIVE : c;
         long deadlineMillis = millis(control);
         long deadline = nanosAt(deadlineMillis);
@@ -151,7 +161,7 @@ final class WorkerSet implements Worker {
             try {
                 Channel ch = take(call, control, deadline);
                 try {
-                    return run(ch, call, op == null ? "" : op, body, deadlineMillis, deadline, control, progress);
+                    return run(ch, call, op == null ? "" : op, body, deadlineMillis, deadline, control, progress, hostCalls);
                 } finally {
                     giveBack(ch);
                 }
@@ -446,8 +456,8 @@ final class WorkerSet implements Worker {
 
     /** Sends the call and waits for its answer, cancelling (then killing) at the deadline or a cancel. */
     private byte[] run(Channel ch, Call call, String op, byte[] body, long deadlineMillis, long deadline, Control control,
-            Progress progress) throws EngineException {
-        CompletableFuture<Frames.Frame> f = ch.call(call.id, op, body, deadlineMillis, progress != null);
+            Progress progress, HostCalls hostCalls) throws EngineException {
+        CompletableFuture<Frames.Frame> f = ch.call(call.id, op, body, deadlineMillis, progress != null, true);
         EngineException stopped = null;
         long killAt = Long.MAX_VALUE;
         try {
@@ -465,9 +475,10 @@ final class WorkerSet implements Worker {
                 }
                 Frames.Frame fr;
                 try {
-                    fr = f.get(20, TimeUnit.MILLISECONDS);
+                    fr = f.get(hostCalls == null ? POLL_MILLIS : POLL_HOST_MILLIS, TimeUnit.MILLISECONDS);
                 } catch (TimeoutException t) {
                     relay(ch, call, progress);
+                    hostCall(ch, call, hostCalls);
                     continue;
                 } catch (ExecutionException x) {
                     if (stopped != null) {
@@ -498,6 +509,26 @@ final class WorkerSet implements Worker {
             }
         } finally {
             ch.done(call.id);
+        }
+    }
+
+    /** Answers the worker's next call back to the host, on the calling engine thread (the time counts against the call's deadline). */
+    private void hostCall(Channel ch, Call call, HostCalls hostCalls) {
+        Frames.Frame h = ch.takeHostCall(call.id);
+        if (h == null) {
+            return;
+        }
+        if (hostCalls == null) {
+            ch.answer(call.id, "ENG-7002", "this call takes no host calls".getBytes(StandardCharsets.UTF_8));
+            return;
+        }
+        try {
+            byte[] out = hostCalls.call(h.op(), h.body());
+            ch.answer(call.id, "", out == null ? new byte[0] : out);
+        } catch (EngineException e) {
+            ch.answer(call.id, e.code(), String.valueOf(e.getMessage()).getBytes(StandardCharsets.UTF_8));
+        } catch (RuntimeException e) {
+            ch.answer(call.id, "ENG-9000", ("the host call failed (" + e.getClass().getSimpleName() + ")").getBytes(StandardCharsets.UTF_8));
         }
     }
 

@@ -568,6 +568,14 @@ public record WorkerSpec(String name, Kind kind /* PYTHON, JAVA */, String entry
    and body) to the callback, on the calling engine thread, while the call waits; an older frame not yet delivered is replaced, so a
    chatty worker grows nothing. A host without the relay answers the call as the shorter form does and never calls the callback; a
    callback that throws never harms the call. An engine that uses it declares `api: "0.1.3"`.
+7. (API 0.1.6) The wire (version 1, additive) has two more frame types. **9 HOSTCALL** (worker to host, during call `id`): op the name of
+   what the worker asks, body its JSON. **10 HOSTANSWER** (host to worker, same `id`): op the error code (empty for success), body the
+   answer, or the words of the error. `call(..., Progress, HostCalls)` hands each HOSTCALL to `HostCalls.call(name, body)` on the calling
+   engine thread, in order, one at a time; the answer, or the `EngineException`'s code and words, goes back to the worker, and the time
+   it takes counts against the call's deadline (a late call ends `ENG-5011`). A host without the relay, or a call with no handler,
+   answers `ENG-7002` "this call takes no host calls". A HOSTCALL for a call that is not in flight is dropped with a log line. A fork
+   child's HOSTCALL goes out on the shared protocol descriptor in one write and its answer comes back through a pipe the parent opens
+   per call.
 
 ### 5.5 `TableFiles` (engine API 0.1.3)
 
@@ -1352,6 +1360,7 @@ public final class EngineException extends Exception {
 | `ENG-3004` | REFUSED | the snapshot lacks a declared dimension or has a value of another type |
 | `ENG-3005` | REFUSED | `explain` asked for a cell that is not a measure or not in the answer |
 | `ENG-3006` | REFUSED | a declared function that is unknown or off, or called on a session of another class |
+| `ENG-3008` | REFUSED | the caller may not call that catalogue function (19.8), or the request an engine names is not in flight |
 | `ENG-3007` | REFUSED | a declared function called with the wrong number or type of argument, the position and the type named |
 | `ENG-4001` | NOT_PERMITTED | a request without a visibility |
 | `ENG-4002` | NOT_PERMITTED | the visibility has no filter for an input with scope columns |
@@ -1386,6 +1395,7 @@ public final class EngineException extends Exception {
 | `ENG-7008` | LIMIT | a table file holds, or a table has, more rows than the call allowed (5.5 rules 3 and 4), or one record batch or row needs more than the call's memory limit (5.5 rule 5) |
 | `ENG-7009` | FAILED | a table file cannot be read as the table asked: not an uncompressed Arrow stream, truncated, a column missing or of another type (5.5 rule 4) |
 | `ENG-7010` | FAILED | a table cannot be written as a table file (a list column, a duplicate column name, an unwritable file), or the file is not under the work folder (5.5 rule 2) |
+| `ENG-7011` | UNAVAILABLE | the host has no function catalogue (`Functions.NONE`): the engine that needs it is off on this host (19.8) |
 | `ENG-9000` | FAILED | the engine threw something else |
 
 ### 11.3 An engine's own codes
@@ -1987,7 +1997,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
    for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor
@@ -2149,3 +2159,13 @@ Normative. Where this section and an earlier one differ, this one wins and the e
        "not measured".
      A function with a `Columns` or `Table` parameter or result, or one that refuses the kit's arguments (`REFUSED`), is reported as "not exercised", in words, never silently. A JAR with declared
      functions and no answering case fails: the law checks need one kit case that answers.
+
+### 19.8 The function catalogue (engine API 0.1.6)
+
+One service, `Functions` (`EngineContext.functions()`), through which an engine, a pack or a person calls a named function whatever language it is written in; a caller cannot tell. The host owns it.
+
+- **Reference.** `owner/name@version`, matching `^[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)+@[0-9]+(\.[0-9]+)*$`: the owner is a pack or an engine id (a pack function's version is an integer, `compute-demo/path-sum@1`; an engine's declared function's is its own, `vector-stats/row-mad@1.0`). A second registration of a taken reference is refused: the later function is `OFF` with "the name <ref> is taken by <source>".
+- **Types.** `FunctionInfo(ref, owner, title, description, inputs, params, output, result, mergeable, pure, state, reason)` with `State` `AVAILABLE` or `OFF` (the reason in words); `params` maps a name to `float64`, `int64`, `bool` or `utf8`; `output` is null for a scalar function whose `result` is `int`, `long`, `double`, `boolean`, `String` or `double[]`; a table function's `result` is `table`. `FunctionResult` holds tables by name or one value, is closed by the caller, and is an interface so that views may be added behind it.
+- **Calling.** `Functions.function(ref)` gives a `Call` (`input`, `param` with JSON values only, `deadline`, `forRequest`); `call()` runs it. `list()` shows every function in every state, sorted by reference. An unknown or `OFF` function is `ENG-3006` in words. `forRequest(request)` names the person the engine acts for: the host resolves the person from the request in flight on that engine, and a request that is not in flight is `ENG-3008`. A host without a catalogue answers `Functions.NONE`: `list()` is empty and `function(..)` is `ENG-7011`.
+- **The host owns** who may call what (roles, licence) and writes one audit line per call (the person, the reference, the outcome and the time, never a row value). A refusal is `ENG-3008`.
+- **Declared functions** (19.7) take part: a declared function whose parameters are all scalars is callable through the catalogue; one with a view parameter (`RowSet`, `DoubleVectors`, `FloatVectors`, `Columns`) is listed and its call is refused `ENG-3007` until the host binds the session's views.

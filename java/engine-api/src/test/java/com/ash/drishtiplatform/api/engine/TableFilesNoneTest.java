@@ -62,6 +62,6 @@ class TableFilesNoneTest {
 
     @Test
     void theVersionIsTheArtefactsOwn() {
-        assertThat(EngineApi.VERSION).isEqualTo("0.1.5");
+        assertThat(EngineApi.VERSION).isEqualTo("0.1.6");
     }
 }

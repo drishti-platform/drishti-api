@@ -26,6 +26,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayDeque;
 import java.util.Map;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
@@ -65,6 +66,8 @@ final class Channel implements AutoCloseable {
     private final Map<Long, CompletableFuture<Frames.Frame>> pending = new ConcurrentHashMap<>();
     /** Per call that asked for them: the latest PROGRESS frame not yet taken. */
     private final Map<Long, AtomicReference<Frames.Frame>> latest = new ConcurrentHashMap<>();
+    /** Per call that takes host calls: the HOSTCALL frames not yet taken, in order. */
+    private final Map<Long, ConcurrentLinkedQueue<Frames.Frame>> hostCalls = new ConcurrentHashMap<>();
     private final CompletableFuture<Frames.Frame> ready = new CompletableFuture<>();
     private final CompletableFuture<Integer> ended = new CompletableFuture<>();
     private final ArrayDeque<String> tail = new ArrayDeque<>();
@@ -137,9 +140,17 @@ final class Channel implements AutoCloseable {
 
     /** As above; with {@code progress} the call's PROGRESS frames are kept, the latest only ({@link #takeProgress}). */
     CompletableFuture<Frames.Frame> call(long id, String op, byte[] body, long deadlineMillis, boolean progress) {
+        return call(id, op, body, deadlineMillis, progress, false);
+    }
+
+    /** As above; with {@code takesHostCalls} the call's HOSTCALL frames are kept in order ({@link #takeHostCall}). */
+    CompletableFuture<Frames.Frame> call(long id, String op, byte[] body, long deadlineMillis, boolean progress, boolean takesHostCalls) {
         CompletableFuture<Frames.Frame> f = new CompletableFuture<>();
         if (progress) {
             latest.put(id, new AtomicReference<>());
+        }
+        if (takesHostCalls) {
+            hostCalls.put(id, new ConcurrentLinkedQueue<>());
         }
         lastUsed = System.nanoTime();
         served.incrementAndGet();
@@ -163,6 +174,7 @@ final class Channel implements AutoCloseable {
     void done(long id) {
         pending.remove(id);
         latest.remove(id);
+        hostCalls.remove(id);
         lastUsed = System.nanoTime();
     }
 
@@ -170,6 +182,21 @@ final class Channel implements AutoCloseable {
     Frames.Frame takeProgress(long id) {
         AtomicReference<Frames.Frame> r = latest.get(id);
         return r == null ? null : r.getAndSet(null);
+    }
+
+    /** The next HOSTCALL frame of call {@code id} not yet taken (null when none). */
+    Frames.Frame takeHostCall(long id) {
+        ConcurrentLinkedQueue<Frames.Frame> q = hostCalls.get(id);
+        return q == null ? null : q.poll();
+    }
+
+    /** Answers a HOSTCALL of call {@code id}: {@code code} empty for success, else the error's code; {@code body} the answer or the words. */
+    void answer(long id, String code, byte[] body) {
+        try {
+            send(Frames.HOSTANSWER, id, 0, code == null ? "" : code, body);
+        } catch (IOException e) {
+            // the process is ending: the call completes through the exit watch
+        }
     }
 
     /** Asks the worker to stop call {@code id} (a fork child is killed; a warm call is interrupted). */
@@ -259,6 +286,14 @@ final class Channel implements AutoCloseable {
                         AtomicReference<Frames.Frame> r = latest.get(f.id());
                         if (r != null) {
                             r.set(f);                                   // latest wins: the engine thread takes it in its wait loop
+                        }
+                    }
+                    case Frames.HOSTCALL -> {
+                        ConcurrentLinkedQueue<Frames.Frame> q = hostCalls.get(f.id());
+                        if (q != null) {
+                            q.add(f);
+                        } else {
+                            LOG.log(System.Logger.Level.WARNING, "worker {0}: a host call for call {1}, which takes none, is dropped", name, f.id());
                         }
                     }
                     default -> { }                                      // STARTED: nothing waits on it here
