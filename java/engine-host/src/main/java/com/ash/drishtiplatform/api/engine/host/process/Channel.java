@@ -342,10 +342,26 @@ final class Channel implements AutoCloseable {
                         tail.removeFirst();
                     }
                 }
-                LOG.log(System.Logger.Level.INFO, "worker {0}: {1}", name, line);
+                logLine(name, line);
             }
         } catch (IOException e) {
             // the process ended
         }
+    }
+
+    /**
+     * Logs one line of a worker's standard error. A function's own line ({@code fn|<pack>|<function>|<request>|<message>}) goes to the
+     * logger {@code drishti.fn.<pack>} as {@code <request> <function>: <message>}, so an operator sets a level per pack; any other line
+     * (or a malformed one) is logged under the worker's name as before.
+     */
+    static void logLine(String worker, String line) {
+        if (line.startsWith("fn|")) {
+            String[] p = line.split("\\|", 5);
+            if (p.length == 5 && !p[1].isEmpty()) {
+                System.getLogger("drishti.fn." + p[1]).log(System.Logger.Level.INFO, "{0} {1}: {2}", p[3], p[2], p[4]);
+                return;
+            }
+        }
+        LOG.log(System.Logger.Level.INFO, "worker {0}: {1}", worker, line);
     }
 }
