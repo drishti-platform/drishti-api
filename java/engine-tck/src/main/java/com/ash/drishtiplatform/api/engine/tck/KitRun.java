@@ -94,7 +94,7 @@ public final class KitRun {
                 KitHost.Subject subject = KitHost.of(ej, reg);
                 List<Result> delivery = new ArrayList<>(Delivery.check(ej, reg.descriptor(), KitRun.class.getClassLoader()));
                 delivery.addAll(Functions.check(ej, reg));
-                Report r = run(subject, s, delivery, ej.loader());
+                Report r = run(subject, s, delivery, ej.loader(), new Declared(ej, reg));
                 out.add(r);
                 write(s, r, jar, ej);
             }
@@ -105,17 +105,20 @@ public final class KitRun {
     /** Runs the kit on an engine class on the class path (no JAR: no delivery group, no certificate). */
     public static Report type(Class<? extends Engine> type, Settings s) throws IOException {
         KitHost.Subject subject = KitHost.of(type);
-        Report r = run(subject, s, List.of(), type.getClassLoader());
+        Report r = run(subject, s, List.of(), type.getClassLoader(), null);
         write(s, r, null, null);
         return r;
     }
 
-    private static Report run(KitHost.Subject subject, Settings s, List<Result> delivery, ClassLoader resources) throws IOException {
+    /** A JAR's engine, for the laws of its declared functions. */
+    private record Declared(EngineJar jar, EngineJar.Registered reg) {}
+
+    private static Report run(KitHost.Subject subject, Settings s, List<Result> delivery, ClassLoader resources, Declared declared) throws IOException {
         Descriptor d = subject.descriptor();
         List<Cases.Case> cases = Cases.read(s.cases(), d.id());
         Path work = Files.createDirectories(s.out().resolve("work"));
-        Report first = once(subject, s, delivery, resources, cases, work);
-        Report second = once(subject, s, delivery, resources, cases, work);
+        Report first = once(subject, s, delivery, resources, cases, work, declared);
+        Report second = once(subject, s, delivery, resources, cases, work, declared);
         List<Result> all = new ArrayList<>(first.results());
         List<String> a = first.results().stream().map(r -> Canonical.json(r.plain())).toList();
         List<String> b = second.results().stream().map(r -> Canonical.json(r.plain())).toList();
@@ -135,7 +138,7 @@ public final class KitRun {
     }
 
     private static Report once(KitHost.Subject subject, Settings s, List<Result> delivery, ClassLoader resources, List<Cases.Case> cases,
-            Path work) throws IOException {
+            Path work, Declared declared) throws IOException {
         Descriptor d = subject.descriptor();
         ElOracle el = new RachanaEl();
         KitHost host = new KitHost(subject, work, el);
@@ -154,6 +157,17 @@ public final class KitRun {
             if (lifecycleCase == null && base.answered() && !base.answer().tables().isEmpty()) {
                 lifecycleCase = c;
                 lifecycleBase = base;
+            }
+        }
+        if (declared != null && !Functions.declared(declared.jar(), declared.reg()).isEmpty()) {
+            if (lifecycleCase == null) {
+                out.add(Result.fail("functions", d.id(), "merge law", "the law checks need one kit case that answers"));
+            } else {
+                try {
+                    host.withSession(lifecycleCase, (i, sess) -> out.addAll(FunctionLaws.check(declared.jar(), declared.reg(), i, sess)));
+                } catch (Exception | LinkageError e) {
+                    out.add(Result.fail("functions", d.id(), "merge law", "the law checks could not open a session: " + e));
+                }
             }
         }
         if (lifecycleCase != null) {

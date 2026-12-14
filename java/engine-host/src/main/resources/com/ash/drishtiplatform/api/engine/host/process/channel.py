@@ -16,7 +16,9 @@
 
 Frames on standard input and output, big-endian: type (1 byte), call id (8), deadline in epoch milliseconds (8, 0: none), op length (2)
 and op (UTF-8), body length (4) and body. Types: 1 READY, 2 CALL, 3 RESULT, 4 ERROR (op: the code; body: the words), 5 CANCEL,
-6 PROGRESS (op: the words; body: the fraction as text), 7 SHUTDOWN, 8 STARTED (body: a fork child's pid as text). Standard error is the
+6 PROGRESS (op: the words; body: the fraction as text), 7 SHUTDOWN, 8 STARTED (body: a fork child's pid as text), 9 HOSTCALL (worker to
+host during a call: op the name of what it asks, body its JSON), 10 HOSTANSWER (host to worker: op the error code, empty for success; body
+the answer or the words). Standard error is the
 worker's log. ``sys.stdout`` is moved to standard error: the channel is the only thing on standard output.
 
 The worker ends itself (Windows has no job object, review D9): when standard input closes (the host is gone), and when a call runs
@@ -45,13 +47,52 @@ import threading
 import time
 
 WIRE = 1
-READY, CALL, RESULT, ERROR, CANCEL, PROGRESS, SHUTDOWN, STARTED = 1, 2, 3, 4, 5, 6, 7, 8
+READY, CALL, RESULT, ERROR, CANCEL, PROGRESS, SHUTDOWN, STARTED, HOSTCALL, HOSTANSWER = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 GRACE_SECONDS = 5.0
 MAX_BODY = 1 << 30
 EXIT_LATE = 75
 
 _HEAD = struct.Struct(">BqqH")
 _LEN = struct.Struct(">i")
+
+
+def _write_all(fd: int, data: bytes) -> None:
+    view = memoryview(data)
+    while view:
+        n = os.write(fd, view)
+        view = view[n:]
+
+
+def host_call_fd(out_fd: int, answer_fd: int, id_: int, name: str, body: bytes, timeout: float = 60.0) -> tuple[str, bytes]:
+    """Fork child: sends a HOSTCALL as one write of the whole frame to the inherited protocol descriptor ``out_fd``, then reads one
+    HOSTANSWER from ``answer_fd`` (the per-call pipe the parent relays to). ``(code, body)``; code ``""`` is success."""
+    import select
+
+    o = name.encode("utf-8")
+    b = body or b""
+    if len(o) > 0xFFFF or len(b) > MAX_BODY:
+        raise ValueError(f"a frame too large: op {len(o)} bytes, body {len(b)} bytes")
+    _write_all(out_fd, _HEAD.pack(HOSTCALL, id_, 0, len(o)) + o + _LEN.pack(len(b)) + b)
+    end = time.time() + timeout
+    buf = bytearray()
+
+    def take(n: int) -> bytes:
+        while len(buf) < n:
+            left = end - time.time()
+            if left <= 0 or not select.select([answer_fd], [], [], left)[0]:
+                raise TimeoutError("the host did not answer the call in time")
+            chunk = os.read(answer_fd, 65536)
+            if not chunk:
+                raise EOFError("the host's answer was cut short")
+            buf.extend(chunk)
+        out = bytes(buf[:n])
+        del buf[:n]
+        return out
+
+    type_, _id, _deadline, ol = _HEAD.unpack(take(_HEAD.size))
+    code = take(ol).decode("utf-8") if ol else ""
+    (bl,) = _LEN.unpack(take(_LEN.size))
+    return (code, take(bl) if bl else b"")
 
 
 class Frame:
@@ -100,6 +141,8 @@ class Channel:
         self._lock = threading.Lock()
         self._deadline_ms = 0
         self._calls: queue.Queue = queue.Queue()
+        self._answers: dict[int, queue.Queue] = {}  # warm calls waiting for a HOSTANSWER, by call id
+        self._relays: dict[int, int] = {}  # fork calls: the per-call pipe a HOSTANSWER is written to, by call id
 
     # ---- sending -----------------------------------------------------------------------------------------------------------------
     def send(self, type_: int, id_: int, op: str = "", body: bytes = b"", deadline: int = 0) -> None:
@@ -131,6 +174,45 @@ class Channel:
 
     def started(self, id_: int, pid: int) -> None:
         self.send(STARTED, id_, "", str(pid).encode("ascii"))
+
+    def fileno(self) -> int:
+        """The descriptor frames are written to: a fork child makes its HOSTCALL on it (:func:`host_call_fd`)."""
+        return self._out.fileno()
+
+    def host_call(self, id_: int, name: str, body: bytes, timeout: float) -> tuple[str, bytes]:
+        """Warm mode: asks the host for ``name`` during call ``id_`` and waits for its HOSTANSWER; ``(code, body)``, code ``""`` on success."""
+        q: queue.Queue = queue.Queue()
+        self._answers[id_] = q
+        try:
+            self.send(HOSTCALL, id_, name, body)
+            try:
+                return q.get(timeout=timeout)
+            except queue.Empty:
+                return ("ENG-5011", b"the host did not answer the call in time")
+        finally:
+            self._answers.pop(id_, None)
+
+    def relay_answers(self, id_: int, fd: int | None) -> None:
+        """Fork mode, in the parent: the HOSTANSWER frames of call ``id_`` are written to ``fd`` (the child's pipe); ``None`` ends it."""
+        if fd is None:
+            self._relays.pop(id_, None)
+        else:
+            self._relays[id_] = fd
+
+    def _answered(self, f: Frame) -> None:
+        fd = self._relays.get(f.id)
+        if fd is not None:
+            o = f.op.encode("utf-8")
+            try:
+                _write_all(fd, _HEAD.pack(f.type, f.id, f.deadline, len(o)) + o + _LEN.pack(len(f.body)) + f.body)
+            except OSError:  # the child has gone: nobody waits for the answer
+                pass
+            return
+        q = self._answers.get(f.id)
+        if q is not None:
+            q.put((f.op, f.body))
+        else:
+            sys.stderr.write(f"worker: an answer for call {f.id}, which asked nothing, is dropped\n")
 
     # ---- receiving ---------------------------------------------------------------------------------------------------------------
     def read(self) -> Frame | None:
@@ -182,6 +264,8 @@ class Channel:
                             on_cancel(f.id)
                         except Exception as e:  # noqa: BLE001 (a cancel that fails changes nothing; the supervisor kills after its grace)
                             sys.stderr.write(f"worker: a cancel failed: {type(e).__name__}\n")
+                elif f.type == HOSTANSWER:
+                    self._answered(f)
                 elif f.type == SHUTDOWN:
                     self._calls.put(None)
                     return

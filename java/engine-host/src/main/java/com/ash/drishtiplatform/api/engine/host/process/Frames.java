@@ -36,6 +36,8 @@ import java.nio.charset.StandardCharsets;
  *   <tr><td>6 PROGRESS</td><td>worker to host: op the words, body the fraction as text</td></tr>
  *   <tr><td>7 SHUTDOWN</td><td>host to worker: end when idle</td></tr>
  *   <tr><td>8 STARTED</td><td>worker to host: a fork child runs the call (body: its pid as text)</td></tr>
+ *   <tr><td>9 HOSTCALL</td><td>worker to host, during call {@code id}: op the name of what it asks of the host, body its JSON (API 0.1.6)</td></tr>
+ *   <tr><td>10 HOSTANSWER</td><td>host to worker: the answer to a HOSTCALL of call {@code id}: op the error code (empty: success), body the answer or the words</td></tr>
  * </table>
  */
 final class Frames {
@@ -48,6 +50,8 @@ final class Frames {
     static final int PROGRESS = 6;
     static final int SHUTDOWN = 7;
     static final int STARTED = 8;
+    static final int HOSTCALL = 9;
+    static final int HOSTANSWER = 10;
 
     /** The largest body either side accepts (a larger answer goes through a frame file under the work folder). */
     static final int MAX_BODY = 1 << 30;
@@ -85,7 +89,7 @@ final class Frames {
         if (type < 0) {
             return null;
         }
-        if (type < READY || type > STARTED) {
+        if (type < READY || type > HOSTANSWER) {
             throw new IOException("a frame of unknown type " + type + ": the channel is broken");
         }
         long id = in.readLong();

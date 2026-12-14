@@ -84,6 +84,9 @@ class VectorStatsKitIT {
     void theKitsDeliveryAndFunctionsGroupsHoldAndTheFunctionsRun() throws Exception {
         Path jar = pack();
         Path cases = Files.createDirectories(dir.resolve("cases"));
+        try (java.io.InputStream in = getClass().getResourceAsStream("/vector-stats-cases/none.yaml")) {
+            Files.copy(in, cases.resolve("none.yaml"));
+        }
         List<KitRun.Report> reports = KitRun.jar(jar, new KitRun.Settings(cases, Files.createDirectories(dir.resolve("out")), null, null));
         assertThat(reports).hasSize(1);
         List<Result> mine = reports.get(0).results().stream().filter(r -> r.group().equals("delivery") || r.group().equals("functions")).toList();

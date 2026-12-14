@@ -14,6 +14,8 @@ class public abstract interface com.ash.drishtiplatform.api.engine.EngineContext
 class public abstract interface com.ash.drishtiplatform.api.engine.Explaining
 class public abstract interface com.ash.drishtiplatform.api.engine.Filter
 class public abstract interface com.ash.drishtiplatform.api.engine.FloatVectors
+class public abstract interface com.ash.drishtiplatform.api.engine.FunctionResult implements java.lang.AutoCloseable
+class public abstract interface com.ash.drishtiplatform.api.engine.Functions
 class public abstract interface com.ash.drishtiplatform.api.engine.Image
 class public abstract interface com.ash.drishtiplatform.api.engine.ImageWriter
 class public abstract interface com.ash.drishtiplatform.api.engine.Incremental
@@ -34,12 +36,14 @@ class public abstract interface com.ash.drishtiplatform.api.engine.Worker implem
 class public abstract interface com.ash.drishtiplatform.api.engine.Workers
 class public abstract static @interface com.ash.drishtiplatform.api.engine.EngineFunction$Merge implements java.lang.annotation.Annotation
 class public abstract static interface com.ash.drishtiplatform.api.engine.EngineMeter$Call
+class public abstract static interface com.ash.drishtiplatform.api.engine.Functions$Call
 class public abstract static interface com.ash.drishtiplatform.api.engine.ImageWriter$DoubleRows
 class public abstract static interface com.ash.drishtiplatform.api.engine.ImageWriter$FloatRows
 class public abstract static interface com.ash.drishtiplatform.api.engine.Kept$ImageBuilder
 class public abstract static interface com.ash.drishtiplatform.api.engine.MemoryBudget$Reservation implements java.lang.AutoCloseable
 class public abstract static interface com.ash.drishtiplatform.api.engine.RowSet$RunConsumer
 class public abstract static interface com.ash.drishtiplatform.api.engine.Tables$Builder
+class public abstract static interface com.ash.drishtiplatform.api.engine.Worker$HostCalls
 class public abstract static interface com.ash.drishtiplatform.api.engine.Worker$Progress
 class public final class com.ash.drishtiplatform.api.engine.Answers
 class public final class com.ash.drishtiplatform.api.engine.Descriptors
@@ -64,6 +68,7 @@ class public final record com.ash.drishtiplatform.api.engine.ColumnSchema
 class public final record com.ash.drishtiplatform.api.engine.Descriptor
 class public final record com.ash.drishtiplatform.api.engine.EngineStats
 class public final record com.ash.drishtiplatform.api.engine.Explanation
+class public final record com.ash.drishtiplatform.api.engine.FunctionInfo
 class public final record com.ash.drishtiplatform.api.engine.GroupScan
 class public final record com.ash.drishtiplatform.api.engine.Health
 class public final record com.ash.drishtiplatform.api.engine.Missing
@@ -82,6 +87,7 @@ class public static final enum com.ash.drishtiplatform.api.engine.Aggregate$Fn
 class public static final enum com.ash.drishtiplatform.api.engine.ColumnSchema$Carrier
 class public static final enum com.ash.drishtiplatform.api.engine.EngineException$Kind
 class public static final enum com.ash.drishtiplatform.api.engine.EngineMeter$Outcome
+class public static final enum com.ash.drishtiplatform.api.engine.FunctionInfo$State
 class public static final enum com.ash.drishtiplatform.api.engine.Health$State
 class public static final enum com.ash.drishtiplatform.api.engine.WorkerSpec$Kind
 class public static final record com.ash.drishtiplatform.api.engine.Descriptor$Column
@@ -397,6 +403,7 @@ com.ash.drishtiplatform.api.engine.EngineContext :: public abstract java.time.Cl
 com.ash.drishtiplatform.api.engine.EngineContext :: public abstract java.util.Optional<com.ash.drishtiplatform.api.engine.Supplier> com.ash.drishtiplatform.api.engine.EngineContext.peer(com.ash.drishtiplatform.api.engine.Snapshot)
 com.ash.drishtiplatform.api.engine.EngineContext :: public abstract java.util.Optional<com.ash.drishtiplatform.api.engine.Supplier> com.ash.drishtiplatform.api.engine.EngineContext.supplier(java.lang.String)
 com.ash.drishtiplatform.api.engine.EngineContext :: public abstract java.util.concurrent.ExecutorService com.ash.drishtiplatform.api.engine.EngineContext.executor()
+com.ash.drishtiplatform.api.engine.EngineContext :: public default com.ash.drishtiplatform.api.engine.Functions com.ash.drishtiplatform.api.engine.EngineContext.functions()
 com.ash.drishtiplatform.api.engine.EngineContext :: public default com.ash.drishtiplatform.api.engine.Kept com.ash.drishtiplatform.api.engine.EngineContext.kept()
 com.ash.drishtiplatform.api.engine.EngineContext :: public default com.ash.drishtiplatform.api.engine.TableFiles com.ash.drishtiplatform.api.engine.EngineContext.tableFiles()
 com.ash.drishtiplatform.api.engine.EngineContext :: public default com.ash.drishtiplatform.api.engine.Workers com.ash.drishtiplatform.api.engine.EngineContext.workers()
@@ -543,6 +550,40 @@ com.ash.drishtiplatform.api.engine.FloatVectors :: public abstract int com.ash.d
 com.ash.drishtiplatform.api.engine.FloatVectors :: public abstract java.nio.FloatBuffer com.ash.drishtiplatform.api.engine.FloatVectors.row(int)
 com.ash.drishtiplatform.api.engine.FloatVectors :: public default int com.ash.drishtiplatform.api.engine.FloatVectors.length(int)
 com.ash.drishtiplatform.api.engine.FloatVectors :: public default void com.ash.drishtiplatform.api.engine.FloatVectors.addInto(double[],com.ash.drishtiplatform.api.engine.RowSet)
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public boolean com.ash.drishtiplatform.api.engine.FunctionInfo.mergeable()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public boolean com.ash.drishtiplatform.api.engine.FunctionInfo.pure()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public com.ash.drishtiplatform.api.engine.FunctionInfo$State com.ash.drishtiplatform.api.engine.FunctionInfo.state()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public com.ash.drishtiplatform.api.engine.FunctionInfo(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.Map<java.lang.String, com.ash.drishtiplatform.api.engine.TableSchema>,java.util.Map<java.lang.String, java.lang.String>,com.ash.drishtiplatform.api.engine.TableSchema,java.lang.String,boolean,boolean,com.ash.drishtiplatform.api.engine.FunctionInfo$State,java.lang.String)
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public com.ash.drishtiplatform.api.engine.TableSchema com.ash.drishtiplatform.api.engine.FunctionInfo.output()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public final boolean com.ash.drishtiplatform.api.engine.FunctionInfo.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public final int com.ash.drishtiplatform.api.engine.FunctionInfo.hashCode()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public final java.lang.String com.ash.drishtiplatform.api.engine.FunctionInfo.toString()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public java.lang.String com.ash.drishtiplatform.api.engine.FunctionInfo.description()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public java.lang.String com.ash.drishtiplatform.api.engine.FunctionInfo.owner()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public java.lang.String com.ash.drishtiplatform.api.engine.FunctionInfo.reason()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public java.lang.String com.ash.drishtiplatform.api.engine.FunctionInfo.ref()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public java.lang.String com.ash.drishtiplatform.api.engine.FunctionInfo.result()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public java.lang.String com.ash.drishtiplatform.api.engine.FunctionInfo.title()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public java.util.Map<java.lang.String, com.ash.drishtiplatform.api.engine.TableSchema> com.ash.drishtiplatform.api.engine.FunctionInfo.inputs()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.engine.FunctionInfo.params()
+com.ash.drishtiplatform.api.engine.FunctionInfo :: public static final java.util.regex.Pattern com.ash.drishtiplatform.api.engine.FunctionInfo.REF
+com.ash.drishtiplatform.api.engine.FunctionInfo$State :: public static com.ash.drishtiplatform.api.engine.FunctionInfo$State com.ash.drishtiplatform.api.engine.FunctionInfo$State.valueOf(java.lang.String)
+com.ash.drishtiplatform.api.engine.FunctionInfo$State :: public static com.ash.drishtiplatform.api.engine.FunctionInfo$State[] com.ash.drishtiplatform.api.engine.FunctionInfo$State.values()
+com.ash.drishtiplatform.api.engine.FunctionInfo$State :: public static final com.ash.drishtiplatform.api.engine.FunctionInfo$State com.ash.drishtiplatform.api.engine.FunctionInfo$State.AVAILABLE
+com.ash.drishtiplatform.api.engine.FunctionInfo$State :: public static final com.ash.drishtiplatform.api.engine.FunctionInfo$State com.ash.drishtiplatform.api.engine.FunctionInfo$State.OFF
+com.ash.drishtiplatform.api.engine.FunctionResult :: public abstract java.lang.Object com.ash.drishtiplatform.api.engine.FunctionResult.value()
+com.ash.drishtiplatform.api.engine.FunctionResult :: public abstract java.util.Map<java.lang.String, com.ash.drishtiplatform.api.engine.Table> com.ash.drishtiplatform.api.engine.FunctionResult.tables()
+com.ash.drishtiplatform.api.engine.FunctionResult :: public default void com.ash.drishtiplatform.api.engine.FunctionResult.close()
+com.ash.drishtiplatform.api.engine.FunctionResult :: public static com.ash.drishtiplatform.api.engine.FunctionResult com.ash.drishtiplatform.api.engine.FunctionResult.ofTables(java.util.Map<java.lang.String, com.ash.drishtiplatform.api.engine.Table>)
+com.ash.drishtiplatform.api.engine.FunctionResult :: public static com.ash.drishtiplatform.api.engine.FunctionResult com.ash.drishtiplatform.api.engine.FunctionResult.ofValue(java.lang.Object)
+com.ash.drishtiplatform.api.engine.Functions :: public abstract com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions.function(java.lang.String) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Functions :: public abstract java.util.List<com.ash.drishtiplatform.api.engine.FunctionInfo> com.ash.drishtiplatform.api.engine.Functions.list()
+com.ash.drishtiplatform.api.engine.Functions :: public static final com.ash.drishtiplatform.api.engine.Functions com.ash.drishtiplatform.api.engine.Functions.NONE
+com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.drishtiplatform.api.engine.FunctionResult com.ash.drishtiplatform.api.engine.Functions$Call.call() throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions$Call.deadline(java.time.Instant)
+com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions$Call.forRequest(com.ash.drishtiplatform.api.engine.Request)
+com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions$Call.input(java.lang.String,com.ash.drishtiplatform.api.engine.Table)
+com.ash.drishtiplatform.api.engine.Functions$Call :: public abstract com.ash.drishtiplatform.api.engine.Functions$Call com.ash.drishtiplatform.api.engine.Functions$Call.param(java.lang.String,java.lang.Object)
 com.ash.drishtiplatform.api.engine.GroupScan :: public com.ash.drishtiplatform.api.engine.GroupScan(java.util.List<java.util.List<java.lang.String>>,java.util.List<com.ash.drishtiplatform.api.engine.Aggregate>,java.lang.String,int)
 com.ash.drishtiplatform.api.engine.GroupScan :: public final boolean com.ash.drishtiplatform.api.engine.GroupScan.equals(java.lang.Object)
 com.ash.drishtiplatform.api.engine.GroupScan :: public final int com.ash.drishtiplatform.api.engine.GroupScan.hashCode()
@@ -823,6 +864,8 @@ com.ash.drishtiplatform.api.engine.Worker :: public abstract void com.ash.drisht
 com.ash.drishtiplatform.api.engine.Worker :: public abstract void com.ash.drishtiplatform.api.engine.Worker.kill(java.lang.String)
 com.ash.drishtiplatform.api.engine.Worker :: public default byte[] com.ash.drishtiplatform.api.engine.Worker.call(java.lang.String,byte[],com.ash.drishtiplatform.api.engine.RequestClass,com.ash.drishtiplatform.api.engine.Control) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.Worker :: public default byte[] com.ash.drishtiplatform.api.engine.Worker.call(java.lang.String,java.lang.String,byte[],com.ash.drishtiplatform.api.engine.RequestClass,com.ash.drishtiplatform.api.engine.Control,com.ash.drishtiplatform.api.engine.Worker$Progress) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Worker :: public default byte[] com.ash.drishtiplatform.api.engine.Worker.call(java.lang.String,java.lang.String,byte[],com.ash.drishtiplatform.api.engine.RequestClass,com.ash.drishtiplatform.api.engine.Control,com.ash.drishtiplatform.api.engine.Worker$Progress,com.ash.drishtiplatform.api.engine.Worker$HostCalls) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Worker$HostCalls :: public abstract byte[] com.ash.drishtiplatform.api.engine.Worker$HostCalls.call(java.lang.String,byte[]) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.Worker$Progress :: public abstract void com.ash.drishtiplatform.api.engine.Worker$Progress.frame(java.lang.String,byte[])
 com.ash.drishtiplatform.api.engine.Worker$Status :: public boolean com.ash.drishtiplatform.api.engine.Worker$Status.failed()
 com.ash.drishtiplatform.api.engine.Worker$Status :: public com.ash.drishtiplatform.api.engine.Worker$Status(java.lang.String,java.lang.String,int,int,int,long,java.lang.Integer,long)

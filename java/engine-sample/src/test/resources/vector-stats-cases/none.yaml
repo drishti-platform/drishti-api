@@ -1,0 +1,17 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Engine. Proprietary: see LICENSE.
+# Fixture case of the kit's own tests: the one answer the function fixture gives, so the kit's function laws have a session to run on.
+suite: vector-stats/none
+engine: vector-stats
+since: "1.0"
+description: One fixed row.
+cases:
+  - id: one-row
+    source: "by hand: the fixture answers one row, X = 1"
+    reference: true
+    request: { outputs: [ none ], params: {}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        none:
+          columns: [ X ]
+          rows: [ [ 1 ] ]

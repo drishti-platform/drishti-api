@@ -82,6 +82,23 @@ class EngineApiHasNoDependencyTest {
         assertEquals(List.of(), imports("engine-inputs-files", "java.", "com.ash.drishtiplatform.api.engine."));
     }
 
+    /** Drishti Quant (drishti-risk, risk-quant) is a finance tier: no module of the engine API names it, in a source file or a POM. */
+    @Test
+    void noModuleNamesDrishtiQuant() {
+        List<String> found = new ArrayList<>();
+        for (var p : Repo.files(Repo.JAVA, ".java")) {
+            if (Repo.rel(p).contains("/src/main/") && Repo.read(p).contains("com.ash.drishtiplatform." + "quant")) {
+                found.add(Repo.rel(p));
+            }
+        }
+        for (var p : Repo.files(Repo.JAVA, ".xml")) {
+            if (p.getFileName().toString().equals("pom.xml") && Repo.read(p).contains("risk-" + "quant")) {
+                found.add(Repo.rel(p));
+            }
+        }
+        assertEquals(List.of(), found);
+    }
+
     private static List<String> importsOf(String module, String prefix) {
         List<String> out = new ArrayList<>();
         Pattern imp = Pattern.compile("(?m)^import (static )?([\\w.]+)");

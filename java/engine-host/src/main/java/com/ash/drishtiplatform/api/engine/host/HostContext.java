@@ -62,6 +62,7 @@ public final class HostContext implements EngineContext {
     private final List<String> log = new CopyOnWriteArrayList<>();
     private volatile com.ash.drishtiplatform.api.engine.Kept kept = com.ash.drishtiplatform.api.engine.Kept.NONE;
     private volatile com.ash.drishtiplatform.api.engine.TableFiles tableFiles = com.ash.drishtiplatform.api.engine.TableFiles.NONE;
+    private volatile com.ash.drishtiplatform.api.engine.Functions functions = com.ash.drishtiplatform.api.engine.Functions.NONE;
     private final Workers workers;
 
     /**
@@ -177,6 +178,17 @@ public final class HostContext implements EngineContext {
     @Override
     public com.ash.drishtiplatform.api.engine.TableFiles tableFiles() {
         return tableFiles;
+    }
+
+    /** The host's function catalogue for this instance (engine API 0.1.6); set before the engine starts. */
+    public HostContext functions(com.ash.drishtiplatform.api.engine.Functions f) {
+        this.functions = f == null ? com.ash.drishtiplatform.api.engine.Functions.NONE : f;
+        return this;
+    }
+
+    @Override
+    public com.ash.drishtiplatform.api.engine.Functions functions() {
+        return functions;
     }
 
     @Override

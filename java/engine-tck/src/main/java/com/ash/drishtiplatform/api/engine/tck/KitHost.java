@@ -29,6 +29,7 @@ import com.ash.drishtiplatform.api.engine.Session;
 import com.ash.drishtiplatform.api.engine.Snapshot;
 import com.ash.drishtiplatform.api.engine.Visibility;
 import com.ash.drishtiplatform.api.engine.host.Budget;
+import com.ash.drishtiplatform.api.engine.host.EngineInstance;
 import com.ash.drishtiplatform.api.engine.host.EngineJar;
 import com.ash.drishtiplatform.api.engine.host.HostContext;
 import com.ash.drishtiplatform.api.engine.host.HostControl;
@@ -204,8 +205,27 @@ public final class KitHost {
         }
     }
 
+    /** The use of an opened instance and its session (a host-side {@link EngineInstance} around the engine): see {@link #withSession}. */
+    public interface SessionUse {
+        void accept(EngineInstance instance, Session session) throws Exception;
+    }
+
+    /**
+     * Opens the subject's engine and session exactly as {@code run(c, PLAIN)} does, but with the engine started through a host-side
+     * {@link EngineInstance} (so declared functions run as its requests), hands both to {@code use}, then closes.
+     */
+    public void withSession(Cases.Case c, SessionUse use) throws Exception {
+        try (Opened o = open(c, Variation.PLAIN, true)) {
+            use.accept(o.instance, o.session);
+        }
+    }
+
     /** An engine instance, opened, with a session over the case's rows under {@code v}. */
     public Opened open(Cases.Case c, Variation v) throws Exception {
+        return open(c, v, false);
+    }
+
+    private Opened open(Cases.Case c, Variation v, boolean viaInstance) throws Exception {
         Descriptor d = subject.descriptor();
         Map<String, Object> opts = new LinkedHashMap<>(c.given().options());
         opts.putAll(v.options());
@@ -253,11 +273,19 @@ public final class KitHost {
             ctx.kept(o.kept);
         }
         try {
-            within(() -> {
-                engine.init(ctx);
-                engine.start();
-                return null;
-            });
+            if (viaInstance) {
+                o.instance = new EngineInstance(d.id(), engine, subject.loader());
+                within(() -> {
+                    o.instance.boot(ctx);
+                    return null;
+                });
+            } else {
+                within(() -> {
+                    engine.init(ctx);
+                    engine.start();
+                    return null;
+                });
+            }
             o.session = within(() -> engine.session(snapshot, inputs, o.control()));
         } catch (Exception | Error e) {
             o.close();
@@ -321,6 +349,7 @@ public final class KitHost {
         private final Snapshot snapshot;
         private final Map<String, RowInputs> bySnapshot;
         Session session;
+        EngineInstance instance;
         KeptImages kept;
         String seat;
         java.util.function.Supplier<HostContext> sibling;
@@ -438,7 +467,11 @@ public final class KitHost {
                     if (session != null) {
                         session.close();
                     }
-                    engine.shutdown();
+                    if (instance != null) {
+                        instance.close();
+                    } else {
+                        engine.shutdown();
+                    }
                     return null;
                 });
             } catch (Exception e) {
