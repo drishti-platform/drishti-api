@@ -2074,7 +2074,8 @@ Normative. Where this section and an earlier one differ, this one wins and the e
      null reads NaN; `INTEGER` a `LongBuffer`, a null reads 0; `TEXT` by `text(column, row)`, with `codes` and `dictionary` when held
      so; `FLAG` by `flag(column, row)`), `isNull` for every column, `validity` when held as an Arrow bitmap. Row `i` is the input's
      row `i` in scan order, the rows the session may see; a column absent or masked is not in `names()`; a list column is read with
-     `vectorView`. A host answers from its own memory, shared by every session of the same data version; the API's default (for a
+     `vectorView`, or from API 0.1.7 `Columns.listValues(column)` (the list values of every row, contiguous). A leased mapped Arrow
+     file (`MappedInput`, 5.4 rule 9) answers the same `Columns` methods, read in place from the mapped file with no copy. A host answers from its own memory, shared by every session of the same data version; the API's default (for a
      host without views) scans once into the heap.
    - `InputTable.vectorView(column)`: a `FloatVectors` or `DoubleVectors` as the store holds the rows. `length(i)` is the row's own
      length (the width for a full row; -1: the row has no vector). A host's view may be pieces behind one view
