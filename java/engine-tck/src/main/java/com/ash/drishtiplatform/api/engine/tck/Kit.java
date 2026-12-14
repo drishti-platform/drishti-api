@@ -46,9 +46,9 @@ public final class Kit {
         return P.getProperty("version", "0.0.0");
     }
 
-    /** The engine API, and the drishti-tools and Rachana versions on the kit's class path; no Lake in this kit. */
+    /** The engine API, and the drishti-tools, Rachana and Drishti Math versions on the kit's class path; no Lake in this kit. */
     public static Provided provided() {
-        return new Provided(EngineApi.VERSION, blank(P.getProperty("tools")), null, blank(P.getProperty("rachana")));
+        return new Provided(EngineApi.VERSION, blank(P.getProperty("tools")), null, blank(P.getProperty("rachana")), blank(P.getProperty("math")));
     }
 
     private static String blank(String s) {

@@ -18,17 +18,18 @@ package com.ash.drishtiplatform.api.engine.host;
 import java.util.List;
 
 /**
- * The platform packages (section 17.1): the engine API and the public packages of drishti-tools, Drishti Lake and Rachana. A host
- * provides them, shared and parent-first; an engine compiles against them and never carries them. {@code org.bytedeco.} (JavaCPP and the
- * OpenBLAS preset) is a provided native library, not a family library: one copy per JVM, the host's (a second copy would load the one
- * JNI library in two class loaders and fail); it has no family-library name ({@link #library} is null) and no descriptor version. The host's own packages
+ * The platform packages (section 17.1): the engine API and the public packages of drishti-tools, Drishti Lake, Rachana and Drishti
+ * Math. A host provides them, shared and parent-first; an engine compiles against them and never carries them. {@code org.bytedeco.}
+ * (JavaCPP and the OpenBLAS preset, the natives of Drishti Math) is a provided native library, not a family library: one copy per JVM,
+ * the host's (a second copy would load the one JNI library in two class loaders and fail); it has no family-library name
+ * ({@link #library} is null) and no descriptor version: the host's Drishti Math brings it. The host's own packages
  * ({@code com.ash.drishtiplatform.api.engine.host}, {@code com.ash.drishtiplatform.api.engine.tck}) and every {@code internal} package are not handed over.
  */
 public final class Platform {
 
     /** The platform package prefixes, in dotted form. */
     public static final List<String> PREFIXES = List.of("com.ash.drishtiplatform.api.engine.", "com.ash.drishtiplatform.tools.", "com.ash.drishtiplatform.lake.", "com.ash.drishtiplatform.rachana.",
-            "org.bytedeco.");
+            "com.ash.drishtiplatform.math.", "org.bytedeco.");
 
     /** Packages under a platform prefix that a host keeps to itself. */
     public static final List<String> HOST_ONLY = List.of("com.ash.drishtiplatform.api.engine.host.", "com.ash.drishtiplatform.api.engine.tck.");
@@ -46,7 +47,7 @@ public final class Platform {
         return isPlatform(className) && HOST_ONLY.stream().noneMatch(className::startsWith) && !className.contains(".internal.");
     }
 
-    /** The family library a platform class belongs to: {@code api}, {@code tools}, {@code lake} or {@code rachana}; null for none. */
+    /** The family library a platform class belongs to: {@code api}, {@code tools}, {@code lake}, {@code rachana} or {@code math}; null for none. */
     public static String library(String className) {
         if (className.startsWith("com.ash.drishtiplatform.api.engine.")) {
             return "api";
@@ -57,6 +58,9 @@ public final class Platform {
         if (className.startsWith("com.ash.drishtiplatform.lake.")) {
             return "lake";
         }
-        return className.startsWith("com.ash.drishtiplatform.rachana.") ? "rachana" : null;
+        if (className.startsWith("com.ash.drishtiplatform.rachana.")) {
+            return "rachana";
+        }
+        return className.startsWith("com.ash.drishtiplatform.math.") ? "math" : null;
     }
 }

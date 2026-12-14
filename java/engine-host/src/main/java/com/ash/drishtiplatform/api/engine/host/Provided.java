@@ -19,27 +19,38 @@ import com.ash.drishtiplatform.api.engine.EngineApi;
 
 /**
  * What a host provides: the engine API and, for each family library it ships, its version ({@code null}: not provided). Each host release
- * states it in one line: "provides engine API 1.4, tools 1.2, Lake 0.9, Rachana 1.0".
+ * states it in one line: "provides engine API 1.4, tools 1.2, Lake 0.9, Rachana 1.0, Math 0.2".
  */
-public record Provided(String api, String tools, String lake, String rachana) {
+public record Provided(String api, String tools, String lake, String rachana, String math) {
 
-    /** This engine-api's version and the given family versions. */
-    public static Provided of(String tools, String lake, String rachana) {
-        return new Provided(EngineApi.VERSION, tools, lake, rachana);
+    /** A host that provides no Drishti Math. */
+    public Provided(String api, String tools, String lake, String rachana) {
+        this(api, tools, lake, rachana, null);
     }
 
-    /** The version provided for a library ({@code api}, {@code tools}, {@code lake}, {@code rachana}). */
+    /** This engine-api's version and the given family versions; no Drishti Math. */
+    public static Provided of(String tools, String lake, String rachana) {
+        return new Provided(EngineApi.VERSION, tools, lake, rachana, null);
+    }
+
+    /** This engine-api's version and the given family versions, Drishti Math ({@code math}) included. */
+    public static Provided of(String tools, String lake, String rachana, String math) {
+        return new Provided(EngineApi.VERSION, tools, lake, rachana, math);
+    }
+
+    /** The version provided for a library ({@code api}, {@code tools}, {@code lake}, {@code rachana}, {@code math}). */
     public String of(String library) {
         return switch (library) {
             case "api" -> api;
             case "tools" -> tools;
             case "lake" -> lake;
             case "rachana" -> rachana;
+            case "math" -> math;
             default -> throw new IllegalArgumentException("not a family library: " + library);
         };
     }
 
-    /** "provides engine API 0.1.1, tools 1.1, Lake 0.9, Rachana 1.1". */
+    /** "provides engine API 0.1.4, tools 1.1, Lake 0.9, Rachana 1.1, Math 0.2". */
     public String line() {
         StringBuilder b = new StringBuilder("provides engine API ").append(api);
         if (tools != null) {
@@ -50,6 +61,9 @@ public record Provided(String api, String tools, String lake, String rachana) {
         }
         if (rachana != null) {
             b.append(", Rachana ").append(rachana);
+        }
+        if (math != null) {
+            b.append(", Math ").append(math);
         }
         return b.toString();
     }

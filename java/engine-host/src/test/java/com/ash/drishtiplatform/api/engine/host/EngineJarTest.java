@@ -122,6 +122,62 @@ class EngineJarTest {
     }
 
     @Test
+    void drishtiMathIsTheFourthFamilyLibraryTheHostsOneCopy(@TempDir Path dir) throws Exception {
+        assertThat(Platform.isPlatform("com.ash.drishtiplatform.math.spi.DrishtiMath")).isTrue();
+        assertThat(Platform.isShared("com.ash.drishtiplatform.math.spi.DrishtiMath")).isTrue();
+        assertThat(Platform.isShared("com.ash.drishtiplatform.math.internal.Hidden")).isFalse();
+        assertThat(Platform.library("com.ash.drishtiplatform.math.spi.DrishtiMath")).isEqualTo("math");
+        assertThat(Platform.library("com.ash.drishtiplatform.mathx.Other")).isNull();
+        assertThat(Provided.of("1.1", null, "1.0", "0.2").of("math")).isEqualTo("0.2");
+        assertThat(Provided.of("1.1", null, "1.0", "0.2").line()).endsWith(", Math 0.2");
+        assertThat(Provided.of("1.1", null, "1.0").line()).doesNotContain("Math");
+        // a JAR that carries one is refused: its copy is never used
+        Path f = dir.resolve("shaded.jar");
+        try (JarOutputStream out = new JarOutputStream(Files.newOutputStream(f))) {
+            out.putNextEntry(new JarEntry("META-INF/drishti-engine/calc.engine.yaml"));
+            out.write(DESCRIPTOR.getBytes(StandardCharsets.UTF_8));
+            out.closeEntry();
+            out.putNextEntry(new JarEntry("com/ash/drishtiplatform/math/spi/DrishtiMath.class"));
+            out.write(new byte[] {(byte) 0xCA, (byte) 0xFE});
+            out.closeEntry();
+        }
+        try (EngineJar j = EngineJar.open(f, getClass().getClassLoader(), Provided.of("1.1", null, null, "0.2"))) {
+            assertThat(j.bundledPlatformClasses()).containsExactly("com.ash.drishtiplatform.math.spi.DrishtiMath");
+        }
+        // the loader asks the host for it, never the JAR
+        ClassLoader asked = new ClassLoader(getClass().getClassLoader()) {
+            @Override
+            public Class<?> loadClass(String name) throws ClassNotFoundException {
+                if (name.startsWith("com.ash.drishtiplatform.math.")) {
+                    throw new ClassNotFoundException("host: " + name);
+                }
+                return super.loadClass(name);
+            }
+        };
+        try (EngineJarLoader l = new EngineJarLoader(f, asked)) {
+            org.assertj.core.api.Assertions.assertThatThrownBy(() -> l.loadClass("com.ash.drishtiplatform.math.spi.DrishtiMath"))
+                    .isInstanceOf(ClassNotFoundException.class).hasMessageContaining("host: com.ash.drishtiplatform.math.spi.DrishtiMath");
+        }
+    }
+
+    @Test
+    void anEngineNeedingMathIsBlockedByAHostWithNoneOrAnOlderOneInWords() {
+        com.ash.drishtiplatform.api.engine.Descriptor d = com.ash.drishtiplatform.api.engine.Descriptors.parse(
+                DESCRIPTOR.replace("api: \"0.1\"", "api: \"0.1.4\"\nplatform: { math: \"0.2\" }"));
+        assertThat(d.platform()).containsEntry("math", "0.2");
+        java.util.List<Problem> none = EngineJar.compatibility("calc-1.0.0.jar", d, Provided.of(null, null, null));
+        assertThat(none).singleElement().satisfies(p -> {
+            assertThat(p.code()).isEqualTo("ENG-1005");
+            assertThat(p.words()).isEqualTo("calc 1.0.0 (calc-1.0.0.jar) needs Drishti Math 0.2; this host provides none. Install a host release that provides it. Nothing else is affected.");
+        });
+        java.util.List<Problem> older = EngineJar.compatibility("calc-1.0.0.jar", d, Provided.of(null, null, null, "0.1"));
+        assertThat(older).singleElement().satisfies(p -> assertThat(p.words()).contains("needs Drishti Math 0.2; this host provides 0.1."));
+        assertThat(EngineJar.compatibility("calc-1.0.0.jar", d, Provided.of(null, null, null, "0.2"))).isEmpty();
+        assertThat(EngineJar.compatibility("calc-1.0.0.jar", d, Provided.of(null, null, null, "0.2.7"))).isEmpty();   // below 1.0 the minor is the major: 0.3 is another major
+        assertThat(EngineJar.compatibility("calc-1.0.0.jar", d, Provided.of(null, null, null, "0.3"))).hasSize(1);
+    }
+
+    @Test
     void anEngineNeedingApiZeroPointOnePointOneIsRefusedByAnOlderHostInWords() {
         com.ash.drishtiplatform.api.engine.Descriptor newer = com.ash.drishtiplatform.api.engine.Descriptors.parse(DESCRIPTOR.replace("api: \"0.1\"", "api: \"0.1.1\""));
         java.util.List<Problem> old = EngineJar.compatibility("calc-1.0.0.jar", newer, new Provided("0.1", null, null, null));
@@ -134,7 +190,7 @@ class EngineJarTest {
         assertThat(EngineJar.compatibility("calc-1.0.0.jar", older, Provided.of(null, null, null))).isEmpty();      // "0.1" keeps loading
         com.ash.drishtiplatform.api.engine.Descriptor later = com.ash.drishtiplatform.api.engine.Descriptors.parse(DESCRIPTOR.replace("api: \"0.1\"", "api: \"0.2\""));
         assertThat(EngineJar.compatibility("calc-1.0.0.jar", later, Provided.of(null, null, null)).get(0).words())
-                .contains("built for engine API 0.2; this host provides 0.1.3.");
+                .contains("built for engine API 0.2; this host provides 0.1.4.");
     }
 
     static final String DESCRIPTOR = """

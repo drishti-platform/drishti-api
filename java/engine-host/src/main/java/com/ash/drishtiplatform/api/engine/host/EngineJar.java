@@ -395,6 +395,7 @@ public final class EngineJar implements AutoCloseable {
             String name = switch (lib) {
                 case "tools" -> "drishti-tools";
                 case "lake" -> "Drishti Lake";
+                case "math" -> "Drishti Math";
                 default -> "Rachana";
             };
             if (have == null) {

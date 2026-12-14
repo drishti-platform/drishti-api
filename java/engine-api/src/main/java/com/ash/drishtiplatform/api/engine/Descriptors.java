@@ -216,7 +216,7 @@ public final class Descriptors {
             Map<String, String> platform = new TreeMap<>();
             if (m.get("platform") != null) {
                 Map<String, Object> p = map("platform", m.get("platform"));
-                keys("platform", p, Set.of("tools", "lake", "rachana"));
+                keys("platform", p, Set.of("tools", "lake", "rachana", "math"));
                 p.forEach((k, v) -> platform.put(k, match("platform." + k, text("platform." + k, v), BUILT, "major.minor such as \"1.2\"")));
             }
             String codes = optText("codes", m.get("codes"));

@@ -1,9 +1,13 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## Unreleased
+
+- **Drishti Math is the host's fourth family library (engine API 0.1.4).** `Platform` gains the prefix `com.ash.drishtiplatform.math.` (family library `math`: shared, parent-first, a JAR that carries a class of it is refused); `Provided` gains the `math` version (`Provided.of(tools, lake, rachana, math)`; the three-argument forms keep meaning "no Drishti Math"); a descriptor's `platform` may state `math: "<major.minor>"` (the kit proves it is stated exactly when a class references Drishti Math, and that `api` is 0.1.4 or later); a host that provides none or an older one blocks the engine, `ENG-1005`, naming Drishti Math. The kit (`engine-tck`) and the command line (`engine-cli`) depend on `math-core` and `math-native-openblas`, so their runnable JARs carry Drishti Math and its natives (`org.bytedeco`, still no descriptor entry and no version check) and an engine runs stand-alone as under a host. The engine API contract version a descriptor names (`api:`) is 0.1.4. A Java worker's class path (engine code, engine API, host) is unchanged: like the tools, Lake and Rachana libraries, Drishti Math is the host process's.
+
 ## 0.10.0 (2026-12-12): i10b, pre-1.0
 
-Every artefact and the Python SDK are at 0.10.0 (pre-1.0). API 1.0.0 follows the i11a breaking release: the published HTTP surface and the preview types (`Freshness`, `SqlAggFunction`, the declared-table endpoints) settle there, and 1.0.0 is a promise of no further break. The engine API contract version a descriptor names (`api:`) stays 0.1.3. The pins move with the release: Rachana 1.8.0, Lake 0.9.6.
+Every artefact and the Python SDK are at 0.10.0 (pre-1.0). API 1.0.0 follows the i11a breaking release: the published HTTP surface and the preview types (`Freshness`, `SqlAggFunction`, the declared-table endpoints) settle there, and 1.0.0 is a promise of no further break. The engine API contract version a descriptor names (`api:`) stays 0.1.3 in 0.10.0. The pins move with the release: Rachana 1.8.0, Lake 0.9.6.
 
 **Release notes: the two changes a plug-in author must read.**
 

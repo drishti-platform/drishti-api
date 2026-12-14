@@ -49,7 +49,7 @@
     <!-- the family libraries, released tags installed in the local repository (never a branch) -->
     <engine.api.version>${project.version}</engine.api.version>
     <!-- the engine API CONTRACT version (what descriptors name in api:, EngineApi.VERSION); the artefacts all carry the one drishti-api version -->
-    <engine.api.contract.version>0.1.3</engine.api.contract.version>
+    <engine.api.contract.version>0.1.4</engine.api.contract.version>
     <!-- the Drishti-side modules (drishti-api, drishti-kernel-api) compile against Rachana's API at the framework's pin and the Lake test kit -->
     <rachana.api.version>1.8.0</rachana.api.version>
     <lake.version>0.9.6</lake.version>
@@ -64,6 +64,9 @@
     <!-- what the kit provides, as a host, to the JAR it certifies (major.minor of the two above) -->
     <kit.provides.tools>1.1</kit.provides.tools>
     <kit.provides.rachana>1.3</kit.provides.rachana>
+    <!-- Drishti Math (the 4th family library, API 0.1.4): a local SNAPSHOT until its release; at the drishti-math 0.2.0 tag set both to 0.2.0 and 0.2 -->
+    <drishti.math.version>0.1.0-SNAPSHOT</drishti.math.version>
+    <kit.provides.math>0.1</kit.provides.math>
     <engine.test.forks>2</engine.test.forks>
     <argLine></argLine>
   </properties>

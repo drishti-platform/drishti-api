@@ -265,7 +265,7 @@ public final class Main {
         return m;
     }
 
-    /** The engine API, and the drishti-tools version on this command's class path. */
+    /** The engine API, and the drishti-tools and Drishti Math versions on this command's class path. */
     static Provided provided() throws IOException {
         Properties p = new Properties();
         try (InputStream in = Main.class.getResourceAsStream("cli.properties")) {
@@ -274,6 +274,8 @@ public final class Main {
             }
         }
         String tools = p.getProperty("tools");
-        return new Provided(EngineApi.VERSION, tools == null || tools.startsWith("${") ? null : tools, null, null);
+        String math = p.getProperty("math");
+        return new Provided(EngineApi.VERSION, tools == null || tools.startsWith("${") ? null : tools, null, null,
+                math == null || math.startsWith("${") ? null : math);
     }
 }

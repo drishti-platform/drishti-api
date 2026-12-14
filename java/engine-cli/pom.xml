@@ -34,6 +34,9 @@
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-inputs-files</artifactId></dependency>
     <!-- the platform library the command provides to the engine it runs, as a host does -->
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-xlsx</artifactId></dependency>
+    <!-- Drishti Math, the host's 4th family library (API 0.1.4), with its natives (org.bytedeco): the one CLI jar carries both, so an engine that states math runs here as under a host -->
+    <dependency><groupId>com.ash.drishtiplatform.math</groupId><artifactId>math-core</artifactId><version>${drishti.math.version}</version></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.math</groupId><artifactId>math-native-openblas</artifactId><version>${drishti.math.version}</version></dependency>
   </dependencies>
   <build>
     <resources>

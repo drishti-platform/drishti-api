@@ -38,6 +38,9 @@
     <!-- the platform libraries the kit provides to the JAR it certifies, as a host does -->
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-xlsx</artifactId></dependency>
     <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-codec</artifactId></dependency>
+    <!-- Drishti Math, the host's 4th family library (API 0.1.4): the kit provides it as a host does, with its natives (org.bytedeco, a provided native library); the CLI jar carries both -->
+    <dependency><groupId>com.ash.drishtiplatform.math</groupId><artifactId>math-core</artifactId><version>${drishti.math.version}</version></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.math</groupId><artifactId>math-native-openblas</artifactId><version>${drishti.math.version}</version></dependency>
     <!-- the oracles: Rachana's reference evaluator, and a spreadsheet engine the author did not write -->
     <dependency><groupId>com.ash.drishtiplatform.rachana</groupId><artifactId>rachana-core</artifactId></dependency>
     <dependency><groupId>org.apache.poi</groupId><artifactId>poi-ooxml</artifactId></dependency>

@@ -1911,13 +1911,16 @@ every engine and every host; 17.4, 17.6 and 17.7 are normative for Drishti.
 1. An engine's build MUST resolve, compile, run its unit tests and pass the kit with no host artifact present. Its sources and
    build files MUST NOT name a host (for Drishti: `com.ash.drishtiplatform.framework`, a `drishti.` setting, Spring, a servlet type). [K, by scan]
 2. The **platform packages** are `com.ash.drishtiplatform.api.engine..` and the public packages of `com.ash.drishtiplatform.tools..`, `com.ash.drishtiplatform.lake..` (the API and
-   the contract model) and `com.ash.drishtiplatform.rachana..` (core). An engine MAY compile against them and MUST NOT carry them: a host
-   provides them (17.3). One more package is provided, as a **native library** and not as a family library: `org.bytedeco..`
-   (JavaCPP and its OpenBLAS preset). A host that carries it provides one copy per JVM, parent-first like the platform packages, and
+   the contract model), `com.ash.drishtiplatform.rachana..` (core) and `com.ash.drishtiplatform.math..` (Drishti Math, API 0.1.4). An engine MAY
+   compile against them and MUST NOT carry them: a host provides them (17.3). Drishti Math is the host's because its native BLAS
+   and its guard (one breaker, one canary, one live switch) are one service per JVM: a copy per engine would run a second breaker
+   over the one native library. One more package is provided, as a **native library** and not as a family library: `org.bytedeco..`
+   (JavaCPP and its OpenBLAS preset, the natives of Drishti Math). A host that carries it provides one copy per JVM, parent-first like the platform packages, and
    states its versions on its platform page (Drishti: `GET /api/v1/engines/platform`, `native`); an engine MAY compile against it and
    MUST NOT carry it (a JNI library loads in one class loader only, so a second copy in an engine's loader could never bind next to the
-   host's). It has no descriptor `platform` entry and no version check: an engine uses it only behind the guard of 17.2 rule 4 and
-   falls back to Java when the host provides none. The kit keeps it on its test class path, so an engine runs stand-alone.
+   host's). It has no descriptor `platform` entry and no version check of its own (the host's Drishti Math brings it): an engine uses it
+   only behind the guard of 17.2 rule 4 and falls back to Java when the host provides none. The kit and the command line carry
+   Drishti Math with its natives, so an engine runs stand-alone.
 3. Every other library an engine uses is its own and MUST be inside its JAR (17.2).
 4. Lake's readers and loader, the input adapters (`engine-inputs-files`, `engine-inputs-lake`) and the kit are for an engine's
    tests and its standalone command line. Inside a host an engine MUST read rows only through `Inputs` and `Supplier` (8.4).
@@ -1981,9 +1984,9 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
-   for each of `tools`, `lake` and `rachana` whose classes the JAR references. [K]
+   for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor
    is not less than the JAR's; for a version below 1.0 the minor is compared as the major and the patch as the minor.
 3. An incompatible JAR's engines are `blocked` (`ENG-1002` for the API, `ENG-1005` for a platform library) with one sentence
