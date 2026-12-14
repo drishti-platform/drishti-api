@@ -441,6 +441,11 @@ public final class KeptDisk {
                 .map(i -> i.nameSafe + " in " + i.dir.getFileName() + ", last used " + java.time.Instant.ofEpochMilli(i.lastUsed)).orElse(null);
     }
 
+    /** When the least recently used file was used (milliseconds; {@link Long#MAX_VALUE}: no file). */
+    public synchronized long oldestUsed() {
+        return items.values().stream().mapToLong(i -> i.lastUsed).min().orElse(Long.MAX_VALUE);
+    }
+
     /** The files in least-recently-used order: {@code [lastUsed, bytes]} with the file, for a host that trims across engines. */
     public synchronized List<long[]> candidates() {
         List<Item> order = new ArrayList<>(items.values());
