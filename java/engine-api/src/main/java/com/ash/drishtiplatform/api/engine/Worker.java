@@ -46,6 +46,23 @@ public interface Worker extends AutoCloseable {
         return call(requestId, op, body, c, control);
     }
 
+    /**
+     * {@link #call(String, String, byte[], RequestClass, Control, Progress)} that also answers the worker's calls back to the host
+     * (API 0.1.6): while the call runs, the worker may ask {@code hostCalls} for something by name; the answer, or the engine's
+     * exception, goes back to the worker on the calling engine thread, and the time it takes counts against the call's deadline. A host
+     * without the relay ignores {@code hostCalls}; the worker's call then ends in its own time-out.
+     */
+    default byte[] call(String requestId, String op, byte[] body, RequestClass c, Control control, Progress progress, HostCalls hostCalls)
+            throws EngineException {
+        return call(requestId, op, body, c, control, progress);
+    }
+
+    /** What the worker asks of the host during a call (API 0.1.6): {@code name} says what, {@code body} is its JSON. */
+    @FunctionalInterface
+    interface HostCalls {
+        byte[] call(String name, byte[] body) throws EngineException;
+    }
+
     /** What the worker reported (API 0.1.3): {@code words} as it wrote them, {@code body} its bytes (the fraction as text for the Python worker). */
     @FunctionalInterface
     interface Progress {

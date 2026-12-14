@@ -84,4 +84,13 @@ public interface EngineContext {
     default TableFiles tableFiles() {
         return TableFiles.NONE;
     }
+
+    /**
+     * The host's function catalogue (specification 19.8, engine API 0.1.6): how an engine calls a named function of a pack or of another
+     * engine as the person it acts for. A host without one answers {@link Functions#NONE}. An engine that calls it declares
+     * {@code api: "0.1.6"}.
+     */
+    default Functions functions() {
+        return Functions.NONE;
+    }
 }
