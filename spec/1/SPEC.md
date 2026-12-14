@@ -2140,4 +2140,12 @@ Normative. Where this section and an earlier one differ, this one wins and the e
    - **The host's.** Listing the functions in its administration screen and the generated API documents, enabling and mapping them, and the access, licence and audit of every
      call are the host's and are not specified by the library; the library gives `DeclaredFunctions.list()` for it.
    - **The kit's group `functions`** checks that the index matches the annotations the class files carry, that every function is available and that the session class is declared.
-     The merge laws and zero copy of declared functions are the kit's next step, with the first real declared functions of a platform engine.
+     Two further rules run on a live session of the engine (the kit's first answering case, the engine started through a host-side instance), with the kit's own data
+     (4,096 rows of 256 values from `SplittableRandom(19)`, Gaussian, as doubles or floats; the row sets "whole" and four contiguous runs; scalars `0.5`, `0`, `0L`, `false`, `""`):
+     - **Rule 4, the merge law** (functions with `mergeable = true` and a `RowSet`): `merge(f(part1) .. f(part4))` equals `f(whole)`. A `double` within `1e-12 * 4 * max(|whole|, max |partial|, 1e-300)`;
+       a `double[]` the same per element, scaled by the vector's largest absolute value; an `int`, `long`, `boolean` or `String` exactly. The failure names the function, the element and both values.
+     - **Rule 5, no copy of the input** (functions with a `DoubleVectors` or `FloatVectors` parameter): after three calls to warm up, the least of five calls' allocated bytes
+       (`com.sun.management.ThreadMXBean.getTotalThreadAllocatedBytes`, before and after) is below a quarter of the input's bytes (8 MiB of doubles: 2 MiB). A JVM that reports no allocation says
+       "not measured".
+     A function with a `Columns` or `Table` parameter or result, or one that refuses the kit's arguments (`REFUSED`), is reported as "not exercised", in words, never silently. A JAR with declared
+     functions and no answering case fails: the law checks need one kit case that answers.

@@ -31,8 +31,8 @@ import java.util.jar.JarFile;
 /**
  * The kit's group {@code functions} (specification 19.7): the declared functions of an engine JAR. Three rules: the index matches the annotations
  * the class files carry (the annotations are read from the class files, no class is loaded for it); every function binds; the session class is
- * declared (a covariant {@code session(...)}). An engine with no declared function gets one passing result. The merge laws and zero-copy checks
- * of declared functions are the kit's next step (they come with the first real cases).
+ * declared (a covariant {@code session(...)}). An engine with no declared function gets one passing result. The merge law and the zero-copy rule are
+ * {@link FunctionLaws}, run on a live session by {@link KitRun}.
  */
 public final class Functions {
     static final String GROUP = "functions";
@@ -40,6 +40,11 @@ public final class Functions {
     private static final String MERGE = "Lcom/ash/drishtiplatform/api/engine/EngineFunction$Merge;";
 
     private Functions() {
+    }
+
+    /** The declared functions of one engine of {@code jar}, in index order (empty: none, so the laws have nothing to run on). */
+    static List<DeclaredFunction> declared(EngineJar jar, EngineJar.Registered reg) {
+        return DeclaredFunctions.bind(jar, reg).list();
     }
 
     /** The results of the group for one registered engine of {@code jar}. */

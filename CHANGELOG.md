@@ -3,6 +3,7 @@
 
 ## Unreleased
 
+- **Kit rules 4 and 5 for declared functions (i11 M5, SPEC 19.7).** `engine-tck`: new `FunctionLaws` (group `functions`): the merge law (the merge of four contiguous parts equals the whole, `1e-12 * 4 * max(...)` for `double` and per element for `double[]`, exact for `int`, `long`, `boolean`, `String`) and the no-copy rule (the least of five calls' allocated bytes below a quarter of the input). `KitHost.withSession` opens the engine through a host-side `EngineInstance` for them; `KitRun` runs them after the lifecycle case is found. A `Columns` or `Table` function, or one that refuses the kit's arguments, is reported as not exercised, in words. No API type changes, so no contract bump. Tests: `FunctionLawsKitTest` (a right sum, a merge that drops a partial, a function that copies, a `Columns` parameter); guard `noModuleNamesDrishtiQuant`.
 - **Drishti Math access (engine API 0.1.5; i11 M3).** New module `engine-math`: `MathViews` (`row`, `rows`, `numbers`, `lease`) reads host vectors and columns as Drishti Math views without a copy, following the engine lease
   (`ENG-5024` for a new view, a Drishti Math exception in words for a span made before the close). New module `engine-processor`: the annotation processor of declared functions (SPEC 19.7), which writes
   `META-INF/drishti-engine/functions.idx` and refuses a malformed declaration at compile time. `engine-host`: `DeclaredFunctions` (`read` loads no class; `bind` to the session class; `call` and `merge` as one request of the
