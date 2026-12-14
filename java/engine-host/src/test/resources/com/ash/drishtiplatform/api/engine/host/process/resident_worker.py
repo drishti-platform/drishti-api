@@ -8,6 +8,7 @@ import json
 import mmap
 import os
 import signal
+import time
 
 import channel
 import guard
@@ -24,6 +25,7 @@ def work(msg):
         blob = bytearray(int(msg["mb"]) << 20)
         for i in range(0, len(blob), 4096):
             blob[i] = 1
+        time.sleep(1.0)     # hold what was touched past one watchdog interval (0.25 s), as real work does
         return b"held"
     if op == "mapsum":
         with open(msg["path"], "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:

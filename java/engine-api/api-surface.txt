@@ -71,6 +71,7 @@ class public final record com.ash.drishtiplatform.api.engine.Explanation
 class public final record com.ash.drishtiplatform.api.engine.FunctionInfo
 class public final record com.ash.drishtiplatform.api.engine.GroupScan
 class public final record com.ash.drishtiplatform.api.engine.Health
+class public final record com.ash.drishtiplatform.api.engine.MappedInput
 class public final record com.ash.drishtiplatform.api.engine.Missing
 class public final record com.ash.drishtiplatform.api.engine.Partial
 class public final record com.ash.drishtiplatform.api.engine.Request
@@ -89,6 +90,7 @@ class public static final enum com.ash.drishtiplatform.api.engine.EngineExceptio
 class public static final enum com.ash.drishtiplatform.api.engine.EngineMeter$Outcome
 class public static final enum com.ash.drishtiplatform.api.engine.FunctionInfo$State
 class public static final enum com.ash.drishtiplatform.api.engine.Health$State
+class public static final enum com.ash.drishtiplatform.api.engine.MappedInput$Kind
 class public static final enum com.ash.drishtiplatform.api.engine.WorkerSpec$Kind
 class public static final record com.ash.drishtiplatform.api.engine.Descriptor$Column
 class public static final record com.ash.drishtiplatform.api.engine.Descriptor$Dimension
@@ -200,6 +202,7 @@ com.ash.drishtiplatform.api.engine.Columns :: public abstract java.nio.LongBuffe
 com.ash.drishtiplatform.api.engine.Columns :: public abstract java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.Columns.names()
 com.ash.drishtiplatform.api.engine.Columns :: public default java.nio.ByteBuffer com.ash.drishtiplatform.api.engine.Columns.validity(java.lang.String)
 com.ash.drishtiplatform.api.engine.Columns :: public default java.nio.DoubleBuffer com.ash.drishtiplatform.api.engine.Columns.list(java.lang.String,int)
+com.ash.drishtiplatform.api.engine.Columns :: public default java.nio.DoubleBuffer com.ash.drishtiplatform.api.engine.Columns.listValues(java.lang.String)
 com.ash.drishtiplatform.api.engine.Columns :: public default java.nio.IntBuffer com.ash.drishtiplatform.api.engine.Columns.codes(java.lang.String)
 com.ash.drishtiplatform.api.engine.Columns :: public default java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.Columns.dictionary(java.lang.String)
 com.ash.drishtiplatform.api.engine.Control :: public abstract boolean com.ash.drishtiplatform.api.engine.Control.cancelled()
@@ -667,6 +670,26 @@ com.ash.drishtiplatform.api.engine.LifecycleState :: public static final com.ash
 com.ash.drishtiplatform.api.engine.Log :: public abstract void com.ash.drishtiplatform.api.engine.Log.debug(java.lang.String)
 com.ash.drishtiplatform.api.engine.Log :: public abstract void com.ash.drishtiplatform.api.engine.Log.info(java.lang.String)
 com.ash.drishtiplatform.api.engine.Log :: public abstract void com.ash.drishtiplatform.api.engine.Log.warn(java.lang.String)
+com.ash.drishtiplatform.api.engine.MappedInput :: public com.ash.drishtiplatform.api.engine.MappedInput com.ash.drishtiplatform.api.engine.MappedInput.rows(long,long)
+com.ash.drishtiplatform.api.engine.MappedInput :: public com.ash.drishtiplatform.api.engine.MappedInput com.ash.drishtiplatform.api.engine.MappedInput.select(java.nio.IntBuffer)
+com.ash.drishtiplatform.api.engine.MappedInput :: public com.ash.drishtiplatform.api.engine.MappedInput$Kind com.ash.drishtiplatform.api.engine.MappedInput.kind()
+com.ash.drishtiplatform.api.engine.MappedInput :: public com.ash.drishtiplatform.api.engine.MappedInput(com.ash.drishtiplatform.api.engine.MappedInput$Kind,java.nio.file.Path,long,int,int,long,long,java.nio.IntBuffer)
+com.ash.drishtiplatform.api.engine.MappedInput :: public final boolean com.ash.drishtiplatform.api.engine.MappedInput.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.MappedInput :: public final int com.ash.drishtiplatform.api.engine.MappedInput.hashCode()
+com.ash.drishtiplatform.api.engine.MappedInput :: public final java.lang.String com.ash.drishtiplatform.api.engine.MappedInput.toString()
+com.ash.drishtiplatform.api.engine.MappedInput :: public int com.ash.drishtiplatform.api.engine.MappedInput.rows()
+com.ash.drishtiplatform.api.engine.MappedInput :: public int com.ash.drishtiplatform.api.engine.MappedInput.width()
+com.ash.drishtiplatform.api.engine.MappedInput :: public java.nio.IntBuffer com.ash.drishtiplatform.api.engine.MappedInput.index()
+com.ash.drishtiplatform.api.engine.MappedInput :: public java.nio.file.Path com.ash.drishtiplatform.api.engine.MappedInput.file()
+com.ash.drishtiplatform.api.engine.MappedInput :: public long com.ash.drishtiplatform.api.engine.MappedInput.from()
+com.ash.drishtiplatform.api.engine.MappedInput :: public long com.ash.drishtiplatform.api.engine.MappedInput.offset()
+com.ash.drishtiplatform.api.engine.MappedInput :: public long com.ash.drishtiplatform.api.engine.MappedInput.to()
+com.ash.drishtiplatform.api.engine.MappedInput :: public static com.ash.drishtiplatform.api.engine.MappedInput com.ash.drishtiplatform.api.engine.MappedInput.arrowFile(java.nio.file.Path)
+com.ash.drishtiplatform.api.engine.MappedInput :: public static com.ash.drishtiplatform.api.engine.MappedInput com.ash.drishtiplatform.api.engine.MappedInput.matrix(java.nio.file.Path,long,int,int)
+com.ash.drishtiplatform.api.engine.MappedInput$Kind :: public static com.ash.drishtiplatform.api.engine.MappedInput$Kind com.ash.drishtiplatform.api.engine.MappedInput$Kind.valueOf(java.lang.String)
+com.ash.drishtiplatform.api.engine.MappedInput$Kind :: public static com.ash.drishtiplatform.api.engine.MappedInput$Kind[] com.ash.drishtiplatform.api.engine.MappedInput$Kind.values()
+com.ash.drishtiplatform.api.engine.MappedInput$Kind :: public static final com.ash.drishtiplatform.api.engine.MappedInput$Kind com.ash.drishtiplatform.api.engine.MappedInput$Kind.ARROW_FILE
+com.ash.drishtiplatform.api.engine.MappedInput$Kind :: public static final com.ash.drishtiplatform.api.engine.MappedInput$Kind com.ash.drishtiplatform.api.engine.MappedInput$Kind.MATRIX_FLOAT64
 com.ash.drishtiplatform.api.engine.MemoryBudget :: public abstract com.ash.drishtiplatform.api.engine.MemoryBudget$Reservation com.ash.drishtiplatform.api.engine.MemoryBudget.reserve(long,java.lang.String) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.MemoryBudget$Reservation :: public abstract void com.ash.drishtiplatform.api.engine.MemoryBudget$Reservation.close()
 com.ash.drishtiplatform.api.engine.MemoryBudget$Reservation :: public abstract void com.ash.drishtiplatform.api.engine.MemoryBudget$Reservation.resize(long) throws com.ash.drishtiplatform.api.engine.EngineException
