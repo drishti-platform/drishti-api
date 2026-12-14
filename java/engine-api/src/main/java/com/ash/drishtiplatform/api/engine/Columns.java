@@ -66,6 +66,14 @@ public interface Columns {
         throw new IllegalArgumentException(column + " is not a list column");
     }
 
+    /**
+     * API 0.1.7: the whole contiguous values of a {@link Carrier#LIST} column of fixed-size lists, {@code rows * width} doubles row after row,
+     * read-only; null when the host does not hold the column so (then read {@link #list} a row at a time).
+     */
+    default DoubleBuffer listValues(String column) {
+        return null;
+    }
+
     /** True when the cell holds no value. */
     boolean isNull(String column, int row);
 

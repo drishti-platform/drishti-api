@@ -1,0 +1,97 @@
+/*
+ * Drishti Engine · engines by contract, proven with a JDK only.
+ *
+ * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+ * All rights reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL.
+ *
+ * This file is the confidential and proprietary property of Ashutosh Sinha.
+ * Unauthorised copying, use, modification, distribution or disclosure of this
+ * file, via any medium, is strictly prohibited except with the express prior
+ * written permission of the copyright holder.
+ *
+ * See the LICENSE file in the root of this repository for the full terms.
+ */
+package com.ash.drishtiplatform.api.engine;
+
+import java.nio.IntBuffer;
+import java.nio.file.Path;
+
+/**
+ * API 0.1.7: a host-owned file a pack function may read in place, without a copy (specification 5.4). Two kinds: an Arrow IPC file
+ * ({@link Kind#ARROW_FILE}, uncompressed, little-endian) and a raw row-major FLOAT64 matrix ({@link Kind#MATRIX_FLOAT64}: {@code rows}
+ * rows of {@code width} doubles from byte {@code offset}). A lease may name a row range ({@link #rows}) or an ascending row index
+ * ({@link #select}); both are copies of this record with the one member changed. The path is absolute; the host checks the file's identity
+ * before it hands the lease on, and the worker checks it again as it opens the file.
+ *
+ * @param kind which file layout
+ * @param file the absolute path of the host's file
+ * @param offset the matrix kind: byte offset of its first value; 0 otherwise
+ * @param rows the matrix kind: rows; 0 otherwise
+ * @param width the matrix kind: values a row; 0 otherwise
+ * @param from first row of the range, -1 for the whole file
+ * @param to end (exclusive) of the range
+ * @param index ascending row numbers to read (null: every row of the range)
+ */
+public record MappedInput(Kind kind, Path file, long offset, int rows, int width, long from, long to, IntBuffer index) {
+
+    /** The file layouts. */
+    public enum Kind { ARROW_FILE, MATRIX_FLOAT64 }
+
+    public MappedInput {
+        if (kind == null || file == null) {
+            throw new IllegalArgumentException("a mapped input needs a kind and a file");
+        }
+        if (!file.isAbsolute()) {
+            throw new IllegalArgumentException("a mapped input names an absolute path, not " + file);
+        }
+        if (offset < 0 || rows < 0 || width < 0) {
+            throw new IllegalArgumentException("a mapped input's offset, rows and width must not be negative");
+        }
+        if (kind == Kind.MATRIX_FLOAT64 && width < 1) {
+            throw new IllegalArgumentException("a matrix input needs a width of at least 1");
+        }
+        if (from != -1 && (from < 0 || to < from)) {
+            throw new IllegalArgumentException("the row range " + from + ".." + to + " is not valid");
+        }
+        if (kind == Kind.MATRIX_FLOAT64 && from != -1 && to > rows) {
+            throw new IllegalArgumentException("the row range " + from + ".." + to + " passes the " + rows + " rows of the matrix");
+        }
+        if (index != null) {
+            IntBuffer ix = index.asReadOnlyBuffer();
+            int last = -1;
+            while (ix.hasRemaining()) {
+                int v = ix.get();
+                if (v <= last) {
+                    throw new IllegalArgumentException("a row index must be ascending and without repeats (" + v + " follows " + last + ")");
+                }
+                if (kind == Kind.MATRIX_FLOAT64 && v >= rows) {
+                    throw new IllegalArgumentException("row " + v + " of the index passes the " + rows + " rows of the matrix");
+                }
+                last = v;
+            }
+            index = index.asReadOnlyBuffer();
+        }
+    }
+
+    /** An Arrow IPC file, whole. */
+    public static MappedInput arrowFile(Path file) {
+        return new MappedInput(Kind.ARROW_FILE, file, 0, 0, 0, -1, -1, null);
+    }
+
+    /** A FLOAT64 matrix file: {@code rows} rows of {@code width} doubles from byte {@code offset}. */
+    public static MappedInput matrix(Path file, long offset, int rows, int width) {
+        return new MappedInput(Kind.MATRIX_FLOAT64, file, offset, rows, width, -1, -1, null);
+    }
+
+    /** The same file, rows {@code [from, to)} only. */
+    public MappedInput rows(long from, long to) {
+        return new MappedInput(kind, file, offset, rows, width, from, to, index);
+    }
+
+    /** The same file, only the rows of {@code index} (ascending, each below the matrix's rows). */
+    public MappedInput select(IntBuffer index) {
+        return new MappedInput(kind, file, offset, rows, width, from, to, index);
+    }
+}

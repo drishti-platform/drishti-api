@@ -33,6 +33,8 @@
     <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host</artifactId></dependency>
     <dependency><groupId>org.apache.arrow</groupId><artifactId>arrow-vector</artifactId></dependency>
     <dependency><groupId>org.apache.arrow</groupId><artifactId>arrow-memory-core</artifactId></dependency>
+    <!-- host-provided, as math-core is: the host that maps Arrow files brings Drishti Math's reader -->
+    <dependency><groupId>com.ash.drishtiplatform.math</groupId><artifactId>math-arrow</artifactId><version>${drishti.math.version}</version><scope>provided</scope></dependency>
     <dependency><groupId>org.apache.arrow</groupId><artifactId>arrow-memory-unsafe</artifactId><scope>test</scope></dependency>
   </dependencies>
   <build>
