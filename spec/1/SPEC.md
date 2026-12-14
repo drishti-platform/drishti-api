@@ -576,6 +576,18 @@ public record WorkerSpec(String name, Kind kind /* PYTHON, JAVA */, String entry
    answers `ENG-7002` "this call takes no host calls". A HOSTCALL for a call that is not in flight is dropped with a log line. A fork
    child's HOSTCALL goes out on the shared protocol descriptor in one write and its answer comes back through a pipe the parent opens
    per call.
+8. (API 0.1.7) **The memory limit of a Python worker is resident private memory**: the anonymous, shared-memory and swapped pages the
+   process holds (Linux `RssAnon + RssShmem + VmSwap`, Windows `PrivateUsage`, macOS `ri_phys_footprint`); clean pages of mapped files never
+   count, so a worker may map a store far larger than its limit. A fork child is watched by its parent (a pidfd wait, else the child's exit
+   pipe; the memory is read every 250 ms; SIGKILL above the limit; the call ends `PYT-2072` "resident memory above the limit of N MB"); a
+   warm worker watches itself and exits with code 86 (the call ends `ENG-7001`). `RLIMIT_AS` stays in the fork child only as a backstop,
+   `max(4 x limit, 8 GiB)` plus the bytes of the files the request maps, and the child asks the kernel to pick it first when the machine runs
+   out of memory (`oom_score_adj` 1000). A limit that cannot be measured on a machine is said once on standard error.
+9. (API 0.1.7) **Leases**: a request may name host-owned files to map read-only (`MappedInput`: an Arrow IPC file or a raw FLOAT64 matrix,
+   whole, a row range or an ascending row index). Under the strict sandbox the fork child opens each file (`O_RDONLY | O_NOFOLLOW |
+   O_NONBLOCK`, a regular file only) **before** Landlock closes, checks device, inode, size and modification time against what the host
+   sent, and keeps the descriptor: the sandbox holds no rule for the path, so the request's code can never open it again. Every file rule of
+   the sandbox is read-only (no execute). Only a catalogue pack function receives a lease; people's code never does.
 
 ### 5.5 `TableFiles` (engine API 0.1.3)
 
@@ -1997,7 +2009,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
    for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor
