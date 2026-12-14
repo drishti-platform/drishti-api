@@ -342,10 +342,30 @@ final class Channel implements AutoCloseable {
                         tail.removeFirst();
                     }
                 }
-                LOG.log(System.Logger.Level.INFO, "worker {0}: {1}", name, line);
+                logLine(name, line);
             }
         } catch (IOException e) {
             // the process ended
         }
+    }
+
+    /** A logger name a worker may ask for: dotted lower-case words, so a line cannot pose as any other part of the host's log. */
+    private static final java.util.regex.Pattern LOGGER = java.util.regex.Pattern.compile("[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+){0,6}");
+
+    /**
+     * Logs one line of a worker's standard error. A function's own line ({@code fn|<logger>|<function>|<request>|<message>}) goes to the
+     * logger the worker names, as {@code <request> <function>: <message>}, so an operator sets a level per pack (the Python engine names
+     * its logger per pack); any other line, a malformed one, or one naming a logger that is not dotted lower-case words, is logged under the
+     * worker's name as before.
+     */
+    static void logLine(String worker, String line) {
+        if (line.startsWith("fn|")) {
+            String[] p = line.split("\\|", 5);
+            if (p.length == 5 && LOGGER.matcher(p[1]).matches()) {
+                System.getLogger(p[1]).log(System.Logger.Level.INFO, "{0} {1}: {2}", p[3], p[2], p[4]);
+                return;
+            }
+        }
+        LOG.log(System.Logger.Level.INFO, "worker {0}: {1}", worker, line);
     }
 }
