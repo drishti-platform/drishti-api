@@ -33,7 +33,7 @@ public record Dim(String field, String group) {
 
     /**
      * A list attribute shown as one joined label ({@code TAGS:join}: "fx, rates") instead of exploded (each value its own member, a row
-     * counted under each of its values: bi/README.md, list fields).
+     * counted under each of its values: rupaka/README.md, list fields).
      */
     public static final String JOIN = "join";
 
