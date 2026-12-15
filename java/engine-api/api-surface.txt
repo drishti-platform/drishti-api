@@ -27,6 +27,7 @@ class public abstract interface com.ash.drishtiplatform.api.engine.Log
 class public abstract interface com.ash.drishtiplatform.api.engine.MemoryBudget
 class public abstract interface com.ash.drishtiplatform.api.engine.Options
 class public abstract interface com.ash.drishtiplatform.api.engine.Partitioned
+class public abstract interface com.ash.drishtiplatform.api.engine.Scratch implements java.lang.AutoCloseable
 class public abstract interface com.ash.drishtiplatform.api.engine.Session implements java.lang.AutoCloseable
 class public abstract interface com.ash.drishtiplatform.api.engine.Supplier
 class public abstract interface com.ash.drishtiplatform.api.engine.Table
@@ -635,6 +636,7 @@ com.ash.drishtiplatform.api.engine.Image :: public abstract long com.ash.drishti
 com.ash.drishtiplatform.api.engine.ImageWriter :: public abstract void com.ash.drishtiplatform.api.engine.ImageWriter.bytes(java.lang.String,java.nio.ByteBuffer) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.ImageWriter :: public abstract void com.ash.drishtiplatform.api.engine.ImageWriter.doubles(java.lang.String,int,int,com.ash.drishtiplatform.api.engine.ImageWriter$DoubleRows) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.ImageWriter :: public abstract void com.ash.drishtiplatform.api.engine.ImageWriter.floats(java.lang.String,int,int,com.ash.drishtiplatform.api.engine.ImageWriter$FloatRows) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.ImageWriter :: public default com.ash.drishtiplatform.api.engine.Scratch com.ash.drishtiplatform.api.engine.ImageWriter.scratch(java.lang.String,int) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.ImageWriter$DoubleRows :: public abstract void com.ash.drishtiplatform.api.engine.ImageWriter$DoubleRows.row(int,double[]) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.ImageWriter$FloatRows :: public abstract void com.ash.drishtiplatform.api.engine.ImageWriter$FloatRows.row(int,float[]) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.Incremental :: public abstract boolean com.ash.drishtiplatform.api.engine.Incremental.apply(java.util.List<com.ash.drishtiplatform.api.engine.Changes>,com.ash.drishtiplatform.api.engine.Control) throws com.ash.drishtiplatform.api.engine.EngineException
@@ -770,6 +772,13 @@ com.ash.drishtiplatform.api.engine.Scan :: public final int com.ash.drishtiplatf
 com.ash.drishtiplatform.api.engine.Scan :: public final java.lang.String com.ash.drishtiplatform.api.engine.Scan.toString()
 com.ash.drishtiplatform.api.engine.Scan :: public int com.ash.drishtiplatform.api.engine.Scan.batchRows()
 com.ash.drishtiplatform.api.engine.Scan :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.Scan.columns()
+com.ash.drishtiplatform.api.engine.Scratch :: public abstract com.ash.drishtiplatform.api.engine.DoubleVectors com.ash.drishtiplatform.api.engine.Scratch.finish() throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Scratch :: public abstract int com.ash.drishtiplatform.api.engine.Scratch.add(double[],int) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Scratch :: public abstract int com.ash.drishtiplatform.api.engine.Scratch.rows()
+com.ash.drishtiplatform.api.engine.Scratch :: public abstract int com.ash.drishtiplatform.api.engine.Scratch.width()
+com.ash.drishtiplatform.api.engine.Scratch :: public abstract long com.ash.drishtiplatform.api.engine.Scratch.bytes()
+com.ash.drishtiplatform.api.engine.Scratch :: public abstract void com.ash.drishtiplatform.api.engine.Scratch.close()
+com.ash.drishtiplatform.api.engine.Scratch :: public static com.ash.drishtiplatform.api.engine.Scratch com.ash.drishtiplatform.api.engine.Scratch.onHeap(int)
 com.ash.drishtiplatform.api.engine.Session :: public abstract com.ash.drishtiplatform.api.engine.Answer com.ash.drishtiplatform.api.engine.Session.ask(com.ash.drishtiplatform.api.engine.Request,com.ash.drishtiplatform.api.engine.Control) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.Session :: public abstract com.ash.drishtiplatform.api.engine.Snapshot com.ash.drishtiplatform.api.engine.Session.snapshot()
 com.ash.drishtiplatform.api.engine.Session :: public abstract long com.ash.drishtiplatform.api.engine.Session.memoryBytes()

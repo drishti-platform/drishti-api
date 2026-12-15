@@ -107,4 +107,18 @@ class KeptDiskStartScanTest {
         assertThat(part).exists();
         assertThat(tiny).exists();
     }
+
+    @Test
+    void aScratchRowsFileLeftByAHardKillIsRemovedAtStartByItsAge(@TempDir Path root) throws Exception {
+        long now = 10_000_000_000L;
+        Path day = Files.createDirectories(root.resolve("date=2026-09-30"));
+        Path old = Files.write(day.resolve("x-" + "a".repeat(32) + ".kept.0.rows.part"), new byte[100]);
+        Files.setLastModifiedTime(old, FileTime.fromMillis(now - Duration.ofMinutes(11).toMillis()));
+        Path young = Files.write(day.resolve("x-" + "a".repeat(32) + ".kept.1.rows.part"), new byte[100]);
+        Files.setLastModifiedTime(young, FileTime.fromMillis(now - Duration.ofMinutes(1).toMillis()));
+        KeptDisk disk = new KeptDisk(root, KeptTestKit.INSTANCE, NONE, new KeptTestKit.Moving(now), true);
+        assertThat(old).as("a scratch file is a .part file: the start scan removes it by its age").doesNotExist();
+        assertThat(young).exists();
+        assertThat(disk.deleted()).containsEntry("start-part", 1L);
+    }
 }

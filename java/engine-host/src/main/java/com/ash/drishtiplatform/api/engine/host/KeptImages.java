@@ -44,6 +44,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
@@ -80,6 +81,35 @@ public final class KeptImages implements Kept, AutoCloseable {
         Mapper JDK = (ch, offset, length) -> new Region(ch.map(FileChannel.MapMode.READ_ONLY, offset, length), () -> { });
 
         Region map(FileChannel channel, long offset, long length) throws IOException;
+    }
+
+    /**
+     * The host's guard of the disk a build writes to: asked as an image's scratch rows grow ({@code written} bytes so far, in {@code dir}),
+     * it refuses with {@code ENG-5003} when the disk cannot hold the build.
+     */
+    @FunctionalInterface
+    public interface Room {
+
+        /** Refuses ({@code ENG-5003}) unless the folder's disk has {@code written / 2 + 64 MB} and 1 GiB more free. */
+        Room FREE_SPACE = (dir, written) -> {
+            long need = written / 2 + (64L << 20) + (1L << 30);
+            try {
+                long free = Files.getFileStore(dir).getUsableSpace();
+                if (free < need) {
+                    throw refused(dir, written, free, "the free space");
+                }
+            } catch (IOException e) {
+                // a disk that cannot be asked is not refused here: the write itself fails in words
+            }
+        };
+
+        void check(Path dir, long written) throws EngineException;
+    }
+
+    /** The refusal of a build the kept images' disk cannot hold ({@code ENG-5003}, a limit). */
+    static EngineException refused(Path dir, long written, long free, String guard) {
+        return new EngineException("ENG-5003", Kind.LIMIT, String.format("the kept images' disk cannot hold this build: about %.2f GB more, %.2f GB free in %s "
+                + "(guard: %s)", written / 2.0 / (1L << 30), free / (double) (1L << 30), dir, guard), Map.of("dir", String.valueOf(dir)), null);
     }
 
     /** A mapped region and how to release it (never read after). */
@@ -124,6 +154,8 @@ public final class KeptImages implements Kept, AutoCloseable {
         }
     };
     private volatile boolean closed;
+    private volatile Room room = Room.FREE_SPACE;
+    private final AtomicLong scratchBytes = new AtomicLong();
 
     /**
      * @param root the instance's folder of images (under the host's data folder)
@@ -318,6 +350,12 @@ public final class KeptImages implements Kept, AutoCloseable {
         return entries.values().stream().filter(e -> !e.readers.isEmpty()).mapToLong(e -> e.size).sum();
     }
 
+    /** The host's guard of the disk scratch rows grow on (default: the folder's free space); returns this. */
+    public KeptImages room(Room r) {
+        this.room = r == null ? Room.FREE_SPACE : r;
+        return this;
+    }
+
     /** The files on disk of this engine (its inventory, shared by its generations). */
     public KeptDisk disk() {
         return disk;
@@ -330,6 +368,7 @@ public final class KeptImages implements Kept, AutoCloseable {
         m.put("leasedBytes", leasedBytes());
         m.put("pinnedBytes", pinnedBytes());
         m.put("images", entries.size());
+        m.put("scratchBytes", scratchBytes.get());
         m.put("disk", disk.describe());
         return m;
     }
@@ -490,7 +529,7 @@ public final class KeptImages implements Kept, AutoCloseable {
         header.put("visibility", k.visibility());
         try {
             Path file = fileOf(k, name, digest);
-            ImageFile.write(file, header, builder);
+            ImageFile.write(file, header, builder, true, mapper, room, scratchBytes);
             disk.written(file, Files.size(file), file.getParent().toString(), safe(name), k.visibility());
         } catch (IOException | UncheckedIOException e) {
             throw new EngineException("ENG-2010", Kind.UNAVAILABLE, "the kept image " + name + " cannot be written: " + e.getMessage(), Map.of(), e);

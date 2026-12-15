@@ -42,44 +42,56 @@ final class HeapImage implements Image {
         Map<String, Object> parts = new LinkedHashMap<>();
         Map<String, Integer> widths = new LinkedHashMap<>();
         long[] bytes = {0};
-        builder.write(new ImageWriter() {
-            @Override
-            public void floats(String part, int rows, int width, FloatRows source) throws EngineException {
-                FloatBuffer b = FloatBuffer.allocate(Math.multiplyExact(rows, width));
-                float[] row = new float[width];
-                for (int i = 0; i < rows; i++) {
-                    source.row(i, row);
-                    b.put(row);
+        java.util.List<Scratch> scratches = new java.util.ArrayList<>();
+        try {
+            builder.write(new ImageWriter() {
+                @Override
+                public Scratch scratch(String part, int width) {
+                    Scratch s = Scratch.onHeap(width);
+                    scratches.add(s);
+                    return s;
                 }
-                put(part, b.flip(), width, 4L * rows * width);
-            }
 
-            @Override
-            public void doubles(String part, int rows, int width, DoubleRows source) throws EngineException {
-                DoubleBuffer b = DoubleBuffer.allocate(Math.multiplyExact(rows, width));
-                double[] row = new double[width];
-                for (int i = 0; i < rows; i++) {
-                    source.row(i, row);
-                    b.put(row);
+                @Override
+                public void floats(String part, int rows, int width, FloatRows source) throws EngineException {
+                    FloatBuffer b = FloatBuffer.allocate(Math.multiplyExact(rows, width));
+                    float[] row = new float[width];
+                    for (int i = 0; i < rows; i++) {
+                        source.row(i, row);
+                        b.put(row);
+                    }
+                    put(part, b.flip(), width, 4L * rows * width);
                 }
-                put(part, b.flip(), width, 8L * rows * width);
-            }
 
-            @Override
-            public void bytes(String part, ByteBuffer data) {
-                ByteBuffer b = ByteBuffer.allocate(data.remaining()).order(ByteOrder.LITTLE_ENDIAN);
-                b.put(data.duplicate()).flip();
-                put(part, b, 0, b.remaining());
-            }
-
-            private void put(String part, Object buffer, int width, long n) {
-                if (parts.putIfAbsent(part, buffer) != null) {
-                    throw new IllegalArgumentException("the image " + name + " has a part " + part + " already");
+                @Override
+                public void doubles(String part, int rows, int width, DoubleRows source) throws EngineException {
+                    DoubleBuffer b = DoubleBuffer.allocate(Math.multiplyExact(rows, width));
+                    double[] row = new double[width];
+                    for (int i = 0; i < rows; i++) {
+                        source.row(i, row);
+                        b.put(row);
+                    }
+                    put(part, b.flip(), width, 8L * rows * width);
                 }
-                widths.put(part, width);
-                bytes[0] += n;
-            }
-        });
+
+                @Override
+                public void bytes(String part, ByteBuffer data) {
+                    ByteBuffer b = ByteBuffer.allocate(data.remaining()).order(ByteOrder.LITTLE_ENDIAN);
+                    b.put(data.duplicate()).flip();
+                    put(part, b, 0, b.remaining());
+                }
+
+                private void put(String part, Object buffer, int width, long n) {
+                    if (parts.putIfAbsent(part, buffer) != null) {
+                        throw new IllegalArgumentException("the image " + name + " has a part " + part + " already");
+                    }
+                    widths.put(part, width);
+                    bytes[0] += n;
+                }
+            });
+        } finally {
+            scratches.forEach(Scratch::close);                          // the scratch rows end with the builder
+        }
         return new HeapImage(name, Map.copyOf(parts), Map.copyOf(widths), bytes[0]);
     }
 

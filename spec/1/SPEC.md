@@ -1386,7 +1386,7 @@ public final class EngineException extends Exception {
 | `ENG-4005` | FAILED | the engine returned a row outside the request's visibility; nothing was served (8.6 rule 6) |
 | `ENG-5001` | LIMIT | too many requests of this class now |
 | `ENG-5002` | LIMIT | the memory budget cannot give what the session or request needs (how much, of how much) |
-| `ENG-5003` | LIMIT | the work folder's disk bound |
+| `ENG-5003` | LIMIT | the work folder's or the kept images' disk bound |
 | `ENG-5004` | LIMIT | an answer larger than the output's bound |
 | `ENG-5010` | CANCELLED | cancelled |
 | `ENG-5011` | TIMED_OUT | the deadline passed |
@@ -2014,7 +2014,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
    for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor
@@ -2118,6 +2118,15 @@ Normative. Where this section and an earlier one differ, this one wins and the e
    pinned (mapped, its file kept) until the session's leases end or the node exits. A view read after its lease ended
    refuses with `ENG-5024`, never crashes. An engine keeps nothing of an image beyond its session; a session's heap holds the skeleton
    it decodes from the image's byte parts only. [K: `image`, an answer equal whether its image was found or built]
+   **Scratch rows** (API 0.1.10). A builder that must hold its rows before it knows their final order, or write them twice, asks the
+   writer for them: `ImageWriter.scratch(name, width)` answers a `Scratch`, rows of float64 in the host's memory, appended in any
+   order (`add`, the bits kept as given, a short row padded with NaN), then read in place as one `DoubleVectors` (`finish`). The host
+   puts them in a file beside the image's part file (`<image>.<k>.rows.part`, on the kept disk, so a hard kill's remains are deleted
+   by the start scan above), mapped read-only in pieces of whole rows; a host without files keeps them on the heap (the default of
+   the method). So a build's heap does not grow with its rows times their values. As they grow the host asks its disk guard every 64 MB
+   whether the disk can hold the build and refuses with `ENG-5003` in words when it cannot; the rows end, and their file is deleted,
+   when the builder returns, sealed or failed, and a view read after that refuses with `ENG-5024`. An image built from scratch rows
+   is the same image, byte for byte, as one built from rows the engine held on the heap. [K]
 
 9. **Answer files** (API 0.1.2). A host that keeps an answer's tables in mapped memory writes them once to a file of its own, in the
    image format of rule 8 (one whole mapping, each column's buffers laid out as Arrow does: validity bitmap, values, offsets and data,

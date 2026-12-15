@@ -21,6 +21,7 @@ import com.ash.drishtiplatform.api.engine.FloatVectors;
 import com.ash.drishtiplatform.api.engine.ImageWriter;
 import com.ash.drishtiplatform.api.engine.Kept;
 import com.ash.drishtiplatform.api.engine.Lease;
+import com.ash.drishtiplatform.api.engine.Scratch;
 import com.ash.drishtiplatform.api.engine.VectorViews;
 import com.ash.drishtiplatform.api.engine.text.Canonical;
 import com.ash.drishtiplatform.api.engine.text.StrictYaml;
@@ -43,6 +44,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Predicate;
 
 /**
@@ -101,17 +103,37 @@ public final class ImageFile {
      */
     public static void write(Path file, Map<String, Object> header, Kept.ImageBuilder builder, boolean durable)
             throws IOException, EngineException {
+        write(file, header, builder, durable, KeptImages.Mapper.JDK, KeptImages.Room.FREE_SPACE, new AtomicLong());
+    }
+
+    /**
+     * As {@link #write(Path, Map, Kept.ImageBuilder, boolean)}, for a builder that asks for scratch rows ({@link ImageWriter#scratch}):
+     * they are files beside the part file ({@code <file>.<k>.rows.part}) mapped through {@code mapper} and checked against {@code room}
+     * as they grow; {@code live} counts their bytes while they exist. They are closed, and their files deleted, before the part file
+     * is, whether the builder returns or fails.
+     */
+    public static void write(Path file, Map<String, Object> header, Kept.ImageBuilder builder, boolean durable, KeptImages.Mapper mapper,
+            KeptImages.Room room, AtomicLong live) throws IOException, EngineException {
+        write(file, header, builder, durable, mapper, room, live, PIECE_BYTES);
+    }
+
+    /** As above, the scratch rows mapped in pieces of at most {@code pieceBytes} (a test's way to cross pieces without a 1 GB file). */
+    public static void write(Path file, Map<String, Object> header, Kept.ImageBuilder builder, boolean durable, KeptImages.Mapper mapper,
+            KeptImages.Room room, AtomicLong live, long pieceBytes) throws IOException, EngineException {
         Path part = file.resolveSibling(file.getFileName() + ".part");
+        Writer w = null;
         try {
             Files.createDirectories(file.getParent());
             try (FileChannel ch = FileChannel.open(part, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)) {
-                Writer w = new Writer(ch);
+                w = new Writer(ch, file, mapper, room, live, pieceBytes);
                 ch.write(ByteBuffer.allocate(ALIGN), 0);                // the magic and the header's place, written last
                 w.at = ALIGN;
                 try {
                     builder.write(w);
                 } catch (UncheckedIOException e) {
                     throw e.getCause();
+                } finally {
+                    w.closeScratch();                                   // the scratch rows end with the builder, sealed or failed
                 }
                 Map<String, Object> h = new LinkedHashMap<>(header);
                 h.put("parts", w.parts);
@@ -127,6 +149,9 @@ public final class ImageFile {
             }
             Files.move(part, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } finally {
+            if (w != null) {
+                w.closeScratch();
+            }
             try {
                 Files.deleteIfExists(part);
             } catch (IOException e) {
@@ -365,10 +390,34 @@ public final class ImageFile {
         final FileChannel ch;
         final List<Map<String, Object>> parts = new ArrayList<>();
         final Set<String> names = new HashSet<>();
+        final Path file;
+        final KeptImages.Mapper mapper;
+        final KeptImages.Room room;
+        final AtomicLong live;
+        final long pieceBytes;
+        final List<ScratchFile> scratches = new ArrayList<>();
         long at;
 
-        Writer(FileChannel ch) {
+        Writer(FileChannel ch, Path file, KeptImages.Mapper mapper, KeptImages.Room room, AtomicLong live, long pieceBytes) {
             this.ch = ch;
+            this.file = file;
+            this.mapper = mapper;
+            this.room = room;
+            this.live = live;
+            this.pieceBytes = pieceBytes;
+        }
+
+        @Override
+        public Scratch scratch(String name, int width) throws EngineException {
+            ScratchFile s = new ScratchFile(file.resolveSibling(file.getFileName() + "." + scratches.size() + ".rows.part"), width, mapper, room,
+                    pieceBytes, live);
+            scratches.add(s);
+            return s;
+        }
+
+        /** Closes every scratch this writer made: their regions released, their files deleted. */
+        void closeScratch() {
+            scratches.forEach(ScratchFile::close);
         }
 
         private long begin(String part) {

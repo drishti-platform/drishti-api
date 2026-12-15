@@ -38,3 +38,5 @@ com.ash.drishtiplatform.api.engine.Columns listValues 0.1.7
 com.ash.drishtiplatform.api.engine.Functions$Call mapped 0.1.7
 com.ash.drishtiplatform.api.engine.FunctionResult columns 0.1.7
 com.ash.drishtiplatform.api.engine.FunctionResult input 0.1.7
+com.ash.drishtiplatform.api.engine.Scratch 0.1.10
+com.ash.drishtiplatform.api.engine.ImageWriter scratch 0.1.10
