@@ -19,7 +19,7 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * The host's function catalogue (specification 19.8, engine API 0.1.6): the one service through which an engine, a pack or a person
+ * The host's function catalogue (specification 19.8, engine API 0.1.6; mapped inputs 0.1.7): the one service through which an engine, a pack or a person
  * calls a named function, whatever language the function is written in. A caller cannot tell the language. The host owns who may call
  * what (roles, licence) and writes one audit line per call; the engine only names the person it acts for ({@link Call#forRequest}).
  * A host without a catalogue answers {@link #NONE}.
@@ -37,6 +37,14 @@ public interface Functions {
 
         /** Names an input table. */
         Call input(String name, Table table);
+
+        /**
+         * API 0.1.7: names an input the host reads in place from a file it owns ({@link MappedInput}), without a copy. The default refuses
+         * ({@code ENG-3007}): only a host that takes mapped inputs overrides it, and then only for functions that declare the input {@code mapped}.
+         */
+        default Call mapped(String name, MappedInput input) throws EngineException {
+            throw new EngineException("ENG-3007", EngineException.Kind.REFUSED, "this host takes no mapped inputs");
+        }
 
         /** A parameter; JSON values only (text, numbers, flags). */
         Call param(String name, Object value);

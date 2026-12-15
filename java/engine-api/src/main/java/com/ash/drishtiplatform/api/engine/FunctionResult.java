@@ -15,11 +15,12 @@
  */
 package com.ash.drishtiplatform.api.engine;
 
+import java.util.List;
 import java.util.Map;
 
 /**
- * What a function answered (specification 19.8, engine API 0.1.6): tables by name, or one value. Close it when done; a later release
- * may hold mapped views behind it.
+ * What a function answered (specification 19.8, engine API 0.1.6): tables by name, or one value. Close it when done; a mapped answer ({@link #columns}) holds the
+ * host's result file until then.
  */
 public interface FunctionResult extends AutoCloseable {
 
@@ -28,6 +29,19 @@ public interface FunctionResult extends AutoCloseable {
 
     /** The scalar answer; null for a table function. */
     Object value();
+
+    /**
+     * API 0.1.7: the table {@code table} as mapped views over the host's result file, one {@link Columns} per record batch, valid until
+     * {@link #close()}; null when this answer holds no mapped result (use {@link #tables()}).
+     */
+    default List<Columns> columns(String table) {
+        return null;
+    }
+
+    /** API 0.1.7: the table {@code table} as the next call's mapped input (the result file is the lease); null when this answer is not mapped. */
+    default MappedInput input(String table) {
+        return null;
+    }
 
     /** Releases what the host holds for this answer. */
     @Override
