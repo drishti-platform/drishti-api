@@ -51,7 +51,7 @@
     <!-- the family libraries, released tags installed in the local repository (never a branch) -->
     <engine.api.version>${project.version}</engine.api.version>
     <!-- the engine API CONTRACT version (what descriptors name in api:, EngineApi.VERSION); the artefacts all carry the one drishti-api version -->
-    <engine.api.contract.version>0.1.10</engine.api.contract.version>
+    <engine.api.contract.version>0.1.11</engine.api.contract.version>
     <!-- the Drishti-side modules (drishti-api, drishti-kernel-api) compile against Rachana's API at the framework's pin and the Lake test kit -->
     <rachana.api.version>1.8.0</rachana.api.version>
     <lake.version>0.9.6</lake.version>

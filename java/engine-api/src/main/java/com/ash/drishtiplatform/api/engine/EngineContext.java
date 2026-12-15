@@ -93,4 +93,12 @@ public interface EngineContext {
     default Functions functions() {
         return Functions.NONE;
     }
+
+    /**
+     * The host's frames (specification 19.9, engine API 0.1.11): how an engine runs a frame plan over tables and files, Arrow only, and reads the
+     * answer in place. A host without them answers {@link Frames#NONE}. An engine that calls it declares {@code api: "0.1.11"}.
+     */
+    default Frames frames() {
+        return Frames.NONE;
+    }
 }

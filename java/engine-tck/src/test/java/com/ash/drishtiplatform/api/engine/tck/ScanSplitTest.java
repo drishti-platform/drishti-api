@@ -97,4 +97,17 @@ class ScanSplitTest {
         infos.put(i.name(), i);
         assertThat(Delivery.apiFloor(infos)).isNull();
     }
+
+    @Test
+    void framesNeedApi0111() throws Exception {
+        Path out = compile("UsesFrames", "public class UsesFrames { Object a(com.ash.drishtiplatform.api.engine.EngineContext c) { return c.frames(); } }");
+        Map<String, ClassFiles.Info> infos = new TreeMap<>();
+        try (var s = Files.walk(out)) {
+            for (Path p : s.filter(x -> x.toString().endsWith(".class")).toList()) {
+                ClassFiles.Info i = ClassFiles.read(Files.readAllBytes(p));
+                infos.put(i.name(), i);
+            }
+        }
+        assertThat(Delivery.apiFloor(infos)[0]).isEqualTo("0.1.11");
+    }
 }
