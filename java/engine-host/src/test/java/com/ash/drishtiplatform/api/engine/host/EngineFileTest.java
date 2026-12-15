@@ -86,6 +86,15 @@ class EngineFileTest {
     }
 
     @Test
+    void limitsDiskDatesIsReadDefaultsToSixtyAndRefusesNegativeWithTheKey() throws Exception {
+        assertThat(EngineFile.read("calc", FILE).limits().diskDates()).isEqualTo(60);
+        assertThat(EngineFile.read("calc", FILE.replace("limits: { request-seconds: 5,", "limits: { request-seconds: 5, disk-dates: 5,")).limits().diskDates())
+                .isEqualTo(5);
+        assertThatThrownBy(() -> EngineFile.read("calc", FILE.replace("limits: { request-seconds: 5,", "limits: { request-seconds: 5, disk-dates: -1,")))
+                .hasMessageContaining("limits.disk-dates");
+    }
+
+    @Test
     void anUnknownKeyOrADeletedKeyIsRefusedWithTheKey() {
         assertThatThrownBy(() -> EngineFile.read("calc", FILE.replace("changed:", "colour: red\n      changed:")))
                 .isInstanceOfSatisfying(EngineException.class, e -> assertThat(e.code()).isEqualTo("ENG-1010")).hasMessageContaining("colour");

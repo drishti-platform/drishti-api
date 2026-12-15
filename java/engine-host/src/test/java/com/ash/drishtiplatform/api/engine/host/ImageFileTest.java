@@ -203,4 +203,17 @@ class ImageFileTest {
         assertThatThrownBy(() -> ImageFile.open(f, KeptImages.Mapper.JDK, h -> true, ImageFile.PIECE_BYTES))
                 .isInstanceOf(java.io.IOException.class);
     }
+
+    @Test
+    void readHeaderAnswersTheWrittenHeaderAndNullForAShortFileOrAnotherMagic(@TempDir Path dir) throws Exception {
+        Path f = dir.resolve("a.kept");
+        ImageFile.write(f, Map.of("digest", "abc", "visibility", "all"), w -> w.floats("rows", 2, 2, (r, into) -> into[0] = r));
+        Map<String, Object> h = ImageFile.readHeader(f);
+        assertThat(h).containsEntry("digest", "abc").containsEntry("visibility", "all").containsKey("parts");
+        Path tiny = Files.write(dir.resolve("t.kept"), new byte[10]);
+        assertThat(ImageFile.readHeader(tiny)).isNull();
+        Path other = Files.write(dir.resolve("o.kept"), "NOTMAGIC".repeat(10).getBytes(StandardCharsets.US_ASCII));
+        assertThat(ImageFile.readHeader(other)).isNull();
+        assertThat(ImageFile.open(f, KeptImages.Mapper.JDK, x -> true)).isNotNull();            // open is unchanged
+    }
 }

@@ -54,6 +54,13 @@ public final class Budget implements MemoryBudget {
         }
     }
 
+    /**
+     * The tally of the build in progress on this thread (a host's build queue sets it on admission and clears it at the end): {@code [0]}
+     * the bytes reserved now, {@code [1]} the most reserved at once. Every {@link #take} and release on that thread is counted, so the
+     * host learns what a build reserves with no call of the engine's.
+     */
+    static final ThreadLocal<long[]> BUILD_TALLY = new ThreadLocal<>();
+
     private volatile long limit;
     private final long ceiling;
     private final BudgetPool pool;
@@ -100,6 +107,15 @@ public final class Budget implements MemoryBudget {
     }
 
     private void take(long bytes, String what) throws EngineException {
+        takeNow(bytes, what);
+        long[] t = BUILD_TALLY.get();
+        if (t != null) {
+            t[0] += bytes;
+            t[1] = Math.max(t[1], t[0]);
+        }
+    }
+
+    private void takeNow(long bytes, String what) throws EngineException {
         if (bytes < 0) {
             throw new IllegalArgumentException("a reservation of " + bytes + " bytes");
         }
@@ -212,6 +228,10 @@ public final class Budget implements MemoryBudget {
     }
 
     private void release(long bytes) {
+        long[] t = BUILD_TALLY.get();
+        if (t != null) {
+            t[0] -= bytes;
+        }
         used.addAndGet(-bytes);
         if (pool != null) {
             pool.add(-bytes);
@@ -232,6 +252,19 @@ public final class Budget implements MemoryBudget {
     /** Bytes reserved now. */
     public long used() {
         return used.get();
+    }
+
+    /**
+     * The bytes a reservation could take now without a yield: in a budget of its own the limit less what is held; in a pool,
+     * the floor's own room, or what the pool as a whole has free within the ceiling (the loan), whichever is more (a reservation within
+     * the floor is always given; beyond it the whole amount must fit the pool).
+     */
+    public long room() {
+        long u = used.get();
+        if (pool == null) {
+            return Math.max(0, limit - u);
+        }
+        return Math.max(Math.max(0, limit - u), Math.min(Math.max(0, ceiling - u), Math.max(0, pool.total() - pool.used())));
     }
 
     /** The most bytes ever reserved at once. */
