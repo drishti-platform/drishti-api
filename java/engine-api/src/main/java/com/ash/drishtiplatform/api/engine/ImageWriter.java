@@ -29,6 +29,15 @@ public interface ImageWriter {
     /** A part of bytes (a skeleton: ids, columns, nodes), copied from {@code data}'s position to its limit. */
     void bytes(String part, ByteBuffer data) throws EngineException;
 
+    /**
+     * Rows of float64 for this build only (API 0.1.10): the host's memory (a mapped file beside the image on its kept disk, else the heap),
+     * appended in any order and read in place after {@link Scratch#finish()}; released, and its file deleted, when the builder returns,
+     * sealed or failed. {@code name} says what the rows are (the host may use it in a message). The default is heap rows.
+     */
+    default Scratch scratch(String name, int width) throws EngineException {
+        return Scratch.onHeap(width);
+    }
+
     /** Fills float32 row {@code i} into {@code into} (its length is the width). */
     @FunctionalInterface
     interface FloatRows {
