@@ -1379,6 +1379,7 @@ public final class EngineException extends Exception {
 | `ENG-3006` | REFUSED | a declared function that is unknown or off, or called on a session of another class |
 | `ENG-3008` | REFUSED | the caller may not call that catalogue function (19.8), or the request an engine names is not in flight |
 | `ENG-3007` | REFUSED | a declared function called with the wrong number or type of argument, the position and the type named |
+| `ENG-3009` | REFUSED | a frame plan the host refuses before any data moves (19.9): bad JSON, an unknown operation, a missing attribute, a source the run does not give, a type or schema error, a source that is not an Arrow file or table, a column of another type |
 | `ENG-4001` | NOT_PERMITTED | a request without a visibility |
 | `ENG-4002` | NOT_PERMITTED | the visibility has no filter for an input with scope columns |
 | `ENG-4003` | NOT_PERMITTED | the caller has a mask on an input column the output is computed from |
@@ -1409,6 +1410,7 @@ public final class EngineException extends Exception {
 | `ENG-7005` | UNAVAILABLE | the host has no worker seam (`Workers.NONE`): it starts no worker processes (5.4 rule 5) |
 | `ENG-7006` | UNAVAILABLE | the host writes no table files (`TableFiles.NONE`): the engine that needs them is off on this host (5.5 rule 6) |
 | `ENG-7007` | UNAVAILABLE | the host's one table-file memory parent is full: ask again (5.5 rule 5) |
+| `ENG-7012` | UNAVAILABLE | the host runs no frames (`Frames.NONE`): the engine that needs them is off on this host (19.9) |
 | `ENG-7008` | LIMIT | a table file holds, or a table has, more rows than the call allowed (5.5 rules 3 and 4), or one record batch or row needs more than the call's memory limit (5.5 rule 5) |
 | `ENG-7009` | FAILED | a table file cannot be read as the table asked: not an uncompressed Arrow stream, truncated, a column missing or of another type (5.5 rule 4) |
 | `ENG-7010` | FAILED | a table cannot be written as a table file (a list column, a duplicate column name, an unwritable file), or the file is not under the work folder (5.5 rule 2) |
@@ -2014,7 +2016,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.11"`: `Frames`, `FrameResult`, `EngineContext.frames()`; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
    for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor
@@ -2204,3 +2206,13 @@ One service, `Functions` (`EngineContext.functions()`), through which an engine,
 - **Calling.** `Functions.function(ref)` gives a `Call` (`input`, `param` with JSON values only, `deadline`, `forRequest`); `call()` runs it. `list()` shows every function in every state, sorted by reference. An unknown or `OFF` function is `ENG-3006` in words. `forRequest(request)` names the person the engine acts for: the host resolves the person from the request in flight on that engine, and a request that is not in flight is `ENG-3008`. A host without a catalogue answers `Functions.NONE`: `list()` is empty and `function(..)` is `ENG-7011`.
 - **The host owns** who may call what (roles, licence) and writes one audit line per call (the person, the reference, the outcome and the time, never a row value). A refusal is `ENG-3008`.
 - **Declared functions** (19.7) take part: a declared function whose parameters are all scalars is callable through the catalogue; one with a view parameter (`RowSet`, `DoubleVectors`, `FloatVectors`, `Columns`) is listed and its call is refused `ENG-3007` until the host binds the session's views.
+
+### 19.9 Frames (engine API 0.1.11)
+
+One service, `Frames` (`EngineContext.frames()`), through which an engine runs a frame plan over tables and files and reads the answer in place. It carries Arrow only: no frame type crosses the API.
+
+- **The plan** is plan JSON v1 text, the frame contract of Drishti Math (`docs/FRAME-CONTRACT.md` of drishti-math), by reference; the API freezes only the text form it accepts, the format stays versioned by the plan's `"v": 1`. `Frames.plan(json)` starts a `Run`; the host reads the plan then, and bad JSON, an unknown operation or a missing attribute is `ENG-3009` in the contract's words.
+- **Sources.** `Run.source(name, Table)` gives a table (columns of float64, int64, bool or utf8; another column type is `ENG-3009` naming it). `Run.source(name, MappedInput)` gives a host file read in place (`ARROW_FILE` only; a matrix is `ENG-3009`). `deadline` and `forRequest` are as in 19.8 (`ENG-3008` when the request is not in flight).
+- **Run.** `run()` answers a `FrameResult`. A source the plan names but the run does not give, a type error and a schema error are `ENG-3009`, reported before any data moves. A failure while the plan runs is `ENG-5xxx`, as the host maps it.
+- **Answer.** `FrameResult.table()` is read in place (`Table.columns()`); `mapped()` is present when the answer is a host file, so an engine hands it to `Functions.Call.mapped` or to another run's `source` without a copy; `engine()` names the engine that ran it (`java` or `polars`); `close()` releases the result's folder and is safe to call twice.
+- **The host owns** the engine choice (`compute.frames.engine`), who may read what, and writes one audit line per run (kind `frame-run`: the person, the sources by name, the rows out, the engine, the milliseconds; never a value). A host without frames answers `Frames.NONE`, whose every call is `ENG-7012` in words.

@@ -63,6 +63,7 @@ public final class HostContext implements EngineContext {
     private volatile com.ash.drishtiplatform.api.engine.Kept kept = com.ash.drishtiplatform.api.engine.Kept.NONE;
     private volatile com.ash.drishtiplatform.api.engine.TableFiles tableFiles = com.ash.drishtiplatform.api.engine.TableFiles.NONE;
     private volatile com.ash.drishtiplatform.api.engine.Functions functions = com.ash.drishtiplatform.api.engine.Functions.NONE;
+    private volatile com.ash.drishtiplatform.api.engine.Frames frames = com.ash.drishtiplatform.api.engine.Frames.NONE;
     private final Workers workers;
 
     /**
@@ -189,6 +190,17 @@ public final class HostContext implements EngineContext {
     @Override
     public com.ash.drishtiplatform.api.engine.Functions functions() {
         return functions;
+    }
+
+    /** The host's frames for this instance (engine API 0.1.11); set before the engine starts. */
+    public HostContext frames(com.ash.drishtiplatform.api.engine.Frames f) {
+        this.frames = f == null ? com.ash.drishtiplatform.api.engine.Frames.NONE : f;
+        return this;
+    }
+
+    @Override
+    public com.ash.drishtiplatform.api.engine.Frames frames() {
+        return frames;
     }
 
     @Override

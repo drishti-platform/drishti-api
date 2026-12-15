@@ -14,6 +14,8 @@ class public abstract interface com.ash.drishtiplatform.api.engine.EngineContext
 class public abstract interface com.ash.drishtiplatform.api.engine.Explaining
 class public abstract interface com.ash.drishtiplatform.api.engine.Filter
 class public abstract interface com.ash.drishtiplatform.api.engine.FloatVectors
+class public abstract interface com.ash.drishtiplatform.api.engine.FrameResult implements java.lang.AutoCloseable
+class public abstract interface com.ash.drishtiplatform.api.engine.Frames
 class public abstract interface com.ash.drishtiplatform.api.engine.FunctionResult implements java.lang.AutoCloseable
 class public abstract interface com.ash.drishtiplatform.api.engine.Functions
 class public abstract interface com.ash.drishtiplatform.api.engine.Image
@@ -37,6 +39,7 @@ class public abstract interface com.ash.drishtiplatform.api.engine.Worker implem
 class public abstract interface com.ash.drishtiplatform.api.engine.Workers
 class public abstract static @interface com.ash.drishtiplatform.api.engine.EngineFunction$Merge implements java.lang.annotation.Annotation
 class public abstract static interface com.ash.drishtiplatform.api.engine.EngineMeter$Call
+class public abstract static interface com.ash.drishtiplatform.api.engine.Frames$Run
 class public abstract static interface com.ash.drishtiplatform.api.engine.Functions$Call
 class public abstract static interface com.ash.drishtiplatform.api.engine.ImageWriter$DoubleRows
 class public abstract static interface com.ash.drishtiplatform.api.engine.ImageWriter$FloatRows
@@ -407,6 +410,7 @@ com.ash.drishtiplatform.api.engine.EngineContext :: public abstract java.time.Cl
 com.ash.drishtiplatform.api.engine.EngineContext :: public abstract java.util.Optional<com.ash.drishtiplatform.api.engine.Supplier> com.ash.drishtiplatform.api.engine.EngineContext.peer(com.ash.drishtiplatform.api.engine.Snapshot)
 com.ash.drishtiplatform.api.engine.EngineContext :: public abstract java.util.Optional<com.ash.drishtiplatform.api.engine.Supplier> com.ash.drishtiplatform.api.engine.EngineContext.supplier(java.lang.String)
 com.ash.drishtiplatform.api.engine.EngineContext :: public abstract java.util.concurrent.ExecutorService com.ash.drishtiplatform.api.engine.EngineContext.executor()
+com.ash.drishtiplatform.api.engine.EngineContext :: public default com.ash.drishtiplatform.api.engine.Frames com.ash.drishtiplatform.api.engine.EngineContext.frames()
 com.ash.drishtiplatform.api.engine.EngineContext :: public default com.ash.drishtiplatform.api.engine.Functions com.ash.drishtiplatform.api.engine.EngineContext.functions()
 com.ash.drishtiplatform.api.engine.EngineContext :: public default com.ash.drishtiplatform.api.engine.Kept com.ash.drishtiplatform.api.engine.EngineContext.kept()
 com.ash.drishtiplatform.api.engine.EngineContext :: public default com.ash.drishtiplatform.api.engine.TableFiles com.ash.drishtiplatform.api.engine.EngineContext.tableFiles()
@@ -554,6 +558,17 @@ com.ash.drishtiplatform.api.engine.FloatVectors :: public abstract int com.ash.d
 com.ash.drishtiplatform.api.engine.FloatVectors :: public abstract java.nio.FloatBuffer com.ash.drishtiplatform.api.engine.FloatVectors.row(int)
 com.ash.drishtiplatform.api.engine.FloatVectors :: public default int com.ash.drishtiplatform.api.engine.FloatVectors.length(int)
 com.ash.drishtiplatform.api.engine.FloatVectors :: public default void com.ash.drishtiplatform.api.engine.FloatVectors.addInto(double[],com.ash.drishtiplatform.api.engine.RowSet)
+com.ash.drishtiplatform.api.engine.FrameResult :: public abstract com.ash.drishtiplatform.api.engine.Table com.ash.drishtiplatform.api.engine.FrameResult.table()
+com.ash.drishtiplatform.api.engine.FrameResult :: public abstract java.lang.String com.ash.drishtiplatform.api.engine.FrameResult.engine()
+com.ash.drishtiplatform.api.engine.FrameResult :: public abstract java.util.Optional<com.ash.drishtiplatform.api.engine.MappedInput> com.ash.drishtiplatform.api.engine.FrameResult.mapped()
+com.ash.drishtiplatform.api.engine.FrameResult :: public abstract void com.ash.drishtiplatform.api.engine.FrameResult.close()
+com.ash.drishtiplatform.api.engine.Frames :: public abstract com.ash.drishtiplatform.api.engine.Frames$Run com.ash.drishtiplatform.api.engine.Frames.plan(java.lang.String) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Frames :: public static final com.ash.drishtiplatform.api.engine.Frames com.ash.drishtiplatform.api.engine.Frames.NONE
+com.ash.drishtiplatform.api.engine.Frames$Run :: public abstract com.ash.drishtiplatform.api.engine.FrameResult com.ash.drishtiplatform.api.engine.Frames$Run.run() throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Frames$Run :: public abstract com.ash.drishtiplatform.api.engine.Frames$Run com.ash.drishtiplatform.api.engine.Frames$Run.deadline(java.time.Instant)
+com.ash.drishtiplatform.api.engine.Frames$Run :: public abstract com.ash.drishtiplatform.api.engine.Frames$Run com.ash.drishtiplatform.api.engine.Frames$Run.forRequest(com.ash.drishtiplatform.api.engine.Request)
+com.ash.drishtiplatform.api.engine.Frames$Run :: public abstract com.ash.drishtiplatform.api.engine.Frames$Run com.ash.drishtiplatform.api.engine.Frames$Run.source(java.lang.String,com.ash.drishtiplatform.api.engine.MappedInput) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.Frames$Run :: public abstract com.ash.drishtiplatform.api.engine.Frames$Run com.ash.drishtiplatform.api.engine.Frames$Run.source(java.lang.String,com.ash.drishtiplatform.api.engine.Table) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.FunctionInfo :: public boolean com.ash.drishtiplatform.api.engine.FunctionInfo.mergeable()
 com.ash.drishtiplatform.api.engine.FunctionInfo :: public boolean com.ash.drishtiplatform.api.engine.FunctionInfo.pure()
 com.ash.drishtiplatform.api.engine.FunctionInfo :: public com.ash.drishtiplatform.api.engine.FunctionInfo$State com.ash.drishtiplatform.api.engine.FunctionInfo.state()

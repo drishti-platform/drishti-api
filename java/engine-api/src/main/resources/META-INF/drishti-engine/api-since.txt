@@ -40,3 +40,6 @@ com.ash.drishtiplatform.api.engine.FunctionResult columns 0.1.7
 com.ash.drishtiplatform.api.engine.FunctionResult input 0.1.7
 com.ash.drishtiplatform.api.engine.Scratch 0.1.10
 com.ash.drishtiplatform.api.engine.ImageWriter scratch 0.1.10
+com.ash.drishtiplatform.api.engine.Frames 0.1.11
+com.ash.drishtiplatform.api.engine.FrameResult 0.1.11
+com.ash.drishtiplatform.api.engine.EngineContext frames 0.1.11
