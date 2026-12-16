@@ -132,6 +132,10 @@ public final class KitRun {
             }
             diff = diff != null ? diff : a.size() + " lines and " + b.size();
         }
+        if (cases.isEmpty()) {
+            all.add(Result.fail("gates", d.id(), "cases", "no kit case names engine " + d.id() + " under " + s.cases()
+                    + ": a case file's engine: must be the descriptor's id"));   // a run that matches no case proves nothing
+        }
         all.add(Result.of("gates", d.id(), "stable", diff, null));
         KitHost.deleteTree(work);
         return new Report(d.id(), d.version(), subject.label(), all, cases.size(), first.explain(), first.descriptorHash());

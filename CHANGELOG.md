@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## Unreleased (i12)
+
+- **A kit run that matches no case fails (P2).** `engine-tck` `KitRun`: when no case names the descriptor's id under the cases folder, the run has the line `gates / cases` ("no kit case names engine <id> under <folder>: a case file's engine: must be the descriptor's id"); before, such a run passed. Test: `KitNoCasesTest` (in `engine-sample`, which holds the fixture engine). No API type change.
+
 ## 0.11.0 (2026-12-15): i11, pre-1.0
 
 1.0.0 is declared with the Python SDK and the closed published surface.
