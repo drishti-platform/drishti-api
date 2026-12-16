@@ -21,7 +21,7 @@
   <parent>
     <groupId>com.ash.drishtiplatform.api</groupId>
     <artifactId>drishti-api-parent</artifactId>
-    <version>0.10.0</version>
+    <version>0.11.0</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <artifactId>drishti-plugin-kit</artifactId>

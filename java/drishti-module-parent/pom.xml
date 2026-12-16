@@ -17,7 +17,7 @@
 <!-- The parent every module project inherits (docs/architecture/KERNEL_AND_MODULES.md section 8.1). It stands alone (it does not
      inherit the kernel's build): Java 21, the kernel API and Spring as `provided` (the kernel supplies them at run time; never inside a
      .dmod), JUnit for the module's tests, and exec-maven-plugin bound to the lifecycle: validate (manifest), package (the one packer packs the .dmod),
-     verify (the conformance checks C1-C17): each is the install's server jar (java -jar <home>/lib/drishti-server-VERSION-exec.jar module ...), no Python. Its version is the API's (the property revision, the one value to change at the freeze, 1.0.0): the server and the test kit a module is packed and
+     verify (the conformance checks C1-C17): each is the install's server jar (java -jar <home>/lib/drishti-server-VERSION-exec.jar module ...), no Python. Its version is the API's (the property revision, the one value to change at the freeze): the server and the test kit a module is packed and
      tested with are the framework's, named by one property each (drishti.server.version, drishti.testkit.version; both default to drishti.framework.version,
      which the SDK build writes into the copies it publishes: `python tools/drishti.py build sdk`). -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -31,7 +31,7 @@
 
   <properties>
     <!-- the version of this parent and of the archetype: the drishti-api reactor's -->
-    <revision>0.10.0</revision>
+    <revision>0.11.0</revision>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
     <!-- the framework build a module runs on (its server jar, its test kit): written by the SDK build; a project may set it, or either of the two below, itself -->
@@ -39,7 +39,7 @@
     <drishti.server.version>${drishti.framework.version}</drishti.server.version>
     <drishti.testkit.version>${drishti.framework.version}</drishti.testkit.version>
     <!-- the module API (drishti-kernel-api) is this repository's: the version of this parent. Written out, not ${revision}: a module project may set its own -Drevision, which must not move the API it compiles against. Change it with revision (one commit, at the freeze). -->
-    <drishti.api.version>0.10.0</drishti.api.version>
+    <drishti.api.version>0.11.0</drishti.api.version>
     <argLine></argLine>
     <drishti.test.heap>1g</drishti.test.heap>
     <!-- drishti.home, the Drishti install the module is packed and verified with (its lib/ server jar), comes ONLY from -Ddrishti.home=<folder>

@@ -1,7 +1,9 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## Unreleased
+## 0.11.0 (2026-12-15): i11, pre-1.0
+
+1.0.0 is declared with the Python SDK and the closed published surface.
 
 - **Frames for engines (engine API 0.1.11; i11 M10 F5a).** `engine-api`: `Frames` (`EngineContext.frames()`, default `Frames.NONE`: every call `ENG-7012`), `Frames.Run` (`source` as a `Table` or an Arrow `MappedInput`, `deadline`, `forRequest`, `run`) and `FrameResult` (`table()` read in place, `mapped()`, `engine()`, `close()`). The plan goes in as plan JSON v1 text; no frame type crosses the API. New codes `ENG-3009` (a plan refused before any data moves) and `ENG-7012` (no frames on this host). `engine-host`: `HostContext.frames(Frames)`. Additive; part of the 1.0 surface. SPEC 19.9.
 - **Scratch rows for kept-image builds (engine API 0.1.10; i11 V2).** `engine-api`: `ImageWriter.scratch(name, width)` (default: heap rows) and `Scratch` (`add`, `finish`, `close`, `onHeap`): float64 rows for one build, in the host's memory, read in place, ended with the builder. `engine-host`: `ScratchFile` (a file `<image>.<k>.rows.part` beside the part file on the kept disk, 4 MB write buffer, mapped in pieces of whole rows), `KeptImages.Room` (the host's disk guard, asked every 64 MB: `ENG-5003`; default the folder's free space) and `KeptImages.room(Room)`, `ImageFile.write` overloads that close every scratch before the part file is deleted, `describe()` gains `scratchBytes`. SPEC 18 rule 8 and 11 (`ENG-5003` words). Additive; an engine that does not call `scratch` is unchanged. The engine API level skips 0.1.8 and 0.1.9, which the M9 and M10 plans hold.
