@@ -22,7 +22,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 | Folder | What | Coordinates |
 |---|---|---|
 | `java/drishti-analytics-api` | the Analytics API: the aggregation function, the model query and its port (frozen at 1.0); the pivot view, plan and provider SPI (package `preview`, outside the promise) | `com.ash.drishtiplatform.api:drishti-analytics-api` |
-| `java/drishti-kernel-api` | the module API: what a module codes against (services, module, home, explain SPIs) | `com.ash.drishtiplatform.framework:drishti-kernel-api` |
+| `java/drishti-kernel-api` | the module API: what a module codes against (packages `api.kernel.module`, `services`, `home`, `explain`, `function`, `data`, `view`, `health`, `security` and more) | `com.ash.drishtiplatform.framework:drishti-kernel-api` |
 | `java/drishti-module-parent`, `java/drishti-module-archetype` | the Module SDK: the parent POM a module project inherits and the archetype that starts one | `com.ash.drishtiplatform.framework:*` |
 | `java/drishti-api` (artefact `drishti-plugin-api`) | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.drishtiplatform.api.engine:*` |
@@ -38,6 +38,15 @@ module runtime, the data engine and the engine binding (they stay in the framewo
 The pins of Drishti Tools, Rachana, Lake, Arrow and Apache POI are in `java/pom.xml`; the versions that go together are in the index repository's [COMPATIBILITY.md](https://github.com/drishti-platform/drishti-platform/blob/main/COMPATIBILITY.md). What changed when: [CHANGELOG.md](CHANGELOG.md).
 
 Build order: tools, Rachana, Lake, **drishti-api**, then the framework (`mvnw` in `java/` installs every artefact).
+
+## Where to start
+
+| You want to | Start with |
+|---|---|
+| write a module (a pack, pages, functions, a connector) | the Module SDK: generate a project from `java/drishti-module-archetype`, which inherits `drishti-module-parent` and carries its own `docs/guide.md` and `docs/tutorial.md` |
+| write a source plugin or connector | `drishti-plugin-api` (and, for the type-ahead and day index, `drishti-plugin-kit`) |
+| write a compute engine | [Engine API and kit](#engine-api-and-kit) below and [spec/1/SPEC.md](spec/1/SPEC.md) |
+| call a running Drishti from a script or notebook | the Python client below |
 
 
 ## Engine API and kit
@@ -131,7 +140,7 @@ git checkout vX.Y.Z && cd java && ./mvnw clean install -DskipTests     # install
 
 ## Build and run in the IDE
 
-Launchers live in `run-configs/` (IntelliJ: open the repository root and link `java/pom.xml`; VS Code: open `drishti-api.code-workspace`).
+Launchers live in `run-configs/` (IntelliJ IDEA: open the repository root and link `java/pom.xml`, JDK 21 as the project SDK; VS Code: open `drishti-api.code-workspace`, which carries the same names as tasks and launch configurations; PyCharm: open the repository root and mark `python/` as sources for the Python client, which needs no dependency). The two kit launchers read the sample JAR that `Engine: build all` packages under `java/engine-sample/target/`.
 
 | Launcher | What it does |
 |---|---|
@@ -152,6 +161,8 @@ last activity; 7.5). Both are cheap, never block and never do I/O; `EngineMeter`
 proves them. Every engine in drishti-engines and in drishti-risk implements both.
 
 ## Python client
+
+`python/drishti_client.py` reads a running Drishti over REST with the standard library only; `python/drishti_flight.py` reads over Arrow Flight and needs `pyarrow` (the `flight` extra); `Drishti.to_pandas` needs `pandas` (the `pandas` extra). Python 3.10 or later; install into the interpreter you choose, Drishti never makes an environment.
 
 ```text
 cd python && python3 -m pytest tests     # the REST and Arrow Flight clients
