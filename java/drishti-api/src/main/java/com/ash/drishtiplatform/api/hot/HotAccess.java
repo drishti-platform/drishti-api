@@ -41,4 +41,12 @@ public interface HotAccess {
     }
 
     CompletableFuture<HotStamp> warm(String target, LocalDate date, String variant);
+
+    /**
+     * What is wrong with the hot memory now, in words (empty: well). A plugin that reads through it adds these lines to its own health, as
+     * DEGRADED: the reads still work, cold. Additive (i12 H12).
+     */
+    default java.util.List<String> problems() {
+        return java.util.List.of();
+    }
 }
