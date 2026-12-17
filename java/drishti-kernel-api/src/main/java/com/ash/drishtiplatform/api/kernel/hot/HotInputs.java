@@ -18,9 +18,15 @@ package com.ash.drishtiplatform.api.kernel.hot;
 import java.time.LocalDate;
 import java.util.Map;
 
-/** PREVIEW. What a build reads: the date, the day stamps of the target tables (symbolic names) and the builder own parameters. */
-public record HotInputs(String target, LocalDate date, Map<String, String> dayStamps, Map<String, String> parameters) {
+/** PREVIEW. What a build reads: the date, the variant (a currency, a shard; {@code ""} the base book), the day stamps of the target tables (symbolic names) and the builder own parameters. */
+public record HotInputs(String target, LocalDate date, String variant, Map<String, String> dayStamps, Map<String, String> parameters) {
+    /** The base book of a date (variant {@code ""}). */
+    public HotInputs(String target, LocalDate date, Map<String, String> dayStamps, Map<String, String> parameters) {
+        this(target, date, "", dayStamps, parameters);
+    }
+
     public HotInputs {
+        variant = variant == null ? "" : variant;
         dayStamps = Map.copyOf(dayStamps);
         parameters = Map.copyOf(parameters);
     }

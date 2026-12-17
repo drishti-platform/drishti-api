@@ -30,10 +30,19 @@ public interface HotMemory {
     HotTarget register(HotSpec spec);
 
     /** Any tier: a hot date is a view over the mapped file, a cold date builds a transient entry or reads through. Joins a running build. */
-    HotLease lease(String target, LocalDate date) throws IOException;
+    default HotLease lease(String target, LocalDate date) throws IOException {
+        return lease(target, date, "");
+    }
+
+    /** As above for one variant of the date (a currency, a shard; {@code ""} the base book). Window, roll, pins and tier are per DATE: variants move together. */
+    HotLease lease(String target, LocalDate date, String variant) throws IOException;
 
     /** Idempotent, single-flight: one build per (target, date); a second caller joins the same future. */
-    CompletableFuture<HotStamp> warm(String target, LocalDate date);
+    default CompletableFuture<HotStamp> warm(String target, LocalDate date) {
+        return warm(target, date, "");
+    }
+
+    CompletableFuture<HotStamp> warm(String target, LocalDate date, String variant);
 
     HotStatus status(HotFilter filter);
 
@@ -47,7 +56,7 @@ public interface HotMemory {
 
     List<ScheduleId> schedules();
 
-    /** A leased entry is marked and removed on release. Never touches anything outside the hot folder. */
+    /** A date with no variant in the filter takes every variant. A leased entry is marked and removed on release. Never touches anything outside the hot folder. */
     DeleteResult delete(HotFilter filter);
 
     HotHealth health();

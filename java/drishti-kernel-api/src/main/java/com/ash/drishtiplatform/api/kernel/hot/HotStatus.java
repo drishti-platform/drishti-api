@@ -28,7 +28,7 @@ public record HotStatus(String residentMode, List<Entry> entries, List<Target> t
     }
 
     /** One entry. {@code state} is one of BUILDING, MAPPED, RESIDENT, CLOSING, ON_DISK, DELETED. */
-    public record Entry(String module, String target, LocalDate date, String state, Tier tier, boolean pinned, long bytes, int leases,
+    public record Entry(String module, String target, LocalDate date, String variant, String state, Tier tier, boolean pinned, long bytes, int leases,
             boolean deletePending, HotStamp stamp, String file) {
     }
 

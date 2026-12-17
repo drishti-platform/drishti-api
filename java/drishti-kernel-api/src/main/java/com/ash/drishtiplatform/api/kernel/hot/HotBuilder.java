@@ -20,6 +20,14 @@ import java.nio.file.Path;
 
 /** PREVIEW. Builds and opens one kind of hot file (source entries: the plugin Arrow builder; derived entries: a module file such as VaR). */
 public interface HotBuilder {
+    /**
+     * The variants of a date warm-up builds besides the base book (for example a currency or a shard); others are built on their first lease.
+     * A variant is {@code [a-z0-9-]{1,32}}; {@code ""} is the base book and is always built.
+     */
+    default java.util.List<String> variants(java.time.LocalDate date) {
+        return java.util.List.of("");
+    }
+
     /** The file format id, for example {@code arrow-day-1} or {@code DRSHVAR1}. */
     String formatId();
 

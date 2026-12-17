@@ -19,10 +19,16 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 /** PREVIEW. Which entries an admin call is about; all empty = all. */
-public record HotFilter(Optional<String> module, Optional<String> target, Optional<LocalDate> date) {
-    public static final HotFilter ALL = new HotFilter(Optional.empty(), Optional.empty(), Optional.empty());
+public record HotFilter(Optional<String> module, Optional<String> target, Optional<LocalDate> date, Optional<String> variant) {
+    public static final HotFilter ALL = new HotFilter(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+
+    /** Every variant of the date (what an admin delete of a date means). */
+    public HotFilter(Optional<String> module, Optional<String> target, Optional<LocalDate> date) {
+        this(module, target, date, Optional.empty());
+    }
 
     public HotFilter {
+        variant = variant == null ? Optional.empty() : variant;
         module = module == null ? Optional.empty() : module;
         target = target == null ? Optional.empty() : target;
         date = date == null ? Optional.empty() : date;
