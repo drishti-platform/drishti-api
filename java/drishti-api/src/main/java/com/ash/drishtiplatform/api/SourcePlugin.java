@@ -208,6 +208,16 @@ public interface SourcePlugin extends AutoCloseable {
     }
 
     /**
+     * One date of a kind as the engine API's views ({@link BulkRead}): the columns as {@link com.ash.drishtiplatform.api.engine.Columns} and
+     * the vector columns as double or float vector views, valid until the answer is closed. The default is built from {@link #columns} and
+     * {@link #vectors} (so every connector answers it unchanged, from the heap); a source that holds the date mapped overrides it with
+     * mapped views, and the answer equals the default's to the bit. Empty when the source cannot answer the request as columns.
+     */
+    default Optional<BulkRead> bulk(BulkRequest request) throws Exception {
+        return BulkDefault.read(this, request);
+    }
+
+    /**
      * The document paths this source keeps as vector columns for the kind (a Delta table's {@code layout.<kind>.vectors}: a
      * {@code list<double>} column such as a P&amp;L vector), empty when it keeps none.
      */

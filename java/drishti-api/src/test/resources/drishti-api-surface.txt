@@ -13,6 +13,34 @@
   AsOf public java.time.LocalDate com.ash.drishtiplatform.api.AsOf.dateOr(java.time.LocalDate)
   AsOf public static com.ash.drishtiplatform.api.AsOf com.ash.drishtiplatform.api.AsOf.of(java.time.LocalDate)
   AsOf public static final com.ash.drishtiplatform.api.AsOf com.ash.drishtiplatform.api.AsOf.LATEST
+  BulkRead public com.ash.drishtiplatform.api.BulkRead(com.ash.drishtiplatform.api.engine.Columns,java.util.Map<java.lang.String, java.lang.Object>,java.lang.String,java.time.LocalDate,java.lang.String,java.util.Map<java.lang.String, java.lang.Object[]>,com.ash.drishtiplatform.api.hot.HotStamp,java.lang.Runnable)
+  BulkRead public com.ash.drishtiplatform.api.engine.Columns com.ash.drishtiplatform.api.BulkRead.columns()
+  BulkRead public com.ash.drishtiplatform.api.engine.DoubleVectors com.ash.drishtiplatform.api.BulkRead.doubles(java.lang.String)
+  BulkRead public com.ash.drishtiplatform.api.engine.FloatVectors com.ash.drishtiplatform.api.BulkRead.floats(java.lang.String)
+  BulkRead public com.ash.drishtiplatform.api.hot.HotStamp com.ash.drishtiplatform.api.BulkRead.stamp()
+  BulkRead public final boolean com.ash.drishtiplatform.api.BulkRead.equals(java.lang.Object)
+  BulkRead public final int com.ash.drishtiplatform.api.BulkRead.hashCode()
+  BulkRead public final java.lang.String com.ash.drishtiplatform.api.BulkRead.toString()
+  BulkRead public int com.ash.drishtiplatform.api.BulkRead.rows()
+  BulkRead public java.lang.Runnable com.ash.drishtiplatform.api.BulkRead.release()
+  BulkRead public java.lang.String com.ash.drishtiplatform.api.BulkRead.id(int)
+  BulkRead public java.lang.String com.ash.drishtiplatform.api.BulkRead.idColumn()
+  BulkRead public java.lang.String com.ash.drishtiplatform.api.BulkRead.incomplete()
+  BulkRead public java.time.LocalDate com.ash.drishtiplatform.api.BulkRead.businessDate()
+  BulkRead public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.BulkRead.vectors()
+  BulkRead public java.util.Map<java.lang.String, java.lang.Object[]> com.ash.drishtiplatform.api.BulkRead.mixed()
+  BulkRead public static final java.lang.String com.ash.drishtiplatform.api.BulkRead.ID_COLUMN
+  BulkRead public void com.ash.drishtiplatform.api.BulkRead.close()
+  BulkRequest public com.ash.drishtiplatform.api.AsOf com.ash.drishtiplatform.api.BulkRequest.asOf()
+  BulkRequest public com.ash.drishtiplatform.api.BulkRequest(java.lang.String,com.ash.drishtiplatform.api.AsOf,java.util.List<java.lang.String>,java.util.List<java.lang.String>,java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter>,com.ash.drishtiplatform.api.KeyRange)
+  BulkRequest public com.ash.drishtiplatform.api.KeyRange com.ash.drishtiplatform.api.BulkRequest.range()
+  BulkRequest public final boolean com.ash.drishtiplatform.api.BulkRequest.equals(java.lang.Object)
+  BulkRequest public final int com.ash.drishtiplatform.api.BulkRequest.hashCode()
+  BulkRequest public final java.lang.String com.ash.drishtiplatform.api.BulkRequest.toString()
+  BulkRequest public java.lang.String com.ash.drishtiplatform.api.BulkRequest.kind()
+  BulkRequest public java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter> com.ash.drishtiplatform.api.BulkRequest.where()
+  BulkRequest public java.util.List<java.lang.String> com.ash.drishtiplatform.api.BulkRequest.columns()
+  BulkRequest public java.util.List<java.lang.String> com.ash.drishtiplatform.api.BulkRequest.vectorColumns()
   ColumnBatch public com.ash.drishtiplatform.api.ColumnBatch$Type[] com.ash.drishtiplatform.api.ColumnBatch.types()
   ColumnBatch public com.ash.drishtiplatform.api.ColumnBatch(java.time.LocalDate,java.lang.String[],java.lang.String[],com.ash.drishtiplatform.api.ColumnBatch$Type[],java.lang.Object[])
   ColumnBatch public final boolean com.ash.drishtiplatform.api.ColumnBatch.equals(java.lang.Object)
@@ -34,6 +62,7 @@
   ColumnSet public com.ash.drishtiplatform.api.ColumnSet(java.lang.String[],java.util.Map<java.lang.String, double[]>,java.util.Map<java.lang.String, java.lang.String[]>,java.time.LocalDate)
   ColumnSet public com.ash.drishtiplatform.api.ColumnSet(java.lang.String[],java.util.Map<java.lang.String, double[]>,java.util.Map<java.lang.String, java.lang.String[]>,java.time.LocalDate,java.lang.String)
   ColumnSet public com.ash.drishtiplatform.api.ColumnSet(java.lang.String[],java.util.Map<java.lang.String, double[]>,java.util.Map<java.lang.String, java.lang.String[]>,java.time.LocalDate,java.lang.String,java.util.Map<java.lang.String, java.lang.Object[]>)
+  ColumnSet public com.ash.drishtiplatform.api.engine.Columns com.ash.drishtiplatform.api.ColumnSet.view()
   ColumnSet public double[] com.ash.drishtiplatform.api.ColumnSet.numeric(java.lang.String)
   ColumnSet public final boolean com.ash.drishtiplatform.api.ColumnSet.equals(java.lang.Object)
   ColumnSet public final int com.ash.drishtiplatform.api.ColumnSet.hashCode()
@@ -310,6 +339,7 @@
   SourcePlugin public default java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.SourcePlugin.cacheStats()
   SourcePlugin public default java.util.Map<java.time.LocalDate, java.lang.Long> com.ash.drishtiplatform.api.SourcePlugin.inventory(java.lang.String,int)
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.ArrowScan> com.ash.drishtiplatform.api.SourcePlugin.scan(com.ash.drishtiplatform.api.ScanRequest) throws java.lang.Exception
+  SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.BulkRead> com.ash.drishtiplatform.api.SourcePlugin.bulk(com.ash.drishtiplatform.api.BulkRequest) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.ColumnSet> com.ash.drishtiplatform.api.SourcePlugin.columns(java.lang.String,java.util.Collection<java.lang.String>,com.ash.drishtiplatform.api.AsOf) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.ColumnSet> com.ash.drishtiplatform.api.SourcePlugin.columns(java.lang.String,java.util.Collection<java.lang.String>,com.ash.drishtiplatform.api.AsOf,java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter>) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.EntityDocument> com.ash.drishtiplatform.api.SourcePlugin.fetch(com.ash.drishtiplatform.api.EntityRef,com.ash.drishtiplatform.api.AsOf) throws java.lang.Exception
@@ -1046,6 +1076,8 @@
   write.WriteResult$Status public static final com.ash.drishtiplatform.api.write.WriteResult$Status com.ash.drishtiplatform.api.write.WriteResult$Status.SENT
 ArrowScan
 AsOf
+BulkRead
+BulkRequest
 ColumnBatch
 ColumnBatch$Type
 ColumnSet
