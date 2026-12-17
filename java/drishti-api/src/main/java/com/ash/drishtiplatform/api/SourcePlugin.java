@@ -218,6 +218,14 @@ public interface SourcePlugin extends AutoCloseable {
     }
 
     /**
+     * How the bulk answer for {@code request} is handed to another process for {@code caller}: a mapped file (only for a worker the host
+     * launched, unmasked columns) or a Flight ticket served as the caller. Empty by default and when this source cannot hand over. PREVIEW (0.12.0).
+     */
+    default Optional<Handover> handover(BulkRequest request, String caller) throws Exception {
+        return Optional.empty();
+    }
+
+    /**
      * The document paths this source keeps as vector columns for the kind (a Delta table's {@code layout.<kind>.vectors}: a
      * {@code list<double>} column such as a P&amp;L vector), empty when it keeps none.
      */
