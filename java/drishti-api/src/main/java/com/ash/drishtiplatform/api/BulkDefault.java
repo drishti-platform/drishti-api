@@ -29,6 +29,9 @@ final class BulkDefault {
     }
 
     static Optional<BulkRead> read(SourcePlugin p, BulkRequest r) throws Exception {
+        if (r.mappedOnly()) {
+            return Optional.empty();                            // the default answer is heap
+        }
         for (String v : r.vectorColumns()) {
             if (!p.vectorColumns(r.kind()).contains(v)) {
                 return Optional.empty();

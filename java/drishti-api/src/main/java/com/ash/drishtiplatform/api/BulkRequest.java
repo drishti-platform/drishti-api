@@ -27,9 +27,15 @@ import java.util.List;
  * @param vectorColumns vector columns read as vector views; may be empty
  * @param where         rows the columns may be limited to (a source may ignore it and the reader checks each row); may be empty
  * @param range         the keys of a vector shard, or null for the whole date
+ * @param mappedOnly    answer only when the views are mapped (a hot date); otherwise empty, and the reader reads as it did before
  */
 public record BulkRequest(String kind, AsOf asOf, List<String> columns, List<String> vectorColumns, List<ScanRequest.Filter> where,
-        KeyRange range) {
+        KeyRange range, boolean mappedOnly) {
+    /** Any answer: mapped when the source can, otherwise the default one. */
+    public BulkRequest(String kind, AsOf asOf, List<String> columns, List<String> vectorColumns, List<ScanRequest.Filter> where, KeyRange range) {
+        this(kind, asOf, columns, vectorColumns, where, range, false);
+    }
+
     public BulkRequest {
         columns = columns == null ? List.of() : List.copyOf(columns);
         vectorColumns = vectorColumns == null ? List.of() : List.copyOf(vectorColumns);

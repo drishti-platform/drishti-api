@@ -3,6 +3,8 @@
 
 ## Unreleased (i12)
 
+- **Bulk door over the engine API's views (i12 H7, Fable A2).** `SourcePlugin.bulk(BulkRequest)` returns `BulkRead` (`Columns`, `DoubleVectors`/`FloatVectors`, ids, mixed side field, hot stamp; closed with the lease); the default is built from `columns`/`vectors` so every connector answers it unchanged; `ColumnSet.view()` is the no-copy `Columns` over its arrays; `BulkRequest.mappedOnly` asks for a mapped answer only; `api.hot.HotStamping` lets a source entry builder name its day stamps. Additive.
+
 - **Hot types move to the plugin API (Fable A1).** `api.hot` (drishti-plugin-api): HotBuilder, HotInputs, HotView, HotMapper, HotMapping, HotLease, HotStamp, HotSpec, HotTarget, Tier and the new HotAccess (register, lease, warm); `SourceContext.hot()` (default empty). `api.kernel.hot` keeps the admin side; `HotMemory extends HotAccess`. Never released under 0.11.0.
 
 - **Hot memory API (i12 H2).** `drishti-kernel-api`: package `api.kernel.hot` (PREVIEW): `HotMemory` (register, lease, warm, status, pin, unpin, schedule, delete, health), `HotSpec`, `HotBuilder`, `HotInputs`, `HotLease`, `HotView`, `HotStamp`, `HotFilter`, `HotStatus`, `Tier`, `HotMapper`, `HotMapping`, `ScheduleId`, `DeleteResult`, `HotHealth`. The entry key is (target, date, variant): a variant is a currency or a shard (`[a-z0-9-]{1,32}`, `""` the base book); `lease`/`warm` take a variant, `HotFilter.variant`, `HotBuilder.variants(date)` says what warm-up builds, window, roll, pins and tier are per date. The development version is 0.12.0-SNAPSHOT (additive over 0.11.0; 0.12.0 also carries the S7 hand-over API). A query leases a (target, date) and never sees the tier; the implementation is the server's.

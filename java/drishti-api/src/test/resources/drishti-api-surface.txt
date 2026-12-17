@@ -31,8 +31,10 @@
   BulkRead public java.util.Map<java.lang.String, java.lang.Object[]> com.ash.drishtiplatform.api.BulkRead.mixed()
   BulkRead public static final java.lang.String com.ash.drishtiplatform.api.BulkRead.ID_COLUMN
   BulkRead public void com.ash.drishtiplatform.api.BulkRead.close()
+  BulkRequest public boolean com.ash.drishtiplatform.api.BulkRequest.mappedOnly()
   BulkRequest public com.ash.drishtiplatform.api.AsOf com.ash.drishtiplatform.api.BulkRequest.asOf()
   BulkRequest public com.ash.drishtiplatform.api.BulkRequest(java.lang.String,com.ash.drishtiplatform.api.AsOf,java.util.List<java.lang.String>,java.util.List<java.lang.String>,java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter>,com.ash.drishtiplatform.api.KeyRange)
+  BulkRequest public com.ash.drishtiplatform.api.BulkRequest(java.lang.String,com.ash.drishtiplatform.api.AsOf,java.util.List<java.lang.String>,java.util.List<java.lang.String>,java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter>,com.ash.drishtiplatform.api.KeyRange,boolean)
   BulkRequest public com.ash.drishtiplatform.api.KeyRange com.ash.drishtiplatform.api.BulkRequest.range()
   BulkRequest public final boolean com.ash.drishtiplatform.api.BulkRequest.equals(java.lang.Object)
   BulkRequest public final int com.ash.drishtiplatform.api.BulkRequest.hashCode()
@@ -910,6 +912,7 @@
   hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.hot.HotStamp.asOfCommitted()
   hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.hot.HotStamp.checkedAt()
   hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.hot.HotStamp.refreshedAt()
+  hot.HotStamping public abstract java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.hot.HotStamping.dayStamps(java.time.LocalDate) throws java.io.IOException
   hot.HotTarget public com.ash.drishtiplatform.api.hot.HotTarget(java.lang.String,java.lang.String)
   hot.HotTarget public final boolean com.ash.drishtiplatform.api.hot.HotTarget.equals(java.lang.Object)
   hot.HotTarget public final int com.ash.drishtiplatform.api.hot.HotTarget.hashCode()
@@ -1141,6 +1144,7 @@ hot.HotMapper
 hot.HotMapping
 hot.HotSpec
 hot.HotStamp
+hot.HotStamping
 hot.HotTarget
 hot.HotView
 hot.Tier
