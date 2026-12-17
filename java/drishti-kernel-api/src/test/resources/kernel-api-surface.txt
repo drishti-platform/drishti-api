@@ -264,6 +264,124 @@
   home.MeasureSource$LimitTable public java.lang.String com.ash.drishtiplatform.api.kernel.home.MeasureSource$LimitTable.subjectKind()
   home.MeasureSource$LimitTable public java.lang.String com.ash.drishtiplatform.api.kernel.home.MeasureSource$LimitTable.table()
   home.MeasureSource$LimitTable public java.util.List<java.lang.String> com.ash.drishtiplatform.api.kernel.home.MeasureSource$LimitTable.extras()
+  hot.DeleteResult public final boolean com.ash.drishtiplatform.api.kernel.hot.DeleteResult.equals(java.lang.Object)
+  hot.DeleteResult public final int com.ash.drishtiplatform.api.kernel.hot.DeleteResult.hashCode()
+  hot.DeleteResult public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.DeleteResult.toString()
+  hot.DeleteResult public int com.ash.drishtiplatform.api.kernel.hot.DeleteResult.deleted()
+  hot.DeleteResult public int com.ash.drishtiplatform.api.kernel.hot.DeleteResult.marked()
+  hot.DeleteResult public java.util.List<java.lang.String> com.ash.drishtiplatform.api.kernel.hot.DeleteResult.refused()
+  hot.DeleteResult public long com.ash.drishtiplatform.api.kernel.hot.DeleteResult.bytes()
+  hot.HotBuilder public abstract com.ash.drishtiplatform.api.kernel.hot.HotView com.ash.drishtiplatform.api.kernel.hot.HotBuilder.open(java.nio.file.Path,com.ash.drishtiplatform.api.kernel.hot.HotMapper) throws java.io.IOException
+  hot.HotBuilder public abstract java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotBuilder.formatId()
+  hot.HotBuilder public abstract java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotBuilder.inputsDigest(com.ash.drishtiplatform.api.kernel.hot.HotInputs)
+  hot.HotBuilder public abstract void com.ash.drishtiplatform.api.kernel.hot.HotBuilder.build(com.ash.drishtiplatform.api.kernel.hot.HotInputs,java.nio.file.Path) throws java.io.IOException
+  hot.HotFilter public boolean com.ash.drishtiplatform.api.kernel.hot.HotFilter.isAll()
+  hot.HotFilter public final boolean com.ash.drishtiplatform.api.kernel.hot.HotFilter.equals(java.lang.Object)
+  hot.HotFilter public final int com.ash.drishtiplatform.api.kernel.hot.HotFilter.hashCode()
+  hot.HotFilter public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotFilter.toString()
+  hot.HotFilter public java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.kernel.hot.HotFilter.module()
+  hot.HotFilter public java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.kernel.hot.HotFilter.target()
+  hot.HotFilter public java.util.Optional<java.time.LocalDate> com.ash.drishtiplatform.api.kernel.hot.HotFilter.date()
+  hot.HotHealth public com.ash.drishtiplatform.api.kernel.hot.HotHealth$Level com.ash.drishtiplatform.api.kernel.hot.HotHealth.level()
+  hot.HotHealth public final boolean com.ash.drishtiplatform.api.kernel.hot.HotHealth.equals(java.lang.Object)
+  hot.HotHealth public final int com.ash.drishtiplatform.api.kernel.hot.HotHealth.hashCode()
+  hot.HotHealth public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotHealth.toString()
+  hot.HotHealth public java.time.Instant com.ash.drishtiplatform.api.kernel.hot.HotHealth.checkedAt()
+  hot.HotHealth public java.util.List<java.lang.String> com.ash.drishtiplatform.api.kernel.hot.HotHealth.reasons()
+  hot.HotHealth$Level public static com.ash.drishtiplatform.api.kernel.hot.HotHealth$Level com.ash.drishtiplatform.api.kernel.hot.HotHealth$Level.valueOf(java.lang.String)
+  hot.HotHealth$Level public static com.ash.drishtiplatform.api.kernel.hot.HotHealth$Level[] com.ash.drishtiplatform.api.kernel.hot.HotHealth$Level.values()
+  hot.HotInputs public final boolean com.ash.drishtiplatform.api.kernel.hot.HotInputs.equals(java.lang.Object)
+  hot.HotInputs public final int com.ash.drishtiplatform.api.kernel.hot.HotInputs.hashCode()
+  hot.HotInputs public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotInputs.toString()
+  hot.HotInputs public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotInputs.target()
+  hot.HotInputs public java.time.LocalDate com.ash.drishtiplatform.api.kernel.hot.HotInputs.date()
+  hot.HotInputs public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.kernel.hot.HotInputs.dayStamps()
+  hot.HotInputs public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.kernel.hot.HotInputs.parameters()
+  hot.HotLease public abstract <V extends com.ash.drishtiplatform.api.kernel.hot.HotView> V com.ash.drishtiplatform.api.kernel.hot.HotLease.view(java.lang.Class<V>)
+  hot.HotLease public abstract com.ash.drishtiplatform.api.kernel.hot.HotStamp com.ash.drishtiplatform.api.kernel.hot.HotLease.stamp()
+  hot.HotLease public abstract com.ash.drishtiplatform.api.kernel.hot.Tier com.ash.drishtiplatform.api.kernel.hot.HotLease.tier()
+  hot.HotLease public abstract void com.ash.drishtiplatform.api.kernel.hot.HotLease.close()
+  hot.HotMapper public abstract com.ash.drishtiplatform.api.kernel.hot.HotMapping com.ash.drishtiplatform.api.kernel.hot.HotMapper.map(java.nio.file.Path) throws java.io.IOException
+  hot.HotMapping public final boolean com.ash.drishtiplatform.api.kernel.hot.HotMapping.equals(java.lang.Object)
+  hot.HotMapping public final int com.ash.drishtiplatform.api.kernel.hot.HotMapping.hashCode()
+  hot.HotMapping public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotMapping.toString()
+  hot.HotMapping public java.lang.Runnable com.ash.drishtiplatform.api.kernel.hot.HotMapping.release()
+  hot.HotMapping public java.nio.ByteBuffer com.ash.drishtiplatform.api.kernel.hot.HotMapping.buffer()
+  hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.DeleteResult com.ash.drishtiplatform.api.kernel.hot.HotMemory.delete(com.ash.drishtiplatform.api.kernel.hot.HotFilter)
+  hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.HotHealth com.ash.drishtiplatform.api.kernel.hot.HotMemory.health()
+  hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.HotLease com.ash.drishtiplatform.api.kernel.hot.HotMemory.lease(java.lang.String,java.time.LocalDate) throws java.io.IOException
+  hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.HotStatus com.ash.drishtiplatform.api.kernel.hot.HotMemory.status(com.ash.drishtiplatform.api.kernel.hot.HotFilter)
+  hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.HotTarget com.ash.drishtiplatform.api.kernel.hot.HotMemory.register(com.ash.drishtiplatform.api.kernel.hot.HotSpec)
+  hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.ScheduleId com.ash.drishtiplatform.api.kernel.hot.HotMemory.schedule(java.lang.String,java.time.LocalDate,com.ash.drishtiplatform.api.kernel.hot.Tier,java.time.Instant)
+  hot.HotMemory public abstract java.util.List<com.ash.drishtiplatform.api.kernel.hot.ScheduleId> com.ash.drishtiplatform.api.kernel.hot.HotMemory.schedules()
+  hot.HotMemory public abstract java.util.concurrent.CompletableFuture<com.ash.drishtiplatform.api.kernel.hot.HotStamp> com.ash.drishtiplatform.api.kernel.hot.HotMemory.warm(java.lang.String,java.time.LocalDate)
+  hot.HotMemory public abstract void com.ash.drishtiplatform.api.kernel.hot.HotMemory.pin(java.lang.String,java.time.LocalDate,com.ash.drishtiplatform.api.kernel.hot.Tier)
+  hot.HotMemory public abstract void com.ash.drishtiplatform.api.kernel.hot.HotMemory.unpin(java.lang.String,java.time.LocalDate)
+  hot.HotSpec public boolean com.ash.drishtiplatform.api.kernel.hot.HotSpec.warmAtStart()
+  hot.HotSpec public com.ash.drishtiplatform.api.kernel.hot.HotBuilder com.ash.drishtiplatform.api.kernel.hot.HotSpec.builder()
+  hot.HotSpec public final boolean com.ash.drishtiplatform.api.kernel.hot.HotSpec.equals(java.lang.Object)
+  hot.HotSpec public final int com.ash.drishtiplatform.api.kernel.hot.HotSpec.hashCode()
+  hot.HotSpec public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotSpec.toString()
+  hot.HotSpec public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotSpec.module()
+  hot.HotSpec public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotSpec.target()
+  hot.HotSpec public java.util.List<java.lang.String> com.ash.drishtiplatform.api.kernel.hot.HotSpec.tables()
+  hot.HotSpec public java.util.OptionalInt com.ash.drishtiplatform.api.kernel.hot.HotSpec.residentDates()
+  hot.HotSpec public java.util.OptionalInt com.ash.drishtiplatform.api.kernel.hot.HotSpec.windowDates()
+  hot.HotStamp public final boolean com.ash.drishtiplatform.api.kernel.hot.HotStamp.equals(java.lang.Object)
+  hot.HotStamp public final int com.ash.drishtiplatform.api.kernel.hot.HotStamp.hashCode()
+  hot.HotStamp public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStamp.toString()
+  hot.HotStamp public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStamp.asOf()
+  hot.HotStamp public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStamp.inputsDigest()
+  hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.kernel.hot.HotStamp.asOfCommitted()
+  hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.kernel.hot.HotStamp.checkedAt()
+  hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.kernel.hot.HotStamp.refreshedAt()
+  hot.HotStatus public final boolean com.ash.drishtiplatform.api.kernel.hot.HotStatus.equals(java.lang.Object)
+  hot.HotStatus public final int com.ash.drishtiplatform.api.kernel.hot.HotStatus.hashCode()
+  hot.HotStatus public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus.toString()
+  hot.HotStatus public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus.residentMode()
+  hot.HotStatus public java.util.List<com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry> com.ash.drishtiplatform.api.kernel.hot.HotStatus.entries()
+  hot.HotStatus public java.util.List<com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target> com.ash.drishtiplatform.api.kernel.hot.HotStatus.targets()
+  hot.HotStatus public long com.ash.drishtiplatform.api.kernel.hot.HotStatus.diskBytes()
+  hot.HotStatus public long com.ash.drishtiplatform.api.kernel.hot.HotStatus.mappedBytes()
+  hot.HotStatus public long com.ash.drishtiplatform.api.kernel.hot.HotStatus.residentBytes()
+  hot.HotStatus$Entry public boolean com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.deletePending()
+  hot.HotStatus$Entry public boolean com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.pinned()
+  hot.HotStatus$Entry public com.ash.drishtiplatform.api.kernel.hot.HotStamp com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.stamp()
+  hot.HotStatus$Entry public com.ash.drishtiplatform.api.kernel.hot.Tier com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.tier()
+  hot.HotStatus$Entry public final boolean com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.equals(java.lang.Object)
+  hot.HotStatus$Entry public final int com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.hashCode()
+  hot.HotStatus$Entry public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.toString()
+  hot.HotStatus$Entry public int com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.leases()
+  hot.HotStatus$Entry public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.file()
+  hot.HotStatus$Entry public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.module()
+  hot.HotStatus$Entry public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.state()
+  hot.HotStatus$Entry public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.target()
+  hot.HotStatus$Entry public java.time.LocalDate com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.date()
+  hot.HotStatus$Entry public long com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry.bytes()
+  hot.HotStatus$Target public final boolean com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.equals(java.lang.Object)
+  hot.HotStatus$Target public final int com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.hashCode()
+  hot.HotStatus$Target public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.toString()
+  hot.HotStatus$Target public int com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.wanted()
+  hot.HotStatus$Target public int com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.warmed()
+  hot.HotStatus$Target public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.module()
+  hot.HotStatus$Target public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.target()
+  hot.HotStatus$Target public java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.lastError()
+  hot.HotStatus$Target public java.util.Optional<java.time.Instant> com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.lastFinish()
+  hot.HotStatus$Target public java.util.Optional<java.time.Instant> com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.lastStart()
+  hot.HotStatus$Target public java.util.Optional<java.time.LocalDate> com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target.inWork()
+  hot.HotTarget public final boolean com.ash.drishtiplatform.api.kernel.hot.HotTarget.equals(java.lang.Object)
+  hot.HotTarget public final int com.ash.drishtiplatform.api.kernel.hot.HotTarget.hashCode()
+  hot.HotTarget public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotTarget.toString()
+  hot.HotTarget public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotTarget.module()
+  hot.HotTarget public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotTarget.target()
+  hot.HotView public abstract void com.ash.drishtiplatform.api.kernel.hot.HotView.close()
+  hot.ScheduleId public final boolean com.ash.drishtiplatform.api.kernel.hot.ScheduleId.equals(java.lang.Object)
+  hot.ScheduleId public final int com.ash.drishtiplatform.api.kernel.hot.ScheduleId.hashCode()
+  hot.ScheduleId public final java.lang.String com.ash.drishtiplatform.api.kernel.hot.ScheduleId.toString()
+  hot.ScheduleId public java.lang.String com.ash.drishtiplatform.api.kernel.hot.ScheduleId.id()
+  hot.Tier public static com.ash.drishtiplatform.api.kernel.hot.Tier com.ash.drishtiplatform.api.kernel.hot.Tier.parse(java.lang.String)
+  hot.Tier public static com.ash.drishtiplatform.api.kernel.hot.Tier com.ash.drishtiplatform.api.kernel.hot.Tier.valueOf(java.lang.String)
+  hot.Tier public static com.ash.drishtiplatform.api.kernel.hot.Tier[] com.ash.drishtiplatform.api.kernel.hot.Tier.values()
   ledger.StampedDocument public abstract boolean com.ash.drishtiplatform.api.kernel.ledger.StampedDocument.removed()
   ledger.StampedDocument public abstract java.lang.String com.ash.drishtiplatform.api.kernel.ledger.StampedDocument.document()
   ledger.StampedDocument public abstract java.lang.String com.ash.drishtiplatform.api.kernel.ledger.StampedDocument.name()
@@ -566,6 +684,25 @@ home.HomeTable
 home.HomeTable$Context
 home.MeasureSource
 home.MeasureSource$LimitTable
+hot.DeleteResult
+hot.HotBuilder
+hot.HotFilter
+hot.HotHealth
+hot.HotHealth$Level
+hot.HotInputs
+hot.HotLease
+hot.HotMapper
+hot.HotMapping
+hot.HotMemory
+hot.HotSpec
+hot.HotStamp
+hot.HotStatus
+hot.HotStatus$Entry
+hot.HotStatus$Target
+hot.HotTarget
+hot.HotView
+hot.ScheduleId
+hot.Tier
 ledger.StampedDocument
 module.ActiveModules
 module.Answers

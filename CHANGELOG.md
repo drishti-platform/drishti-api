@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## Unreleased (i12)
+
+- **Hot memory API (i12 H2).** `drishti-kernel-api`: package `api.kernel.hot` (PREVIEW): `HotMemory` (register, lease, warm, status, pin, unpin, schedule, delete, health), `HotSpec`, `HotBuilder`, `HotInputs`, `HotLease`, `HotView`, `HotStamp`, `HotFilter`, `HotStatus`, `Tier`, `HotMapper`, `HotMapping`, `ScheduleId`, `DeleteResult`, `HotHealth`. A query leases a (target, date) and never sees the tier; the implementation is the server's.
+
 ## 0.11.0 (2026-12-15): i11, pre-1.0
 
 1.0.0 is declared with the Python SDK and the closed published surface.
