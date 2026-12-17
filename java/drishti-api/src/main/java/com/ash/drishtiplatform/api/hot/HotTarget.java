@@ -13,10 +13,8 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.hot;
+package com.ash.drishtiplatform.api.hot;
 
-import java.nio.ByteBuffer;
-
-/** PREVIEW. A read-only mapping of a hot file and what releases it. The builder holds no heap copy of the bulk data behind {@code buffer}. */
-public record HotMapping(ByteBuffer buffer, Runnable release) {
+/** PREVIEW. A registered target (the answer of {@code register}). */
+public record HotTarget(String target, String module) {
 }

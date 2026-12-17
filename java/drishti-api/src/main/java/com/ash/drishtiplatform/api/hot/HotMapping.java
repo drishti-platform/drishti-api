@@ -13,19 +13,10 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.hot;
+package com.ash.drishtiplatform.api.hot;
 
-import java.io.Closeable;
+import java.nio.ByteBuffer;
 
-/** PREVIEW. A reference-counted hold of one entry for one request: a leased file is never unmapped or deleted. Closed with the request. */
-public interface HotLease extends Closeable {
-    HotStamp stamp();
-
-    /** The tier that answered (for status and tests; a reader must not branch on it). */
-    Tier tier();
-
-    <V extends HotView> V view(Class<V> type);
-
-    @Override
-    void close();
+/** PREVIEW. A read-only mapping of a hot file and what releases it. The builder holds no heap copy of the bulk data behind {@code buffer}. */
+public record HotMapping(ByteBuffer buffer, Runnable release) {
 }

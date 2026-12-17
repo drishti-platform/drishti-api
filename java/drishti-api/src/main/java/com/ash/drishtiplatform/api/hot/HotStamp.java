@@ -13,8 +13,10 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.hot;
+package com.ash.drishtiplatform.api.hot;
 
-/** PREVIEW. A registered target (the answer of {@code register}). */
-public record HotTarget(String target, String module) {
+import java.time.Instant;
+
+/** PREVIEW. The truth about an answer: which data it is as of, when it was built, when it was last checked against the store. Holds no user data. */
+public record HotStamp(String asOf, Instant asOfCommitted, Instant refreshedAt, Instant checkedAt, String inputsDigest) {
 }

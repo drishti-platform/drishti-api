@@ -13,10 +13,12 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.hot;
+package com.ash.drishtiplatform.api.hot;
 
-import java.time.Instant;
+import java.io.Closeable;
 
-/** PREVIEW. The truth about an answer: which data it is as of, when it was built, when it was last checked against the store. Holds no user data. */
-public record HotStamp(String asOf, Instant asOfCommitted, Instant refreshedAt, Instant checkedAt, String inputsDigest) {
+/** PREVIEW. What a builder opens over a mapped file: columns, vectors, a module matrix. Read-only; closed by the service when the entry is unmapped, never by a reader. */
+public interface HotView extends Closeable {
+    @Override
+    void close();
 }

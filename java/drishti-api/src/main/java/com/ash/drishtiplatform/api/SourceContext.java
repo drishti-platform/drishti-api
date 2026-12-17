@@ -15,9 +15,11 @@
  */
 package com.ash.drishtiplatform.api;
 
+import com.ash.drishtiplatform.api.hot.HotAccess;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ScheduledExecutorService;
 
 /**
@@ -41,6 +43,14 @@ public interface SourceContext {
      */
     default EntityReader reader() {
         throw new UnsupportedOperationException("this host does not let connectors read other kinds");
+    }
+
+    /**
+     * The node's hot memory: a plugin registers a target and leases dates through it. Empty when the host has none (tests, other hosts): every
+     * date then reads cold.
+     */
+    default Optional<HotAccess> hot() {
+        return Optional.empty();
     }
 
     /** The setting {@code key}, or {@code fallback} when it is absent or blank. */

@@ -13,12 +13,9 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.hot;
-
-import java.io.Closeable;
-
-/** PREVIEW. What a builder opens over a mapped file: columns, vectors, a module matrix. Read-only; closed by the service when the entry is unmapped, never by a reader. */
-public interface HotView extends Closeable {
-    @Override
-    void close();
-}
+/**
+ * PREVIEW. The hot-memory types a plugin or a module uses: what it builds ({@link com.ash.drishtiplatform.api.hot.HotBuilder}), what it leases
+ * ({@link com.ash.drishtiplatform.api.hot.HotLease}) and the one door ({@link com.ash.drishtiplatform.api.hot.HotAccess}). The admin side
+ * (status, pin, schedule, delete, health) is {@code api.kernel.hot.HotMemory}, which a plugin never sees.
+ */
+package com.ash.drishtiplatform.api.hot;

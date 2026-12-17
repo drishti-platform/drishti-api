@@ -15,35 +15,18 @@
  */
 package com.ash.drishtiplatform.api.kernel.hot;
 
-import java.io.IOException;
+import com.ash.drishtiplatform.api.hot.HotAccess;
+import com.ash.drishtiplatform.api.hot.Tier;
+
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * PREVIEW. The one hot-memory service of a server node (docs: i12 hybrid memory design). A module declares a target; queries lease a date and
  * never see the tier. Admin calls (pin, unpin, schedule, delete) need the admin role at the HTTP edge and are audited by the server.
  */
-public interface HotMemory {
-    /** Declares a target; idempotent for an equal spec. */
-    HotTarget register(HotSpec spec);
-
-    /** Any tier: a hot date is a view over the mapped file, a cold date builds a transient entry or reads through. Joins a running build. */
-    default HotLease lease(String target, LocalDate date) throws IOException {
-        return lease(target, date, "");
-    }
-
-    /** As above for one variant of the date (a currency, a shard; {@code ""} the base book). Window, roll, pins and tier are per DATE: variants move together. */
-    HotLease lease(String target, LocalDate date, String variant) throws IOException;
-
-    /** Idempotent, single-flight: one build per (target, date); a second caller joins the same future. */
-    default CompletableFuture<HotStamp> warm(String target, LocalDate date) {
-        return warm(target, date, "");
-    }
-
-    CompletableFuture<HotStamp> warm(String target, LocalDate date, String variant);
-
+public interface HotMemory extends HotAccess {
     HotStatus status(HotFilter filter);
 
     /** RESIDENT or MAPPED; exempt from the roll and from clean-up. */

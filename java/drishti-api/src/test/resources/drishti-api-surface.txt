@@ -280,6 +280,7 @@
   SourceContext public abstract java.util.concurrent.ScheduledExecutorService com.ash.drishtiplatform.api.SourceContext.scheduler()
   SourceContext public default com.ash.drishtiplatform.api.EntityReader com.ash.drishtiplatform.api.SourceContext.reader()
   SourceContext public default java.lang.String com.ash.drishtiplatform.api.SourceContext.setting(java.lang.String,java.lang.String)
+  SourceContext public default java.util.Optional<com.ash.drishtiplatform.api.hot.HotAccess> com.ash.drishtiplatform.api.SourceContext.hot()
   SourcePlugin public abstract com.ash.drishtiplatform.api.PluginManifest com.ash.drishtiplatform.api.SourcePlugin.manifest()
   SourcePlugin public abstract java.util.Optional<com.ash.drishtiplatform.api.EntityDocument> com.ash.drishtiplatform.api.SourcePlugin.fetch(com.ash.drishtiplatform.api.EntityRef) throws java.lang.Exception
   SourcePlugin public abstract void com.ash.drishtiplatform.api.SourcePlugin.start(com.ash.drishtiplatform.api.SourceContext) throws java.lang.Exception
@@ -828,6 +829,70 @@
   extension.Extensions public static java.util.List<java.lang.String> com.ash.drishtiplatform.api.extension.Extensions.describe(java.lang.String)
   extension.Extensions public static long com.ash.drishtiplatform.api.extension.Extensions.changes()
   extension.Extensions public static long com.ash.drishtiplatform.api.extension.Extensions.version()
+  hot.HotAccess public abstract com.ash.drishtiplatform.api.hot.HotLease com.ash.drishtiplatform.api.hot.HotAccess.lease(java.lang.String,java.time.LocalDate,java.lang.String) throws java.io.IOException
+  hot.HotAccess public abstract com.ash.drishtiplatform.api.hot.HotTarget com.ash.drishtiplatform.api.hot.HotAccess.register(com.ash.drishtiplatform.api.hot.HotSpec)
+  hot.HotAccess public abstract java.util.concurrent.CompletableFuture<com.ash.drishtiplatform.api.hot.HotStamp> com.ash.drishtiplatform.api.hot.HotAccess.warm(java.lang.String,java.time.LocalDate,java.lang.String)
+  hot.HotAccess public default com.ash.drishtiplatform.api.hot.HotLease com.ash.drishtiplatform.api.hot.HotAccess.lease(java.lang.String,java.time.LocalDate) throws java.io.IOException
+  hot.HotAccess public default java.util.concurrent.CompletableFuture<com.ash.drishtiplatform.api.hot.HotStamp> com.ash.drishtiplatform.api.hot.HotAccess.warm(java.lang.String,java.time.LocalDate)
+  hot.HotBuilder public abstract com.ash.drishtiplatform.api.hot.HotView com.ash.drishtiplatform.api.hot.HotBuilder.open(java.nio.file.Path,com.ash.drishtiplatform.api.hot.HotMapper) throws java.io.IOException
+  hot.HotBuilder public abstract java.lang.String com.ash.drishtiplatform.api.hot.HotBuilder.formatId()
+  hot.HotBuilder public abstract java.lang.String com.ash.drishtiplatform.api.hot.HotBuilder.inputsDigest(com.ash.drishtiplatform.api.hot.HotInputs)
+  hot.HotBuilder public abstract void com.ash.drishtiplatform.api.hot.HotBuilder.build(com.ash.drishtiplatform.api.hot.HotInputs,java.nio.file.Path) throws java.io.IOException
+  hot.HotBuilder public default java.util.List<java.lang.String> com.ash.drishtiplatform.api.hot.HotBuilder.variants(java.time.LocalDate)
+  hot.HotInputs public com.ash.drishtiplatform.api.hot.HotInputs(java.lang.String,java.time.LocalDate,java.lang.String,java.util.Map<java.lang.String, java.lang.String>,java.util.Map<java.lang.String, java.lang.String>)
+  hot.HotInputs public com.ash.drishtiplatform.api.hot.HotInputs(java.lang.String,java.time.LocalDate,java.util.Map<java.lang.String, java.lang.String>,java.util.Map<java.lang.String, java.lang.String>)
+  hot.HotInputs public final boolean com.ash.drishtiplatform.api.hot.HotInputs.equals(java.lang.Object)
+  hot.HotInputs public final int com.ash.drishtiplatform.api.hot.HotInputs.hashCode()
+  hot.HotInputs public final java.lang.String com.ash.drishtiplatform.api.hot.HotInputs.toString()
+  hot.HotInputs public java.lang.String com.ash.drishtiplatform.api.hot.HotInputs.target()
+  hot.HotInputs public java.lang.String com.ash.drishtiplatform.api.hot.HotInputs.variant()
+  hot.HotInputs public java.time.LocalDate com.ash.drishtiplatform.api.hot.HotInputs.date()
+  hot.HotInputs public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.hot.HotInputs.dayStamps()
+  hot.HotInputs public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.hot.HotInputs.parameters()
+  hot.HotLease public abstract <V extends com.ash.drishtiplatform.api.hot.HotView> V com.ash.drishtiplatform.api.hot.HotLease.view(java.lang.Class<V>)
+  hot.HotLease public abstract com.ash.drishtiplatform.api.hot.HotStamp com.ash.drishtiplatform.api.hot.HotLease.stamp()
+  hot.HotLease public abstract com.ash.drishtiplatform.api.hot.Tier com.ash.drishtiplatform.api.hot.HotLease.tier()
+  hot.HotLease public abstract void com.ash.drishtiplatform.api.hot.HotLease.close()
+  hot.HotMapper public abstract com.ash.drishtiplatform.api.hot.HotMapping com.ash.drishtiplatform.api.hot.HotMapper.map(java.nio.file.Path) throws java.io.IOException
+  hot.HotMapping public com.ash.drishtiplatform.api.hot.HotMapping(java.nio.ByteBuffer,java.lang.Runnable)
+  hot.HotMapping public final boolean com.ash.drishtiplatform.api.hot.HotMapping.equals(java.lang.Object)
+  hot.HotMapping public final int com.ash.drishtiplatform.api.hot.HotMapping.hashCode()
+  hot.HotMapping public final java.lang.String com.ash.drishtiplatform.api.hot.HotMapping.toString()
+  hot.HotMapping public java.lang.Runnable com.ash.drishtiplatform.api.hot.HotMapping.release()
+  hot.HotMapping public java.nio.ByteBuffer com.ash.drishtiplatform.api.hot.HotMapping.buffer()
+  hot.HotSpec public boolean com.ash.drishtiplatform.api.hot.HotSpec.warmAtStart()
+  hot.HotSpec public com.ash.drishtiplatform.api.hot.HotBuilder com.ash.drishtiplatform.api.hot.HotSpec.builder()
+  hot.HotSpec public com.ash.drishtiplatform.api.hot.HotSpec(java.lang.String,java.lang.String,java.util.List<java.lang.String>,com.ash.drishtiplatform.api.hot.HotBuilder,java.util.OptionalInt,java.util.OptionalInt,boolean)
+  hot.HotSpec public final boolean com.ash.drishtiplatform.api.hot.HotSpec.equals(java.lang.Object)
+  hot.HotSpec public final int com.ash.drishtiplatform.api.hot.HotSpec.hashCode()
+  hot.HotSpec public final java.lang.String com.ash.drishtiplatform.api.hot.HotSpec.toString()
+  hot.HotSpec public java.lang.String com.ash.drishtiplatform.api.hot.HotSpec.module()
+  hot.HotSpec public java.lang.String com.ash.drishtiplatform.api.hot.HotSpec.target()
+  hot.HotSpec public java.util.List<java.lang.String> com.ash.drishtiplatform.api.hot.HotSpec.tables()
+  hot.HotSpec public java.util.OptionalInt com.ash.drishtiplatform.api.hot.HotSpec.residentDates()
+  hot.HotSpec public java.util.OptionalInt com.ash.drishtiplatform.api.hot.HotSpec.windowDates()
+  hot.HotStamp public com.ash.drishtiplatform.api.hot.HotStamp(java.lang.String,java.time.Instant,java.time.Instant,java.time.Instant,java.lang.String)
+  hot.HotStamp public final boolean com.ash.drishtiplatform.api.hot.HotStamp.equals(java.lang.Object)
+  hot.HotStamp public final int com.ash.drishtiplatform.api.hot.HotStamp.hashCode()
+  hot.HotStamp public final java.lang.String com.ash.drishtiplatform.api.hot.HotStamp.toString()
+  hot.HotStamp public java.lang.String com.ash.drishtiplatform.api.hot.HotStamp.asOf()
+  hot.HotStamp public java.lang.String com.ash.drishtiplatform.api.hot.HotStamp.inputsDigest()
+  hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.hot.HotStamp.asOfCommitted()
+  hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.hot.HotStamp.checkedAt()
+  hot.HotStamp public java.time.Instant com.ash.drishtiplatform.api.hot.HotStamp.refreshedAt()
+  hot.HotTarget public com.ash.drishtiplatform.api.hot.HotTarget(java.lang.String,java.lang.String)
+  hot.HotTarget public final boolean com.ash.drishtiplatform.api.hot.HotTarget.equals(java.lang.Object)
+  hot.HotTarget public final int com.ash.drishtiplatform.api.hot.HotTarget.hashCode()
+  hot.HotTarget public final java.lang.String com.ash.drishtiplatform.api.hot.HotTarget.toString()
+  hot.HotTarget public java.lang.String com.ash.drishtiplatform.api.hot.HotTarget.module()
+  hot.HotTarget public java.lang.String com.ash.drishtiplatform.api.hot.HotTarget.target()
+  hot.HotView public abstract void com.ash.drishtiplatform.api.hot.HotView.close()
+  hot.Tier public static com.ash.drishtiplatform.api.hot.Tier com.ash.drishtiplatform.api.hot.Tier.parse(java.lang.String)
+  hot.Tier public static com.ash.drishtiplatform.api.hot.Tier com.ash.drishtiplatform.api.hot.Tier.valueOf(java.lang.String)
+  hot.Tier public static com.ash.drishtiplatform.api.hot.Tier[] com.ash.drishtiplatform.api.hot.Tier.values()
+  hot.Tier public static final com.ash.drishtiplatform.api.hot.Tier com.ash.drishtiplatform.api.hot.Tier.COLD
+  hot.Tier public static final com.ash.drishtiplatform.api.hot.Tier com.ash.drishtiplatform.api.hot.Tier.MAPPED
+  hot.Tier public static final com.ash.drishtiplatform.api.hot.Tier com.ash.drishtiplatform.api.hot.Tier.RESIDENT
   lifecycle.ComponentStats public com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts com.ash.drishtiplatform.api.lifecycle.ComponentStats.total()
   lifecycle.ComponentStats public com.ash.drishtiplatform.api.lifecycle.ComponentStats$Counts com.ash.drishtiplatform.api.lifecycle.ComponentStats.window()
   lifecycle.ComponentStats public com.ash.drishtiplatform.api.lifecycle.ComponentStats$Latency com.ash.drishtiplatform.api.lifecycle.ComponentStats.latency()
@@ -1036,6 +1101,17 @@ error.DrishtiException
 error.EnginePreparing
 error.ErrorCode
 extension.Extensions
+hot.HotAccess
+hot.HotBuilder
+hot.HotInputs
+hot.HotLease
+hot.HotMapper
+hot.HotMapping
+hot.HotSpec
+hot.HotStamp
+hot.HotTarget
+hot.HotView
+hot.Tier
 lifecycle.ComponentStats
 lifecycle.ComponentStats$Counts
 lifecycle.ComponentStats$Latency
