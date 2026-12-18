@@ -169,10 +169,12 @@
   EntityRef public static com.ash.drishtiplatform.api.EntityRef com.ash.drishtiplatform.api.EntityRef.of(java.lang.String,java.lang.String)
   Handover public com.ash.drishtiplatform.api.Handover$Kind com.ash.drishtiplatform.api.Handover.kind()
   Handover public com.ash.drishtiplatform.api.Handover(com.ash.drishtiplatform.api.Handover$Kind,java.net.URI,java.lang.String,long,com.ash.drishtiplatform.api.hot.HotStamp)
+  Handover public com.ash.drishtiplatform.api.Handover(com.ash.drishtiplatform.api.Handover$Kind,java.net.URI,java.lang.String,long,com.ash.drishtiplatform.api.hot.HotStamp,java.lang.String)
   Handover public com.ash.drishtiplatform.api.hot.HotStamp com.ash.drishtiplatform.api.Handover.stamp()
   Handover public final boolean com.ash.drishtiplatform.api.Handover.equals(java.lang.Object)
   Handover public final int com.ash.drishtiplatform.api.Handover.hashCode()
   Handover public final java.lang.String com.ash.drishtiplatform.api.Handover.toString()
+  Handover public java.lang.String com.ash.drishtiplatform.api.Handover.releaseCode()
   Handover public java.lang.String com.ash.drishtiplatform.api.Handover.ticket()
   Handover public java.net.URI com.ash.drishtiplatform.api.Handover.location()
   Handover public long com.ash.drishtiplatform.api.Handover.rows()
@@ -680,6 +682,7 @@
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.FLIGHT_ROWS_LIMIT
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.FLIGHT_SCOPE
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.FLIGHT_STOPPED
+  error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.FLIGHT_TICKET_RELEASED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.FLIGHT_TIME_LIMIT
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.FLIGHT_UNAUTHENTICATED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.FORBIDDEN

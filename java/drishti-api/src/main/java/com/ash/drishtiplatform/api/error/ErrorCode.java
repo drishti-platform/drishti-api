@@ -742,6 +742,8 @@ public enum ErrorCode {
     FLIGHT_RESUME_GONE("DRS-5609", 410),
     /** Arrow Flight: an administrator stopped the stream (Admin → Data out). */
     FLIGHT_STOPPED("DRS-5610", 409),
+    /** Arrow Flight: a mapped-file hand-over ticket was redeemed through Flight, which releases the host's hold; this is the normal end of a mapped hand-over, not a refusal of the person's request. */
+    FLIGHT_TICKET_RELEASED("DRS-5611", 400),
     /** Virtual tables (rupaka/TABLES_AND_MODELS.md): a table or model the catalogue does not hold. */
     TABLE_NOT_FOUND("DRS-9609", 404),
     /** Virtual tables: a read refused (a date the source does not hold, known-at without history, too many rows, a condition on a masked column, a reader no rule names). */

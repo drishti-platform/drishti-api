@@ -3,6 +3,8 @@
 
 ## Unreleased (i12)
 
+- **`ErrorCode.FLIGHT_TICKET_RELEASED` (`DRS-5611`) and `Handover.releaseCode` (i12 S7).** The normal end of a mapped hand-over has its own code, and the `Handover` of a mapped file names it (the 5-argument constructor stays; `releaseCode` is null there).
+
 - **`HotView.closeThen(Runnable)` (i12 H8).** Closes the view, then runs the hook once nothing reads it (default: at once after `close()`); a view that defers its unmap while a reader is inside overrides it. The API surface baseline is regenerated (it also lists the hand-over types).
 
 - **`HotAccess.problems()` (i12 H12).** What is wrong with the hot memory now, in words (default empty); a plugin adds it to its own health as DEGRADED.

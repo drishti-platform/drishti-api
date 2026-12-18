@@ -27,7 +27,13 @@ import java.net.URI;
  * @param ticket   the single-use ticket
  * @param rows     the rows, or -1 when not known
  * @param stamp    the truth about the answer, or null
+ * @param releaseCode for a mapped file: the code with which the server ends the redeem of the ticket through Flight (the normal end, the hold
+ *                 released), so a client tells that end from a real refusal by code, not by words; null otherwise
  */
-public record Handover(Kind kind, URI location, String ticket, long rows, HotStamp stamp) {
+public record Handover(Kind kind, URI location, String ticket, long rows, HotStamp stamp, String releaseCode) {
+    public Handover(Kind kind, URI location, String ticket, long rows, HotStamp stamp) {
+        this(kind, location, ticket, rows, stamp, null);
+    }
+
     public enum Kind { MAPPED_FILE, FLIGHT }
 }
