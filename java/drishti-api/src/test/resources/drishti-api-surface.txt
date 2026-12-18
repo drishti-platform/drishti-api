@@ -949,6 +949,7 @@
   hot.HotTarget public java.lang.String com.ash.drishtiplatform.api.hot.HotTarget.module()
   hot.HotTarget public java.lang.String com.ash.drishtiplatform.api.hot.HotTarget.target()
   hot.HotView public abstract void com.ash.drishtiplatform.api.hot.HotView.close()
+  hot.HotView public default java.util.List<java.lang.String> com.ash.drishtiplatform.api.hot.HotView.coldNotes()
   hot.HotView public default void com.ash.drishtiplatform.api.hot.HotView.closeThen(java.lang.Runnable)
   hot.Tier public static com.ash.drishtiplatform.api.hot.Tier com.ash.drishtiplatform.api.hot.Tier.parse(java.lang.String)
   hot.Tier public static com.ash.drishtiplatform.api.hot.Tier com.ash.drishtiplatform.api.hot.Tier.valueOf(java.lang.String)

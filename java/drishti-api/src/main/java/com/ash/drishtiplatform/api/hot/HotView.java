@@ -30,4 +30,12 @@ public interface HotView extends Closeable {
         close();
         afterUnmap.run();
     }
+
+    /**
+     * What this view cannot serve from the mapped file, in words (for example a column with a buffer over one mapping, which is read cold);
+     * the hot memory shows it in status and health. Default: nothing.
+     */
+    default java.util.List<String> coldNotes() {
+        return java.util.List.of();
+    }
 }
