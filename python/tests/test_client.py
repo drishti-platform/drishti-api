@@ -100,3 +100,20 @@ import pytest as _tag_pytest  # noqa: E402
 _TAGGED = ['kernel']
 _mine = globals().get('pytestmark', [])
 pytestmark = [*(_mine if isinstance(_mine, (list, tuple)) else [_mine]), *(getattr(_tag_pytest.mark, _t) for _t in _TAGGED)]
+
+
+def test_connection_reads_the_settings_in_one_place(monkeypatch):
+    from drishti_client import client, connection
+    for k in ("DRISHTI_URL", "DRISHTI_TOKEN", "DRISHTI_FLIGHT_URL"):
+        monkeypatch.delenv(k, raising=False)
+    with pytest.raises(ValueError, match="server's address"):
+        connection()
+    with pytest.raises(ValueError, match="personal API token"):
+        connection("http://x")
+    assert connection("http://x/", "t") == ("http://x", "t", None)
+    monkeypatch.setenv("DRISHTI_URL", "http://env/")
+    monkeypatch.setenv("DRISHTI_TOKEN", "env-token")
+    monkeypatch.setenv("DRISHTI_FLIGHT_URL", "grpc+tls://f:1")
+    assert connection() == ("http://env", "env-token", "grpc+tls://f:1")
+    assert connection("http://arg", "a", "grpc+tls://g:2") == ("http://arg", "a", "grpc+tls://g:2")
+    assert client("http://arg/", "a").token == "a"

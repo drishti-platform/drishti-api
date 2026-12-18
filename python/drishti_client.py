@@ -56,6 +56,25 @@ def _entity(kind: str, id_: str) -> tuple[str, dict]:
     return f"{k}/{urllib.parse.quote(id_, safe='')}", {}
 
 
+def connection(url: str | None = None, token: str | None = None, flight_url: str | None = None) -> tuple[str, str, str | None]:
+    """The one reader of the connection settings, for a library that connects as the caller (``drishti_lake.source``): the server's
+    address (``url``, else ``DRISHTI_URL``), the personal API token (else ``DRISHTI_TOKEN``) and the Flight address (else
+    ``DRISHTI_FLIGHT_URL``, or none). Unlike ``Drishti`` there is no default address: a missing address or token is refused in words
+    (``ValueError``)."""
+    url = url or os.environ.get("DRISHTI_URL")
+    if not url:
+        raise ValueError("give the server's address: url=... or DRISHTI_URL")
+    token = token or os.environ.get("DRISHTI_TOKEN")
+    if not token:
+        raise ValueError("give a personal API token: token=... or DRISHTI_TOKEN")
+    return url.rstrip("/"), token, flight_url or os.environ.get("DRISHTI_FLIGHT_URL") or None
+
+
+def client(url: str, token: str) -> "Drishti":
+    """The HTTP client of ``url`` as the token's owner."""
+    return Drishti(url, token)
+
+
 class Drishti:
     """A read-only client of one server: ``url`` (else ``DRISHTI_URL``, else ``http://localhost:18480``) and a personal API
     ``token`` (else ``DRISHTI_TOKEN``); every call reads as the token's owner."""
