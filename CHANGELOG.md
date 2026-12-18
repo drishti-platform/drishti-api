@@ -3,6 +3,12 @@
 
 ## Unreleased (i12)
 
+- **`api.hot.HotScope` and the readers in `HotStatus.Entry` (i12 H8-4).** An ambient reader scope per unit of work: `open(name)` (a nested
+  open joins), `hold(key, site, take)` (once per key per scope; the release runs at `close()`), `carry(...)` onto a worker, `bind()` around a
+  stream's batch, `detach()` to an asynchronous end, `readers(key)` for status. A hold with no scope is refused when
+  `drishti.hot.strict-scopes` is on, else counted (`unscopedReads()`) and reported once per call site. `HotStatus.Entry` gains `readers`,
+  `oldestReader` and `oldestReaderMillis` (the 12-argument constructor stays). Additive; surfaces regenerated.
+
 - **`HotView.coldNotes()` (i12 H7).** What a view cannot serve from its mapped file, in words (a column over one mapping is read cold); default empty. The hot memory shows it in status and health.
 
 - **`ErrorCode.FLIGHT_TICKET_RELEASED` (`DRS-5611`) and `Handover.releaseCode` (i12 S7).** The normal end of a mapped hand-over has its own code, and the `Handover` of a mapped file names it (the 5-argument constructor stays; `releaseCode` is null there).

@@ -30,9 +30,19 @@ public record HotStatus(String residentMode, List<Entry> entries, List<Target> t
         targets = List.copyOf(targets);
     }
 
-    /** One entry. {@code state} is one of BUILDING, MAPPED, RESIDENT, CLOSING, ON_DISK, DELETED. */
+    /**
+     * One entry. {@code state} is one of BUILDING, MAPPED, RESIDENT, CLOSING, ON_DISK, DELETED. {@code readers} the reader scopes holding the
+     * entry's book now ({@code api.hot.HotScope}), {@code oldestReader} the oldest one's scope name ({@code ""} when none) and
+     * {@code oldestReaderMillis} its age: a reader with no clear end is shown here, never acted on by a clock (i12 H8-4).
+     */
     public record Entry(String module, String target, LocalDate date, String variant, String state, Tier tier, boolean pinned, long bytes, int leases,
-            boolean deletePending, HotStamp stamp, String file) {
+            boolean deletePending, HotStamp stamp, String file, int readers, String oldestReader, long oldestReaderMillis) {
+
+        /** An entry with no reader scope on it. */
+        public Entry(String module, String target, LocalDate date, String variant, String state, Tier tier, boolean pinned, long bytes, int leases,
+                boolean deletePending, HotStamp stamp, String file) {
+            this(module, target, date, variant, state, tier, pinned, bytes, leases, deletePending, stamp, file, 0, "", 0);
+        }
     }
 
     /** One target: its warm-up progress ("warmed x of N") and the last error in words. */

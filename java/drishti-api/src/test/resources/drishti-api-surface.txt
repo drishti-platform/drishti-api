@@ -921,6 +921,30 @@
   hot.HotMapping public final java.lang.String com.ash.drishtiplatform.api.hot.HotMapping.toString()
   hot.HotMapping public java.lang.Runnable com.ash.drishtiplatform.api.hot.HotMapping.release()
   hot.HotMapping public java.nio.ByteBuffer com.ash.drishtiplatform.api.hot.HotMapping.buffer()
+  hot.HotScope public com.ash.drishtiplatform.api.hot.HotScope com.ash.drishtiplatform.api.hot.HotScope.detach()
+  hot.HotScope public com.ash.drishtiplatform.api.hot.HotScope$Binding com.ash.drishtiplatform.api.hot.HotScope.bind()
+  hot.HotScope public java.lang.String com.ash.drishtiplatform.api.hot.HotScope.name()
+  hot.HotScope public java.time.Instant com.ash.drishtiplatform.api.hot.HotScope.since()
+  hot.HotScope public static <T> java.util.concurrent.Callable<T> com.ash.drishtiplatform.api.hot.HotScope.carry(java.util.concurrent.Callable<T>)
+  hot.HotScope public static <T> java.util.function.Supplier<T> com.ash.drishtiplatform.api.hot.HotScope.carry(java.util.function.Supplier<T>)
+  hot.HotScope public static boolean com.ash.drishtiplatform.api.hot.HotScope.active()
+  hot.HotScope public static boolean com.ash.drishtiplatform.api.hot.HotScope.hold(java.lang.Object,java.lang.String,java.util.function.Supplier<java.lang.Runnable>)
+  hot.HotScope public static boolean com.ash.drishtiplatform.api.hot.HotScope.strict()
+  hot.HotScope public static com.ash.drishtiplatform.api.hot.HotScope com.ash.drishtiplatform.api.hot.HotScope.open(java.lang.String)
+  hot.HotScope public static java.lang.Runnable com.ash.drishtiplatform.api.hot.HotScope.carry(java.lang.Runnable)
+  hot.HotScope public static java.lang.String com.ash.drishtiplatform.api.hot.HotScope.currentName()
+  hot.HotScope public static java.util.List<com.ash.drishtiplatform.api.hot.HotScope$Reader> com.ash.drishtiplatform.api.hot.HotScope.readers(java.lang.Object)
+  hot.HotScope public static long com.ash.drishtiplatform.api.hot.HotScope.unscopedReads()
+  hot.HotScope public static void com.ash.drishtiplatform.api.hot.HotScope.onUnscoped(java.util.function.Consumer<java.lang.String>)
+  hot.HotScope public static void com.ash.drishtiplatform.api.hot.HotScope.strict(boolean)
+  hot.HotScope public void com.ash.drishtiplatform.api.hot.HotScope.close()
+  hot.HotScope$Binding public abstract void com.ash.drishtiplatform.api.hot.HotScope$Binding.close()
+  hot.HotScope$Reader public com.ash.drishtiplatform.api.hot.HotScope$Reader(java.lang.String,java.time.Instant)
+  hot.HotScope$Reader public final boolean com.ash.drishtiplatform.api.hot.HotScope$Reader.equals(java.lang.Object)
+  hot.HotScope$Reader public final int com.ash.drishtiplatform.api.hot.HotScope$Reader.hashCode()
+  hot.HotScope$Reader public final java.lang.String com.ash.drishtiplatform.api.hot.HotScope$Reader.toString()
+  hot.HotScope$Reader public java.lang.String com.ash.drishtiplatform.api.hot.HotScope$Reader.scope()
+  hot.HotScope$Reader public java.time.Instant com.ash.drishtiplatform.api.hot.HotScope$Reader.since()
   hot.HotSpec public boolean com.ash.drishtiplatform.api.hot.HotSpec.warmAtStart()
   hot.HotSpec public com.ash.drishtiplatform.api.hot.HotBuilder com.ash.drishtiplatform.api.hot.HotSpec.builder()
   hot.HotSpec public com.ash.drishtiplatform.api.hot.HotSpec(java.lang.String,java.lang.String,java.util.List<java.lang.String>,com.ash.drishtiplatform.api.hot.HotBuilder,java.util.OptionalInt,java.util.OptionalInt,boolean)
@@ -1177,6 +1201,9 @@ hot.HotInputs
 hot.HotLease
 hot.HotMapper
 hot.HotMapping
+hot.HotScope
+hot.HotScope$Binding
+hot.HotScope$Reader
 hot.HotSpec
 hot.HotStamp
 hot.HotStamping
