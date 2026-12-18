@@ -21,4 +21,13 @@ import java.io.Closeable;
 public interface HotView extends Closeable {
     @Override
     void close();
+
+    /**
+     * As {@link #close}, then runs {@code afterUnmap} once nothing reads the view any more: at once for a view that unmaps on close, or
+     * when the last reader leaves for a view that defers (the service releases the file's mappings from it, never under a reader).
+     */
+    default void closeThen(Runnable afterUnmap) {
+        close();
+        afterUnmap.run();
+    }
 }
