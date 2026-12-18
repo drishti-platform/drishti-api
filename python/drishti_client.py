@@ -56,6 +56,9 @@ def _entity(kind: str, id_: str) -> tuple[str, dict]:
     return f"{k}/{urllib.parse.quote(id_, safe='')}", {}
 
 
+EARLIER_TABLE_PREFIX = "drishti."   # the prefix of table properties written before Drishti Lake (read by ``drishti_lake.props``): refused there
+
+
 def connection(url: str | None = None, token: str | None = None, flight_url: str | None = None) -> tuple[str, str, str | None]:
     """The one reader of the connection settings, for a library that connects as the caller (``drishti_lake.source``): the server's
     address (``url``, else ``DRISHTI_URL``), the personal API token (else ``DRISHTI_TOKEN``) and the Flight address (else
