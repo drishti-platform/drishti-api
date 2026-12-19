@@ -105,7 +105,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>flatten-maven-plugin</artifactId>
-        <version>1.6.0</version>
+        <version>1.10.1</version>
         <configuration>
           <updatePomFile>true</updatePomFile>
           <flattenMode>resolveCiFriendliesOnly</flattenMode>
@@ -120,20 +120,20 @@
     </plugins>
     <pluginManagement>
       <plugins>
-        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
         <!-- a module's test forks: an explicit small heap and their temp folder under target/, never the system /tmp (the kernel's rule) -->
-        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.6</version>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.7.0</version>
           <configuration><tempDir>tmp</tempDir><argLine>@{argLine} -Xmx${drishti.test.heap} -Djava.io.tmpdir=${project.build.directory}/tmp</argLine></configuration></plugin>
-        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version></plugin>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version></plugin>
         <!-- the kernel's build runs spotless:check on every module of its reactor (this pom included); a module project may use it too -->
-        <plugin><groupId>com.diffplug.spotless</groupId><artifactId>spotless-maven-plugin</artifactId><version>3.10.2</version></plugin>
+        <plugin><groupId>com.diffplug.spotless</groupId><artifactId>spotless-maven-plugin</artifactId><version>3.12.0</version></plugin>
         <!-- a module project names exec-maven-plugin in its <build><plugins> (the archetype does): these executions then apply. The packer
              and the verifier are the Drishti install's: module pack and module verify of its server jar (drishti.server.jar, in the lib/ of
              drishti.home), run by drishti.java -->
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>exec-maven-plugin</artifactId>
-          <version>3.6.3</version>
+          <version>3.8.0</version>
           <configuration>
             <executable>${drishti.java}</executable>
           </configuration>
