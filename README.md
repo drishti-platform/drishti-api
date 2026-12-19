@@ -49,6 +49,21 @@ Build order: tools, Rachana, Lake, **drishti-api**, then the framework (`mvnw` i
 | call a running Drishti from a script or notebook | the Python client below |
 
 
+## API 1.0: what is promised
+
+API 1.0 is three surfaces, each pinned by a file a test keeps equal to the code:
+
+| Surface | Pin | Kept by |
+|---|---|---|
+| Java: the plugin SPI, the module API, the Analytics API and the engine API | `drishti-api-surface.txt`, `kernel-api-surface.txt` (and `-1.0`), `analytics-api-surface.txt`, each engine module's `api-surface.txt` | `ApiSurfaceTest` of each module |
+| Python: `drishti_sdk.settings`, `drishti_sdk.version`, and `DrishtiError` and `entity_path` of `drishti_sdk.client` | `python/drishti_sdk/surface.txt` | `python/tests/test_sdk_surface.py` |
+| HTTP: every route under `/api/v1` with its stability | `spec/http/surface-1.0.txt` ([spec/http/README.md](spec/http/README.md)) | the framework's `HttpSurfaceGuardTest` |
+
+Within 1.x a name or route of the promise is never removed or changed; a minor release only adds. **Outside the promise:** the `…preview`
+packages (`SqlAggFunction`, the pivot SPI), the kernel API's `Freshness` (marked PREVIEW), HTTP routes marked `preview` (the declared-table endpoints among them) or `console`, the
+rest of `drishti_sdk.client` (a transport for the console), and the engine contract level (`api:` in a descriptor), which keeps its own
+number.
+
 ## Engine API and kit
 
 **Engines by contract, proven with a JDK only.**

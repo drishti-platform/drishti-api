@@ -3,6 +3,13 @@
 
 ## Unreleased (1.0.0)
 
+API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, Analytics API, engine API), the Python SDK
+`drishti_sdk` (settings, version, and `DrishtiError` and `entity_path` of the client) and the published HTTP surface
+(`spec/http/surface-1.0.txt`) are the promise; within 1.x they only grow. Two earlier changes a plug-in author must still read are in the
+0.10.0 notes below: the SQL form of an aggregate function moved to `api.analytics.preview.SqlAggFunction` (the agg split), and `top` with
+`having` ranks among the groups that pass the `having`. Outside the promise (D4): `…preview` packages, `Freshness`, routes marked
+`preview` or `console`. The version is raised to 1.0.0 at the release cut, not before.
+
 - **The Python SDK, `drishti_sdk` (i12 API 1.0, C1).** `python/drishti_sdk/`: `drishti_sdk.settings` (the settings files' format, profiles,
   the server's address, the trust rule of the launch roots, the layers of one install `base.ini` / `<app>.ini` / `secrets.ini` from
   `DRISHTI_ENVS` with `layered(app)`, `write_app`) and `drishti_sdk.version` (`current(start)`, `root`, `tag_of`, `CONFIG`), standard
