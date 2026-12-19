@@ -10,6 +10,7 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 `having` ranks among the groups that pass the `having`. Outside the promise (D4): `…preview` packages, `Freshness`, routes marked
 `preview` or `console`. The version is raised to 1.0.0 at the release cut, not before.
 
+- **Apache POI 5.4.1 to 6.0.1 (i12)**: used by the engine kit (`engine-tck`) to read workbooks; kit results unchanged.
 - **Java 25 (i12).** The build level, the enforcer rule and the compiler plugin move to Java 25 (`[25,26)`, plugin 3.14.1); Java 21 is retired. `sealed` now appears in the committed API-surface baselines (JDK 25 prints it; nothing in the API changed).
 - **The Python SDK, `drishti_sdk` (i12 API 1.0, C1).** `python/drishti_sdk/`: `drishti_sdk.settings` (the settings files' format, profiles,
   the server's address, the trust rule of the launch roots, the layers of one install `base.ini` / `<app>.ini` / `secrets.ini` from
