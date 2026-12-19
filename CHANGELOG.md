@@ -10,6 +10,8 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 `having` ranks among the groups that pass the `having`. Outside the promise (D4): `…preview` packages (`Freshness` among them), routes marked
 `preview` or `console`. The version is raised to 1.0.0 at the release cut, not before.
 
+- **The surface lists the hot memory and hand-over routes (preview).** `spec/http/surface-1.0.txt` gains the eight `/api/v1/admin/hot` routes and `POST /api/v1/sources/{kind}/handover` the framework serves since its i12 memory work, each `preview` (written by the framework's `tools/api_surface.py --write`).
+
 - **The Python SDK, `drishti_sdk` (i12 API 1.0, C1).** `python/drishti_sdk/`: `drishti_sdk.settings` (the settings files' format, profiles,
   the server's address, the trust rule of the launch roots, the layers of one install `base.ini` / `<app>.ini` / `secrets.ini` from
   `DRISHTI_ENVS` with `layered(app)`, `write_app`) and `drishti_sdk.version` (`current(start)`, `root`, `tag_of`, `CONFIG`), standard

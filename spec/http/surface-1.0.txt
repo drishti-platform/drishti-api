@@ -135,6 +135,14 @@ GET /api/v1/admin/engines/{id}/template  preview
 GET /api/v1/admin/feeds  preview
 POST /api/v1/admin/feeds/{feed}/run  preview
 GET /api/v1/admin/health  preview
+DELETE /api/v1/admin/hot  preview
+GET /api/v1/admin/hot  preview
+GET /api/v1/admin/hot/budgets  preview
+GET /api/v1/admin/hot/health  preview
+POST /api/v1/admin/hot/load  preview
+POST /api/v1/admin/hot/pin  preview
+GET /api/v1/admin/hot/schedules  preview
+POST /api/v1/admin/hot/unpin  preview
 GET /api/v1/admin/lakes/files  preview
 GET /api/v1/admin/lakes/maintenance  preview
 POST /api/v1/admin/lakes/maintenance/command  preview
@@ -652,6 +660,7 @@ POST /api/v1/shares/{id}/replies  preview
 GET /api/v1/sources  preview
 POST /api/v1/sources/inspect  preview
 GET /api/v1/sources/roots  preview
+POST /api/v1/sources/{kind}/handover  preview
 POST /api/v1/studio/inferred  preview
 GET /api/v1/studio/inferred/{kind}/{id}  preview
 POST /api/v1/studio/preview  preview
