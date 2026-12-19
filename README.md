@@ -56,12 +56,12 @@ API 1.0 is three surfaces, each pinned by a file a test keeps equal to the code:
 | Surface | Pin | Kept by |
 |---|---|---|
 | Java: the plugin SPI, the module API, the Analytics API and the engine API | `drishti-api-surface.txt`, `kernel-api-surface.txt` (and `-1.0`), `analytics-api-surface.txt`, each engine module's `api-surface.txt` | `ApiSurfaceTest` of each module |
-| Python: `drishti_sdk.settings`, `drishti_sdk.version`, and `DrishtiError` and `entity_path` of `drishti_sdk.client` | `python/drishti_sdk/surface.txt` | `python/tests/test_sdk_surface.py` |
+| Python: the distribution `drishti-client` (one wheel), `drishti_sdk.settings`, `drishti_sdk.version`, and `DrishtiError` and `entity_path` of `drishti_sdk.client` | `python/drishti_sdk/surface.txt` | `python/tests/test_sdk_surface.py` |
 | HTTP: every route under `/api/v1` with its stability | `spec/http/surface-1.0.txt` ([spec/http/README.md](spec/http/README.md)) | the framework's `HttpSurfaceGuardTest` |
 
 Within 1.x a name or route of the promise is never removed or changed; a minor release only adds. **Outside the promise:** the `…preview`
 packages (`SqlAggFunction`, the pivot SPI), the kernel API's `Freshness` (marked PREVIEW), HTTP routes marked `preview` (the declared-table endpoints among them) or `console`, the
-rest of `drishti_sdk.client` (a transport for the console), and the engine contract level (`api:` in a descriptor), which keeps its own
+rest of `drishti_sdk.client` (a transport for the console), `drishti_sdk._launcher` (the framework's two launchers only), and the engine contract level (`api:` in a descriptor), which keeps its own
 number.
 
 ## Engine API and kit
@@ -186,9 +186,11 @@ cd python && python3 -m pytest tests     # the REST and Arrow Flight clients, th
 ### Python SDK
 
 `python/drishti_sdk/` is what the framework's console and tools and an application written on Drishti import: `drishti_sdk.settings`
-(the settings files' format, profiles, the server's address, the trust rule of the launch roots, and the layers of one install:
-`base.ini`, `<app>.ini`, `secrets.ini` from `DRISHTI_ENVS`) and `drishti_sdk.version` (the product version from `.mvn/maven.config`, its
-tag form). Both are standard library only. `drishti_sdk.client` holds `DrishtiError` and `entity_path`, which `drishti_client.py`
+(the settings files' format, profiles, the server's address, and the layers of one install: `base.ini`, `<app>.ini`, `secrets.ini` from
+`DRISHTI_ENVS`) and `drishti_sdk.version` (the product version from `.mvn/maven.config`). Both are standard library only. What only the
+framework's launchers read (`--settings`, `--profile`, the retired names of the server's address, the trust rule of the launch roots) is
+`drishti_sdk._launcher`, outside the promise. The framework takes the package as a pinned wheel (`lib/api-wheel.pin`, `lib/wheels`), as it
+takes Drishti Lake's: build it with `uv build --wheel --offline python` (hatchling 1.32.3; two builds give the same bytes). `drishti_sdk.client` holds `DrishtiError` and `entity_path`, which `drishti_client.py`
 imports (keep `drishti_sdk/` beside it when you copy the client). The frozen names and signatures are listed in `python/drishti_sdk/surface.txt`;
 `tests/test_sdk_surface.py` keeps the two equal (`--write` adds a new name; a removed or changed name is a break).
 

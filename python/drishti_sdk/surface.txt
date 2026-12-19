@@ -6,41 +6,28 @@ drishti_sdk.settings const APP_KEYS: tuple
 drishti_sdk.settings const BASE: str
 drishti_sdk.settings const ENVS: str
 drishti_sdk.settings const FORBIDDEN_IN_APP: tuple
-drishti_sdk.settings const HOME_PLACEHOLDER: str
-drishti_sdk.settings const NO_DEFAULT_TARGET: str
 drishti_sdk.settings const PROFILES: tuple
 drishti_sdk.settings const PROPERTY: str
 drishti_sdk.settings const RESERVED: frozenset
-drishti_sdk.settings const RETIRED_ENV: dict
-drishti_sdk.settings const ROOT_VARS: tuple
 drishti_sdk.settings const SECRETS: str
 drishti_sdk.settings const SERVER_KEY: str
 drishti_sdk.settings func app_file(app: 'str', envs: 'Path | None' = None, environ: 'Mapping[str, str] | None' = None) -> 'Path'
 drishti_sdk.settings func app_problems(path: 'Path') -> 'list[str]'
 drishti_sdk.settings func check(path) -> 'Path'
 drishti_sdk.settings func check_app(app: 'str') -> 'str'
-drishti_sdk.settings func drop_foreign_vars(environ, home, entries: 'dict', scratch: 'str | None' = None) -> 'list[str]'
 drishti_sdk.settings func envs_dir(environ: 'Mapping[str, str] | None' = None) -> 'Path'
 drishti_sdk.settings func files(named) -> 'list[Path]'
 drishti_sdk.settings func forbidden(key: 'str') -> 'str | None'
-drishti_sdk.settings func foreign_vars(environ, home, flavour=None) -> 'list[tuple[str, str]]'
 drishti_sdk.settings func home_value(value: 'str', home) -> 'str'
-drishti_sdk.settings func inside(path, root, flavour=None) -> 'bool'
 drishti_sdk.settings func layered(app: 'str | None' = None, envs: 'Path | None' = None, environ: 'Mapping[str, str] | None' = None) -> 'list[Path]'
 drishti_sdk.settings func named(app: 'str | None' = None, envs: 'Path | None' = None, environ: 'Mapping[str, str] | None' = None) -> 'str'
-drishti_sdk.settings func names_home(entries: 'dict', home) -> 'bool'
-drishti_sdk.settings func pop_option(argv: 'list[str]') -> 'tuple[list[str], str | None]'
-drishti_sdk.settings func pop_profile(argv: 'list[str]') -> 'tuple[list[str], list[str]]'
 drishti_sdk.settings func profile_path(home, name: 'str') -> 'Path'
 drishti_sdk.settings func read(path) -> 'dict[str, str]'
 drishti_sdk.settings func read_all(named) -> 'dict[str, str]'
-drishti_sdk.settings func retired_env(environ) -> 'list[str]'
 drishti_sdk.settings func server_url(entries: 'dict', host: 'str' = '127.0.0.1') -> 'str | None'
 drishti_sdk.settings func with_profiles(named: 'str | None', home, names) -> 'str | None'
 drishti_sdk.settings func write_app(app: 'str', entries: 'Mapping[str, str]', envs: 'Path | None' = None, environ: 'Mapping[str, str] | None' = None, modules: 'Collection[str] | None' = None) -> 'Path'
-drishti_sdk.version const CONFIG: Path
 drishti_sdk.version func current(start: 'Path', default: 'str' = 'dev') -> 'str'
 drishti_sdk.version func root(start: 'Path') -> 'Path | None'
-drishti_sdk.version func tag_of(version: 'str') -> 'str'
 drishti_sdk.client class DrishtiError(Exception) init(self, status: 'int', code: 'str', detail: 'str')
 drishti_sdk.client func entity_path(kind: 'str', id_: 'str') -> 'tuple[str, dict]'

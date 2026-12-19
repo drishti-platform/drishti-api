@@ -28,6 +28,14 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 - **Removed: `ErrorCode.SIMM_NOT_INSTALLED` (`DRS-5333`) (item ap).** Retired with ISDA SIMM (owner decision 2026-12-17) and raised by
   nothing since; API 1.0 drops it rather than freeze it. `drishti-api-surface.txt` loses that one line (regenerated with
   `-Dsurface.write=true`). Breaking for a caller that names the constant.
+- **One reproducible wheel; the launchers' names leave the frozen surface (Fable rulings 1 and 3d, 2026-12-19).** `python/pyproject.toml`
+  builds with `hatchling==1.32.3` (as Drishti Lake): `uv build --wheel --offline python` gives the same bytes every time, the wheel the
+  framework pins by SHA-256 (`lib/api-wheel.pin`). One wheel, three top-level names (`drishti_client`, `drishti_flight`, `drishti_sdk` with
+  `surface.txt`); the distribution name `drishti-client` is part of the 1.0 promise (`tests/test_sdk_wheel.py`). `pop_option`, `pop_profile`,
+  `drop_foreign_vars`, `foreign_vars`, `retired_env`, `names_home`, `inside`, `RETIRED_ENV`, `ROOT_VARS`, `HOME_PLACEHOLDER` and
+  `NO_DEFAULT_TARGET` move from `drishti_sdk.settings` to `drishti_sdk._launcher` (the framework's two launchers only, outside the
+  promise); `drishti_sdk.version.CONFIG` becomes private and `tag_of` (the framework's tag spelling) leaves the SDK. `surface.txt`: 13
+  lines fewer, rewritten with `--write`.
 
 ## 0.11.0 (2026-12-15): i11, pre-1.0
 

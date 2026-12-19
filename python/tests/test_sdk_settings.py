@@ -20,6 +20,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from drishti_sdk import _launcher as launch  # noqa: E402
 from drishti_sdk import settings as s  # noqa: E402
 from drishti_sdk import version as v  # noqa: E402
 
@@ -61,13 +62,13 @@ def test_relative_missing_and_bad_lines_are_refused_in_words(tmp_path):
         s.read(bad)
 
 
-def test_the_command_line_option_and_profiles(tmp_path):
-    assert s.pop_option(["a", "--settings", "/x.ini", "b"]) == (["a", "b"], "/x.ini")
-    assert s.pop_option(["--settings=/y.ini"]) == ([], "/y.ini")
-    assert s.pop_option(["a"]) == (["a"], None)
+def test_the_command_line_option_and_profiles(tmp_path):            # --settings and --profile: the launchers' part (drishti_sdk._launcher)
+    assert launch.pop_option(["a", "--settings", "/x.ini", "b"]) == (["a", "b"], "/x.ini")
+    assert launch.pop_option(["--settings=/y.ini"]) == ([], "/y.ini")
+    assert launch.pop_option(["a"]) == (["a"], None)
     with pytest.raises(s.SettingsError, match="absolute path"):
-        s.pop_option(["--settings"])
-    assert s.pop_profile(["--profile", "demo,qa", "x", "--profile=samples"]) == (["x"], ["demo", "qa", "samples"])
+        launch.pop_option(["--settings"])
+    assert launch.pop_profile(["--profile", "demo,qa", "x", "--profile=samples"]) == (["x"], ["demo", "qa", "samples"])
     home = tmp_path / "home"
     (home / "config" / "profiles").mkdir(parents=True)
     (home / "config" / "profiles" / "demo.ini").write_text("server.port=18580\n", encoding="utf-8")
@@ -85,19 +86,19 @@ def test_the_server_address_and_the_retired_names():
     assert s.server_url({"console.backend.url": "http://h:1/"}) == "http://h:1"
     assert s.server_url({"server.port": "18580"}, "h") == "http://h:18580"
     assert s.server_url({}) is None                                              # the caller's default (no implicit server)
-    lines = s.retired_env({"DRISHTI_BACKEND_URL": "x", "DRISHTI_SERVER": "y", "DRISHTI_NODE_URL": " "})
+    lines = launch.retired_env({"DRISHTI_BACKEND_URL": "x", "DRISHTI_SERVER": "y", "DRISHTI_NODE_URL": " "})
     assert len(lines) == 1 and "rename it to DRISHTI_SERVER" in lines[0]
-    assert "{who}" in s.NO_DEFAULT_TARGET and s.SERVER_KEY == "console.backend.url"
+    assert "{who}" in launch.NO_DEFAULT_TARGET and s.SERVER_KEY == "console.backend.url"
 
 
 def test_the_trust_rule_of_the_launch_roots(tmp_path):
     home = tmp_path / "home"
-    assert s.inside(home / "a", home) and not s.inside(tmp_path / "other", home)
+    assert launch.inside(home / "a", home) and not launch.inside(tmp_path / "other", home)
     env = {"DRISHTI_DATA_DIR": str(tmp_path / "elsewhere"), "DRISHTI_HOME": str(home), "DRISHTI_LIB_PATH": str(tmp_path / "named")}
-    assert s.foreign_vars(env, home) == [("DRISHTI_DATA_DIR", str(tmp_path / "elsewhere")), ("DRISHTI_LIB_PATH", str(tmp_path / "named"))]
-    said = s.drop_foreign_vars(env, home, {"drishti.lib.path": str(tmp_path / "named")})       # the file names it: kept
+    assert launch.foreign_vars(env, home) == [("DRISHTI_DATA_DIR", str(tmp_path / "elsewhere")), ("DRISHTI_LIB_PATH", str(tmp_path / "named"))]
+    said = launch.drop_foreign_vars(env, home, {"drishti.lib.path": str(tmp_path / "named")})       # the file names it: kept
     assert env == {"DRISHTI_HOME": str(home), "DRISHTI_LIB_PATH": str(tmp_path / "named")} and len(said) == 1
-    assert s.names_home({"drishti.home": str(home)}, home) and not s.names_home({}, home)
+    assert launch.names_home({"drishti.home": str(home)}, home) and not launch.names_home({}, home)
 
 
 # -- the layers of one install --------------------------------------------------------------------------------------------------------
@@ -172,4 +173,3 @@ def test_the_version_is_read_from_the_nearest_version_file_at_most_three_folders
     assert v.current(tmp_path / "r" / "tools" / "x.py") == "2.9.11.i12"
     assert v.root(tmp_path / "r" / "a" / "b" / "x.py") == tmp_path / "r"
     assert v.current(tmp_path / "r" / "a" / "b" / "c" / "x.py", default="") == ""        # never further up than three folders
-    assert v.tag_of("2.9.11.i5") == "v2.9.11.i_5" and v.tag_of("2.9.11.i7a") == "v2.9.11.i_7a" and v.tag_of("3.0.0") == "v3.0.0"

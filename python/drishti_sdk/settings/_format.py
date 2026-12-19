@@ -72,29 +72,10 @@ def read_all(named) -> dict[str, str]:
     return out
 
 
-def pop_option(argv: list[str]) -> tuple[list[str], str | None]:
-    """``argv`` without ``--settings <path>`` / ``--settings=<path>``, and the value (None when absent; not yet checked)."""
-    rest: list[str] = []
-    path = None
-    it = iter(argv)
-    for a in it:
-        if a == "--settings":
-            path = next(it, None)
-            if path is None:
-                raise SettingsError("--settings needs the absolute path of the settings file")
-        elif a.startswith("--settings="):
-            path = a.split("=", 1)[1]
-        else:
-            rest.append(a)
-    return rest, path
-
-
 #: a profile is a committed settings file of the install: <home>/config/profiles/<name>.ini (docs/admin/CONFIGURATION.md, "Profiles")
 PROFILES = ("config", "profiles")
 #: the one placeholder a settings value may hold for a launch root: the install folder (qa.ini's drishti.data.dir=${drishti.home}/data/qa/data)
-HOME_PLACEHOLDER = "${drishti.home}"
-
-
+_HOME_PLACEHOLDER = "${drishti.home}"
 def profile_path(home, name: str) -> Path:
     """The file of profile ``name`` under the install ``home`` (checked: it exists)."""
     n = str(name).strip()
@@ -105,24 +86,6 @@ def profile_path(home, name: str) -> Path:
         known = sorted(f.stem for f in p.parent.glob("*.ini")) if p.parent.is_dir() else []
         raise SettingsError(f"--profile {n}: no profile file {p} (the profiles: {', '.join(known) or 'none'})")
     return p
-
-
-def pop_profile(argv: list[str]) -> tuple[list[str], list[str]]:
-    """``argv`` without ``--profile <name>`` / ``--profile=<name>`` (repeatable, or comma-joined), and the names in order."""
-    rest: list[str] = []
-    names: list[str] = []
-    it = iter(argv)
-    for a in it:
-        if a == "--profile":
-            v = next(it, None)
-            if v is None:
-                raise SettingsError("--profile needs a name (demo, samples, qa)")
-            names += [x.strip() for x in v.split(",") if x.strip()]
-        elif a.startswith("--profile="):
-            names += [x.strip() for x in a.split("=", 1)[1].split(",") if x.strip()]
-        else:
-            rest.append(a)
-    return rest, names
 
 
 def with_profiles(named: str | None, home, names) -> str | None:
@@ -137,29 +100,12 @@ def with_profiles(named: str | None, home, names) -> str | None:
 
 def home_value(value: str, home) -> str:
     """A root's value with ``${drishti.home}`` replaced by the install folder (forward slashes are kept as written)."""
-    return str(value).replace(HOME_PLACEHOLDER, Path(home).resolve().as_posix()) if home and HOME_PLACEHOLDER in str(value) else str(value)
+    return str(value).replace(_HOME_PLACEHOLDER, Path(home).resolve().as_posix()) if home and _HOME_PLACEHOLDER in str(value) else str(value)
 
 
 #: the one settings key of the server's address (F13): the console's server and every tool's --server default. The one environment
 #: variable of it is DRISHTI_SERVER (a cluster's entry nodes: DRISHTI_SERVERS).
 SERVER_KEY = "console.backend.url"
-
-#: the retired environment names of the server's address (R2, docs/admin/PRODUCTION_STANDARD.md rule R2), each with its one replacement:
-#: no alias is read; a process that finds one set refuses to start (the console, ``drishti.py``) and names the replacement.
-RETIRED_ENV = {"DRISHTI_BACKEND_URL": "DRISHTI_SERVER", "DRISHTI_BACKEND_URLS": "DRISHTI_SERVERS", "DRISHTI_SERVER_URL": "DRISHTI_SERVER",
-               "DRISHTI_NODE_URL": "DRISHTI_SERVER", "DRISHTI_SIGNAL_URL": "DRISHTI_SERVER"}
-
-
-def retired_env(environ) -> list[str]:
-    """One line for each retired name set (non-blank) in ``environ``, naming its replacement; empty when none is."""
-    return [f"{old} is a retired name and is not read. Fix: rename it to {new} (docs/admin/PRODUCTION_STANDARD.md, rule R2)"
-            for old, new in RETIRED_ENV.items() if str(environ.get(old) or "").strip()]
-
-
-#: what a command or the console says under the production profile when nothing names the server it would talk to (R1)
-NO_DEFAULT_TARGET = ("no server is named under the production profile: {who} has no default server. Fix: give --server, set DRISHTI_SERVER, "
-                     "or name it in the settings file (console.backend.url); docs/admin/PRODUCTION_STANDARD.md, rule R1")
-
 
 def server_url(entries: dict, host: str = "127.0.0.1") -> str | None:
     """The server's address the settings files give: ``console.backend.url``, else ``http://<host>:<server.port>`` when a file moves the
@@ -169,62 +115,3 @@ def server_url(entries: dict, host: str = "127.0.0.1") -> str | None:
         return url.rstrip("/")
     port = str(entries.get("server.port") or "").strip()
     return f"http://{host}:{port}" if port.isdigit() else None
-
-
-def names_home(entries: dict, home) -> bool:
-    """True when a settings file's ``drishti.home`` names ``home`` (this checkout): the ONE test of "is this file mine", for the tools'
-    default settings file, the bare console and a launcher's file (FIRST_RUN_ROBUSTNESS.md F4, R6). A file naming another folder, or none,
-    is not this checkout's: its roots are never followed."""
-    import os
-    named = (entries.get("drishti.home") or "").strip()
-    if not named:
-        return False
-    norm = lambda p: os.path.normcase(os.path.normpath(str(Path(p).expanduser().absolute()))).rstrip("\\/")
-    try:
-        if Path(named).exists() and os.path.samefile(named, home):
-            return True
-    except OSError:
-        pass
-    return norm(named) == norm(home)
-
-
-#: every DRISHTI_* variable that names a folder (an old ``setx`` naming a folder outside this checkout is never followed)
-ROOT_VARS = ("DRISHTI_HOME", "DRISHTI_DATA_DIR", "DRISHTI_MODULES_HOME", "DRISHTI_LIB_PATH", "DRISHTI_TMP_DIR")
-
-
-def inside(path, root, flavour=None) -> bool:
-    """Whether ``path`` is ``root`` or under it, compared as text in the platform's own way (``flavour``: ``ntpath`` or ``posixpath``,
-    default this machine's ``os.path``): case and separators as Windows treats them on Windows. Nothing is resolved on the disk."""
-    import os
-    f = flavour or os.path
-
-    def norm(x) -> str:
-        return f.normcase(f.normpath(f.expanduser(str(x)))).rstrip("\\/") or f.sep
-    p, r = norm(path), norm(root)
-    return p == r or p.startswith(r + f.sep)
-
-
-def foreign_vars(environ, home, flavour=None) -> list[tuple[str, str]]:
-    """The ``DRISHTI_*`` folder variables (:data:`ROOT_VARS`) whose value names a folder outside ``home`` (this checkout): (name, value),
-    in order. An old ``setx`` from an earlier copy: setup reports each as a WARNING and never uses it."""
-    out = []
-    for n in ROOT_VARS:
-        v = (environ.get(n) or "").strip()
-        if v and not inside(v, home, flavour):
-            out.append((n, v))
-    return out
-
-
-def drop_foreign_vars(environ, home, entries: dict, scratch: str | None = None) -> list[str]:
-    """The trust rule (FIRST_RUN_ROBUSTNESS.md R5), one for ``drishti.py`` and the console run directly: every ``DRISHTI_*`` folder
-    variable naming a folder outside ``home`` is removed from ``environ``, unless it lies under ``scratch`` (the system temp folder: a
-    test's run) or is the very folder the accepted settings file's ``entries`` name for it. Returns one ``[WARN]`` line per variable."""
-    said = []
-    for name, value in foreign_vars(environ, home):
-        mine = home_value(str(entries.get(name.lower().replace("_", ".")) or "").strip(), home)
-        if scratch and inside(value, scratch) or mine and inside(value, mine) and inside(mine, value):
-            continue
-        said.append(f"[WARN] {name}={value} names a folder outside this checkout: ignored (a settings file named with --settings may "
-                    "point elsewhere); you may delete the variable")
-        environ.pop(name, None)
-    return said

@@ -74,9 +74,9 @@ def test_every_module_names_its_public_names():
 
 
 def test_settings_and_version_import_only_the_standard_library():
-    """settings and version are standard library only (A5 D1): every module they load is stdlib or drishti_sdk itself."""
+    """settings, version and the launchers' part are standard library only (A5 D1): every module they load is stdlib or drishti_sdk."""
     import subprocess
-    code = (f"import sys; sys.path.insert(0, {str(PYTHON)!r}); before = set(sys.modules); import drishti_sdk.settings, drishti_sdk.version; "
+    code = (f"import sys; sys.path.insert(0, {str(PYTHON)!r}); before = set(sys.modules); import drishti_sdk.settings, drishti_sdk.version, drishti_sdk._launcher; "
             "new = {m.split('.')[0] for m in set(sys.modules) - before}; std = set(sys.stdlib_module_names) | {'drishti_sdk'}; "
             "print(sorted(new - std))")
     got = subprocess.run([sys.executable, "-I", "-c", code], cwd=PYTHON, capture_output=True, text=True, check=True).stdout.strip()
