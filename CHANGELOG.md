@@ -33,6 +33,8 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 
 - **A kit run that matches no case fails (P2).** `engine-tck` `KitRun`: when no case names the descriptor's id under the cases folder, the run has the line `gates / cases` ("no kit case names engine <id> under <folder>: a case file's engine: must be the descriptor's id"); before, such a run passed. Test: `KitNoCasesTest` (in `engine-sample`, which holds the fixture engine). No API type change.
 
+- **`HotMemory.root()` and `api.hot.HotUnavailable` (i12 ruling A1).** `api.kernel.hot.HotMemory` gains `Path root()` (the node's hot folder; a module's build scratch goes in its `building` folder) so a module never casts the injected service to the host's class. `HotUnavailable` (a hot file could not be built: serve the date cold) MOVES from the host's `framework.server.hot` to `api.hot` beside `HotLease`; the class stays a final `IOException`. Not yet released, so no major break; both surfaces regenerated.
+
 - **`api.hot.HotScope` and the readers in `HotStatus.Entry` (i12 H8-4).** An ambient reader scope per unit of work: `open(name)` (a nested
   open joins), `hold(key, site, take)` (once per key per scope; the release runs at `close()`), `carry(...)` onto a worker, `bind()` around a
   stream's batch, `detach()` to an asynchronous end, `readers(key)` for status. A hold with no scope is refused when
