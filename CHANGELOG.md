@@ -3,6 +3,8 @@
 
 ## Unreleased (i12, API 1.0.0)
 
+- **JUnit 6.1.3 (i12).** Jupiter and Platform share one number (6.1.3) in every build; test sources changed only where the compiler or a test said so.
+
 API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, Analytics API, engine API), the Python SDK
 `drishti_sdk` (settings, version, and `DrishtiError` and `entity_path` of the client) and the published HTTP surface
 (`spec/http/surface-1.0.txt`) are the promise; within 1.x they only grow. Two earlier changes a plug-in author must still read are in the
