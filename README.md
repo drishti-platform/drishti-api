@@ -26,7 +26,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 | `java/drishti-module-parent`, `java/drishti-module-archetype` | the Module SDK: the parent POM a module project inherits and the archetype that starts one | `com.ash.drishtiplatform.framework:*` |
 | `java/drishti-api` (artefact `drishti-plugin-api`) | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.drishtiplatform.api.engine:*` |
-| `python/` | the Python SDK: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; package metadata in `pyproject.toml` (`drishti-client`) | |
+| `python/` | the Python client: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; the Python SDK `drishti_sdk/` (settings, version; frozen names in `surface.txt`); package metadata in `pyproject.toml` (`drishti-client`) | |
 | `spec/` | the engine specification | |
 
 Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
@@ -165,8 +165,16 @@ proves them. Every engine in drishti-engines and in drishti-risk implements both
 `python/drishti_client.py` reads a running Drishti over REST with the standard library only; `python/drishti_flight.py` reads over Arrow Flight and needs `pyarrow` (the `flight` extra); `Drishti.to_pandas` needs `pandas` (the `pandas` extra). Python 3.10 or later; install into the interpreter you choose, Drishti never makes an environment.
 
 ```text
-cd python && python3 -m pytest tests     # the REST and Arrow Flight clients
+cd python && python3 -m pytest tests     # the REST and Arrow Flight clients, the SDK and its frozen surface
 ```
+
+### Python SDK
+
+`python/drishti_sdk/` is what the framework's console and tools and an application written on Drishti import: `drishti_sdk.settings`
+(the settings files' format, profiles, the server's address, the trust rule of the launch roots, and the layers of one install:
+`base.ini`, `<app>.ini`, `secrets.ini` from `DRISHTI_ENVS`) and `drishti_sdk.version` (the product version from `.mvn/maven.config`, its
+tag form). Both are standard library only. The frozen names and signatures are listed in `python/drishti_sdk/surface.txt`;
+`tests/test_sdk_surface.py` keeps the two equal (`--write` adds a new name; a removed or changed name is a break).
 
 ## Licence
 

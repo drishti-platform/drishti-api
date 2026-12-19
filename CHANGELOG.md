@@ -1,6 +1,15 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## Unreleased (1.0.0)
+
+- **The Python SDK, `drishti_sdk` (i12 API 1.0, C1).** `python/drishti_sdk/`: `drishti_sdk.settings` (the settings files' format, profiles,
+  the server's address, the trust rule of the launch roots, the layers of one install `base.ini` / `<app>.ini` / `secrets.ini` from
+  `DRISHTI_ENVS` with `layered(app)`, `write_app`) and `drishti_sdk.version` (`current(start)`, `root`, `tag_of`, `CONFIG`), standard
+  library only: taken from the framework's `drishti-console/core/settings_ini.py` and
+  `tools/settings_layers.py`). The frozen names and signatures are `python/drishti_sdk/surface.txt`, kept equal by
+  `tests/test_sdk_surface.py`. `pyproject.toml` ships the package.
+
 ## 0.11.0 (2026-12-15): i11, pre-1.0
 
 1.0.0 is declared with the Python SDK and the closed published surface.
