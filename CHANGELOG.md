@@ -7,7 +7,7 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 `drishti_sdk` (settings, version, and `DrishtiError` and `entity_path` of the client) and the published HTTP surface
 (`spec/http/surface-1.0.txt`) are the promise; within 1.x they only grow. Two earlier changes a plug-in author must still read are in the
 0.10.0 notes below: the SQL form of an aggregate function moved to `api.analytics.preview.SqlAggFunction` (the agg split), and `top` with
-`having` ranks among the groups that pass the `having`. Outside the promise (D4): `…preview` packages, `Freshness`, routes marked
+`having` ranks among the groups that pass the `having`. Outside the promise (D4): `…preview` packages (`Freshness` among them), routes marked
 `preview` or `console`. The version is raised to 1.0.0 at the release cut, not before.
 
 - **The Python SDK, `drishti_sdk` (i12 API 1.0, C1).** `python/drishti_sdk/`: `drishti_sdk.settings` (the settings files' format, profiles,
@@ -24,10 +24,27 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
   its stability: `stable` (the 1.0 promise), `preview` (may change in a minor release) or `console` (serves the console only);
   `spec/http/README.md` says what each means. The `drishti-plugin-api` artefact carries the file as
   `com/ash/drishtiplatform/api/http/surface-1.0.txt`, where the framework's `HttpSurfaceGuardTest` reads it. Written by the framework's
-  `tools/api_surface.py --write` from the server's OpenAPI document: 17 stable, 692 preview, 6 console.
+  `tools/api_surface.py --write` from the server's OpenAPI document: 14 stable, 695 preview, 6 console. Stable: `/api/v1/version` and the
+  entity, view, search, BI query and export routes the reference lists and a Java test calls (`GET /history/{kind}/~` with its `{id}`
+  twin), except the four that i12/i13 work still moves (Fable ruling 3a-b): `POST /views/{kind}/{id}/ask`, `GET /views/{kind}/{id}/explain`,
+  `GET /search/compare` and `POST /bi/mq/subscribe` are `preview`.
+- **Breaking: `Freshness` moves to the package `api.kernel.preview` (Fable ruling 2, 2026-12-19).** `Kernel.freshness()` is removed from the
+  frozen `services.Kernel`; a module reads `Freshness.of(kernel).staleSince(kind)` (a kernel that says how fresh its data is implements
+  `preview.FreshnessSource`, else nothing is stale). The frozen packages never import `preview` (`ApiSurfaceTest`), and the 1.0 record is
+  the live pin without the `preview` lines. `kernel-api-surface.txt` rewritten with `-Dsurface.write=true`: the `services.Freshness` and
+  `Kernel.freshness()` lines go (sanctioned by the ruling), the `preview.*` lines come. Drishti Rūpaka's `i12/api-1-0` branch makes the same
+  switch and merges with this one.
 - **Removed: `ErrorCode.SIMM_NOT_INSTALLED` (`DRS-5333`) (item ap).** Retired with ISDA SIMM (owner decision 2026-12-17) and raised by
   nothing since; API 1.0 drops it rather than freeze it. `drishti-api-surface.txt` loses that one line (regenerated with
   `-Dsurface.write=true`). Breaking for a caller that names the constant.
+- **One reproducible wheel; the launchers' names leave the frozen surface (Fable rulings 1 and 3d, 2026-12-19).** `python/pyproject.toml`
+  builds with `hatchling==1.32.3` (as Drishti Lake): `uv build --wheel --offline python` gives the same bytes every time, the wheel the
+  framework pins by SHA-256 (`lib/api-wheel.pin`). One wheel, three top-level names (`drishti_client`, `drishti_flight`, `drishti_sdk` with
+  `surface.txt`); the distribution name `drishti-client` is part of the 1.0 promise (`tests/test_sdk_wheel.py`). `pop_option`, `pop_profile`,
+  `drop_foreign_vars`, `foreign_vars`, `retired_env`, `names_home`, `inside`, `RETIRED_ENV`, `ROOT_VARS`, `HOME_PLACEHOLDER` and
+  `NO_DEFAULT_TARGET` move from `drishti_sdk.settings` to `drishti_sdk._launcher` (the framework's two launchers only, outside the
+  promise); `drishti_sdk.version.CONFIG` becomes private and `tag_of` (the framework's tag spelling) leaves the SDK. `surface.txt`: 13
+  lines fewer, rewritten with `--write`.
 
 - **Timing tests fixed at the cause (i12 kit).** `SessionsTest` (the stale-successor case): the engine's successor open is held by a latch until the stale session has answered, so the host thread can no longer finish the open before the lease and drop the "being prepared" note under load. `HitIndexTest` (a million entities): asserts the work (`HitIndex.examined()`: a prefix or empty search looks at no more than the hits it returns, an inner search scans each entry at most once per rank) instead of 800 ms of wall clock; a generous clock bound stays as a sanity check.
 

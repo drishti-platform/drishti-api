@@ -15,28 +15,25 @@
 """Drishti settings, one implementation for the framework's console and tools and for every application (API 1.0, frozen: the names in
 ``drishti_sdk/surface.txt``).
 
-The format (the same rules as the Java ``SettingsFile``): ``read``, ``read_all``, ``files``, ``check``, ``pop_option``; profiles
-(``profile_path``, ``pop_profile``, ``with_profiles``, ``home_value``); the server's address (``server_url``, ``SERVER_KEY``, the retired
-names ``RETIRED_ENV``); the trust rule of the launch roots (``ROOT_VARS``, ``inside``, ``foreign_vars``, ``drop_foreign_vars``,
-``names_home``). The layers of one install (``DRISHTI_ENVS``: ``base.ini``, ``<app>.ini``, ``secrets.ini``): ``layered``, ``named``,
+The format (the same rules as the Java ``SettingsFile``): ``read``, ``read_all``, ``files``, ``check``; profiles (``profile_path``,
+``with_profiles``, ``home_value``); the server's address (``server_url``, ``SERVER_KEY``). What only the launchers read (``--settings``,
+``--profile``, the retired names, the trust rule of the launch roots) is ``drishti_sdk._launcher``, outside the promise.
+The layers of one install (``DRISHTI_ENVS``: ``base.ini``, ``<app>.ini``, ``secrets.ini``): ``layered``, ``named``,
 ``write_app``, ``app_problems`` and their rules. Precedence everywhere: command line > environment > file > default. Standard library only."""
 from __future__ import annotations
 
-from drishti_sdk.settings._format import (HOME_PLACEHOLDER, NO_DEFAULT_TARGET, PROFILES, PROPERTY, RETIRED_ENV, ROOT_VARS, SERVER_KEY,
-                                          SettingsError, check, drop_foreign_vars, files, foreign_vars, home_value, inside, names_home,
-                                          pop_option, pop_profile, profile_path, read, read_all, retired_env, server_url, with_profiles)
+from drishti_sdk.settings._format import (PROFILES, PROPERTY, SERVER_KEY, SettingsError, check, files, home_value, profile_path, read,
+                                          read_all, server_url, with_profiles)
 from drishti_sdk.settings._layers import (APP_KEYS, BASE, ENVS, FORBIDDEN_IN_APP, RESERVED, SECRETS, LayerError, app_file, app_problems,
                                           check_app, envs_dir, forbidden, layered, named, write_app)
 
 __all__ = [
     # the format
-    "PROPERTY", "SettingsError", "check", "files", "read", "read_all", "pop_option",
+    "PROPERTY", "SettingsError", "check", "files", "read", "read_all",
     # profiles and the install folder
-    "PROFILES", "HOME_PLACEHOLDER", "profile_path", "pop_profile", "with_profiles", "home_value",
+    "PROFILES", "profile_path", "with_profiles", "home_value",
     # the server's address
-    "SERVER_KEY", "RETIRED_ENV", "retired_env", "NO_DEFAULT_TARGET", "server_url",
-    # the launch roots and the trust rule
-    "ROOT_VARS", "names_home", "inside", "foreign_vars", "drop_foreign_vars",
+    "SERVER_KEY", "server_url",
     # the layers of one install
     "ENVS", "BASE", "SECRETS", "RESERVED", "FORBIDDEN_IN_APP", "APP_KEYS", "LayerError", "envs_dir", "check_app", "app_file", "layered",
     "named", "forbidden", "write_app", "app_problems",

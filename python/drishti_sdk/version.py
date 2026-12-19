@@ -13,8 +13,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 """The product version, read from its one home: ``.mvn/maven.config`` (``-Drevision=<version>``) of the install, the file Maven reads for
-the ``${revision}`` in every pom (API 1.0, frozen: the names in ``drishti_sdk/surface.txt``). The tag form of a version: ``2.9.11.i5`` is
-tagged ``v2.9.11.i_5``. The caller names the file it asks from (``start``): the root is the nearest of the three folders above it that
+the ``${revision}`` in every pom (API 1.0, frozen: the names in ``drishti_sdk/surface.txt``). The caller names the file it asks from (``start``): the root is the nearest of the three folders above it that
 holds the version file, never further up (a console copied into a folder inside another checkout has no version of its own). Standard
 library only."""
 from __future__ import annotations
@@ -22,12 +21,11 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-__all__ = ["CONFIG", "root", "current", "tag_of"]
+__all__ = ["root", "current"]
 
 #: the version file, relative to the install root
-CONFIG = Path(".mvn") / "maven.config"
+_CONFIG = Path(".mvn") / "maven.config"
 _REVISION = re.compile(r"-Drevision=(\S+)")
-_INCREMENT = re.compile(r"\.i(\d+[a-z]?)$")
 
 
 def root(start: Path) -> Path | None:
@@ -35,7 +33,7 @@ def root(start: Path) -> Path | None:
     none. Never further up: the files that ask sit at most two folders below the root (``drishti-console/core/``, ``tools/``)."""
     here = Path(start).resolve()
     for folder in here.parents[:3]:
-        if (folder / CONFIG).is_file():
+        if (folder / _CONFIG).is_file():
             return folder
     return None
 
@@ -45,10 +43,5 @@ def current(start: Path, default: str = "dev") -> str:
     base = root(start)
     if base is None:
         return default
-    found = _REVISION.search((base / CONFIG).read_text(encoding="utf-8"))
+    found = _REVISION.search((base / _CONFIG).read_text(encoding="utf-8"))
     return found.group(1) if found else default
-
-
-def tag_of(version: str) -> str:
-    """The release tag of a version: ``v`` plus the version, the increment letter's number set off by an underscore (2.9.11.i5 -> v2.9.11.i_5)."""
-    return "v" + _INCREMENT.sub(lambda m: ".i_" + m.group(1), version)
