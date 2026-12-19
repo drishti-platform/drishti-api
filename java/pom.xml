@@ -45,7 +45,7 @@
   <properties>
     <drishti.apidocs.skip>true</drishti.apidocs.skip>
     <drishti.apidocs.packages></drishti.apidocs.packages>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.build.outputTimestamp>2026-11-22T00:00:00Z</project.build.outputTimestamp>
     <!-- the family libraries, released tags installed in the local repository (never a branch) -->
@@ -111,7 +111,7 @@
   <build>
     <pluginManagement>
       <plugins>
-        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
         <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version></plugin>
         <plugin><artifactId>maven-failsafe-plugin</artifactId><version>3.5.2</version></plugin>
         <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version></plugin>
@@ -159,7 +159,7 @@
             <goals><goal>enforce</goal></goals>
             <configuration>
               <rules>
-                <requireJavaVersion><version>[21,)</version></requireJavaVersion>
+                <requireJavaVersion><message>needs Java 25</message><version>[25,26)</version></requireJavaVersion>
                 <bannedDependencies>
                   <!-- an engine and the kit name no host: no Drishti artifact, no framework, in any scope (acceptance test A1) -->
                   <excludes>
