@@ -290,7 +290,7 @@ POST /api/v1/bi/models/{id}/query  preview
 POST /api/v1/bi/models/{ref}/preview-as  preview
 POST /api/v1/bi/mq  stable
 GET /api/v1/bi/mq/stream  stable
-POST /api/v1/bi/mq/subscribe  stable
+POST /api/v1/bi/mq/subscribe  preview
 DELETE /api/v1/bi/mq/subscribe/{id}  preview
 POST /api/v1/bi/mq/validate  preview
 GET /api/v1/bi/pack-datasets  preview
@@ -432,7 +432,7 @@ GET /api/v1/health/live  preview
 GET /api/v1/history/{kind}/{id}  stable
 GET /api/v1/history/{kind}/{id}/diff  stable
 GET /api/v1/history/{kind}/{id}/series  preview
-GET /api/v1/history/{kind}/~  preview
+GET /api/v1/history/{kind}/~  stable
 GET /api/v1/homes  preview
 POST /api/v1/homes/admin/reload  preview
 POST /api/v1/homes/admin/snapshot  preview
@@ -641,7 +641,7 @@ PUT /api/v1/rdp/tables/**  preview
 POST /api/v1/rdp/tables/{table}/detail  preview
 GET /api/v1/search  stable
 GET /api/v1/search/columns/{kind}  stable
-GET /api/v1/search/compare  stable
+GET /api/v1/search/compare  preview
 GET /api/v1/search/csv  stable
 GET /api/v1/search/jsonl  stable
 POST /api/v1/shares  preview
@@ -708,9 +708,9 @@ GET /api/v1/version  stable
 GET /api/v1/viewmodel/schema  preview
 GET /api/v1/views/switched-off/{kind}  preview
 GET /api/v1/views/{kind}/{id}  stable
-POST /api/v1/views/{kind}/{id}/ask  stable
+POST /api/v1/views/{kind}/{id}/ask  preview
 POST /api/v1/views/{kind}/{id}/events  preview
-GET /api/v1/views/{kind}/{id}/explain  stable
+GET /api/v1/views/{kind}/{id}/explain  preview
 GET /api/v1/views/{kind}/{id}/panels/{panel}/children  preview
 POST /api/v1/views/{kind}/{id}/panels/{panel}/form  preview
 GET /api/v1/views/{kind}/{id}/stream  stable

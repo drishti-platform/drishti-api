@@ -12,8 +12,8 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """The one wheel of drishti-api's Python part (distribution ``drishti-client``, part of the API 1.0 promise): built by the pinned hatchling
-from exactly three top-level names, ``drishti_client``, ``drishti_flight`` and ``drishti_sdk`` (with its ``surface.txt``). The framework's
-``tools/test_sdkwheel.py`` checks the same in the pinned wheel it ships."""
+from exactly three top-level names, ``drishti_client``, ``drishti_flight`` and ``drishti_sdk`` (with its ``surface.txt``). The framework
+pins the wheel's bytes by SHA-256 (``lib/api-wheel.pin``; ``tools/test_sdkwheel.py``)."""
 import tomllib
 from pathlib import Path
 

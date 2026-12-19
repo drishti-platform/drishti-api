@@ -24,7 +24,10 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
   its stability: `stable` (the 1.0 promise), `preview` (may change in a minor release) or `console` (serves the console only);
   `spec/http/README.md` says what each means. The `drishti-plugin-api` artefact carries the file as
   `com/ash/drishtiplatform/api/http/surface-1.0.txt`, where the framework's `HttpSurfaceGuardTest` reads it. Written by the framework's
-  `tools/api_surface.py --write` from the server's OpenAPI document: 17 stable, 692 preview, 6 console.
+  `tools/api_surface.py --write` from the server's OpenAPI document: 14 stable, 695 preview, 6 console. Stable: `/api/v1/version` and the
+  entity, view, search, BI query and export routes the reference lists and a Java test calls (`GET /history/{kind}/~` with its `{id}`
+  twin), except the four that i12/i13 work still moves (Fable ruling 3a-b): `POST /views/{kind}/{id}/ask`, `GET /views/{kind}/{id}/explain`,
+  `GET /search/compare` and `POST /bi/mq/subscribe` are `preview`.
 - **Removed: `ErrorCode.SIMM_NOT_INSTALLED` (`DRS-5333`) (item ap).** Retired with ISDA SIMM (owner decision 2026-12-17) and raised by
   nothing since; API 1.0 drops it rather than freeze it. `drishti-api-surface.txt` loses that one line (regenerated with
   `-Dsurface.write=true`). Breaking for a caller that names the constant.
