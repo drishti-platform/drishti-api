@@ -819,7 +819,6 @@
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.RUN_TOO_LARGE
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.SHARE_NOT_FOUND
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.SHARING_OFF
-  error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.SIMM_NOT_INSTALLED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.SNAPSHOT_FAILED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.SNAPSHOT_REFUSED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.SOURCE_FAILED

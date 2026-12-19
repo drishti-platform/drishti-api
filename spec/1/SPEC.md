@@ -56,6 +56,10 @@ files beside it.
 - Names: an engine id, input, output, parameter and option name is lower-case letters, digits and `-`, starting with a
   letter, at most 64 characters. A column name is as the contract writes it (Drishti's are `UPPER_SNAKE`).
 - All text is UTF-8. All paths an engine is given are absolute.
+- **The API 1.0 promise.** From drishti-api 1.0.0 the engine API's public types and methods (each module's `api-surface.txt`) are
+  only added to within 1.x; a removal or change is a 2.0. The contract level a descriptor names (`api:`, section 6) keeps its own
+  number and is not the artefact version. Outside the promise: every `…preview` package, and the HTTP routes the published surface
+  (`spec/http/surface-1.0.txt`) marks `preview` or `console`; the drishti-api README lists the rest.
 
 ## 1. Scope
 

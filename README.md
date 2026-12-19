@@ -26,8 +26,8 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 | `java/drishti-module-parent`, `java/drishti-module-archetype` | the Module SDK: the parent POM a module project inherits and the archetype that starts one | `com.ash.drishtiplatform.framework:*` |
 | `java/drishti-api` (artefact `drishti-plugin-api`) | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.drishtiplatform.api.engine:*` |
-| `python/` | the Python SDK: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; package metadata in `pyproject.toml` (`drishti-client`) | |
-| `spec/` | the engine specification | |
+| `python/` | the Python client: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; the Python SDK `drishti_sdk/` (settings, version; frozen names in `surface.txt`); package metadata in `pyproject.toml` (`drishti-client`) | |
+| `spec/` | the engine specification (`spec/1`) and the published HTTP surface (`spec/http/surface-1.0.txt`) | |
 
 Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
 
@@ -48,6 +48,21 @@ Build order: tools, Rachana, Lake, **drishti-api**, then the framework (`mvnw` i
 | write a compute engine | [Engine API and kit](#engine-api-and-kit) below and [spec/1/SPEC.md](spec/1/SPEC.md) |
 | call a running Drishti from a script or notebook | the Python client below |
 
+
+## API 1.0: what is promised
+
+API 1.0 is three surfaces, each pinned by a file a test keeps equal to the code:
+
+| Surface | Pin | Kept by |
+|---|---|---|
+| Java: the plugin SPI, the module API, the Analytics API and the engine API | `drishti-api-surface.txt`, `kernel-api-surface.txt` (and `-1.0`), `analytics-api-surface.txt`, each engine module's `api-surface.txt` | `ApiSurfaceTest` of each module |
+| Python: `drishti_sdk.settings`, `drishti_sdk.version`, and `DrishtiError` and `entity_path` of `drishti_sdk.client` | `python/drishti_sdk/surface.txt` | `python/tests/test_sdk_surface.py` |
+| HTTP: every route under `/api/v1` with its stability | `spec/http/surface-1.0.txt` ([spec/http/README.md](spec/http/README.md)) | the framework's `HttpSurfaceGuardTest` |
+
+Within 1.x a name or route of the promise is never removed or changed; a minor release only adds. **Outside the promise:** the `…preview`
+packages (`SqlAggFunction`, the pivot SPI), the kernel API's `Freshness` (marked PREVIEW), HTTP routes marked `preview` (the declared-table endpoints among them) or `console`, the
+rest of `drishti_sdk.client` (a transport for the console), and the engine contract level (`api:` in a descriptor), which keeps its own
+number.
 
 ## Engine API and kit
 
@@ -165,8 +180,17 @@ proves them. Every engine in drishti-engines and in drishti-risk implements both
 `python/drishti_client.py` reads a running Drishti over REST with the standard library only; `python/drishti_flight.py` reads over Arrow Flight and needs `pyarrow` (the `flight` extra); `Drishti.to_pandas` needs `pandas` (the `pandas` extra). Python 3.10 or later; install into the interpreter you choose, Drishti never makes an environment.
 
 ```text
-cd python && python3 -m pytest tests     # the REST and Arrow Flight clients
+cd python && python3 -m pytest tests     # the REST and Arrow Flight clients, the SDK and its frozen surface
 ```
+
+### Python SDK
+
+`python/drishti_sdk/` is what the framework's console and tools and an application written on Drishti import: `drishti_sdk.settings`
+(the settings files' format, profiles, the server's address, the trust rule of the launch roots, and the layers of one install:
+`base.ini`, `<app>.ini`, `secrets.ini` from `DRISHTI_ENVS`) and `drishti_sdk.version` (the product version from `.mvn/maven.config`, its
+tag form). Both are standard library only. `drishti_sdk.client` holds `DrishtiError` and `entity_path`, which `drishti_client.py`
+imports (keep `drishti_sdk/` beside it when you copy the client). The frozen names and signatures are listed in `python/drishti_sdk/surface.txt`;
+`tests/test_sdk_surface.py` keeps the two equal (`--write` adds a new name; a removed or changed name is a break).
 
 ## Licence
 

@@ -19,10 +19,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "drishti-client"
 version = "0.11.0"
-description = "Drishti API: the Python client"
+description = "Drishti API: the Python client and the Python SDK (drishti_sdk)"
 readme = "README.md"
 requires-python = ">=3.10"
-# drishti_client is standard library only; nothing is required at install time.
+# drishti_client, drishti_sdk.settings and drishti_sdk.version are standard library only; nothing is required at install time.
 dependencies = []
 
 [project.optional-dependencies]
@@ -33,3 +33,8 @@ pandas = ["pandas"]
 
 [tool.setuptools]
 py-modules = ["drishti_client", "drishti_flight"]
+# the Python SDK: its frozen names are listed in drishti_sdk/surface.txt (API 1.0)
+packages = ["drishti_sdk", "drishti_sdk.settings"]
+
+[tool.setuptools.package-data]
+drishti_sdk = ["surface.txt"]

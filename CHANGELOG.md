@@ -1,7 +1,33 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## Unreleased (i12)
+## Unreleased (i12, API 1.0.0)
+
+API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, Analytics API, engine API), the Python SDK
+`drishti_sdk` (settings, version, and `DrishtiError` and `entity_path` of the client) and the published HTTP surface
+(`spec/http/surface-1.0.txt`) are the promise; within 1.x they only grow. Two earlier changes a plug-in author must still read are in the
+0.10.0 notes below: the SQL form of an aggregate function moved to `api.analytics.preview.SqlAggFunction` (the agg split), and `top` with
+`having` ranks among the groups that pass the `having`. Outside the promise (D4): `…preview` packages, `Freshness`, routes marked
+`preview` or `console`. The version is raised to 1.0.0 at the release cut, not before.
+
+- **The Python SDK, `drishti_sdk` (i12 API 1.0, C1).** `python/drishti_sdk/`: `drishti_sdk.settings` (the settings files' format, profiles,
+  the server's address, the trust rule of the launch roots, the layers of one install `base.ini` / `<app>.ini` / `secrets.ini` from
+  `DRISHTI_ENVS` with `layered(app)`, `write_app`) and `drishti_sdk.version` (`current(start)`, `root`, `tag_of`, `CONFIG`), standard
+  library only: taken from the framework's `drishti-console/core/settings_ini.py` and
+  `tools/settings_layers.py`. The frozen names and signatures are `python/drishti_sdk/surface.txt`, kept equal by
+  `tests/test_sdk_surface.py`. `pyproject.toml` ships the package.
+- **`drishti_sdk.client`, the frozen part (C2).** `DrishtiError` (status, code, detail) and `entity_path(kind, id)` (the one rule for a
+  `{kind}/{id}` path: an id with `/`, `\`, or `.`, `..`, `~` goes in the query as `id`). `drishti_client` imports both (one error type,
+  one entity-path rule; `drishti_client.DrishtiError` and `_entity` are the same objects), so `drishti_client.py` now needs the
+  `drishti_sdk/` folder beside it. No `httpx` on the import path (a test blocks it). Of `drishti_sdk.client` only these two names are in 1.0.
+- **The published HTTP surface (C4).** `spec/http/surface-1.0.txt`: every route the server serves under `/api/v1`, one line each with
+  its stability: `stable` (the 1.0 promise), `preview` (may change in a minor release) or `console` (serves the console only);
+  `spec/http/README.md` says what each means. The `drishti-plugin-api` artefact carries the file as
+  `com/ash/drishtiplatform/api/http/surface-1.0.txt`, where the framework's `HttpSurfaceGuardTest` reads it. Written by the framework's
+  `tools/api_surface.py --write` from the server's OpenAPI document: 17 stable, 692 preview, 6 console.
+- **Removed: `ErrorCode.SIMM_NOT_INSTALLED` (`DRS-5333`) (item ap).** Retired with ISDA SIMM (owner decision 2026-12-17) and raised by
+  nothing since; API 1.0 drops it rather than freeze it. `drishti-api-surface.txt` loses that one line (regenerated with
+  `-Dsurface.write=true`). Breaking for a caller that names the constant.
 
 - **A kit run that matches no case fails (P2).** `engine-tck` `KitRun`: when no case names the descriptor's id under the cases folder, the run has the line `gates / cases` ("no kit case names engine <id> under <folder>: a case file's engine: must be the descriptor's id"); before, such a run passed. Test: `KitNoCasesTest` (in `engine-sample`, which holds the fixture engine). No API type change.
 
