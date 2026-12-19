@@ -58,7 +58,7 @@
     <spring-boot.version>3.5.16</spring-boot.version>
     <drishti.tools.version>1.2.0</drishti.tools.version>
     <rachana.version>1.8.0</rachana.version>
-    <poi.version>5.4.1</poi.version>
+    <poi.version>6.0.1</poi.version>
     <!-- the architecture-test library of the guard scans in engine-guards (the framework's archunit.version) -->
     <archunit.version>1.5.1</archunit.version>
     <!-- the official Arrow Java, the host's (Drishti's arrow.version): used only by engine-host-arrow, never by an engine -->
