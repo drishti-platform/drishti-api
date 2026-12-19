@@ -5,6 +5,26 @@
 
 - **A kit run that matches no case fails (P2).** `engine-tck` `KitRun`: when no case names the descriptor's id under the cases folder, the run has the line `gates / cases` ("no kit case names engine <id> under <folder>: a case file's engine: must be the descriptor's id"); before, such a run passed. Test: `KitNoCasesTest` (in `engine-sample`, which holds the fixture engine). No API type change.
 
+- **`api.hot.HotScope` and the readers in `HotStatus.Entry` (i12 H8-4).** An ambient reader scope per unit of work: `open(name)` (a nested
+  open joins), `hold(key, site, take)` (once per key per scope; the release runs at `close()`), `carry(...)` onto a worker, `bind()` around a
+  stream's batch, `detach()` to an asynchronous end, `readers(key)` for status. A hold with no scope is refused when
+  `drishti.hot.strict-scopes` is on, else counted (`unscopedReads()`) and reported once per call site. `HotStatus.Entry` gains `readers`,
+  `oldestReader` and `oldestReaderMillis` (the 12-argument constructor stays). Additive; surfaces regenerated.
+
+- **`HotView.coldNotes()` (i12 H7).** What a view cannot serve from its mapped file, in words (a column over one mapping is read cold); default empty. The hot memory shows it in status and health.
+
+- **`ErrorCode.FLIGHT_TICKET_RELEASED` (`DRS-5611`) and `Handover.releaseCode` (i12 S7).** The normal end of a mapped hand-over has its own code, and the `Handover` of a mapped file names it (the 5-argument constructor stays; `releaseCode` is null there).
+
+- **`HotView.closeThen(Runnable)` (i12 H8).** Closes the view, then runs the hook once nothing reads it (default: at once after `close()`); a view that defers its unmap while a reader is inside overrides it. The API surface baseline is regenerated (it also lists the hand-over types).
+
+- **`HotAccess.problems()` (i12 H12).** What is wrong with the hot memory now, in words (default empty); a plugin adds it to its own health as DEGRADED.
+
+- **Bulk door over the engine API's views (i12 H7, Fable A2).** `SourcePlugin.bulk(BulkRequest)` returns `BulkRead` (`Columns`, `DoubleVectors`/`FloatVectors`, ids, mixed side field, hot stamp; closed with the lease); the default is built from `columns`/`vectors` so every connector answers it unchanged; `ColumnSet.view()` is the no-copy `Columns` over its arrays; `BulkRequest.mappedOnly` asks for a mapped answer only; `api.hot.HotStamping` lets a source entry builder name its day stamps. Additive.
+
+- **Hot types move to the plugin API (Fable A1).** `api.hot` (drishti-plugin-api): HotBuilder, HotInputs, HotView, HotMapper, HotMapping, HotLease, HotStamp, HotSpec, HotTarget, Tier and the new HotAccess (register, lease, warm); `SourceContext.hot()` (default empty). `api.kernel.hot` keeps the admin side; `HotMemory extends HotAccess`. Never released under 0.11.0.
+
+- **Hot memory API (i12 H2).** `drishti-kernel-api`: package `api.kernel.hot` (PREVIEW): `HotMemory` (register, lease, warm, status, pin, unpin, schedule, delete, health), `HotSpec`, `HotBuilder`, `HotInputs`, `HotLease`, `HotView`, `HotStamp`, `HotFilter`, `HotStatus`, `Tier`, `HotMapper`, `HotMapping`, `ScheduleId`, `DeleteResult`, `HotHealth`. The entry key is (target, date, variant): a variant is a currency or a shard (`[a-z0-9-]{1,32}`, `""` the base book); `lease`/`warm` take a variant, `HotFilter.variant`, `HotBuilder.variants(date)` says what warm-up builds, window, roll, pins and tier are per date. The development version is 0.12.0-SNAPSHOT (additive over 0.11.0; 0.12.0 also carries the S7 hand-over API). A query leases a (target, date) and never sees the tier; the implementation is the server's.
+
 ## 0.11.0 (2026-12-15): i11, pre-1.0
 
 1.0.0 is declared with the Python SDK and the closed published surface.

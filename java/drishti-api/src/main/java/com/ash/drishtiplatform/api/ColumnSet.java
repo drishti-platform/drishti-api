@@ -172,4 +172,16 @@ public record ColumnSet(String[] ids, Map<String, double[]> numbers, Map<String,
         }
         return new ColumnSet(ids, n, t, businessDate, incomplete, m);
     }
+
+    /**
+     * These columns as the engine API's {@link com.ash.drishtiplatform.api.engine.Columns}: the same arrays, no copy, held for ever. The ids
+     * are the text column {@link BulkRead#ID_COLUMN}; the mixed columns are not part of the view (they are a side field of a bulk answer).
+     */
+    public com.ash.drishtiplatform.api.engine.Columns view() {
+        Map<String, Object> held = new LinkedHashMap<>();
+        held.put(BulkRead.ID_COLUMN, ids);
+        held.putAll(numbers);
+        held.putAll(texts);
+        return com.ash.drishtiplatform.api.engine.VectorViews.columns(ids.length, held, null, com.ash.drishtiplatform.api.engine.Lease.FOREVER);
+    }
 }
