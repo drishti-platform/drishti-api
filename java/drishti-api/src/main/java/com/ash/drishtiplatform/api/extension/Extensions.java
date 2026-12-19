@@ -116,7 +116,7 @@ public final class Extensions {
 
     /** Changes of the live set under way: the server's first load of its modules, a module swapping versions. */
     private static final java.util.concurrent.atomic.AtomicInteger CHANGING = new java.util.concurrent.atomic.AtomicInteger();
-    // a lock, not a monitor: a virtual thread waiting for the live set to settle must not pin its carrier (Java 21)
+    // a lock, not a monitor: a virtual thread waiting for the live set to settle must not pin its carrier (Java 25)
     private static final java.util.concurrent.locks.ReentrantLock SETTLE_LOCK = new java.util.concurrent.locks.ReentrantLock();
     private static final java.util.concurrent.locks.Condition SETTLED = SETTLE_LOCK.newCondition();
     private static final AtomicLong STARTED = new AtomicLong();

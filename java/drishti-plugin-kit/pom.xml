@@ -51,7 +51,7 @@
             <configuration>
               <!-- no framework artefact, no Spring, no servlet API: a plugin author outside the framework can depend on the kit alone -->
               <rules combine.self="override">
-                <requireJavaVersion><version>[21,)</version></requireJavaVersion>
+                <requireJavaVersion><message>needs Java 25</message><version>[25,26)</version></requireJavaVersion>
                 <bannedDependencies>
                   <excludes>
                     <exclude>org.springframework*:*:*:*:compile</exclude>

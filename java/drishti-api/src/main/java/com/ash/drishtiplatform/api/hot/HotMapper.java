@@ -18,7 +18,7 @@ package com.ash.drishtiplatform.api.hot;
 import java.io.IOException;
 import java.nio.file.Path;
 
-/** PREVIEW. Maps a hot file (the server passes its safe mapper: MappedByteBuffer on Java 21, a shared Arena later). */
+/** PREVIEW. Maps a hot file (the server passes its safe mapper: MappedByteBuffer today, a shared Arena later). */
 @FunctionalInterface
 public interface HotMapper {
     HotMapping map(Path file) throws IOException;

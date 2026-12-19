@@ -1436,7 +1436,7 @@ engine tck run --engine <jar> [--id <engine id>] --cases <dir> [--binding in-pro
 ```
 
 writes `results.jsonl` (one line per case and law, doubles as raw-bit hex), `report.md` and `certificate.json`. Exit status
-0 only when every rule marked [K] holds. The command needs a JDK 21 runtime and nothing else: no host, no network. It opens
+0 only when every rule marked [K] holds. The command needs a JDK 25 runtime and nothing else: no host, no network. It opens
 the JAR through the loader of 17.3. The kit's artifact also holds a JUnit harness (`com.ash.drishtiplatform.api.engine.tck.EngineHarness`): an
 engine class, in-memory rows per input, a budget and a temporary work folder give a session to ask, so an author's unit tests
 need no JAR, no case file and no host.
@@ -2074,7 +2074,7 @@ Normative. Where this section and an earlier one differ, this one wins and the e
    every engine, session and caller. An engine MUST NOT map a file, allocate direct memory or reach for `Unsafe` (the kit's static scan).
 2. **Leases.** An engine holds views only under a `Lease` (a request lease per `ask`, a session lease per snapshot version). A view used
    after its lease ends MUST refuse ("unloaded, ask again"), never crash; a host releases only what is unleased.
-3. **View types** (`com.ash.drishtiplatform.api.engine`, JDK only, Java 21, read-only `java.nio` buffers, little-endian): `Lease`, `RowSet` (row ordinals as
+3. **View types** (`com.ash.drishtiplatform.api.engine`, JDK only, Java 25, read-only `java.nio` buffers, little-endian): `Lease`, `RowSet` (row ordinals as
    runs or a bitmap), `Columns` (a piece of a table's scalar columns: `DoubleBuffer`, `LongBuffer`, dictionary-coded text, bitmaps),
    `FloatVectors` and `DoubleVectors` (fixed-width rows, `row(i)`, `value(i, j)`, `length(i)`, `addInto(acc, rows)`), `TableWriter` (a
    host buffer for one large output). They replace the array `Batch` and the `VectorSink` (one handover, one way). Nothing is widened

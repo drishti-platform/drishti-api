@@ -12,7 +12,6 @@ class public abstract interface com.ash.drishtiplatform.api.engine.DoubleVectors
 class public abstract interface com.ash.drishtiplatform.api.engine.Engine
 class public abstract interface com.ash.drishtiplatform.api.engine.EngineContext
 class public abstract interface com.ash.drishtiplatform.api.engine.Explaining
-class public abstract interface com.ash.drishtiplatform.api.engine.Filter
 class public abstract interface com.ash.drishtiplatform.api.engine.FloatVectors
 class public abstract interface com.ash.drishtiplatform.api.engine.FrameResult implements java.lang.AutoCloseable
 class public abstract interface com.ash.drishtiplatform.api.engine.Frames
@@ -37,6 +36,7 @@ class public abstract interface com.ash.drishtiplatform.api.engine.TableFiles
 class public abstract interface com.ash.drishtiplatform.api.engine.VectorSink
 class public abstract interface com.ash.drishtiplatform.api.engine.Worker implements java.lang.AutoCloseable
 class public abstract interface com.ash.drishtiplatform.api.engine.Workers
+class public abstract sealed interface com.ash.drishtiplatform.api.engine.Filter
 class public abstract static @interface com.ash.drishtiplatform.api.engine.EngineFunction$Merge implements java.lang.annotation.Annotation
 class public abstract static interface com.ash.drishtiplatform.api.engine.EngineMeter$Call
 class public abstract static interface com.ash.drishtiplatform.api.engine.Frames$Run
