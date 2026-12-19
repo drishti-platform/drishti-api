@@ -38,22 +38,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-
-class DrishtiError(Exception):
-    """The server said no: ``code`` (DRS-…), ``status`` (HTTP) and ``detail``."""
-
-    def __init__(self, status: int, code: str, detail: str):
-        super().__init__(f"{code} {detail}")
-        self.status, self.code, self.detail = status, code, detail
-
-
-def _entity(kind: str, id_: str) -> tuple[str, dict]:
-    """``kind/id`` for a path, and its query: an id a path cannot carry (with ``/`` or ``\\``, or ``.``, ``..``, ``~``)
-    goes in the query as ``id`` with ``~`` in its place, as every ``{kind}/{id}`` endpoint accepts (API_REFERENCE)."""
-    k = urllib.parse.quote(kind, safe="")
-    if "/" in id_ or "\\" in id_ or id_ in (".", "..", "~"):
-        return f"{k}/~", {"id": id_}
-    return f"{k}/{urllib.parse.quote(id_, safe='')}", {}
+# the one error type and the one entity-path rule of every Drishti Python client (API 1.0, frozen)
+from drishti_sdk.client import DrishtiError, entity_path as _entity
 
 
 class Drishti:

@@ -42,3 +42,5 @@ drishti_sdk.version const CONFIG: Path
 drishti_sdk.version func current(start: 'Path', default: 'str' = 'dev') -> 'str'
 drishti_sdk.version func root(start: 'Path') -> 'Path | None'
 drishti_sdk.version func tag_of(version: 'str') -> 'str'
+drishti_sdk.client class DrishtiError(Exception) init(self, status: 'int', code: 'str', detail: 'str')
+drishti_sdk.client func entity_path(kind: 'str', id_: 'str') -> 'tuple[str, dict]'

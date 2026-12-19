@@ -173,7 +173,8 @@ cd python && python3 -m pytest tests     # the REST and Arrow Flight clients, th
 `python/drishti_sdk/` is what the framework's console and tools and an application written on Drishti import: `drishti_sdk.settings`
 (the settings files' format, profiles, the server's address, the trust rule of the launch roots, and the layers of one install:
 `base.ini`, `<app>.ini`, `secrets.ini` from `DRISHTI_ENVS`) and `drishti_sdk.version` (the product version from `.mvn/maven.config`, its
-tag form). Both are standard library only. The frozen names and signatures are listed in `python/drishti_sdk/surface.txt`;
+tag form). Both are standard library only. `drishti_sdk.client` holds `DrishtiError` and `entity_path`, which `drishti_client.py`
+imports (keep `drishti_sdk/` beside it when you copy the client). The frozen names and signatures are listed in `python/drishti_sdk/surface.txt`;
 `tests/test_sdk_surface.py` keeps the two equal (`--write` adds a new name; a removed or changed name is a break).
 
 ## Licence

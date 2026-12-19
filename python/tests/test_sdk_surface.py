@@ -24,9 +24,9 @@ PYTHON = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON))
 SURFACE = PYTHON / "drishti_sdk" / "surface.txt"
 #: the modules of the 1.0 surface, in the file's order
-MODULES = ("drishti_sdk", "drishti_sdk.settings", "drishti_sdk.version")
+MODULES = ("drishti_sdk", "drishti_sdk.settings", "drishti_sdk.version", "drishti_sdk.client")
 #: modules of which only some names are frozen (the rest of the module is not part of 1.0)
-FROZEN_ONLY: dict[str, tuple[str, ...]] = {}
+FROZEN_ONLY: dict[str, tuple[str, ...]] = {"drishti_sdk.client": ("DrishtiError", "entity_path")}      # D1: of client, only these
 
 
 def _line(module: str, name: str, value) -> str:

@@ -7,8 +7,12 @@
   the server's address, the trust rule of the launch roots, the layers of one install `base.ini` / `<app>.ini` / `secrets.ini` from
   `DRISHTI_ENVS` with `layered(app)`, `write_app`) and `drishti_sdk.version` (`current(start)`, `root`, `tag_of`, `CONFIG`), standard
   library only: taken from the framework's `drishti-console/core/settings_ini.py` and
-  `tools/settings_layers.py`). The frozen names and signatures are `python/drishti_sdk/surface.txt`, kept equal by
+  `tools/settings_layers.py`. The frozen names and signatures are `python/drishti_sdk/surface.txt`, kept equal by
   `tests/test_sdk_surface.py`. `pyproject.toml` ships the package.
+- **`drishti_sdk.client`, the frozen part (C2).** `DrishtiError` (status, code, detail) and `entity_path(kind, id)` (the one rule for a
+  `{kind}/{id}` path: an id with `/`, `\`, or `.`, `..`, `~` goes in the query as `id`). `drishti_client` imports both (one error type,
+  one entity-path rule; `drishti_client.DrishtiError` and `_entity` are the same objects), so `drishti_client.py` now needs the
+  `drishti_sdk/` folder beside it. No `httpx` on the import path (a test blocks it). Of `drishti_sdk.client` only these two names are in 1.0.
 
 ## 0.11.0 (2026-12-15): i11, pre-1.0
 
