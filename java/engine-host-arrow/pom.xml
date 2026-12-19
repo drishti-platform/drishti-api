@@ -43,7 +43,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
           <!-- Arrow's memory module reads java.nio's direct buffer fields -->
-          <argLine>@{argLine} --add-opens=java.base/java.nio=ALL-UNNAMED -Djava.io.tmpdir=${project.build.directory}/tmp</argLine>
+          <argLine>@{argLine} --add-opens=java.base/java.nio=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -Djava.io.tmpdir=${project.build.directory}/tmp</argLine>
         </configuration>
       </plugin>
     </plugins>
