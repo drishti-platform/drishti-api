@@ -47,7 +47,7 @@
             <configuration>
               <!-- Spring, Jackson and the servlet API stay out of the API -->
               <rules combine.self="override">
-                <requireJavaVersion><version>[21,)</version></requireJavaVersion>
+                <requireJavaVersion><message>needs Java 25</message><version>[25,26)</version></requireJavaVersion>
                 <bannedDependencies>
                   <excludes>
                     <exclude>org.springframework*:*:*:*:compile</exclude>

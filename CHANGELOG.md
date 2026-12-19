@@ -3,6 +3,9 @@
 
 ## Unreleased (i12, API 1.0.0)
 
+- **Build plugins (i12).** maven-compiler-plugin 3.16.0, shade 3.6.2, module parent: surefire 3.7.0, jar 3.5.1, spotless 3.12.0, exec 3.8.0, flatten 1.10.1, resources 3.5.0.
+- **JUnit 6.1.3 (i12).** Jupiter and Platform share one number (6.1.3) in every build; test sources changed only where the compiler or a test said so.
+
 API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, Analytics API, engine API), the Python SDK
 `drishti_sdk` (settings, version, and `DrishtiError` and `entity_path` of the client) and the published HTTP surface
 (`spec/http/surface-1.0.txt`) are the promise; within 1.x they only grow. Two earlier changes a plug-in author must still read are in the
@@ -10,6 +13,9 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 `having` ranks among the groups that pass the `having`. Outside the promise (D4): `…preview` packages (`Freshness` among them), routes marked
 `preview` or `console`. The version is raised to 1.0.0 at the release cut, not before.
 
+- **Arrow 20.0.0 (i12).** `arrow.version` 19.0.0 to 20.0.0 (engine-host-arrow, engine-tck, engine-bom): one Arrow version across the platform libraries.
+- **Apache POI 5.4.1 to 6.0.1 (i12)**: used by the engine kit (`engine-tck`) to read workbooks; kit results unchanged.
+- **Java 25 (i12).** The build level, the enforcer rule and the compiler plugin move to Java 25 (`[25,26)`, plugin 3.14.1); Java 21 is retired. `sealed` now appears in the committed API-surface baselines (JDK 25 prints it; nothing in the API changed).
 - **The surface lists the hot memory and hand-over routes (preview).** `spec/http/surface-1.0.txt` gains the eight `/api/v1/admin/hot` routes and `POST /api/v1/sources/{kind}/handover` the framework serves since its i12 memory work, each `preview` (written by the framework's `tools/api_surface.py --write`).
 
 - **The Python SDK, `drishti_sdk` (i12 API 1.0, C1).** `python/drishti_sdk/`: `drishti_sdk.settings` (the settings files' format, profiles,

@@ -8,7 +8,7 @@ status: pre-1.0 (names may still move before 1.0.0)
 coordinates:
   groupId: "com.ash.drishtiplatform.framework (drishti-api, drishti-kernel-api), com.ash.drishtiplatform.api.engine (engine-*)"
   bom: com.ash.drishtiplatform.api.engine:drishti-api-bom
-java: 21
+java: 25
 modules: [drishti-plugin-api, drishti-kernel-api, drishti-analytics-api, drishti-plugin-kit, drishti-module-parent, drishti-module-archetype, engine-api, engine-host, engine-host-arrow, engine-math, engine-processor, engine-inputs-files, engine-tck, engine-cli, engine-sample, engine-guards, drishti-api-bom]
 commands: {build: "cd java && ./mvnw clean install", python: "cd python && python3 -m pytest tests"}
 consumers: [Drishti (the framework), Drishti Risk, drishti-platform-engines, Banking, Genomics, every module project]
@@ -98,7 +98,7 @@ java -jar engine-tck-<version>-cli.jar tck run   --engine engine-sample-<version
 java -jar engine-tck-<version>-cli.jar tck bench --engine engine-sample-<version>.jar --cases java/engine-sample/tck/cases --out target/bench.jsonl
 ```
 
-It needs a JDK 21 and nothing else: no host, no network, no Drishti artifact. It opens the JAR through the same `EngineJarLoader` a host
+It needs a JDK 25 and nothing else: no host, no network, no Drishti artifact. It opens the JAR through the same `EngineJarLoader` a host
 uses, so what passes here loads there. A run writes, per engine, `results.jsonl` (one line per case, law and check; no timing, so two
 runs give the same bytes), `report.md`, and, when everything held, `<jar>.certificate.json`.
 
@@ -149,13 +149,13 @@ The family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Dri
 consumer builds against a released tag installed into `~/.m2/repository/com/ash/drishtiplatform/api/engine/`, never against a branch.
 
 ```text
-cd java && ./mvnw clean verify                          # JDK 21 or later: every module, the kit on the sample JAR, the drop-in tests, the guards
+cd java && ./mvnw clean verify                          # JDK 25: every module, the kit on the sample JAR, the drop-in tests, the guards
 git checkout vX.Y.Z && cd java && ./mvnw clean install -DskipTests     # install a release (tag only)
 ```
 
 ## Build and run in the IDE
 
-Launchers live in `run-configs/` (IntelliJ IDEA: open the repository root and link `java/pom.xml`, JDK 21 as the project SDK; VS Code: open `drishti-api.code-workspace`, which carries the same names as tasks and launch configurations; PyCharm: open the repository root and mark `python/` as sources for the Python client, which needs no dependency). The two kit launchers read the sample JAR that `Engine: build all` packages under `java/engine-sample/target/`.
+Launchers live in `run-configs/` (IntelliJ IDEA: open the repository root and link `java/pom.xml`, JDK 25 as the project SDK; VS Code: open `drishti-api.code-workspace`, which carries the same names as tasks and launch configurations; PyCharm: open the repository root and mark `python/` as sources for the Python client, which needs no dependency). The two kit launchers read the sample JAR that `Engine: build all` packages under `java/engine-sample/target/`.
 
 | Launcher | What it does |
 |---|---|

@@ -25,7 +25,7 @@
 
   <properties>
     <!-- the official Arrow Java the host side of the family is built and tested with (Drishti's arrow.version); engines never link it -->
-    <arrow.version>19.0.0</arrow.version>
+    <arrow.version>20.0.0</arrow.version>
   </properties>
 
   <dependencyManagement>

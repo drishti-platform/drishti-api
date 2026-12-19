@@ -24,7 +24,7 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * A reader of the parts of a class file the host and the kit need (the one reader: the host's refusal of an exit at discovery, the kit's scan) (JDK 21 has no class-file API): every class it references, every field, method
+ * A reader of the parts of a class file the host and the kit need (the one reader: the host's refusal of an exit at discovery, the kit's scan) (the JDK class-file API is not used here: this reader stays the one reader): every class it references, every field, method
  * and interface-method reference, and its own fields with their access flags. Enough for the closed-world link check and the static scan.
  */
 public final class ClassFiles {
