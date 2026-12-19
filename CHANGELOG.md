@@ -29,6 +29,8 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
   nothing since; API 1.0 drops it rather than freeze it. `drishti-api-surface.txt` loses that one line (regenerated with
   `-Dsurface.write=true`). Breaking for a caller that names the constant.
 
+- **Timing tests fixed at the cause (i12 kit).** `SessionsTest` (the stale-successor case): the engine's successor open is held by a latch until the stale session has answered, so the host thread can no longer finish the open before the lease and drop the "being prepared" note under load. `HitIndexTest` (a million entities): asserts the work (`HitIndex.examined()`: a prefix or empty search looks at no more than the hits it returns, an inner search scans each entry at most once per rank) instead of 800 ms of wall clock; a generous clock bound stays as a sanity check.
+
 - **A kit run that matches no case fails (P2).** `engine-tck` `KitRun`: when no case names the descriptor's id under the cases folder, the run has the line `gates / cases` ("no kit case names engine <id> under <folder>: a case file's engine: must be the descriptor's id"); before, such a run passed. Test: `KitNoCasesTest` (in `engine-sample`, which holds the fixture engine). No API type change.
 
 - **`api.hot.HotScope` and the readers in `HotStatus.Entry` (i12 H8-4).** An ambient reader scope per unit of work: `open(name)` (a nested
