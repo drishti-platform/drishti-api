@@ -23,11 +23,20 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-/** PREVIEW. The status of the hot entries now (admin only: file names reveal targets and dates). */
-public record HotStatus(String residentMode, List<Entry> entries, List<Target> targets, long residentBytes, long mappedBytes, long diskBytes) {
+/**
+ * PREVIEW. The status of the hot entries now (admin only: file names reveal targets and dates). {@code residentNote}: why {@code residentMode} is the
+ * one in force when it is not the first choice ({@code auto} using touch because the page lock cannot be used); a note, not a fault.
+ */
+public record HotStatus(String residentMode, List<Entry> entries, List<Target> targets, long residentBytes, long mappedBytes, long diskBytes,
+        Optional<String> residentNote) {
     public HotStatus {
         entries = List.copyOf(entries);
         targets = List.copyOf(targets);
+    }
+
+    /** A status with no note on the resident mode. */
+    public HotStatus(String residentMode, List<Entry> entries, List<Target> targets, long residentBytes, long mappedBytes, long diskBytes) {
+        this(residentMode, entries, targets, residentBytes, mappedBytes, diskBytes, Optional.empty());
     }
 
     /**

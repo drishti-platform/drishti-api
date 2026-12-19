@@ -301,6 +301,7 @@
   hot.HotStatus public java.lang.String com.ash.drishtiplatform.api.kernel.hot.HotStatus.residentMode()
   hot.HotStatus public java.util.List<com.ash.drishtiplatform.api.kernel.hot.HotStatus$Entry> com.ash.drishtiplatform.api.kernel.hot.HotStatus.entries()
   hot.HotStatus public java.util.List<com.ash.drishtiplatform.api.kernel.hot.HotStatus$Target> com.ash.drishtiplatform.api.kernel.hot.HotStatus.targets()
+  hot.HotStatus public java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.kernel.hot.HotStatus.residentNote()
   hot.HotStatus public long com.ash.drishtiplatform.api.kernel.hot.HotStatus.diskBytes()
   hot.HotStatus public long com.ash.drishtiplatform.api.kernel.hot.HotStatus.mappedBytes()
   hot.HotStatus public long com.ash.drishtiplatform.api.kernel.hot.HotStatus.residentBytes()

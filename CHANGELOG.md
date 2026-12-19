@@ -72,6 +72,8 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 
 - **`HotView.closeThen(Runnable)` (i12 H8).** Closes the view, then runs the hook once nothing reads it (default: at once after `close()`); a view that defers its unmap while a reader is inside overrides it. The API surface baseline is regenerated (it also lists the hand-over types).
 
+- **`HotStatus.residentNote` (i12).** Why the resident mode in force is not the first choice (`auto` using touch because the page lock cannot be used);
+  empty otherwise. `api.kernel.hot` is PREVIEW; the constructor without it stays.
 - **`HotAccess.problems()` (i12 H12).** What is wrong with the hot memory now, in words (default empty); a plugin adds it to its own health as DEGRADED.
 
 - **Bulk door over the engine API's views (i12 H7, Fable A2).** `SourcePlugin.bulk(BulkRequest)` returns `BulkRead` (`Columns`, `DoubleVectors`/`FloatVectors`, ids, mixed side field, hot stamp; closed with the lease); the default is built from `columns`/`vectors` so every connector answers it unchanged; `ColumnSet.view()` is the no-copy `Columns` over its arrays; `BulkRequest.mappedOnly` asks for a mapped answer only; `api.hot.HotStamping` lets a source entry builder name its day stamps. Additive.
