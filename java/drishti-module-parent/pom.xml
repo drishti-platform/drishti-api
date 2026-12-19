@@ -58,7 +58,7 @@
     <drishti.modules.repo.dmod>${project.basedir}/../../target/dmod</drishti.modules.repo.dmod>
     <drishti.modules.path>${drishti.modules.repo.dmod},${drishti.home}/modules</drishti.modules.path>
     <spring-framework.version>6.2.19</spring-framework.version>
-    <junit-jupiter.version>5.12.2</junit-jupiter.version>
+    <junit-jupiter.version>6.1.3</junit-jupiter.version>
     <assertj.version>3.27.7</assertj.version>
   </properties>
 
