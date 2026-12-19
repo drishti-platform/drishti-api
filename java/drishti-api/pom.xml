@@ -46,6 +46,14 @@
   </properties>
 
   <build>
+    <resources>
+      <!-- the published HTTP surface of API 1.0 (spec/http/surface-1.0.txt), read by the framework's guard from this artefact (i12 C4) -->
+      <resource>
+        <directory>${project.basedir}/../../spec/http</directory>
+        <targetPath>com/ash/drishtiplatform/api/http</targetPath>
+        <includes><include>surface-1.0.txt</include></includes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <artifactId>maven-enforcer-plugin</artifactId>

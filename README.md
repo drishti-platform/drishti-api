@@ -27,7 +27,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 | `java/drishti-api` (artefact `drishti-plugin-api`) | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.drishtiplatform.api.engine:*` |
 | `python/` | the Python client: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; the Python SDK `drishti_sdk/` (settings, version; frozen names in `surface.txt`); package metadata in `pyproject.toml` (`drishti-client`) | |
-| `spec/` | the engine specification | |
+| `spec/` | the engine specification (`spec/1`) and the published HTTP surface (`spec/http/surface-1.0.txt`) | |
 
 Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
 

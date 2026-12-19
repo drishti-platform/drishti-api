@@ -13,6 +13,11 @@
   `{kind}/{id}` path: an id with `/`, `\`, or `.`, `..`, `~` goes in the query as `id`). `drishti_client` imports both (one error type,
   one entity-path rule; `drishti_client.DrishtiError` and `_entity` are the same objects), so `drishti_client.py` now needs the
   `drishti_sdk/` folder beside it. No `httpx` on the import path (a test blocks it). Of `drishti_sdk.client` only these two names are in 1.0.
+- **The published HTTP surface (C4).** `spec/http/surface-1.0.txt`: every route the server serves under `/api/v1`, one line each with
+  its stability: `stable` (the 1.0 promise), `preview` (may change in a minor release) or `console` (serves the console only);
+  `spec/http/README.md` says what each means. The `drishti-plugin-api` artefact carries the file as
+  `com/ash/drishtiplatform/api/http/surface-1.0.txt`, where the framework's `HttpSurfaceGuardTest` reads it. Written by the framework's
+  `tools/api_surface.py --write` from the server's OpenAPI document: 17 stable, 692 preview, 6 console.
 
 ## 0.11.0 (2026-12-15): i11, pre-1.0
 
