@@ -15,7 +15,7 @@
   See the LICENSE file in the root of this repository for the full terms.
 -->
 <!-- The parent every module project inherits (docs/architecture/KERNEL_AND_MODULES.md section 8.1). It stands alone (it does not
-     inherit the kernel's build): Java 21, the kernel API and Spring as `provided` (the kernel supplies them at run time; never inside a
+     inherit the kernel's build): Java 25, the kernel API and Spring as `provided` (the kernel supplies them at run time; never inside a
      .dmod), JUnit for the module's tests, and exec-maven-plugin bound to the lifecycle: validate (manifest), package (the one packer packs the .dmod),
      verify (the conformance checks C1-C17): each is the install's server jar (java -jar <home>/lib/drishti-server-VERSION-exec.jar module ...), no Python. Its version is the API's (the property revision, the one value to change at the freeze): the server and the test kit a module is packed and
      tested with are the framework's, named by one property each (drishti.server.version, drishti.testkit.version; both default to drishti.framework.version,
@@ -33,7 +33,7 @@
     <!-- the version of this parent and of the archetype: the drishti-api reactor's -->
     <revision>0.12.0-SNAPSHOT</revision>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <!-- the framework build a module runs on (its server jar, its test kit): written by the SDK build; a project may set it, or either of the two below, itself -->
     <drishti.framework.version>unset-run-the-sdk-build</drishti.framework.version>
     <drishti.server.version>${drishti.framework.version}</drishti.server.version>
@@ -44,7 +44,7 @@
     <drishti.test.heap>1g</drishti.test.heap>
     <!-- drishti.home, the Drishti install the module is packed and verified with (its lib/ server jar), comes ONLY from -Ddrishti.home=<folder>
          on the command line (the SDK build passes it): never from an environment variable, so a build never reads another install. -->
-    <!-- the java that runs the server jar's module tool: the one running Maven (Java 21+); its server jar: the install's, of this SDK's version -->
+    <!-- the java that runs the server jar's module tool: the one running Maven (Java 25); its server jar: the install's, of this SDK's version -->
     <drishti.java>${java.home}/bin/java</drishti.java>
     <drishti.server.jar>${drishti.home}/lib/drishti-server-${drishti.server.version}-exec.jar</drishti.server.jar>
     <!-- the SDK folder of that install (python tools/drishti.py build sdk): its Maven file repository holds the kernel API this module compiles against -->
