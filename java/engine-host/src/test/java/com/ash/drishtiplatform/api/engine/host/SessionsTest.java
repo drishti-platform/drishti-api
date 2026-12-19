@@ -37,6 +37,8 @@ class SessionsTest {
     static class Counting implements Engine {
         final AtomicInteger opened = new AtomicInteger();
         final AtomicInteger closed = new AtomicInteger();
+        /** While set, a session open waits for it: a test holds an opening to see the state before it ends (no race with the host thread). */
+        volatile java.util.concurrent.CountDownLatch hold;
 
         @Override public Descriptor descriptor() { return null; }
         @Override public void init(EngineContext context) { }
@@ -44,6 +46,14 @@ class SessionsTest {
         @Override public void suspend() { }
         @Override public void resume() { }
         @Override public Session session(Snapshot snapshot, Inputs inputs, Control control) {
+            java.util.concurrent.CountDownLatch h = hold;
+            if (h != null) {
+                try {
+                    h.await();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
             opened.incrementAndGet();
             return new Session() {
                 @Override public Snapshot snapshot() { return snapshot; }
@@ -76,10 +86,13 @@ class SessionsTest {
             assertThat(c.closed.get()).isEqualTo(1);                     // the 14th left; the 13th is leased
             assertThat(s.keys()).contains(key("2026-01-13"));
             a.close();
+            java.util.concurrent.CountDownLatch successorOpens = new java.util.concurrent.CountDownLatch(1);
+            c.hold = successorOpens;                                      // the successor's open waits here: the stale session is certain to answer first
             s.stale(Snapshot.of(Map.of("date", "2026-01-15")));
             try (Sessions.Lease stale = s.lease(key("2026-01-15"), HostControl.open())) {
                 assertThat(stale.note()).as("the stale session answers, said so, while its successor opens").contains("being prepared");
             }
+            successorOpens.countDown();
             awaitOpened(c, 4);
             await(() -> s.states().stream().allMatch(x -> x.state().equals("ready")));
             try (Sessions.Lease fresh = s.lease(key("2026-01-15"), HostControl.open())) {

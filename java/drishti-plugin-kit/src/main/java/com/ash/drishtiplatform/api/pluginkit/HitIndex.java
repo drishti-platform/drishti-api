@@ -57,6 +57,8 @@ public final class HitIndex {
     private final AtomicReference<State> state = new AtomicReference<>(new State(Map.of(), Map.of(), List.of(), java.util.Set.of(), 0));
     /** Folds made (each rewrites the arrays of the kinds it touches): the work a test counts instead of timing it. */
     private final java.util.concurrent.atomic.AtomicLong folds = new java.util.concurrent.atomic.AtomicLong();
+    /** Entries the searches looked at (binary-search probes not counted): the work a test counts instead of timing it. */
+    private final java.util.concurrent.atomic.AtomicLong examined = new java.util.concurrent.atomic.AtomicLong();
 
     private static Entry entry(EntityHit h, Map<String, String> pool) {
         String id = h.ref().id();
@@ -250,6 +252,11 @@ public final class HitIndex {
         return folded;
     }
 
+    /** How many entries the searches have looked at so far (a test counts the work of a search instead of timing it). */
+    long examined() {
+        return examined.get();
+    }
+
     /** How many folds this index has made (a retried update may count one twice; a test counts them single-threaded). */
     long folds() {
         return folds.get();
@@ -312,8 +319,10 @@ public final class HitIndex {
         List<Entry> out = new ArrayList<>();
         java.util.Set<EntityRef> seen = new java.util.HashSet<>();
         List<Entry> prefix = new ArrayList<>();
+        long looked = 0;
         for (Entry[] a : arrays) {
             for (int i = lowerBound(a, q); i < a.length && startsLower(a[i].id(), q) && prefix.size() < max + pending.size(); i++) {
+                looked++;
                 if (s.removed().isEmpty() || !s.removed().contains(ref(a[i]))) {
                     prefix.add(a[i]);
                 }
@@ -323,6 +332,7 @@ public final class HitIndex {
         prefix.sort(BY_ID);
         take(prefix, out, seen, max);
         if (q.isEmpty() || out.size() >= max) {
+            examined.addAndGet(looked);
             return out.stream().map(e -> hit(s, e)).toList();
         }
         // rank 1: ids containing q; rank 2: titles containing q (scans, stopping at the limit)
@@ -333,6 +343,7 @@ public final class HitIndex {
                     if (found.size() >= max) {
                         break;
                     }
+                    looked++;
                     if (matches(s, e, q, rank) && !seen.contains(ref(e)) && (s.removed().isEmpty() || !s.removed().contains(ref(e)))) {
                         found.add(e);
                     }
@@ -346,6 +357,7 @@ public final class HitIndex {
             found.sort(BY_ID);
             take(found, out, seen, max);
         }
+        examined.addAndGet(looked);
         return out.stream().map(e -> hit(s, e)).toList();
     }
 

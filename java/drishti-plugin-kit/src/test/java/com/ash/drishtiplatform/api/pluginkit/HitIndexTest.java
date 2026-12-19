@@ -48,16 +48,25 @@ class HitIndexTest {
         index.replaceAll(hits);
         index.add(new EntityHit(EntityRef.of("trade", "MX-99999999"), "MX-99999999", "trade · stream"));
         long t0 = System.nanoTime();
+        long w0 = index.examined();
         java.util.List<EntityHit> prefix = index.search("trade", "mx-300001", 25);
+        long w1 = index.examined();
         java.util.List<EntityHit> all = index.search("trade", "", 25);
+        long w2 = index.examined();
         java.util.List<EntityHit> inner = index.search("trade", "0000123", 5);
+        long w3 = index.examined();
         long ms = (System.nanoTime() - t0) / 1_000_000;
+        // the work, not the clock (a clock on a loaded machine measures the machine): a prefix or an empty search looks at the entries it
+        // returns (one probe, no scan, no sort of a million); the inner search is the one scan, and makes at most one pass per rank
+        assertThat(w1 - w0).as("a prefix search is a binary search, not a scan").isLessThanOrEqualTo(26);
+        assertThat(w2 - w1).as("an empty search lists the first ids").isLessThanOrEqualTo(26);
+        assertThat(w3 - w2).as("an inner search scans each entry at most once per rank").isLessThanOrEqualTo(2L * 1_000_001 + 26);
         org.assertj.core.api.Assertions.assertThat(prefix).hasSize(25).allSatisfy(h -> org.assertj.core.api.Assertions.assertThat(h.ref().id()).startsWith("MX-300001"));
         org.assertj.core.api.Assertions.assertThat(prefix.get(0).ref().id()).isEqualTo("MX-30000100");
         org.assertj.core.api.Assertions.assertThat(all.get(0).ref().id()).isEqualTo("CLY-30000001");            // id order, no sort of a million
         org.assertj.core.api.Assertions.assertThat(inner).isNotEmpty().allSatisfy(h -> org.assertj.core.api.Assertions.assertThat(h.ref().id()).contains("0000123"));
         org.assertj.core.api.Assertions.assertThat(index.search("trade", "MX-99999999", 5)).extracting(h -> h.ref().id()).containsExactly("MX-99999999");
-        org.assertj.core.api.Assertions.assertThat(ms).isLessThan(800);   // owner 2026-11-22: 616 ms observed under drill load
+        org.assertj.core.api.Assertions.assertThat(ms).as("a generous clock bound for a loaded machine; the work is asserted above").isLessThan(60_000);
     }
 
     @Test
