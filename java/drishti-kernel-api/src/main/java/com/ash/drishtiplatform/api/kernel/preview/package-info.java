@@ -13,17 +13,8 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishtiplatform.api.kernel.services;
-
-import java.time.Instant;
-import java.util.Optional;
-
-/** PREVIEW. How fresh the data of a kind is: what a module reads to mark an answer stale. */
-public interface Freshness {
-
-    /**
-     * Since when the data of a kind has been behind: the oldest last update among the sources that serve it and are past their
-     * {@code stale-after}. Empty when none is stale, or none says.
-     */
-    Optional<Instant> staleSince(String kind);
-}
+/**
+ * PREVIEW: kernel API types outside the API 1.0 promise (they may change in a minor release). The frozen packages never import this one
+ * (kernel-api ApiSurfaceTest), and the 1.0 record ({@code kernel-api-surface-1.<n>.txt}) never lists it.
+ */
+package com.ash.drishtiplatform.api.kernel.preview;

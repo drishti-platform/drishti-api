@@ -60,7 +60,7 @@ API 1.0 is three surfaces, each pinned by a file a test keeps equal to the code:
 | HTTP: every route under `/api/v1` with its stability | `spec/http/surface-1.0.txt` ([spec/http/README.md](spec/http/README.md)) | the framework's `HttpSurfaceGuardTest` |
 
 Within 1.x a name or route of the promise is never removed or changed; a minor release only adds. **Outside the promise:** the `…preview`
-packages (`SqlAggFunction`, the pivot SPI), the kernel API's `Freshness` (marked PREVIEW), HTTP routes marked `preview` (the declared-table endpoints among them) or `console`, the
+packages (`SqlAggFunction`, the pivot SPI), the kernel API's package `preview` (`Freshness`), HTTP routes marked `preview` (the declared-table endpoints among them) or `console`, the
 rest of `drishti_sdk.client` (a transport for the console), `drishti_sdk._launcher` (the framework's two launchers only), and the engine contract level (`api:` in a descriptor), which keeps its own
 number.
 

@@ -36,7 +36,9 @@ import org.junit.jupiter.api.Test;
 /**
  * The published surface of the kernel API (docs/architecture/KERNEL_AND_MODULES.md section 2.2): the types and the public methods, against
  * {@code src/test/resources/kernel-api-surface.txt}. A change here is an API change: regenerate with {@code -Dsurface.write=true} and say so.
- * From 1.0 on, kernel-api-surface-1.0.txt (a copy of this pin, never edited) is the freeze: see everyRecordedSurfaceIsStillInTheLiveOne.
+ * From 1.0 on, kernel-api-surface-1.0.txt (a copy of this pin WITHOUT the lines of package {@code preview}, never edited) is the freeze:
+ * see everyRecordedSurfaceIsStillInTheLiveOne. The package {@code preview} is outside the promise (as the Analytics API's), and no frozen
+ * package imports it.
  */
 @Tag("kernel")
 class ApiSurfaceTest {
@@ -112,6 +114,22 @@ class ApiSurfaceTest {
         return now;
     }
 
+    /** The live surface without the package {@code preview}: what a 1.x record holds. */
+    private static List<String> frozen() throws Exception {
+        return live().stream().filter(l -> !l.startsWith("preview.") && !l.startsWith("  preview.")).toList();
+    }
+
+    @Test
+    void noFrozenPackageImportsThePreviewOne() throws Exception {
+        Path src = Path.of(TestRoots.module(), "src", "main", "java", ROOT.replace('.', '/'));
+        try (Stream<Path> files = Files.walk(src)) {
+            for (Path f : files.filter(p -> p.toString().endsWith(".java") && !src.relativize(p).startsWith("preview")).toList()) {
+                assertThat(Files.readString(f, StandardCharsets.UTF_8)).as("%s names the preview package", src.relativize(f))
+                        .doesNotContain(ROOT + ".preview");
+            }
+        }
+    }
+
     private static String version() throws IOException {
         Properties p = new Properties();
         try (var in = ApiSurfaceTest.class.getResourceAsStream("/META-INF/drishti/kernel-api.properties")) {
@@ -156,7 +174,7 @@ class ApiSurfaceTest {
         int minor = Integer.parseInt(v.substring(2));
         var rec = recorded();
         assertThat(rec.lastKey()).as("kernelApi=%s: the highest recorded surface must be 1.%d", v, minor).isEqualTo(minor);
-        assertThat(live()).isEqualTo(Files.readAllLines(rec.lastEntry().getValue(), StandardCharsets.UTF_8));
+        assertThat(frozen()).isEqualTo(Files.readAllLines(rec.lastEntry().getValue(), StandardCharsets.UTF_8));
     }
 
     @Test
