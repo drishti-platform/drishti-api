@@ -60,7 +60,7 @@
     <rachana.version>1.8.0</rachana.version>
     <poi.version>5.4.1</poi.version>
     <!-- the architecture-test library of the guard scans in engine-guards (the framework's archunit.version) -->
-    <archunit.version>1.5.0</archunit.version>
+    <archunit.version>1.5.1</archunit.version>
     <!-- the official Arrow Java, the host's (Drishti's arrow.version): used only by engine-host-arrow, never by an engine -->
     <arrow.version>19.0.0</arrow.version>
     <!-- what the kit provides, as a host, to the JAR it certifies (major.minor of the two above) -->
@@ -98,7 +98,7 @@
       <dependency><groupId>com.ash.drishtiplatform.rachana</groupId><artifactId>rachana-api</artifactId><version>${rachana.api.version}</version></dependency>
       <dependency><groupId>com.ash.drishtiplatform.lake</groupId><artifactId>lake-tck</artifactId><version>${lake.version}</version></dependency>
       <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-dependencies</artifactId><version>${spring-boot.version}</version><type>pom</type><scope>import</scope></dependency>
-      <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.12.2</version></dependency>
+      <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.14.3</version></dependency>
       <dependency><groupId>org.assertj</groupId><artifactId>assertj-core</artifactId><version>3.27.7</version></dependency>
     </dependencies>
   </dependencyManagement>
