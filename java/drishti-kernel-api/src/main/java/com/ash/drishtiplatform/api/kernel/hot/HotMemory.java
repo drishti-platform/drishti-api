@@ -18,6 +18,7 @@ package com.ash.drishtiplatform.api.kernel.hot;
 import com.ash.drishtiplatform.api.hot.HotAccess;
 import com.ash.drishtiplatform.api.hot.Tier;
 
+import java.nio.file.Path;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -43,4 +44,7 @@ public interface HotMemory extends HotAccess {
     DeleteResult delete(HotFilter filter);
 
     HotHealth health();
+
+    /** The node's hot folder; a module's build scratch goes in its {@code building} folder. */
+    Path root();
 }

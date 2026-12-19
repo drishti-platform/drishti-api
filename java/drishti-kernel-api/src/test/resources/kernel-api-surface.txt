@@ -291,6 +291,7 @@
   hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.HotHealth com.ash.drishtiplatform.api.kernel.hot.HotMemory.health()
   hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.HotStatus com.ash.drishtiplatform.api.kernel.hot.HotMemory.status(com.ash.drishtiplatform.api.kernel.hot.HotFilter)
   hot.HotMemory public abstract com.ash.drishtiplatform.api.kernel.hot.ScheduleId com.ash.drishtiplatform.api.kernel.hot.HotMemory.schedule(java.lang.String,java.time.LocalDate,com.ash.drishtiplatform.api.hot.Tier,java.time.Instant)
+  hot.HotMemory public abstract java.nio.file.Path com.ash.drishtiplatform.api.kernel.hot.HotMemory.root()
   hot.HotMemory public abstract java.util.List<com.ash.drishtiplatform.api.kernel.hot.ScheduleId> com.ash.drishtiplatform.api.kernel.hot.HotMemory.schedules()
   hot.HotMemory public abstract void com.ash.drishtiplatform.api.kernel.hot.HotMemory.pin(java.lang.String,java.time.LocalDate,com.ash.drishtiplatform.api.hot.Tier)
   hot.HotMemory public abstract void com.ash.drishtiplatform.api.kernel.hot.HotMemory.unpin(java.lang.String,java.time.LocalDate)

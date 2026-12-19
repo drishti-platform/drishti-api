@@ -3,6 +3,8 @@
 
 ## Unreleased (i12)
 
+- **`HotMemory.root()` and `api.hot.HotUnavailable` (i12 ruling A1).** `api.kernel.hot.HotMemory` gains `Path root()` (the node's hot folder; a module's build scratch goes in its `building` folder) so a module never casts the injected service to the host's class. `HotUnavailable` (a hot file could not be built: serve the date cold) MOVES from the host's `framework.server.hot` to `api.hot` beside `HotLease`; the class stays a final `IOException`. Not yet released, so no major break; both surfaces regenerated.
+
 - **`api.hot.HotScope` and the readers in `HotStatus.Entry` (i12 H8-4).** An ambient reader scope per unit of work: `open(name)` (a nested
   open joins), `hold(key, site, take)` (once per key per scope; the release runs at `close()`), `carry(...)` onto a worker, `bind()` around a
   stream's batch, `detach()` to an asynchronous end, `readers(key)` for status. A hold with no scope is refused when
