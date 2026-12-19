@@ -18,6 +18,9 @@
   `spec/http/README.md` says what each means. The `drishti-plugin-api` artefact carries the file as
   `com/ash/drishtiplatform/api/http/surface-1.0.txt`, where the framework's `HttpSurfaceGuardTest` reads it. Written by the framework's
   `tools/api_surface.py --write` from the server's OpenAPI document: 17 stable, 692 preview, 6 console.
+- **Removed: `ErrorCode.SIMM_NOT_INSTALLED` (`DRS-5333`) (item ap).** Retired with ISDA SIMM (owner decision 2026-12-17) and raised by
+  nothing since; API 1.0 drops it rather than freeze it. `drishti-api-surface.txt` loses that one line (regenerated with
+  `-Dsurface.write=true`). Breaking for a caller that names the constant.
 
 ## 0.11.0 (2026-12-15): i11, pre-1.0
 
