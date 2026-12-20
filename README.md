@@ -4,7 +4,7 @@ name: Drishti API
 summary: >-
   How to extend Drishti, one API 1.0 with one version: the module API (drishti-kernel-api) and the plugin/connector SPI (drishti-api) a module or
   connector compiles against, the Module SDK (parent and archetype), the engine API with its kit (TCK) and reference host, and the Python SDK client.
-status: pre-1.0 (names may still move before 1.0.0)
+status: 1.0 (within 1.x the promised surfaces only grow)
 coordinates:
   groupId: "com.ash.drishtiplatform.framework (drishti-api, drishti-kernel-api), com.ash.drishtiplatform.api.engine (engine-*)"
   bom: com.ash.drishtiplatform.api.engine:drishti-api-bom
@@ -31,7 +31,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 
 Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
 
-Every artefact carries one version (pre-1.0: names may still move before 1.0.0). The engine API contract version that descriptors name (`api:`) is a separate number (`engine.api.contract.version` in `java/pom.xml`).
+Every artefact carries one version (within 1.x the promised surfaces only grow; [spec/http/README.md](spec/http/README.md) says it for the routes). The engine API contract version that descriptors name (`api:`) is a separate number (`engine.api.contract.version` in `java/pom.xml`).
 Not here: the Lake storage API, the Rachana Sutra and Data Protocol, Elements and Drishti AI (each stays with its product), and the implementation of the
 module runtime, the data engine and the engine binding (they stay in the framework).
 

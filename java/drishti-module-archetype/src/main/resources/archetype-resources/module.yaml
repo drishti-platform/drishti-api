@@ -7,7 +7,7 @@ about: A Drishti module made from the SDK's archetype; it greets whoever asks
 domain: ${domain}
 publisher: {name: ${groupId}, id: ${groupId}}
 licence: {feature: ${artifactId}}
-kernel: ">=0.2 <1.0"
+kernel: ">=1.0 <2.0"
 rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"

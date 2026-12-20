@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## Unreleased (i12, API 1.0.0)
+## 1.0.0 (2026-12-22): API 1.0, i12
 
 - **Build plugins (i12).** maven-compiler-plugin 3.16.0, shade 3.6.2, module parent: surefire 3.7.0, jar 3.5.1, spotless 3.12.0, exec 3.8.0, flatten 1.10.1, resources 3.5.0.
 - **JUnit 6.1.3 (i12).** Jupiter and Platform share one number (6.1.3) in every build; test sources changed only where the compiler or a test said so.
@@ -11,7 +11,7 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 (`spec/http/surface-1.0.txt`) are the promise; within 1.x they only grow. Two earlier changes a plug-in author must still read are in the
 0.10.0 notes below: the SQL form of an aggregate function moved to `api.analytics.preview.SqlAggFunction` (the agg split), and `top` with
 `having` ranks among the groups that pass the `having`. Outside the promise (D4): `…preview` packages (`Freshness` among them), routes marked
-`preview` or `console`. The version is raised to 1.0.0 at the release cut, not before.
+`preview` or `console`. The kernel API level is 1.0: a module's manifest says `kernel: '>=1.0 <2.0'` and names its start page (`landing:`).
 
 - **Arrow 20.0.0 (i12).** `arrow.version` 19.0.0 to 20.0.0 (engine-host-arrow, engine-tck, engine-bom): one Arrow version across the platform libraries.
 - **Apache POI 5.4.1 to 6.0.1 (i12)**: used by the engine kit (`engine-tck`) to read workbooks; kit results unchanged.
