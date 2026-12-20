@@ -12,6 +12,7 @@ rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
 elements: ">=4.2 <5"
+landing: "sutra:${artifactId}-greeting"
 provides: {kinds: {${artifactId}-pack: [${artifactId}-greeting]}}
 api: {prefix: ${artifactId}}
 java: {jars: [${artifactId}.jar], lib: [], entry: ${package}.HelloModule, spring: [${package}.ModuleConfig]}
