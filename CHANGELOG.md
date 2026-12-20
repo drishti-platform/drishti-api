@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## 1.0.0 (2026-12-22): API 1.0, i12
+## 1.0.0 (2026-12-20): API 1.0, i12
 
 - **An answer says why an older version still answers (i12).** The note of a stale session's answer starts with a fixed word: `PREVIOUS_VERSION since
   <time>` while the newer version is being prepared, `NEWER_VERSION_FAILED since <time>: <code>` once it could not be opened (specification 7.2
