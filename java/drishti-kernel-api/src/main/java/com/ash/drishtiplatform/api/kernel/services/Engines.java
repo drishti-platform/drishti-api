@@ -20,7 +20,8 @@ import java.util.Map;
 
 /**
  * The hosted engines (docs/architecture/ENGINES_IN_DRISHTI.md), asked in process as {@code POST /api/v1/engines/{id}/output} answers
- * them: the same access, row rules, masks, licence and audit, for {@code p}. A module asks by engine id and output name and reads the
+ * them: the same access, row rules, masks, licence and audit, for {@code p}; but an engine whose file says {@code access.direct: admin},
+ * which closes those routes to all but administrators, still answers here: the module applies its own limits before it asks. A module asks by engine id and output name and reads the
  * answer's tables as columns ({@link EngineAnswer}); it never names an engine's type (R2_CUT_PLAN section 2).
  */
 public interface Engines {

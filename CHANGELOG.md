@@ -3,6 +3,9 @@
 
 ## 1.0.0 (2026-12-22): API 1.0, i12
 
+- **`access.direct` in the engine file (i12).** `all` (the default) or `admin`: with `admin` a host's own engine routes answer administrators only
+  (specification 9.1). `EngineFile.Access` gains `direct()`, `directAdminOnly()` and a four-argument constructor; the three-argument one stays. Any other
+  value refuses the file.
 - **Build plugins (i12).** maven-compiler-plugin 3.16.0, shade 3.6.2, module parent: surefire 3.7.0, jar 3.5.1, spotless 3.12.0, exec 3.8.0, flatten 1.10.1, resources 3.5.0.
 - **JUnit 6.1.3 (i12).** Jupiter and Platform share one number (6.1.3) in every build; test sources changed only where the compiler or a test said so.
 

@@ -308,13 +308,17 @@ com.ash.drishtiplatform.api.engine.host.EngineFile :: public java.util.Map<java.
 com.ash.drishtiplatform.api.engine.host.EngineFile :: public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.engine.host.EngineFile.placement()
 com.ash.drishtiplatform.api.engine.host.EngineFile :: public static com.ash.drishtiplatform.api.engine.host.EngineFile com.ash.drishtiplatform.api.engine.host.EngineFile.of(java.lang.String,java.util.Map<java.lang.String, java.lang.Object>) throws com.ash.drishtiplatform.api.engine.EngineException
 com.ash.drishtiplatform.api.engine.host.EngineFile :: public static com.ash.drishtiplatform.api.engine.host.EngineFile com.ash.drishtiplatform.api.engine.host.EngineFile.read(java.lang.String,java.lang.String) throws com.ash.drishtiplatform.api.engine.EngineException
+com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public boolean com.ash.drishtiplatform.api.engine.host.EngineFile$Access.directAdminOnly()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Access(java.util.List<java.lang.String>,java.lang.String,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Access(java.util.List<java.lang.String>,java.lang.String,java.lang.String,java.lang.String)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public final boolean com.ash.drishtiplatform.api.engine.host.EngineFile$Access.equals(java.lang.Object)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public final int com.ash.drishtiplatform.api.engine.host.EngineFile$Access.hashCode()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$Access.toString()
+com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$Access.direct()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$Access.isolation()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$Access.visibility()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineFile$Access.opens()
+com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public static final java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineFile$Access.DIRECT
 com.ash.drishtiplatform.api.engine.host.EngineFile$Binding :: public boolean com.ash.drishtiplatform.api.engine.host.EngineFile$Binding.onOrBefore()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Binding :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Binding(java.util.List<java.lang.String>,java.lang.String,java.util.Map<java.lang.String, java.lang.String>,java.lang.String)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Binding :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Binding(java.util.List<java.lang.String>,java.lang.String,java.util.Map<java.lang.String, java.lang.String>,java.lang.String,java.lang.String,java.lang.String)

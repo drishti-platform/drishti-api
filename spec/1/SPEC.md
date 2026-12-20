@@ -1163,7 +1163,7 @@ Normative for Drishti; another host MAY use the same schema.
 | `asks.<name>` | | a named request for triggers: `{ outputs, params, snapshot, as, prepare }`; `prepare: true` opens and caches without publishing (9.3 rule 4). The snapshot's date may be the word `recent-<n>` (0 to 366; 0 runs nothing): the ask runs for each of the `n` newest dates its inputs hold, newest first, each date one preparation |
 | `outputs.<name>` | | `enabled`, `serve: [protocol, flight]`, `live: true`, `store: { lake, table, mode }`, `access` |
 | `uses.<port>` | | `{ engine, output }` |
-| `access` | yes | `opens: [..]`, `visibility: <host rule>`, `isolation`: `per-viewer` or `shared` (8.6 rule 7). Default: `shared` when a certificate beside the JAR lists the `filter-equivalence` and `interleaving` laws, else `per-viewer`; `shared` without that certificate refuses the start |
+| `access` | yes | `opens: [..]`, `visibility: <host rule>`, `isolation`: `per-viewer` or `shared` (8.6 rule 7). Default: `shared` when a certificate beside the JAR lists the `filter-equivalence` and `interleaving` laws, else `per-viewer`; `shared` without that certificate refuses the start. `direct`: `all` (the default) or `admin`: with `admin` the host's own engine routes (an output, a live output) answer administrators only and refuse everyone else with `ENG-4003`; an ask in process by the module that owns the engine is not affected. Set it when the module applies limits the host does not know. Any other value refuses the file |
 | `limits` | | `memory-mb`, `threads`, `request-seconds`, `concurrent: { interactive, event, batch }`, `disk-gb` (the kept images' bytes on disk, 18 rule 8; 0: the host's own bound), `disk-dates` (the most business dates of kept images on disk; default 60, 0 none; 18 rule 8), `stuck-requests` (default 2, min 1: requests stuck at once that quarantine the instance, 5.3), `refusal-ttl-seconds`, `open-wait-seconds` (default 2: how long an interactive request waits for an opening session before `ENG-5025`, 7.2 rule 5), `start-timeout` (seconds or a duration such as `2m`, default 60: the bound of each lifecycle call, 7.1 rule 9), `memory-share` (a fraction of the heap in (0, 1]: the engine's floor in the engines pool, 8.5 rule 6; with it `memory-mb` is a ceiling, alone `memory-mb` is the slice) |
 | `placement` | | `roles`, `nodes`, `shards: { count }` |
 
@@ -1212,7 +1212,7 @@ Normative for Drishti; another host MAY use the same schema.
       "required": ["engine", "output"], "properties": { "engine": { "type": "string" }, "output": { "type": "string" } } } },
     "access": { "type": "object", "additionalProperties": false, "required": ["visibility"], "properties": {
       "opens": { "type": "array", "items": { "type": "string" } }, "visibility": { "type": "string" },
-      "isolation": { "enum": ["per-viewer", "shared"] } } },
+      "isolation": { "enum": ["per-viewer", "shared"] }, "direct": { "enum": ["all", "admin"] } } },
     "limits": { "type": "object", "additionalProperties": false, "properties": {
       "memory-mb": { "type": "integer", "minimum": 0 }, "threads": { "type": "integer", "minimum": 0 },
       "request-seconds": { "type": "integer", "minimum": 1 }, "stuck-requests": { "type": "integer", "minimum": 1 }, "disk-gb": { "type": "integer", "minimum": 0 }, "disk-dates": { "type": "integer", "minimum": 0 },
@@ -1386,7 +1386,7 @@ public final class EngineException extends Exception {
 | `ENG-3009` | REFUSED | a frame plan the host refuses before any data moves (19.9): bad JSON, an unknown operation, a missing attribute, a source the run does not give, a type or schema error, a source that is not an Arrow file or table, a column of another type |
 | `ENG-4001` | NOT_PERMITTED | a request without a visibility |
 | `ENG-4002` | NOT_PERMITTED | the visibility has no filter for an input with scope columns |
-| `ENG-4003` | NOT_PERMITTED | the caller has a mask on an input column the output is computed from |
+| `ENG-4003` | NOT_PERMITTED | the caller may not open the engine or the output, has a mask on an input column the output is computed from, or asks an engine directly whose file says `access.direct: admin` (9.1) |
 | `ENG-4004` | NOT_PERMITTED | the caller may not ask this output |
 | `ENG-4005` | FAILED | the engine returned a row outside the request's visibility; nothing was served (8.6 rule 6) |
 | `ENG-5001` | LIMIT | too many requests of this class now |

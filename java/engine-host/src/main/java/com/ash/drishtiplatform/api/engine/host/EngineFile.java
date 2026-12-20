@@ -127,8 +127,30 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
     /** A {@code uses} port bound to another engine's output. */
     public record PortUse(String engine, String output) {}
 
-    /** Who may open the engine, the host rule that makes a visibility, and the isolation ({@code per-viewer}, {@code shared}, or null: decided by the certificate). */
-    public record Access(List<String> opens, String visibility, String isolation) {}
+    /**
+     * Who may open the engine, the host rule that makes a visibility, the isolation ({@code per-viewer}, {@code shared}, or null: decided by
+     * the certificate), and who may ask it directly, over a host's own engine routes: {@code all} (every caller who may open it, the
+     * default) or {@code admin} (administrators only: the engine belongs to a module that applies limits the host does not know).
+     */
+    public record Access(List<String> opens, String visibility, String isolation, String direct) {
+
+        /** What {@code access.direct} may say. */
+        public static final List<String> DIRECT = List.of("all", "admin");
+
+        public Access {
+            direct = direct == null ? "all" : direct;
+        }
+
+        /** An access whose direct routes answer every caller who may open the engine. */
+        public Access(List<String> opens, String visibility, String isolation) {
+            this(opens, visibility, isolation, null);
+        }
+
+        /** True when the host's own engine routes answer administrators only. */
+        public boolean directAdminOnly() {
+            return "admin".equals(direct);
+        }
+    }
 
     /**
      * Limits the host enforces; 0 means the host's default. {@code startTimeoutSeconds}: the bound of each lifecycle call (create, init,
@@ -351,12 +373,16 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
             }
         }
         Map<String, Object> ac = map(id, "access", m.get("access"));
-        keys(id, "access", ac, Set.of("opens", "visibility", "isolation"), "visibility");
+        keys(id, "access", ac, Set.of("opens", "visibility", "isolation", "direct"), "visibility");
         String isolation = text(id, "access.isolation", ac.get("isolation"));
         if (isolation != null && !Set.of("per-viewer", "shared").contains(isolation)) {
             throw bad(id, "access.isolation", "per-viewer or shared");
         }
-        Access access = new Access(texts(id, "access.opens", ac.get("opens")), text(id, "access.visibility", ac.get("visibility")), isolation);
+        String direct = text(id, "access.direct", ac.get("direct"));
+        if (direct != null && !Access.DIRECT.contains(direct)) {
+            throw bad(id, "access.direct", "all or admin");
+        }
+        Access access = new Access(texts(id, "access.opens", ac.get("opens")), text(id, "access.visibility", ac.get("visibility")), isolation, direct);
         Limits limits = new Limits(0, 0, 30, 0, 0, Map.of());
         if (m.get("limits") != null) {
             Map<String, Object> l = map(id, "limits", m.get("limits"));

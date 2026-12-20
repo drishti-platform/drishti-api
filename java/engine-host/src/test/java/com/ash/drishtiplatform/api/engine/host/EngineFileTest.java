@@ -60,6 +60,19 @@ class EngineFileTest {
         assertThat(f.check(D)).isEmpty();
     }
 
+    /** 9.1: access.direct is all by default, or admin; any other value refuses the file, so the engine does not start. */
+    @Test
+    void theDirectRoutesAnswerAllOrAdministratorsOnly() throws Exception {
+        assertThat(EngineFile.read("calc", FILE).access().directAdminOnly()).isFalse();
+        assertThat(EngineFile.read("calc", FILE).access().direct()).isEqualTo("all");
+        assertThat(EngineFile.read("calc", FILE.replace("visibility: core.all-rows", "visibility: core.all-rows, direct: all")).access().directAdminOnly()).isFalse();
+        assertThat(EngineFile.read("calc", FILE.replace("visibility: core.all-rows", "visibility: core.all-rows, direct: admin")).access().directAdminOnly()).isTrue();
+        for (String unknown : new String[] {"administrators", "Admin", "none", "true"}) {
+            assertThatThrownBy(() -> EngineFile.read("calc", FILE.replace("visibility: core.all-rows", "visibility: core.all-rows, direct: " + unknown)))
+                    .as(unknown).hasMessageContaining("access.direct").hasMessageContaining("all or admin");
+        }
+    }
+
     /** 9.1, 9.3: a start trigger and a prepare ask; limits.open-wait-seconds (default 2). */
     @Test
     void aPreparedDateIsAStartTriggerAndAPrepareAsk() throws Exception {

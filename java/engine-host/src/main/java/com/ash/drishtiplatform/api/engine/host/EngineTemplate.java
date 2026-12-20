@@ -49,7 +49,7 @@ public final class EngineTemplate {
         b.append("      triggers:\n        - { on: request }\n");
         b.append("      outputs:\n");
         d.outputs().forEach((n, o) -> b.append("        ").append(n).append(": { serve: [ protocol ] }   # ").append(o.title()).append("\n"));
-        b.append("      access: { opens: [ ], visibility: <a host rule> }   # isolation: per-viewer unless a certificate allows shared\n");
+        b.append("      access: { opens: [ ], visibility: <a host rule> }   # isolation: per-viewer unless a certificate allows shared; direct: admin when only administrators may ask its own routes\n");
         b.append("      limits: { request-seconds: 30 }   # start-timeout: 60 (seconds each create, init and start may take; late: failed in words);"
                 + " memory-share: 0.05 (a floor, a fraction of the heap; borrows beyond it while the engines pool has room)\n");
         return b.toString();
