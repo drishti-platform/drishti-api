@@ -23,6 +23,7 @@ import com.ash.drishtiplatform.api.engine.Control;
 import com.ash.drishtiplatform.api.engine.Descriptor;
 import com.ash.drishtiplatform.api.engine.Engine;
 import com.ash.drishtiplatform.api.engine.EngineContext;
+import com.ash.drishtiplatform.api.engine.EngineException;
 import com.ash.drishtiplatform.api.engine.Inputs;
 import com.ash.drishtiplatform.api.engine.Request;
 import com.ash.drishtiplatform.api.engine.Session;
@@ -39,13 +40,15 @@ class SessionsTest {
         final AtomicInteger closed = new AtomicInteger();
         /** While set, a session open waits for it: a test holds an opening to see the state before it ends (no race with the host thread). */
         volatile java.util.concurrent.CountDownLatch hold;
+        /** While set, a session open fails with it. */
+        volatile EngineException refuse;
 
         @Override public Descriptor descriptor() { return null; }
         @Override public void init(EngineContext context) { }
         @Override public void start() { }
         @Override public void suspend() { }
         @Override public void resume() { }
-        @Override public Session session(Snapshot snapshot, Inputs inputs, Control control) {
+        @Override public Session session(Snapshot snapshot, Inputs inputs, Control control) throws EngineException {
             java.util.concurrent.CountDownLatch h = hold;
             if (h != null) {
                 try {
@@ -53,6 +56,10 @@ class SessionsTest {
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }
+            }
+            EngineException r = refuse;
+            if (r != null) {
+                throw r;
             }
             opened.incrementAndGet();
             return new Session() {
@@ -225,7 +232,7 @@ class SessionsTest {
     void aCallerWaitsForAnOpeningSessionAtMostItsOpenWaitThenIsToldPreparing() throws Exception {
         java.util.concurrent.CountDownLatch go = new java.util.concurrent.CountDownLatch(1);
         Counting slow = new Counting() {
-            @Override public Session session(Snapshot snapshot, Inputs inputs, Control control) {
+            @Override public Session session(Snapshot snapshot, Inputs inputs, Control control) throws EngineException {
                 control.progress(0.5, "reading 50 of 100 rows");
                 try {
                     go.await();
@@ -278,6 +285,56 @@ class SessionsTest {
                 }
             }
             await(() -> c.closed.get() == 1);                           // the stale one closed after its last call
+        }
+    }
+
+    /** 7.2 rule 4: a newer version that cannot be opened leaves its reason on every answer of the old one, until a later version opens. */
+    @Test
+    void aNewerVersionThatCannotBeOpenedIsSaidWithItsReasonUntilALaterOneOpens() throws Exception {
+        Counting c = new Counting();
+        EngineInstance inst = new EngineInstance("count", c, getClass().getClassLoader());
+        inst.boot(null);
+        try (Sessions s = new Sessions(inst, 2, k -> null)) {
+            Sessions.Key k = key("2026-01-13");
+            s.lease(k, HostControl.open()).close();
+            c.refuse = new EngineException("ENG-5025", EngineException.Kind.UNAVAILABLE, "items moved while it opened");
+            s.stale(k.snapshot());
+            try (Sessions.Lease l = s.lease(k, HostControl.open())) {
+                assertThat(l.older().failed()).isFalse();
+                assertThat(l.note()).startsWith("PREVIOUS_VERSION since ").contains("2026-01-13", "is being prepared; this answer is of the version of ");
+            }
+            await(() -> s.states().size() == 1);
+            assertThat(s.newerFailed(k)).as("an input that moved again says nothing of the version").isFalse();
+
+            c.refuse = new EngineException("ENG-2010", EngineException.Kind.UNAVAILABLE, "trade T-17 of desk X\n has no price");
+            s.lease(k, HostControl.open()).close();
+            await(() -> s.newerFailed(k));
+            java.time.Instant first;
+            try (Sessions.Lease l = s.lease(k, HostControl.open())) {
+                first = l.older().since();
+                assertThat(l.older().failed()).isTrue();
+                assertThat(l.older().code()).isEqualTo("ENG-2010");
+                assertThat(l.note()).startsWith("NEWER_VERSION_FAILED since ").contains(": ENG-2010 ", "; this answer is of the version of ")
+                        .as("the failure's words may quote the data").doesNotContain("T-17");
+                assertThat(l.older().text(true)).startsWith("NEWER_VERSION_FAILED since ").contains("ENG-2010 trade T-17 of desk X has no price;");
+            }
+            assertThat(s.states()).anySatisfy(x -> assertThat(x.stage()).contains("T-17"));
+            await(() -> s.states().size() == 1);
+            c.refuse = new EngineException("ENG-9000", EngineException.Kind.FAILED, "another reason");
+            s.lease(k, HostControl.open()).close();
+            await(() -> s.states().size() == 1);
+            try (Sessions.Lease l = s.lease(k, HostControl.open())) {
+                assertThat(l.older().since()).as("the first failure stands").isEqualTo(first);
+                assertThat(l.older().code()).isEqualTo("ENG-2010");
+            }
+            await(() -> s.states().size() == 1);
+            c.refuse = null;
+            s.lease(k, HostControl.open()).close();
+            await(() -> !s.isStale(k));
+            try (Sessions.Lease l = s.lease(k, HostControl.open())) {
+                assertThat(l.older()).isNull();
+                assertThat(l.note()).isNull();
+            }
         }
     }
 

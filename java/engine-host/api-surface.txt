@@ -90,6 +90,7 @@ class public static final record com.ash.drishtiplatform.api.engine.host.KeptIma
 class public static final record com.ash.drishtiplatform.api.engine.host.KeptImages$Listed
 class public static final record com.ash.drishtiplatform.api.engine.host.KeptImages$Region
 class public static final record com.ash.drishtiplatform.api.engine.host.Sessions$Key
+class public static final record com.ash.drishtiplatform.api.engine.host.Sessions$Older
 class public static final record com.ash.drishtiplatform.api.engine.host.Sessions$State
 class public static final record com.ash.drishtiplatform.api.engine.host.StartChecks$Verdict
 com.ash.drishtiplatform.api.engine.host.Admission :: public com.ash.drishtiplatform.api.engine.host.Admission$Permit com.ash.drishtiplatform.api.engine.host.Admission.admit(com.ash.drishtiplatform.api.engine.RequestClass,java.lang.String) throws com.ash.drishtiplatform.api.engine.EngineException
@@ -774,8 +775,11 @@ com.ash.drishtiplatform.api.engine.host.Sessions :: public long com.ash.drishtip
 com.ash.drishtiplatform.api.engine.host.Sessions :: public long com.ash.drishtiplatform.api.engine.host.Sessions.yieldPinned(long)
 com.ash.drishtiplatform.api.engine.host.Sessions :: public long com.ash.drishtiplatform.api.engine.host.Sessions.yieldWarm(long)
 com.ash.drishtiplatform.api.engine.host.Sessions :: public static final int com.ash.drishtiplatform.api.engine.host.Sessions.DEFAULT_VIEWERS
+com.ash.drishtiplatform.api.engine.host.Sessions :: public static final java.lang.String com.ash.drishtiplatform.api.engine.host.Sessions.NEWER_VERSION_FAILED
+com.ash.drishtiplatform.api.engine.host.Sessions :: public static final java.lang.String com.ash.drishtiplatform.api.engine.host.Sessions.PREVIOUS_VERSION
 com.ash.drishtiplatform.api.engine.host.Sessions :: public static final java.time.Duration com.ash.drishtiplatform.api.engine.host.Sessions.DEFAULT_GRACE
 com.ash.drishtiplatform.api.engine.host.Sessions :: public synchronized boolean com.ash.drishtiplatform.api.engine.host.Sessions.isStale(com.ash.drishtiplatform.api.engine.host.Sessions$Key)
+com.ash.drishtiplatform.api.engine.host.Sessions :: public synchronized boolean com.ash.drishtiplatform.api.engine.host.Sessions.newerFailed(com.ash.drishtiplatform.api.engine.host.Sessions$Key)
 com.ash.drishtiplatform.api.engine.host.Sessions :: public synchronized boolean com.ash.drishtiplatform.api.engine.host.Sessions.servesStale(com.ash.drishtiplatform.api.engine.host.Sessions$Key)
 com.ash.drishtiplatform.api.engine.host.Sessions :: public synchronized com.ash.drishtiplatform.api.engine.Inputs com.ash.drishtiplatform.api.engine.host.Sessions.inputsOf(com.ash.drishtiplatform.api.engine.Session)
 com.ash.drishtiplatform.api.engine.host.Sessions :: public synchronized com.ash.drishtiplatform.api.engine.Inputs com.ash.drishtiplatform.api.engine.host.Sessions.inputsOf(com.ash.drishtiplatform.api.engine.host.Sessions$Key)
@@ -802,7 +806,19 @@ com.ash.drishtiplatform.api.engine.host.Sessions$Key :: public final java.lang.S
 com.ash.drishtiplatform.api.engine.host.Sessions$Key :: public java.lang.String com.ash.drishtiplatform.api.engine.host.Sessions$Key.signature()
 com.ash.drishtiplatform.api.engine.host.Sessions$Lease :: public abstract com.ash.drishtiplatform.api.engine.Session com.ash.drishtiplatform.api.engine.host.Sessions$Lease.session()
 com.ash.drishtiplatform.api.engine.host.Sessions$Lease :: public abstract void com.ash.drishtiplatform.api.engine.host.Sessions$Lease.close()
+com.ash.drishtiplatform.api.engine.host.Sessions$Lease :: public default com.ash.drishtiplatform.api.engine.host.Sessions$Older com.ash.drishtiplatform.api.engine.host.Sessions$Lease.older()
 com.ash.drishtiplatform.api.engine.host.Sessions$Lease :: public default java.lang.String com.ash.drishtiplatform.api.engine.host.Sessions$Lease.note()
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public boolean com.ash.drishtiplatform.api.engine.host.Sessions$Older.failed()
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public com.ash.drishtiplatform.api.engine.Snapshot com.ash.drishtiplatform.api.engine.host.Sessions$Older.snapshot()
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public com.ash.drishtiplatform.api.engine.host.Sessions$Older(com.ash.drishtiplatform.api.engine.Snapshot,boolean,java.time.Instant,java.lang.String,java.lang.String,java.time.Instant)
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public final boolean com.ash.drishtiplatform.api.engine.host.Sessions$Older.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public final int com.ash.drishtiplatform.api.engine.host.Sessions$Older.hashCode()
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.Sessions$Older.toString()
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public java.lang.String com.ash.drishtiplatform.api.engine.host.Sessions$Older.code()
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public java.lang.String com.ash.drishtiplatform.api.engine.host.Sessions$Older.text(boolean)
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public java.lang.String com.ash.drishtiplatform.api.engine.host.Sessions$Older.words()
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public java.time.Instant com.ash.drishtiplatform.api.engine.host.Sessions$Older.opened()
+com.ash.drishtiplatform.api.engine.host.Sessions$Older :: public java.time.Instant com.ash.drishtiplatform.api.engine.host.Sessions$Older.since()
 com.ash.drishtiplatform.api.engine.host.Sessions$State :: public com.ash.drishtiplatform.api.engine.host.Sessions$Key com.ash.drishtiplatform.api.engine.host.Sessions$State.key()
 com.ash.drishtiplatform.api.engine.host.Sessions$State :: public com.ash.drishtiplatform.api.engine.host.Sessions$State(com.ash.drishtiplatform.api.engine.host.Sessions$Key,java.lang.String,java.lang.String,java.time.Instant)
 com.ash.drishtiplatform.api.engine.host.Sessions$State :: public final boolean com.ash.drishtiplatform.api.engine.host.Sessions$State.equals(java.lang.Object)

@@ -3,6 +3,9 @@
 
 ## 1.0.0 (2026-12-22): API 1.0, i12
 
+- **An answer says why an older version still answers (i12).** The note of a stale session's answer starts with a fixed word: `PREVIOUS_VERSION since
+  <time>` while the newer version is being prepared, `NEWER_VERSION_FAILED since <time>: <code>` once it could not be opened (specification 7.2
+  rule 4). `Sessions.Lease.older()` gives it as data (`Sessions.Older`), `Sessions.newerFailed(key)` tells a host to try the next load.
 - **`access.direct` in the engine file (i12).** `all` (the default) or `admin`: with `admin` a host's own engine routes answer administrators only
   (specification 9.1). `EngineFile.Access` gains `direct()`, `directAdminOnly()` and a four-argument constructor; the three-argument one stays. Any other
   value refuses the file.

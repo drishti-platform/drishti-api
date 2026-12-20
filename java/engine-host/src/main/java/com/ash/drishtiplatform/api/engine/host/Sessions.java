@@ -65,14 +65,51 @@ public final class Sessions implements AutoCloseable {
 
         Session session();
 
-        /** Words the answer carries when the session is stale and its successor is being prepared; null otherwise. */
-        default String note() {
+        /** Why this session answers although a newer version of its snapshot exists; null when it is the newest the host opened. */
+        default Older older() {
             return null;
+        }
+
+        /** The words of {@link #older} an answer may carry for any caller ({@link Older#text}); null when the session is not stale. */
+        default String note() {
+            Older o = older();
+            return o == null ? null : o.text(false);
         }
 
         @Override
         void close();
     }
+
+    /**
+     * A stale session that answers: its newer version is being prepared ({@code failed} false; {@code since}: when it went stale) or could not
+     * be opened ({@code failed} true; {@code since}, {@code code} and {@code words}: the first failure). {@code opened}: when the version that
+     * answers was opened. It stands until a newer version opens and is swapped in.
+     */
+    public record Older(Snapshot snapshot, boolean failed, Instant since, String code, String words, Instant opened) {
+
+        /**
+         * The note, its first word fixed ({@link #PREVIOUS_VERSION}, {@link #NEWER_VERSION_FAILED}) so a reader of the answer tells the two
+         * apart without parsing a sentence. {@code reason}: with the failure's own words, which may quote the data: for an administrator's page, never an answer's note.
+         */
+        public String text(boolean reason) {
+            String of = "; this answer is of the version of " + second(opened);
+            if (!failed) {
+                return PREVIOUS_VERSION + " since " + second(since) + ": a newer version of " + snapshot.text() + " is being prepared" + of;
+            }
+            return NEWER_VERSION_FAILED + " since " + second(since) + ": " + code + " "
+                    + (reason ? words : "the newer version of " + snapshot.text() + " could not be opened; an administrator sees the reason in Admin, Engines") + of;
+        }
+
+        private static Instant second(Instant t) {
+            return t.truncatedTo(java.time.temporal.ChronoUnit.SECONDS);
+        }
+    }
+
+    /** First word of the note of an answer made while a newer version of its snapshot is being prepared. */
+    public static final String PREVIOUS_VERSION = "PREVIOUS_VERSION";
+
+    /** First word of the note of an answer made after a newer version of its snapshot could not be opened. */
+    public static final String NEWER_VERSION_FAILED = "NEWER_VERSION_FAILED";
 
     /** One session as Admin's engine card lists it: its key, {@code opening}, {@code ready} or {@code stale}, the stage, since when. */
     public record State(Key key, String state, String stage, Instant since) {}
@@ -106,6 +143,10 @@ public final class Sessions implements AutoCloseable {
         /** When a call last leased or released it (the grace's clock, nanoseconds). */
         volatile long usedAt;
         boolean stale;
+        /** When it went stale. */
+        Instant staleSince;
+        /** The first failure to open a newer version while this one stands (null: none failed yet). */
+        Older failure;
         Entry successor;
         /** A preparation runs (or is due) on this successor: it is swapped in only when the preparation ends (its answers cached). */
         boolean held;
@@ -192,7 +233,7 @@ public final class Sessions implements AutoCloseable {
     public Lease lease(Key key, Control control, Duration openWait, boolean preparing) throws EngineException {
         instance.admit();                                                  // suspended: ENG-5023, even for a session already open
         Entry e;
-        boolean staleServing = false;
+        Older older = null;
         synchronized (this) {
             if (shut) {
                 throw new EngineException("ENG-5020", EngineException.Kind.REFUSED, "the engine's sessions are closed");
@@ -216,7 +257,7 @@ public final class Sessions implements AutoCloseable {
                     swap(e, e.successor);
                     e = e.successor;
                 } else if (e.ready()) {
-                    staleServing = true;                               // the previous version answers, said so, until its successor is ready
+                    older = olderOf(e);                                // the previous version answers, said so, until its successor is ready
                 } else {
                     e = e.successor;
                 }
@@ -256,8 +297,7 @@ public final class Sessions implements AutoCloseable {
         }
         Entry held = e;
         held.usedAt = clock.getAsLong();
-        String note = staleServing ? "a newer version of " + key.snapshot().text() + " is being prepared; this answer is of the version before"
-                : null;
+        Older why = older;
         evict();
         return new Lease() {
             private boolean done;
@@ -268,8 +308,8 @@ public final class Sessions implements AutoCloseable {
             }
 
             @Override
-            public String note() {
-                return note;
+            public Older older() {
+                return why;
             }
 
             @Override
@@ -306,6 +346,7 @@ public final class Sessions implements AutoCloseable {
                     retiring.remove(e);
                     if (before != null && before.successor == e) {
                         before.successor = null;                         // the next ask tries again
+                        failed(before, x);
                     }
                     notifyAll();
                 }
@@ -331,6 +372,24 @@ public final class Sessions implements AutoCloseable {
             e.opened.completeExceptionally(new EngineException("ENG-5001", EngineException.Kind.LIMIT,
                     instance.id() + " is opening as many sessions as it has threads; ask again"));
         }
+    }
+
+    /** Why a stale entry answers now. */
+    private static Older olderOf(Entry e) {
+        return e.failure != null ? e.failure : new Older(e.key.snapshot(), false, e.staleSince, null, null, e.since);
+    }
+
+    /**
+     * Remembers the first failure of a newer version on the stale entry that stands in for it. A cancelled open and one whose input moved
+     * again while it opened ({@code ENG-5025}) say nothing of the version: the next ask opens it.
+     */
+    private static void failed(Entry stale, Exception x) {
+        EngineException e = x instanceof EngineException ee ? ee : null;
+        if (stale.failure != null || e != null && (e.kind() == EngineException.Kind.CANCELLED || "ENG-5025".equals(e.code()))) {
+            return;
+        }
+        String words = x.getMessage() == null ? x.getClass().getSimpleName() : x.getMessage().replaceAll("\\s+", " ").strip();
+        stale.failure = new Older(stale.key.snapshot(), true, Instant.now(), e == null ? "ENG-9000" : e.code(), words, stale.since);
     }
 
     /** The stale entry out (closed after its last call), its successor in. */
@@ -417,7 +476,10 @@ public final class Sessions implements AutoCloseable {
      */
     public synchronized void stale(Snapshot snapshot, boolean preparationDue) {
         open.values().stream().filter(x -> x.key.snapshot().equals(snapshot)).forEach(x -> {
-            x.stale = true;
+            if (!x.stale) {
+                x.stale = true;
+                x.staleSince = Instant.now();
+            }
             x.holdNext |= preparationDue;
         });
     }
@@ -509,9 +571,15 @@ public final class Sessions implements AutoCloseable {
         return out;
     }
 
+    /** True when the session of {@code key} stands in for a newer version that could not be opened. */
+    public synchronized boolean newerFailed(Key key) {
+        Entry e = open.get(key);
+        return e != null && e.stale && e.failure != null;
+    }
+
     private static State state(Entry e) {
         String st = !e.ready() ? "opening" : e.stale ? "stale" : "ready";
-        return new State(e.key, st, e.control.words(), e.since);
+        return new State(e.key, st, e.failure != null ? e.failure.text(true) : e.control.words(), e.since);
     }
 
     private void retire(Entry e) {

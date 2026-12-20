@@ -908,8 +908,11 @@ Every engine implements five lifecycle methods: `init`, `start`, `suspend`, `res
    an engine reads the stamp of each `request`-mode table when it uses it, and MUST NOT serve from state built on another
    stamp.
 4. A `STALE` session MAY answer new requests until its successor (opened by the host from the new inputs) is `READY`; each such
-   answer carries a note naming the snapshot and saying a newer version is being prepared, and is stamped with the stale
-   session's own input stamps. When the successor is `READY` the host swaps and closes the stale session after its last call.
+   answer carries a note and is stamped with the stale session's own input stamps. The note's first word is fixed:
+   `PREVIOUS_VERSION since <time>: …` while the newer version is being prepared, `NEWER_VERSION_FAILED since <time>: <code> …`
+   once it could not be opened (the first failure; it stands until a newer version opens). Each names the snapshot and the time
+   of the version that answers; the failure's own words, which may quote the data, are for the administrators' page and never in an answer. The host tries again
+   at the next ask, and when the inputs' versions move again. When the successor is `READY` the host swaps and closes the stale session after its last call.
    A host never serves a snapshot the lake has moved past without that note. When a preparation (9.3 rule 4) runs for the
    snapshot, the successor is the preparation's: it is held back from other callers, who keep the stale session's noted answers,
    until the preparation has filled the cache, so no caller builds what the preparation builds.
