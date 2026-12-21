@@ -77,27 +77,40 @@ public final class KitRun {
 
     /** Runs the kit on every engine of {@code jar} (or the one named in the settings); writes the files; returns the reports. */
     public static List<Report> jar(Path jar, Settings s) throws IOException {
-        List<Report> out = new ArrayList<>();
         try (EngineJar ej = EngineJar.open(jar, KitRun.class.getClassLoader(), Kit.provided())) {
-            if (ej.engines().isEmpty()) {
-                Report r = new Report("?", "?", jar.getFileName().toString(),
-                        ej.problems().stream().map(p -> Result.fail("delivery", jar.getFileName().toString(), "loads", p.toString())).toList(),
-                        0, new ExplainCheck.Counts(), null);
-                out.add(r);
+            return source(ej, s);
+        }
+    }
+
+    /** As {@link #jar}, on an opened source: a JAR, or the Python engines of a module ({@link EngineJar#python}), whose certificates are {@code <id>.certificate.json}. */
+    public static List<Report> source(EngineJar ej, Settings s) throws IOException {
+        List<Report> out = new ArrayList<>();
+        Path jar = ej.path();
+        if (ej.engines().isEmpty()) {
+            Report r = new Report("?", "?", jar.getFileName().toString(),
+                    ej.problems().stream().map(p -> Result.fail("delivery", jar.getFileName().toString(), "loads", p.toString())).toList(),
+                    0, new ExplainCheck.Counts(), null);
+            out.add(r);
+            write(s, r, jar, ej);
+            return out;
+        }
+        for (EngineJar.Registered reg : ej.engines()) {
+            if (ej.isPython() && reg.descriptor() == null && (s.id() == null || s.id().equals(reg.id()))) {
+                Report r = new Report(reg.id(), "?", ej.path().getFileName().toString(),
+                        reg.problems().stream().map(p -> Result.fail("delivery", reg.id(), "loads", p.toString())).toList(), 0, new ExplainCheck.Counts(), null);
+                out.add(r);                                          // a declared engine that cannot be read is a failure, never passed over
                 write(s, r, jar, ej);
-                return out;
+                continue;
             }
-            for (EngineJar.Registered reg : ej.engines()) {
-                if (reg.descriptor() == null || s.id() != null && !s.id().equals(reg.id())) {
-                    continue;
-                }
-                KitHost.Subject subject = KitHost.of(ej, reg);
-                List<Result> delivery = new ArrayList<>(Delivery.check(ej, reg.descriptor(), KitRun.class.getClassLoader()));
-                delivery.addAll(Functions.check(ej, reg));
-                Report r = run(subject, s, delivery, ej.loader(), new Declared(ej, reg));
-                out.add(r);
-                write(s, r, jar, ej);
+            if (reg.descriptor() == null || s.id() != null && !s.id().equals(reg.id())) {
+                continue;
             }
+            KitHost.Subject subject = KitHost.of(ej, reg);
+            List<Result> delivery = new ArrayList<>(Delivery.check(ej, reg.descriptor(), KitRun.class.getClassLoader()));
+            delivery.addAll(Functions.check(ej, reg));
+            Report r = run(subject, s, delivery, ej.classLoader(), new Declared(ej, reg));
+            out.add(r);
+            write(s, r, jar, ej);
         }
         return out;
     }
@@ -210,7 +223,7 @@ public final class KitRun {
             cert.put("opaque-steps", r.explain().opaque());
             cert.put("results-sha384", Canonical.sha384(lines.toString()));
             cert.put("at", Instant.now().toString());
-            Files.writeString(dir.resolve(jar.getFileName() + ".certificate.json"), Canonical.json(cert) + "\n", StandardCharsets.UTF_8);
+            Files.writeString(dir.resolve((ej.isPython() ? r.engine() : jar.getFileName()) + ".certificate.json"), Canonical.json(cert) + "\n", StandardCharsets.UTF_8);
         }
     }
 

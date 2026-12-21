@@ -31,9 +31,13 @@ import java.util.Optional;
 public record Certificate(String engine, String version, String jarSha384, String descriptorSha384, String api, String tck, List<String> lawsPassed) {
 
     /** The certificate beside {@code jar}, when there is one that can be read. */
-    @SuppressWarnings("unchecked")
     public static Optional<Certificate> beside(Path jar) {
-        Path f = jar.resolveSibling(jar.getFileName() + ".certificate.json");
+        return read(jar.resolveSibling(jar.getFileName() + ".certificate.json"));
+    }
+
+    /** The certificate file {@code f}, when it is there and can be read. */
+    @SuppressWarnings("unchecked")
+    public static Optional<Certificate> read(Path f) {
         if (!Files.isRegularFile(f)) {
             return Optional.empty();
         }

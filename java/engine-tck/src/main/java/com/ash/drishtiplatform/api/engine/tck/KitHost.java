@@ -82,7 +82,7 @@ public final class KitHost {
         return new Subject() {
             @Override public Engine create() throws ReflectiveOperationException { return jar.create(r); }
             @Override public Descriptor descriptor() { return r.descriptor(); }
-            @Override public ClassLoader loader() { return jar.loader(); }
+            @Override public ClassLoader loader() { return jar.classLoader(); }
             @Override public String label() { return r.id() + " " + r.version() + " (" + jar.path().getFileName() + ")"; }
         };
     }

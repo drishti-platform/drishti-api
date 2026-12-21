@@ -42,6 +42,10 @@ public final class StartChecks {
     private StartChecks() {
     }
 
+    private static String where(EngineJar jar, Descriptor d) {
+        return jar.isPython() ? "engines/" + d.id() + ".certificate.json of " + d.id() + " " + d.version() + " in the module" : "beside " + jar.path().getFileName();
+    }
+
     /** The checks for {@code r} of {@code jar} under {@code file}; {@code kitMajor}: the major of the kit whose certificates the host accepts. */
     public static Verdict check(EngineJar jar, EngineJar.Registered r, EngineFile file, Trust trust, String kitMajor) {
         return check(jar, r, file, trust, kitMajor, Licence.ALL);
@@ -51,7 +55,7 @@ public final class StartChecks {
     public static Verdict check(EngineJar jar, EngineJar.Registered r, EngineFile file, Trust trust, String kitMajor, Licence licence) {
         List<Problem> p = new ArrayList<>(r.problems());
         Descriptor d = r.descriptor();
-        Optional<Certificate> cert = Certificate.beside(jar.path());
+        Optional<Certificate> cert = jar.certificate(r);
         if (d == null) {
             return new Verdict(p, null, cert);
         }
@@ -69,7 +73,7 @@ public final class StartChecks {
             if (pin == null || pin.version() == null || pin.sha384() == null) {
                 p.add(new Problem("ENG-1012", d.id() + ": trust is pinned and the engine file has no engine.version and engine.sha384"));
             } else if (cert.isEmpty() || !cert.get().certifies(jar.sha384(), kitMajor)) {
-                p.add(new Problem("ENG-1012", d.id() + ": trust is pinned and no certificate beside " + file0 + " names its hash and a kit " + kitMajor + ".x"));
+                p.add(new Problem("ENG-1012", d.id() + ": trust is pinned and no certificate " + where(jar, d) + " names its hash and a kit " + kitMajor + ".x"));
             }
         }
         if (pin != null && "process".equals(pin.run()) && !d.has("process")) {
@@ -79,8 +83,8 @@ public final class StartChecks {
         boolean shared = cert.isPresent() && cert.get().certifies(jar.sha384(), kitMajor) && cert.get().allowsShared();
         String isolation = file.access().isolation();
         if ("shared".equals(isolation) && !shared) {
-            p.add(new Problem("ENG-1010", d.id() + ": access.isolation is shared, but no certificate beside " + file0
-                    + " lists the laws filter-equivalence and interleaving; run it per-viewer or certify the JAR"));
+            p.add(new Problem("ENG-1010", d.id() + ": access.isolation is shared, but no certificate " + where(jar, d)
+                    + " lists the laws filter-equivalence and interleaving; run it per-viewer or certify " + (jar.isPython() ? "the engine" : "the JAR")));
         }
         if (isolation == null) {
             isolation = shared ? "shared" : "per-viewer";

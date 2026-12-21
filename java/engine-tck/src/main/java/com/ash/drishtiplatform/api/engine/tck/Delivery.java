@@ -99,6 +99,9 @@ public final class Delivery {
                 : jar.services().size() + " registered classes and " + jar.engines().size() + " engines found", null));
         out.add(Result.of("delivery", file, "no platform class", jar.bundledPlatformClasses().isEmpty() ? null
                 : jar.bundledPlatformClasses().size() + " platform classes bundled, the first " + jar.bundledPlatformClasses().get(0), null));
+        if (jar.isPython()) {                                    // no class of the author's: the scan is a JAR's; the code runs in a worker, never in the host
+            return out;
+        }
         Map<String, ClassFiles.Info> infos = new TreeMap<>();
         try (JarFile jf = new JarFile(jar.path().toFile())) {
             for (JarEntry e : java.util.Collections.list(jf.entries())) {

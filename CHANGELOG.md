@@ -1,6 +1,15 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## 1.1.0 (unreleased)
+
+- **Python engines without a JAR.** A module can declare its Python engines in its manifest and ship no JAR (specification 17.9). `EngineJar.python(...)` reads
+  the module's code, descriptors and manifest sections as one source with one SHA-384 digest, through the same states, pins, certificates and
+  switches as a JAR's engines; `PythonEngines` holds the rules. The engine kit runs on such a source with `KitRun.source(...)` and writes one certificate an engine,
+  `<id>.certificate.json`. `EngineLib.JarLine` gains `kind` (`jar`, `class-path`, `python`); every earlier member stays.
+- **Kernel API level 1.1.** The kernel API's surface is unchanged; the level says a server reads a module's `engines.python`. A module that names its
+  Python engines that way says `kernel: '>=1.1 <2.0'`, so an older server refuses it in words instead of loading it without its engines.
+
 ## 1.0.0 (2026-12-20): API 1.0, i12
 
 - **An answer says why an older version still answers (i12).** The note of a stale session's answer starts with a fixed word: `PREVIOUS_VERSION since
