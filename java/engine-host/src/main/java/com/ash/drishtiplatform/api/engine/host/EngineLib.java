@@ -51,8 +51,14 @@ public final class EngineLib implements AutoCloseable {
     /** One engine id: its state, why, and (when installed) the registration and the JAR. */
     public record Entry(String id, State state, String words, String code, EngineJar.Registered engine, EngineJar jar) {}
 
-    /** One JAR of the folder as a host lists it: file, SHA-384, engines and versions, publishers, certificate, notes. */
-    public record JarLine(String file, String sha384, List<String> engines, List<String> publishers, boolean certificate, List<String> notes) {}
+    /** One JAR of the folder as a host lists it: file, SHA-384, engines and versions, publishers, certificate, notes; {@code kind}: {@code jar}, {@code class-path} or {@code python}. */
+    public record JarLine(String file, String sha384, List<String> engines, List<String> publishers, boolean certificate, List<String> notes, String kind) {
+
+        /** A line of a JAR. */
+        public JarLine(String file, String sha384, List<String> engines, List<String> publishers, boolean certificate, List<String> notes) {
+            this(file, sha384, engines, publishers, certificate, notes, "jar");
+        }
+    }
 
     private final Path folder;
     private final List<EngineJar> jars;
@@ -97,6 +103,15 @@ public final class EngineLib implements AutoCloseable {
         if (classPath != null) {
             jars.add(0, classPath);
         }
+        return of(folder, jars, engineFiles, licence);
+    }
+
+    /** One source that is not a folder of JARs ({@link EngineJar#python}), its engines put through the same states and checks. */
+    public static EngineLib source(EngineJar source, Map<String, Boolean> engineFiles, Licence licence) {
+        return of(source.path().getParent(), List.of(source), engineFiles, licence);
+    }
+
+    private static EngineLib of(Path folder, List<EngineJar> jars, Map<String, Boolean> engineFiles, Licence licence) {
         Map<String, List<EngineJar>> owners = new TreeMap<>();
         for (EngineJar j : jars) {
             for (EngineJar.Registered r : j.engines()) {
@@ -144,7 +159,7 @@ public final class EngineLib implements AutoCloseable {
             if (j.isClassPath()) {
                 lines.add(new JarLine(EngineJar.CLASS_PATH, null, j.engines().stream().map(r -> r.id() + " " + r.version()).toList(),
                         j.engines().stream().map(EngineJar.Registered::publisher).distinct().toList(), false,
-                        List.copyOf(j.problems().stream().map(Problem::toString).toList())));
+                        List.copyOf(j.problems().stream().map(Problem::toString).toList()), j.kind()));
                 continue;
             }
             List<String> notes = new ArrayList<>();
@@ -155,7 +170,8 @@ public final class EngineLib implements AutoCloseable {
             String file = j.path().getFileName().toString();
             lines.add(new JarLine(file, j.sha384(), j.engines().stream().map(r -> r.id() + " " + r.version()).toList(),
                     j.engines().stream().map(EngineJar.Registered::publisher).distinct().toList(),
-                    Files.isRegularFile(j.path().resolveSibling(file + ".certificate.json")), List.copyOf(notes)));
+                    j.isPython() ? !j.engines().isEmpty() && j.engines().stream().allMatch(r -> j.certificate(r).isPresent())
+                            : Files.isRegularFile(j.path().resolveSibling(file + ".certificate.json")), List.copyOf(notes), j.kind()));
         }
         return new EngineLib(folder, List.copyOf(jars), entries, List.copyOf(lines));
     }

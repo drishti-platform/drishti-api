@@ -6,6 +6,7 @@ class public abstract static interface com.ash.drishtiplatform.api.engine.host.B
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.KeptDisk$Holder
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.KeptImages$Mapper
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.KeptImages$Room
+class public abstract static interface com.ash.drishtiplatform.api.engine.host.PythonEngines$Maker
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.Sessions$Lease implements java.lang.AutoCloseable
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.Watchdog$Handle
 class public abstract static interface com.ash.drishtiplatform.api.engine.host.process.JavaWorker$Handler
@@ -37,6 +38,7 @@ class public final class com.ash.drishtiplatform.api.engine.host.KeptImages impl
 class public final class com.ash.drishtiplatform.api.engine.host.Lifecycles implements java.lang.AutoCloseable
 class public final class com.ash.drishtiplatform.api.engine.host.Params
 class public final class com.ash.drishtiplatform.api.engine.host.Platform
+class public final class com.ash.drishtiplatform.api.engine.host.PythonEngines
 class public final class com.ash.drishtiplatform.api.engine.host.Sessions implements java.lang.AutoCloseable
 class public final class com.ash.drishtiplatform.api.engine.host.Stamping
 class public final class com.ash.drishtiplatform.api.engine.host.StartChecks
@@ -89,6 +91,8 @@ class public static final record com.ash.drishtiplatform.api.engine.host.KeptDis
 class public static final record com.ash.drishtiplatform.api.engine.host.KeptImages$Keyed
 class public static final record com.ash.drishtiplatform.api.engine.host.KeptImages$Listed
 class public static final record com.ash.drishtiplatform.api.engine.host.KeptImages$Region
+class public static final record com.ash.drishtiplatform.api.engine.host.PythonEngines$Row
+class public static final record com.ash.drishtiplatform.api.engine.host.PythonEngines$Source
 class public static final record com.ash.drishtiplatform.api.engine.host.Sessions$Key
 class public static final record com.ash.drishtiplatform.api.engine.host.Sessions$Older
 class public static final record com.ash.drishtiplatform.api.engine.host.Sessions$State
@@ -209,6 +213,7 @@ com.ash.drishtiplatform.api.engine.host.Certificate :: public java.lang.String c
 com.ash.drishtiplatform.api.engine.host.Certificate :: public java.lang.String com.ash.drishtiplatform.api.engine.host.Certificate.version()
 com.ash.drishtiplatform.api.engine.host.Certificate :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.Certificate.lawsPassed()
 com.ash.drishtiplatform.api.engine.host.Certificate :: public static java.util.Optional<com.ash.drishtiplatform.api.engine.host.Certificate> com.ash.drishtiplatform.api.engine.host.Certificate.beside(java.nio.file.Path)
+com.ash.drishtiplatform.api.engine.host.Certificate :: public static java.util.Optional<com.ash.drishtiplatform.api.engine.host.Certificate> com.ash.drishtiplatform.api.engine.host.Certificate.read(java.nio.file.Path)
 com.ash.drishtiplatform.api.engine.host.ClassFiles :: public static com.ash.drishtiplatform.api.engine.host.ClassFiles$Info com.ash.drishtiplatform.api.engine.host.ClassFiles.read(byte[]) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.ClassFiles :: public static java.util.List<com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated> com.ash.drishtiplatform.api.engine.host.ClassFiles.annotatedMethods(byte[]) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated :: public com.ash.drishtiplatform.api.engine.host.ClassFiles$Annotated(java.lang.String,java.lang.String,java.lang.String)
@@ -472,9 +477,11 @@ com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase :: public static fi
 com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase :: public static final com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase.STARTING
 com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase :: public static final com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase com.ash.drishtiplatform.api.engine.host.EngineInstance$Phase.SUSPENDED
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public boolean com.ash.drishtiplatform.api.engine.host.EngineJar.isClassPath()
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public boolean com.ash.drishtiplatform.api.engine.host.EngineJar.isPython()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public com.ash.drishtiplatform.api.engine.Engine com.ash.drishtiplatform.api.engine.host.EngineJar.create(com.ash.drishtiplatform.api.engine.host.EngineJar$Registered) throws java.lang.ReflectiveOperationException
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public com.ash.drishtiplatform.api.engine.host.EngineJarLoader com.ash.drishtiplatform.api.engine.host.EngineJar.loader()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.lang.ClassLoader com.ash.drishtiplatform.api.engine.host.EngineJar.classLoader()
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineJar.kind()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineJar.sha384()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.nio.file.Path com.ash.drishtiplatform.api.engine.host.EngineJar.path()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<com.ash.drishtiplatform.api.engine.host.EngineJar$Registered> com.ash.drishtiplatform.api.engine.host.EngineJar.engines()
@@ -484,8 +491,10 @@ com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.functionIndex()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.services()
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineJar.descriptorFiles()
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public java.util.Optional<com.ash.drishtiplatform.api.engine.host.Certificate> com.ash.drishtiplatform.api.engine.host.EngineJar.certificate(com.ash.drishtiplatform.api.engine.host.EngineJar$Registered)
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static com.ash.drishtiplatform.api.engine.host.EngineJar com.ash.drishtiplatform.api.engine.host.EngineJar.classPath(java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided)
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static com.ash.drishtiplatform.api.engine.host.EngineJar com.ash.drishtiplatform.api.engine.host.EngineJar.open(java.nio.file.Path,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided)
+com.ash.drishtiplatform.api.engine.host.EngineJar :: public static com.ash.drishtiplatform.api.engine.host.EngineJar com.ash.drishtiplatform.api.engine.host.EngineJar.python(com.ash.drishtiplatform.api.engine.host.PythonEngines$Source,com.ash.drishtiplatform.api.engine.host.PythonEngines$Maker,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided)
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineJar.CLASS_PATH
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineJar.SERVICES
 com.ash.drishtiplatform.api.engine.host.EngineJar :: public static java.util.List<com.ash.drishtiplatform.api.engine.host.Problem> com.ash.drishtiplatform.api.engine.host.EngineJar.compatibility(java.lang.String,com.ash.drishtiplatform.api.engine.Descriptor,com.ash.drishtiplatform.api.engine.host.Provided)
@@ -513,6 +522,7 @@ com.ash.drishtiplatform.api.engine.host.EngineLib :: public java.util.List<com.a
 com.ash.drishtiplatform.api.engine.host.EngineLib :: public static com.ash.drishtiplatform.api.engine.host.EngineLib com.ash.drishtiplatform.api.engine.host.EngineLib.scan(java.nio.file.Path,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided,java.util.Map<java.lang.String, java.lang.Boolean>) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.EngineLib :: public static com.ash.drishtiplatform.api.engine.host.EngineLib com.ash.drishtiplatform.api.engine.host.EngineLib.scan(java.nio.file.Path,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided,java.util.Map<java.lang.String, java.lang.Boolean>,com.ash.drishtiplatform.api.engine.host.Licence) throws java.io.IOException
 com.ash.drishtiplatform.api.engine.host.EngineLib :: public static com.ash.drishtiplatform.api.engine.host.EngineLib com.ash.drishtiplatform.api.engine.host.EngineLib.scan(java.nio.file.Path,java.lang.ClassLoader,com.ash.drishtiplatform.api.engine.host.Provided,java.util.Map<java.lang.String, java.lang.Boolean>,com.ash.drishtiplatform.api.engine.host.Licence,com.ash.drishtiplatform.api.engine.host.EngineJar) throws java.io.IOException
+com.ash.drishtiplatform.api.engine.host.EngineLib :: public static com.ash.drishtiplatform.api.engine.host.EngineLib com.ash.drishtiplatform.api.engine.host.EngineLib.source(com.ash.drishtiplatform.api.engine.host.EngineJar,java.util.Map<java.lang.String, java.lang.Boolean>,com.ash.drishtiplatform.api.engine.host.Licence)
 com.ash.drishtiplatform.api.engine.host.EngineLib :: public void com.ash.drishtiplatform.api.engine.host.EngineLib.close()
 com.ash.drishtiplatform.api.engine.host.EngineLib$Entry :: public com.ash.drishtiplatform.api.engine.host.EngineJar com.ash.drishtiplatform.api.engine.host.EngineLib$Entry.jar()
 com.ash.drishtiplatform.api.engine.host.EngineLib$Entry :: public com.ash.drishtiplatform.api.engine.host.EngineJar$Registered com.ash.drishtiplatform.api.engine.host.EngineLib$Entry.engine()
@@ -526,10 +536,12 @@ com.ash.drishtiplatform.api.engine.host.EngineLib$Entry :: public java.lang.Stri
 com.ash.drishtiplatform.api.engine.host.EngineLib$Entry :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineLib$Entry.words()
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public boolean com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.certificate()
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine(java.lang.String,java.lang.String,java.util.List<java.lang.String>,java.util.List<java.lang.String>,boolean,java.util.List<java.lang.String>)
+com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine(java.lang.String,java.lang.String,java.util.List<java.lang.String>,java.util.List<java.lang.String>,boolean,java.util.List<java.lang.String>,java.lang.String)
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public final boolean com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.equals(java.lang.Object)
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public final int com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.hashCode()
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.toString()
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.file()
+com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.kind()
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.sha384()
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.engines()
 com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineLib$JarLine.notes()
@@ -758,6 +770,32 @@ com.ash.drishtiplatform.api.engine.host.Provided :: public java.lang.String com.
 com.ash.drishtiplatform.api.engine.host.Provided :: public java.lang.String com.ash.drishtiplatform.api.engine.host.Provided.tools()
 com.ash.drishtiplatform.api.engine.host.Provided :: public static com.ash.drishtiplatform.api.engine.host.Provided com.ash.drishtiplatform.api.engine.host.Provided.of(java.lang.String,java.lang.String,java.lang.String)
 com.ash.drishtiplatform.api.engine.host.Provided :: public static com.ash.drishtiplatform.api.engine.host.Provided com.ash.drishtiplatform.api.engine.host.Provided.of(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.PythonEngines :: public java.lang.String com.ash.drishtiplatform.api.engine.host.PythonEngines.digest()
+com.ash.drishtiplatform.api.engine.host.PythonEngines :: public java.lang.String com.ash.drishtiplatform.api.engine.host.PythonEngines.module()
+com.ash.drishtiplatform.api.engine.host.PythonEngines :: public java.util.SortedMap<java.lang.String, byte[]> com.ash.drishtiplatform.api.engine.host.PythonEngines.bytes() throws java.io.IOException
+com.ash.drishtiplatform.api.engine.host.PythonEngines :: public java.util.SortedMap<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.engine.host.PythonEngines.code()
+com.ash.drishtiplatform.api.engine.host.PythonEngines :: public static final int com.ash.drishtiplatform.api.engine.host.PythonEngines.MAX_FILES
+com.ash.drishtiplatform.api.engine.host.PythonEngines :: public static final java.lang.String com.ash.drishtiplatform.api.engine.host.PythonEngines.DESCRIPTORS
+com.ash.drishtiplatform.api.engine.host.PythonEngines :: public static final long com.ash.drishtiplatform.api.engine.host.PythonEngines.MAX_BYTES
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Maker :: public abstract com.ash.drishtiplatform.api.engine.Engine com.ash.drishtiplatform.api.engine.host.PythonEngines$Maker.make(com.ash.drishtiplatform.api.engine.Descriptor,java.lang.String,com.ash.drishtiplatform.api.engine.host.PythonEngines) throws java.lang.ReflectiveOperationException
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Row :: public com.ash.drishtiplatform.api.engine.host.PythonEngines$Row(java.lang.String,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Row :: public final boolean com.ash.drishtiplatform.api.engine.host.PythonEngines$Row.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Row :: public final int com.ash.drishtiplatform.api.engine.host.PythonEngines$Row.hashCode()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Row :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.PythonEngines$Row.toString()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Row :: public java.lang.String com.ash.drishtiplatform.api.engine.host.PythonEngines$Row.entry()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Row :: public java.lang.String com.ash.drishtiplatform.api.engine.host.PythonEngines$Row.id()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public com.ash.drishtiplatform.api.engine.host.PythonEngines$Source(java.lang.String,java.nio.file.Path,java.util.List<com.ash.drishtiplatform.api.engine.host.PythonEngines$Row>,java.util.List<java.lang.String>,java.util.List<java.lang.String>,java.util.Map<java.lang.String, java.lang.Object>,java.util.Map<java.lang.String, java.lang.String>,java.util.List<com.ash.drishtiplatform.api.engine.host.Problem>)
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public final boolean com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public final int com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.hashCode()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.toString()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public java.lang.String com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.module()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public java.nio.file.Path com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.folder()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public java.util.List<com.ash.drishtiplatform.api.engine.host.Problem> com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.problems()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public java.util.List<com.ash.drishtiplatform.api.engine.host.PythonEngines$Row> com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.rows()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.path()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.wheels()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public java.util.Map<java.lang.String, java.lang.Object> com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.sections()
+com.ash.drishtiplatform.api.engine.host.PythonEngines$Source :: public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.engine.host.PythonEngines$Source.sha256()
 com.ash.drishtiplatform.api.engine.host.Sessions :: public boolean com.ash.drishtiplatform.api.engine.host.Sessions.discard(com.ash.drishtiplatform.api.engine.Session)
 com.ash.drishtiplatform.api.engine.host.Sessions :: public boolean com.ash.drishtiplatform.api.engine.host.Sessions.drain(java.time.Duration)
 com.ash.drishtiplatform.api.engine.host.Sessions :: public com.ash.drishtiplatform.api.engine.host.Budget$Yield com.ash.drishtiplatform.api.engine.host.Sessions.asYield()

@@ -88,7 +88,7 @@ public final class EngineJar implements AutoCloseable {
             return publisher;
         }
 
-        /** The registered class's name, as the services file gives it (null when no class is registered for the descriptor). */
+        /** The registered class's name, as the services file gives it; for a Python engine its entry, {@code package.module:Class} (null when no class is registered for the descriptor). */
         public String className() {
             return className;
         }
@@ -109,7 +109,7 @@ public final class EngineJar implements AutoCloseable {
 
         /**
          * The registered class, loaded by the JAR's loader on the first call and not initialised (no static initialiser runs); null when
-         * it cannot be loaded. Discovery never calls it: a host asks only where it creates or inspects the engine.
+         * it cannot be loaded, and for a Python engine (it has no class of its own). Discovery never calls it: a host asks only where it creates or inspects the engine.
          */
         public Class<? extends Engine> type() {
             Class<? extends Engine> t = type;
@@ -162,9 +162,19 @@ public final class EngineJar implements AutoCloseable {
     private final List<Registered> engines;
     private final List<Problem> problems;
     private final List<String> functionIndex;
+    /** The module folder of the Python source ({@link #python}), else null; its code (null when unusable) and what makes its engines. */
+    private final Path module;
+    private final PythonEngines python;
+    private final PythonEngines.Maker maker;
 
     private EngineJar(Path path, String sha384, EngineJarLoader loader, ClassLoader code, boolean classPath, List<String> classes,
             List<String> bundled, List<String> services, Map<String, String> descriptorFiles, List<Registered> engines, List<Problem> problems, List<String> functionIndex) {
+        this(path, sha384, loader, code, classPath, classes, bundled, services, descriptorFiles, engines, problems, functionIndex, null, null, null);
+    }
+
+    private EngineJar(Path path, String sha384, EngineJarLoader loader, ClassLoader code, boolean classPath, List<String> classes,
+            List<String> bundled, List<String> services, Map<String, String> descriptorFiles, List<Registered> engines, List<Problem> problems, List<String> functionIndex,
+            Path module, PythonEngines python, PythonEngines.Maker maker) {
         this.path = path;
         this.sha384 = sha384;
         this.loader = loader;
@@ -177,6 +187,9 @@ public final class EngineJar implements AutoCloseable {
         this.engines = engines;
         this.problems = problems;
         this.functionIndex = functionIndex;
+        this.module = module;
+        this.python = python;
+        this.maker = maker;
     }
 
     /**
@@ -307,6 +320,48 @@ public final class EngineJar implements AutoCloseable {
         List<Registered> engines = registrations(CLASS_PATH, services, literals, descriptors, host, provided, problems);
         return new EngineJar(Path.of(CLASS_PATH), null, null, host, true, List.of(), List.of(), List.copyOf(services), descriptors,
                 List.copyOf(engines), problems, List.of());
+    }
+
+    /**
+     * The Python source: the engines a module declares in its manifest, with no JAR (section 17.9). They are checked as a JAR's engines are and meet
+     * the same states, pins, certificates and lifecycle; {@link #sha384()} is the digest of the module's Python code, descriptors and manifest
+     * sections. No author code runs here, and none in the host's process later: {@code maker} makes the one generic engine that runs the entry in a
+     * worker. A module whose code cannot be used has every engine blocked, in words.
+     */
+    public static EngineJar python(PythonEngines.Source source, PythonEngines.Maker maker, ClassLoader host, Provided provided) {
+        PythonEngines read = null;
+        String unusable = null;
+        try {
+            read = PythonEngines.read(source);
+        } catch (IOException | java.io.UncheckedIOException | SecurityException e) {
+            unusable = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+        }
+        List<Problem> problems = unusable == null ? List.of() : List.of(new Problem("ENG-1007", "module " + source.module() + ": " + unusable));
+        return new EngineJar(source.folder().resolve("engines").resolve(source.module() + " (Python)"), read == null ? null : read.digest(), null, host, false,
+                List.of(), List.of(), source.rows().stream().map(PythonEngines.Row::entry).toList(), Map.of(),
+                List.copyOf(PythonEngines.registrations(source, read, unusable, provided)), problems, List.of(), source.folder(), read, maker);
+    }
+
+    /** True for the Python source ({@link #python}): engines a module declares with no JAR. */
+    public boolean isPython() {
+        return module != null;
+    }
+
+    /** What kind of source this is: {@code jar}, {@code class-path} or {@code python}. */
+    public String kind() {
+        return isPython() ? "python" : classPath ? CLASS_PATH : "jar";
+    }
+
+    /**
+     * The kit certificate of {@code r}: the file beside a JAR; for a Python engine its own {@code engines/<id>.certificate.json} in the module, and
+     * only when it names this engine and this version (the engines of a module share one digest, so the hash alone does not say which one passed).
+     */
+    public java.util.Optional<Certificate> certificate(Registered r) {
+        if (!isPython()) {
+            return Certificate.beside(path);
+        }
+        return Certificate.read(module.resolve("engines").resolve(r.id() + ".certificate.json"))
+                .filter(c -> r.id().equals(c.engine()) && r.version().equals(c.version()));
     }
 
     /** The registrations of {@code services} matched to their descriptors, each checked against {@code provided}; findings about the whole source go to {@code problems}. */
@@ -503,13 +558,17 @@ public final class EngineJar implements AutoCloseable {
         if (r.className() == null || r.descriptor() == null) {
             throw new Refused(new Problem("ENG-1003", file + ": " + r.id() + " has no registered class matched to its descriptor"), null);
         }
+        if (isPython() && (maker == null || !r.ok())) {
+            throw new Refused(r.ok() ? new Problem("ENG-1003", file + ": this host runs no Python engines") : r.problems().get(0), null);
+        }
         Thread t = Thread.currentThread();
         ClassLoader before = t.getContextClassLoader();
         t.setContextClassLoader(code);
         try {
             Engine e;
             try {
-                e = Class.forName(r.className(), true, code).asSubclass(Engine.class).getConstructor().newInstance();
+                e = isPython() ? maker.make(r.descriptor(), r.className(), python)
+                        : Class.forName(r.className(), true, code).asSubclass(Engine.class).getConstructor().newInstance();
             } catch (ReflectiveOperationException | LinkageError | RuntimeException x) {
                 throw new Refused(new Problem("ENG-1003", file + ": " + r.className() + " cannot be loaded or created: " + rootWords(x)), x);
             }

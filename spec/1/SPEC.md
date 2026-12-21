@@ -2069,6 +2069,24 @@ missing product, and nothing else is affected. The licence file's form and signi
 engines share one licence file; until then a host plugs its reader in behind `com.ash.drishtiplatform.api.engine.host.Licence`, and the kit and the
 command line grant every product.
 
+### 17.9 Python engines without a JAR (Drishti)
+
+A module written in Python ships no JAR. Its manifest names each engine's `id` and `entry` (`package.module:Class`), and the module holds one descriptor
+an engine, `engines/descriptors/<id>.engine.yaml`, which names no `worker` (the manifest's entry is the one place that does).
+
+1. The host registers these engines through the states, checks, switches, limits and codes of 17.4 to 17.8. The author's code runs in a worker (5.4,
+   14.1) only, never in the host's process, and discovery runs none of it.
+2. **The digest.** In the pin and the certificate one SHA-384 takes the place of the JAR's. It is taken over fields, each preceded by its length as eight
+   big-endian bytes (UTF-8): `drishti-python-engines 1`; the module id; the canonical JSON of the manifest's parsed `engines` section, then of its
+   `python` section; then for every file, in code-point order of its `/`-separated path, the path and the lower-case hex SHA-384 of its bytes. A
+   descriptor goes under its path in the module, a code file (the Python folders' files, and the files of the wheels the module carries) under `code/<path on
+   the worker>`. Python's cache files, the engines' settings and the certificates are not part of it, nor are the node's interpreter and its libraries.
+3. Before a start the host reads the code again and MUST refuse it when a file changed, came or went since discovery. It runs only the bytes it checked.
+4. A file name that is absolute, leaves the module, or is not a name every operating system can hold, two names that differ in case only, a symbolic link,
+   and code over 64 MB or 5,000 files are refused in words; every engine of the module is then `blocked` (`ENG-1007`).
+5. **One certificate an engine**: `engines/<id>.certificate.json` in the module. It counts only when it names that engine id and version besides the digest.
+6. An engine id shipped by two modules is `blocked` (`ENG-1006`) with words that name both; so is one shipped by two modules in JARs.
+
 ## 18. Zero-copy data access (draft 4; Drishti ENGINE_INTEGRATION_DESIGN section 17, EN-56 to EN-65, accepted 2026-11-22)
 
 Normative. Where this section and an earlier one differ, this one wins and the earlier text is amended at the API step.
