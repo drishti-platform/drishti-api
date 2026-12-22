@@ -143,6 +143,7 @@ POST /api/v1/admin/hot/load  preview
 POST /api/v1/admin/hot/pin  preview
 GET /api/v1/admin/hot/schedules  preview
 POST /api/v1/admin/hot/unpin  preview
+GET /api/v1/admin/hot/window  preview
 GET /api/v1/admin/lakes/files  preview
 GET /api/v1/admin/lakes/maintenance  preview
 POST /api/v1/admin/lakes/maintenance/command  preview

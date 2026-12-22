@@ -11,6 +11,8 @@
   Python engines that way says `kernel: '>=1.1 <2.0'`, so an older server refuses it in words instead of loading it without its engines.
 - **One live stream adds and drops its subscriptions while it stays open.** The published HTTP surface lists `POST /api/v1/bi/mq/stream/{stream}` (preview):
   the stream opened with `GET /api/v1/bi/mq/stream` names itself in its first `status`, and this route adds and removes subscriptions on it.
+- **The hot memory's window, date by date.** The published HTTP surface lists `GET /api/v1/admin/hot/window?target=` (preview, administrators): each date of a
+  target's window with its state (built, building, failed with why and the next try, waiting, on request).
 
 ## 1.0.0 (2026-12-20): API 1.0, i12
 
