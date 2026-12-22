@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-22)
 
 - **Python engines without a JAR.** A module can declare its Python engines in its manifest and ship no JAR (specification 17.9). `EngineJar.python(...)` reads
   the module's code, descriptors and manifest sections as one source with one SHA-384 digest, through the same states, pins, certificates and
