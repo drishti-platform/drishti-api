@@ -21,7 +21,7 @@ import java.nio.file.Path;
 /** PREVIEW. Maps a hot file (the server passes its safe mapper: MappedByteBuffer today, a shared Arena later). */
 @FunctionalInterface
 public interface HotMapper {
-    /** @return a mapping of the whole file, held by the entry until it unmaps */
+    /** Maps the whole file; the mapping is held by the entry until it unmaps. */
     HotMapping map(Path file) throws IOException;
 
     /**

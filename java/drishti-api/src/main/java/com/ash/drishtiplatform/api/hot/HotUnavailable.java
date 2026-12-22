@@ -20,6 +20,8 @@ import java.io.IOException;
 /** A hot file could not be built (disk full after one clean-up and one retry, or a build failure): the caller serves the date COLD, reading through the lake. */
 public final class HotUnavailable extends IOException {
     /**
+     * A hot file that could not be built.
+     *
      * @param message why the hot file could not be built, in words
      * @param cause   the failure underneath, or null
      */
