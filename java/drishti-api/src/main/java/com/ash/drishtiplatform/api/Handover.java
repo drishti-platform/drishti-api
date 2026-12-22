@@ -31,9 +31,24 @@ import java.net.URI;
  *                 released), so a client tells that end from a real refusal by code, not by words; null otherwise
  */
 public record Handover(Kind kind, URI location, String ticket, long rows, HotStamp stamp, String releaseCode) {
+    /**
+     * A handover without a release code (a Flight endpoint, or a mapped file whose redeem needs no code).
+     *
+     * @param kind     how the answer is handed over
+     * @param location the file or the endpoint
+     * @param ticket   the single-use ticket
+     * @param rows     the rows, or -1 when not known
+     * @param stamp    the truth about the answer, or null
+     */
     public Handover(Kind kind, URI location, String ticket, long rows, HotStamp stamp) {
         this(kind, location, ticket, rows, stamp, null);
     }
 
-    public enum Kind { MAPPED_FILE, FLIGHT }
+    /** How the answer reaches the other process. */
+    public enum Kind {
+        /** A file on this machine that the worker maps; the ticket's redeem releases the hold. */
+        MAPPED_FILE,
+        /** A Flight endpoint; the ticket names the request, redeemed once by the caller that asked. */
+        FLIGHT
+    }
 }

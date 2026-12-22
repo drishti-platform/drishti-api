@@ -46,6 +46,7 @@ public final class HotScope implements AutoCloseable {
     /** A scope bound to a thread for a while ({@link #bind}): closing unbinds it and never ends the scope. */
     @FunctionalInterface
     public interface Binding extends AutoCloseable {
+        /** Unbinds the scope from the thread; the scope itself goes on. */
         @Override
         void close();
     }

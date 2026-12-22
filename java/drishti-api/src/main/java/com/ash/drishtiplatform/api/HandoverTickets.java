@@ -31,6 +31,7 @@ import java.util.function.LongSupplier;
 public final class HandoverTickets {
     /** Why a ticket was not honoured, in words. */
     public static final class Refused extends RuntimeException {
+        /** @param message why the ticket was not honoured, in words */
         public Refused(String message) {
             super(message);
         }
@@ -46,6 +47,10 @@ public final class HandoverTickets {
     private final Map<String, Entry> open = new ConcurrentHashMap<>();
     private final Set<String> workers = ConcurrentHashMap.newKeySet();
 
+    /**
+     * @param ttl       how long a ticket that nobody redeems stays open
+     * @param nanoClock the clock in nanoseconds (System::nanoTime; a test passes its own)
+     */
     public HandoverTickets(Duration ttl, LongSupplier nanoClock) {
         this.ttlNanos = ttl.toNanos();
         this.clock = nanoClock;
@@ -109,10 +114,12 @@ public final class HandoverTickets {
         workers.add(caller);
     }
 
+    /** Forgets a caller marked by {@link #hostLaunched}: the worker has ended. */
     public void released(String caller) {
         workers.remove(caller);
     }
 
+    /** @return whether the host launched this caller as a worker on this machine (only such a caller is given a mapped file) */
     public boolean isHostLaunched(String caller) {
         return workers.contains(caller);
     }

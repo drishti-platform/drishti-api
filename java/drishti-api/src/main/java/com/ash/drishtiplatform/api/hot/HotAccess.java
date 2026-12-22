@@ -40,6 +40,12 @@ public interface HotAccess {
         return warm(target, date, "");
     }
 
+    /**
+     * Builds the entry of one variant of a date ahead of the first question. Idempotent, single-flight: one build per (target, date,
+     * variant); a second caller joins the same future.
+     *
+     * @return the stamp of the built entry, when it is built
+     */
     CompletableFuture<HotStamp> warm(String target, LocalDate date, String variant);
 
     /**

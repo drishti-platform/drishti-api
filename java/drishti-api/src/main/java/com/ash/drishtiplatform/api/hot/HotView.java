@@ -19,6 +19,7 @@ import java.io.Closeable;
 
 /** PREVIEW. What a builder opens over a mapped file: columns, vectors, a module matrix. Read-only; closed by the service when the entry is unmapped, never by a reader. */
 public interface HotView extends Closeable {
+    /** Releases what the view holds; the entry itself stays with its lease. */
     @Override
     void close();
 
