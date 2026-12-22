@@ -9,6 +9,8 @@
   `<id>.certificate.json`. `EngineLib.JarLine` gains `kind` (`jar`, `class-path`, `python`); every earlier member stays.
 - **Kernel API level 1.1.** The kernel API's surface is unchanged; the level says a server reads a module's `engines.python`. A module that names its
   Python engines that way says `kernel: '>=1.1 <2.0'`, so an older server refuses it in words instead of loading it without its engines.
+- **One live stream adds and drops its subscriptions while it stays open.** The published HTTP surface lists `POST /api/v1/bi/mq/stream/{stream}` (preview):
+  the stream opened with `GET /api/v1/bi/mq/stream` names itself in its first `status`, and this route adds and removes subscriptions on it.
 
 ## 1.0.0 (2026-12-20): API 1.0, i12
 

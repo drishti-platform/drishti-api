@@ -298,6 +298,7 @@ POST /api/v1/bi/models/{id}/query  preview
 POST /api/v1/bi/models/{ref}/preview-as  preview
 POST /api/v1/bi/mq  stable
 GET /api/v1/bi/mq/stream  stable
+POST /api/v1/bi/mq/stream/{stream}  preview
 POST /api/v1/bi/mq/subscribe  preview
 DELETE /api/v1/bi/mq/subscribe/{id}  preview
 POST /api/v1/bi/mq/validate  preview
