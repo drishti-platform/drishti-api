@@ -429,6 +429,7 @@ GET /api/v1/engines/{id}/outputs/{output}/live  preview
 GET /api/v1/engines/{id}/stats  preview
 GET /api/v1/entities/{kind}/{id}/history  preview
 GET /api/v1/entities/{kind}/{id}/raw  stable
+POST /api/v1/events/ticket  console
 GET /api/v1/explain  preview
 POST /api/v1/explain  preview
 GET /api/v1/explain/kinds  preview
