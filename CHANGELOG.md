@@ -3,6 +3,7 @@
 
 ## 1.2.0 (unreleased)
 
+- **The SDK archetype declares Elements `>=5.0 <6`** (the Elements 5.0.0 pin: grid options with their clearer names).
 - **Engines read the caller's node grants.** `Visibility` gains a fourth member, `grants` (`Visibility.Grants`: every node, or each granted node
   with its level, `aggregate` or `positions`); the three-argument constructor stays and gives none. A host builds the grants from the caller's own
   roles when the engine's settings file names where they live (`access.grants: {from, unlisted, levels}`, `EngineFile.GrantsFrom`), and puts them
