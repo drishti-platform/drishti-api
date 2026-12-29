@@ -34,7 +34,7 @@ public interface Quality {
         WARNED,
         /** A hold rule failed and the hold was released. */
         FAILED,
-        /** A data hold is in place: official results and scheduled sends of the date wait. */
+        /** A data hold is in place: official results of the date wait. */
         HELD,
         /** A run is queued or running. */
         CHECKING,
