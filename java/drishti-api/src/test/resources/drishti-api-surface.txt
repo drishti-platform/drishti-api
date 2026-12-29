@@ -232,6 +232,20 @@
   HistoryRequest public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.HistoryRequest.fields()
   HistoryRequest public static com.ash.drishtiplatform.api.HistoryRequest com.ash.drishtiplatform.api.HistoryRequest.of(com.ash.drishtiplatform.api.EntityRef,java.time.LocalDate,java.time.LocalDate)
   HistoryRequest public static final int com.ash.drishtiplatform.api.HistoryRequest.PARALLEL_DAYS
+  HotFile public com.ash.drishtiplatform.api.HotFile(java.nio.file.Path,java.util.Set<java.lang.String>,java.util.Set<java.lang.String>,java.util.Set<java.lang.String>,long,java.time.LocalDate,com.ash.drishtiplatform.api.hot.HotStamp,java.lang.Runnable)
+  HotFile public com.ash.drishtiplatform.api.hot.HotStamp com.ash.drishtiplatform.api.HotFile.stamp()
+  HotFile public final boolean com.ash.drishtiplatform.api.HotFile.equals(java.lang.Object)
+  HotFile public final int com.ash.drishtiplatform.api.HotFile.hashCode()
+  HotFile public final java.lang.String com.ash.drishtiplatform.api.HotFile.toString()
+  HotFile public java.lang.Runnable com.ash.drishtiplatform.api.HotFile.release()
+  HotFile public java.nio.file.Path com.ash.drishtiplatform.api.HotFile.file()
+  HotFile public java.time.LocalDate com.ash.drishtiplatform.api.HotFile.businessDate()
+  HotFile public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.HotFile.numbers()
+  HotFile public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.HotFile.paths()
+  HotFile public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.HotFile.texts()
+  HotFile public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.HotFile.vectors()
+  HotFile public long com.ash.drishtiplatform.api.HotFile.rows()
+  HotFile public void com.ash.drishtiplatform.api.HotFile.close()
   KeyRange public boolean com.ash.drishtiplatform.api.KeyRange.contains(java.util.List<java.lang.String>)
   KeyRange public boolean com.ash.drishtiplatform.api.KeyRange.mayHold(java.lang.String,java.lang.String,boolean)
   KeyRange public com.ash.drishtiplatform.api.KeyRange(java.util.List<java.lang.String>,java.util.List<java.lang.String>,java.util.List<java.lang.String>)
@@ -344,6 +358,7 @@
   SourcePlugin public default boolean com.ash.drishtiplatform.api.SourcePlugin.documents(java.lang.String,com.ash.drishtiplatform.api.AsOf,java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter>,java.util.function.Consumer<com.ash.drishtiplatform.api.EntityDocument>) throws java.lang.Exception
   SourcePlugin public default boolean com.ash.drishtiplatform.api.SourcePlugin.documents(java.lang.String,com.ash.drishtiplatform.api.AsOf,java.util.function.Consumer<com.ash.drishtiplatform.api.EntityDocument>) throws java.lang.Exception
   SourcePlugin public default boolean com.ash.drishtiplatform.api.SourcePlugin.holdsNone(java.lang.String)
+  SourcePlugin public default boolean com.ash.drishtiplatform.api.SourcePlugin.hotReady(java.lang.String,com.ash.drishtiplatform.api.AsOf)
   SourcePlugin public default boolean com.ash.drishtiplatform.api.SourcePlugin.memoryOnly()
   SourcePlugin public default boolean com.ash.drishtiplatform.api.SourcePlugin.purgeDate(java.time.LocalDate)
   SourcePlugin public default boolean com.ash.drishtiplatform.api.SourcePlugin.pushes(com.ash.drishtiplatform.api.EntityRef)
@@ -371,6 +386,7 @@
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.ColumnSet> com.ash.drishtiplatform.api.SourcePlugin.columns(java.lang.String,java.util.Collection<java.lang.String>,com.ash.drishtiplatform.api.AsOf,java.util.List<com.ash.drishtiplatform.api.ScanRequest$Filter>) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.EntityDocument> com.ash.drishtiplatform.api.SourcePlugin.fetch(com.ash.drishtiplatform.api.EntityRef,com.ash.drishtiplatform.api.AsOf) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.Handover> com.ash.drishtiplatform.api.SourcePlugin.handover(com.ash.drishtiplatform.api.BulkRequest,java.lang.String) throws java.lang.Exception
+  SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.HotFile> com.ash.drishtiplatform.api.SourcePlugin.hotFile(com.ash.drishtiplatform.api.BulkRequest) throws java.lang.Exception
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.LakeFiles> com.ash.drishtiplatform.api.SourcePlugin.lakeFiles(java.lang.String,com.ash.drishtiplatform.api.AsOf)
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.RowEstimate> com.ash.drishtiplatform.api.SourcePlugin.rowEstimate(java.lang.String,java.time.LocalDate)
   SourcePlugin public default java.util.Optional<com.ash.drishtiplatform.api.SourcePlugin$FieldNote> com.ash.drishtiplatform.api.SourcePlugin.describeField(java.lang.String,java.lang.String)
@@ -1161,6 +1177,7 @@ HistoryDay
 HistoryRead
 HistoryReads
 HistoryRequest
+HotFile
 KeyRange
 LakeFiles
 NodeType
