@@ -73,6 +73,7 @@ class public static final record com.ash.drishtiplatform.api.engine.host.Declare
 class public static final record com.ash.drishtiplatform.api.engine.host.DeclaredFunctions$Index
 class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$Access
 class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$Binding
+class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom
 class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$Limits
 class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$NamedAsk
 class public static final record com.ash.drishtiplatform.api.engine.host.EngineFile$OutputUse
@@ -317,6 +318,8 @@ com.ash.drishtiplatform.api.engine.host.EngineFile :: public static com.ash.dris
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public boolean com.ash.drishtiplatform.api.engine.host.EngineFile$Access.directAdminOnly()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Access(java.util.List<java.lang.String>,java.lang.String,java.lang.String)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Access(java.util.List<java.lang.String>,java.lang.String,java.lang.String,java.lang.String)
+com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Access(java.util.List<java.lang.String>,java.lang.String,java.lang.String,java.lang.String,com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom)
+com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom com.ash.drishtiplatform.api.engine.host.EngineFile$Access.grants()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public final boolean com.ash.drishtiplatform.api.engine.host.EngineFile$Access.equals(java.lang.Object)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public final int com.ash.drishtiplatform.api.engine.host.EngineFile$Access.hashCode()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Access :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$Access.toString()
@@ -338,6 +341,14 @@ com.ash.drishtiplatform.api.engine.host.EngineFile$Binding :: public java.lang.S
 com.ash.drishtiplatform.api.engine.host.EngineFile$Binding :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineFile$Binding.kinds()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Binding :: public java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineFile$Binding.columns()
 com.ash.drishtiplatform.api.engine.host.EngineFile$Binding :: public static final java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineFile$Binding.AS_OF
+com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom :: public com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom(java.lang.String,java.lang.String,java.util.List<java.lang.String>)
+com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom :: public final boolean com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom :: public final int com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom.hashCode()
+com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom :: public final java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom.toString()
+com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom.from()
+com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom :: public java.lang.String com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom.unlisted()
+com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom.levels()
+com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom :: public static final java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.host.EngineFile$GrantsFrom.UNLISTED
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Limits(long,int,int,int,int,java.util.Map<java.lang.String, java.lang.Integer>)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Limits(long,int,int,int,int,java.util.Map<java.lang.String, java.lang.Integer>,int)
 com.ash.drishtiplatform.api.engine.host.EngineFile$Limits :: public com.ash.drishtiplatform.api.engine.host.EngineFile$Limits(long,int,int,int,int,java.util.Map<java.lang.String, java.lang.Integer>,int,int)

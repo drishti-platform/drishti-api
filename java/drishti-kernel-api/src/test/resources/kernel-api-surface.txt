@@ -468,8 +468,15 @@
   services.Engines public abstract com.ash.drishtiplatform.api.kernel.services.EngineAnswer com.ash.drishtiplatform.api.kernel.services.Engines.ask(com.ash.drishtiplatform.api.kernel.security.Principal,java.lang.String,java.util.List<java.lang.String>,java.util.Map<java.lang.String, java.lang.Object>,java.util.Map<java.lang.String, java.lang.String>)
   services.Engines public abstract com.ash.drishtiplatform.api.kernel.services.EngineAnswer com.ash.drishtiplatform.api.kernel.services.Engines.ask(com.ash.drishtiplatform.api.kernel.security.Principal,java.lang.String,java.util.List<java.lang.String>,java.util.Map<java.lang.String, java.lang.Object>,java.util.Map<java.lang.String, java.lang.String>,java.util.Map<java.lang.String, java.lang.String>)
   services.Engines public abstract com.ash.drishtiplatform.api.kernel.services.EngineAnswer com.ash.drishtiplatform.api.kernel.services.Engines.ask(com.ash.drishtiplatform.api.kernel.services.Person,java.lang.String,java.util.List<java.lang.String>,java.util.Map<java.lang.String, java.lang.Object>,java.util.Map<java.lang.String, java.lang.String>)
+  services.Engines public default com.ash.drishtiplatform.api.kernel.services.Engines$Grants com.ash.drishtiplatform.api.kernel.services.Engines.grants(java.lang.String,com.ash.drishtiplatform.api.kernel.security.Principal)
   services.Engines public default int com.ash.drishtiplatform.api.kernel.services.Engines.inputsChanged(java.lang.String)
   services.Engines public default java.lang.String com.ash.drishtiplatform.api.kernel.services.Engines.preparing(java.lang.String)
+  services.Engines$Grants public boolean com.ash.drishtiplatform.api.kernel.services.Engines$Grants.all()
+  services.Engines$Grants public boolean com.ash.drishtiplatform.api.kernel.services.Engines$Grants.none()
+  services.Engines$Grants public final boolean com.ash.drishtiplatform.api.kernel.services.Engines$Grants.equals(java.lang.Object)
+  services.Engines$Grants public final int com.ash.drishtiplatform.api.kernel.services.Engines$Grants.hashCode()
+  services.Engines$Grants public final java.lang.String com.ash.drishtiplatform.api.kernel.services.Engines$Grants.toString()
+  services.Engines$Grants public java.util.SortedMap<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.kernel.services.Engines$Grants.levels()
   services.History public abstract com.ash.drishtiplatform.api.kernel.services.Series com.ash.drishtiplatform.api.kernel.services.History.series(com.ash.drishtiplatform.api.kernel.services.Person,com.ash.drishtiplatform.api.EntityRef,java.lang.String,int,java.time.LocalDate)
   services.InlineRequest public final boolean com.ash.drishtiplatform.api.kernel.services.InlineRequest.equals(java.lang.Object)
   services.InlineRequest public final int com.ash.drishtiplatform.api.kernel.services.InlineRequest.hashCode()
@@ -677,6 +684,7 @@ services.EngineAnswer$Sized
 services.EngineColumn
 services.EngineTable
 services.Engines
+services.Engines$Grants
 services.History
 services.InlineRequest
 services.InlineRequest$Field

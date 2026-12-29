@@ -178,8 +178,13 @@ public sealed interface Filter {
  * What a request may be computed from. signature: equal for two visibilities exactly when they are the same rule
  * (an engine keys any per-viewer cache by it). rows: input name to filter, for every input that declares scope columns.
  * masked: columns of outputs the host will mask (an engine MAY skip computing them).
+ * grants (engine API 0.1.12): the caller's node grants (8.6 rule 8), null when the host declares none.
  */
-public record Visibility(String signature, Map<String, Filter> rows, Set<String> masked) {}
+public record Visibility(String signature, Map<String, Filter> rows, Set<String> masked, Grants grants) {
+    public Visibility(String signature, Map<String, Filter> rows, Set<String> masked) { this(signature, rows, masked, null); }
+    /** all: every node at every level (levels empty). Else node id to "aggregate" or "positions"; an empty map sees nothing. */
+    public record Grants(boolean all, SortedMap<String, String> levels) {}
+}
 
 public enum RequestClass { INTERACTIVE, EVENT, BATCH }
 
@@ -456,6 +461,9 @@ public interface InputTable {
 
     /** One vector column with some text columns, a row at a time, in a stable order. */
     void vectors(VectorScan scan, VectorSink sink) throws EngineException;
+
+    /** API 0.1.12: the input as a host file read in place, for a worker that asks for mapped inputs; empty unless the caller sees every row and field. */
+    default Optional<MappedInput> mapped(List<String> columns) throws EngineException { return Optional.empty(); }
 
     /** Push-down. true: the source can answer this grouped scan exactly; then groups(..) MAY be called. Cheap. */
     boolean offers(GroupScan scan);
@@ -1118,6 +1126,13 @@ carries or is given.
    holds a row its caller may not see. By rule 2 this gives the same answers as a shared session, so an engine MUST NOT
    assume either. A host SHOULD run an engine shared only when it has evidence of rules 2 and 3 for that JAR (Drishti: 9.1).
    Open inputs are always read as the caller.
+8. **Node grants (engine API 0.1.12).** An engine whose host file names `access.grants` (9.1) reads the caller's node grants from
+   `Visibility.grants`; the host builds them from the caller's own roles (never from a parameter), and they are part of
+   `Visibility.signature`, so no state, kept rows or cached answer crosses two grant sets (rule 3). Such an engine MUST refuse a request
+   whose grants are null (`ENG-4001`): nothing is implied. Filter equivalence (rule 2) covers grants: the answer under grants MUST equal
+   the answer of a session whose inputs hold only the rows of the granted nodes, so no answer may vary with a row outside them. In
+   particular a count of rows outside the grants is never answered (it reads 0), and a node or id outside them is answered exactly
+   as one that does not exist. [K]
 
 ### 8.7 Incremental and partition
 
@@ -1166,7 +1181,7 @@ Normative for Drishti; another host MAY use the same schema.
 | `asks.<name>` | | a named request for triggers: `{ outputs, params, snapshot, as, prepare }`; `prepare: true` opens and caches without publishing (9.3 rule 4). The snapshot's date may be the word `recent-<n>` (0 to 366; 0 runs nothing): the ask runs for each of the `n` newest dates its inputs hold, newest first, each date one preparation |
 | `outputs.<name>` | | `enabled`, `serve: [protocol, flight]`, `live: true`, `store: { lake, table, mode }`, `access` |
 | `uses.<port>` | | `{ engine, output }` |
-| `access` | yes | `opens: [..]`, `visibility: <host rule>`, `isolation`: `per-viewer` or `shared` (8.6 rule 7). Default: `shared` when a certificate beside the JAR lists the `filter-equivalence` and `interleaving` laws, else `per-viewer`; `shared` without that certificate refuses the start. `direct`: `all` (the default) or `admin`: with `admin` the host's own engine routes (an output, a live output) answer administrators only and refuse everyone else with `ENG-4003`; an ask in process by the module that owns the engine is not affected. Set it when the module applies limits the host does not know. Any other value refuses the file |
+| `access` | yes | `opens: [..]`, `visibility: <host rule>`, `isolation`: `per-viewer` or `shared` (8.6 rule 7). Default: `shared` when a certificate beside the JAR lists the `filter-equivalence` and `interleaving` laws, else `per-viewer`; `shared` without that certificate refuses the start. `direct`: `all` (the default) or `admin`: with `admin` the host's own engine routes (an output, a live output) answer administrators only and refuse everyone else with `ENG-4003`; an ask in process by the module that owns the engine is not affected. Set it when the module applies limits the host does not know. Any other value refuses the file. `grants` (API 0.1.12): `{from: <settings key>, unlisted: none \| all, levels: [aggregate, positions]}`: the host builds `Visibility.grants` from the entries `<from>.<role>[<node>]: <level>` of the caller's roles (the union; the wider level wins), gives a caller none of whose roles has an entry no node (`none`, the default) or every node (`all`), and every node with security off or to the server itself (8.6 rule 8) |
 | `limits` | | `memory-mb`, `threads`, `request-seconds`, `concurrent: { interactive, event, batch }`, `disk-gb` (the kept images' bytes on disk, 18 rule 8; 0: the host's own bound), `disk-dates` (the most business dates of kept images on disk; default 60, 0 none; 18 rule 8), `stuck-requests` (default 2, min 1: requests stuck at once that quarantine the instance, 5.3), `refusal-ttl-seconds`, `open-wait-seconds` (default 2: how long an interactive request waits for an opening session before `ENG-5025`, 7.2 rule 5), `start-timeout` (seconds or a duration such as `2m`, default 60: the bound of each lifecycle call, 7.1 rule 9), `memory-share` (a fraction of the heap in (0, 1]: the engine's floor in the engines pool, 8.5 rule 6; with it `memory-mb` is a ceiling, alone `memory-mb` is the slice) |
 | `placement` | | `roles`, `nodes`, `shards: { count }` |
 
@@ -2023,7 +2038,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.11"`: `Frames`, `FrameResult`, `EngineContext.frames()`; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.11"`: `Frames`, `FrameResult`, `EngineContext.frames()`; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`; `"0.1.12"`: `Visibility.grants`, `InputTable.mapped`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
    for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor

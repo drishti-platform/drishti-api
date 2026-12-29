@@ -129,10 +129,11 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
 
     /**
      * Who may open the engine, the host rule that makes a visibility, the isolation ({@code per-viewer}, {@code shared}, or null: decided by
-     * the certificate), and who may ask it directly, over a host's own engine routes: {@code all} (every caller who may open it, the
-     * default) or {@code admin} (administrators only: the engine belongs to a module that applies limits the host does not know).
+     * the certificate), who may ask it directly, over a host's own engine routes: {@code all} (every caller who may open it, the
+     * default) or {@code admin} (administrators only: the engine belongs to a module that applies limits the host does not know), and where
+     * the caller's node grants live ({@code grants}, null: the host gives the engine none; specification 8.6 rule 8).
      */
-    public record Access(List<String> opens, String visibility, String isolation, String direct) {
+    public record Access(List<String> opens, String visibility, String isolation, String direct, GrantsFrom grants) {
 
         /** What {@code access.direct} may say. */
         public static final List<String> DIRECT = List.of("all", "admin");
@@ -143,12 +144,34 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
 
         /** An access whose direct routes answer every caller who may open the engine. */
         public Access(List<String> opens, String visibility, String isolation) {
-            this(opens, visibility, isolation, null);
+            this(opens, visibility, isolation, null, null);
+        }
+
+        /** An access without grants. */
+        public Access(List<String> opens, String visibility, String isolation, String direct) {
+            this(opens, visibility, isolation, direct, null);
         }
 
         /** True when the host's own engine routes answer administrators only. */
         public boolean directAdminOnly() {
             return "admin".equals(direct);
+        }
+    }
+
+    /**
+     * Where an engine's node grants live ({@code access.grants}): {@code from}, the settings key whose entries are
+     * {@code <from>.<role>[<node>]: <level>}; {@code unlisted}, what a caller none of whose roles has an entry gets: {@code none} (no node)
+     * or {@code all} (every node); {@code levels}, the level names the engine reads, narrowest first ({@code aggregate, positions}). A level
+     * that is not the widest reads as the narrowest.
+     */
+    public record GrantsFrom(String from, String unlisted, List<String> levels) {
+
+        /** What {@code access.grants.unlisted} may say. */
+        public static final List<String> UNLISTED = List.of("none", "all");
+
+        public GrantsFrom {
+            unlisted = unlisted == null ? "none" : unlisted;
+            levels = List.copyOf(levels == null || levels.isEmpty() ? List.of("aggregate", "positions") : levels);
         }
     }
 
@@ -373,7 +396,7 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
             }
         }
         Map<String, Object> ac = map(id, "access", m.get("access"));
-        keys(id, "access", ac, Set.of("opens", "visibility", "isolation", "direct"), "visibility");
+        keys(id, "access", ac, Set.of("opens", "visibility", "isolation", "direct", "grants"), "visibility");
         String isolation = text(id, "access.isolation", ac.get("isolation"));
         if (isolation != null && !Set.of("per-viewer", "shared").contains(isolation)) {
             throw bad(id, "access.isolation", "per-viewer or shared");
@@ -382,7 +405,21 @@ public record EngineFile(String id, boolean enabled, Map<String, Object> changed
         if (direct != null && !Access.DIRECT.contains(direct)) {
             throw bad(id, "access.direct", "all or admin");
         }
-        Access access = new Access(texts(id, "access.opens", ac.get("opens")), text(id, "access.visibility", ac.get("visibility")), isolation, direct);
+        GrantsFrom grants = null;
+        if (ac.get("grants") != null) {
+            Map<String, Object> g = map(id, "access.grants", ac.get("grants"));
+            keys(id, "access.grants", g, Set.of("from", "unlisted", "levels"), "from");
+            String unlisted = text(id, "access.grants.unlisted", g.get("unlisted"));
+            if (unlisted != null && !GrantsFrom.UNLISTED.contains(unlisted)) {
+                throw bad(id, "access.grants.unlisted", "none or all");
+            }
+            List<String> levels = texts(id, "access.grants.levels", g.get("levels"));
+            if (!levels.isEmpty() && !levels.equals(com.ash.drishtiplatform.api.engine.Visibility.Grants.LEVELS)) {
+                throw bad(id, "access.grants.levels", "[aggregate, positions]");
+            }
+            grants = new GrantsFrom(text(id, "access.grants.from", g.get("from")), unlisted, levels);
+        }
+        Access access = new Access(texts(id, "access.opens", ac.get("opens")), text(id, "access.visibility", ac.get("visibility")), isolation, direct, grants);
         Limits limits = new Limits(0, 0, 30, 0, 0, Map.of());
         if (m.get("limits") != null) {
             Map<String, Object> l = map(id, "limits", m.get("limits"));

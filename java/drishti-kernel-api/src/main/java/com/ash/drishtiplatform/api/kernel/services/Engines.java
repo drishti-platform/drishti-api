@@ -69,4 +69,34 @@ public interface Engines {
      */
     EngineAnswer ask(com.ash.drishtiplatform.api.kernel.security.Principal p, String engine, List<String> outputs, Map<String, Object> params,
             Map<String, String> snapshot, Map<String, String> rowRules);
+
+    /**
+     * The node grants {@code p} holds on {@code engine} (specification 8.6 rule 8), as the host builds them into the engine's visibility: from the
+     * settings key the engine's file names ({@code access.grants.from}), the union over the person's roles (the wider level wins), and for a
+     * person none of whose roles has an entry {@code access.grants.unlisted} ({@code none}: no node; {@code all}: every node); security off
+     * and the server itself: every node. A module that shows what the engine answers from its own structure (trees, names, limits) cuts it
+     * with the same grants, from this one home. Null when the engine is not here or its file names no grants.
+     */
+    default Grants grants(String engine, com.ash.drishtiplatform.api.kernel.security.Principal p) {
+        return null;
+    }
+
+    /**
+     * A person's node grants on one engine. {@code all}: every node at every level ({@code levels} is empty). Otherwise {@code levels} maps a
+     * node id to {@code aggregate} or {@code positions}; an empty map: no node.
+     */
+    record Grants(boolean all, java.util.SortedMap<String, String> levels) {
+
+        public Grants {
+            levels = java.util.Collections.unmodifiableSortedMap(new java.util.TreeMap<>(levels == null ? Map.of() : levels));
+            if (all && !levels.isEmpty()) {
+                throw new IllegalArgumentException("grants: all carries no node levels");
+            }
+        }
+
+        /** True when the person sees no node at all. */
+        public boolean none() {
+            return !all && levels.isEmpty();
+        }
+    }
 }

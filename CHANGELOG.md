@@ -1,6 +1,18 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## 1.2.0 (unreleased)
+
+- **Engines read the caller's node grants.** `Visibility` gains a fourth member, `grants` (`Visibility.Grants`: every node, or each granted node
+  with its level, `aggregate` or `positions`); the three-argument constructor stays and gives none. A host builds the grants from the caller's own
+  roles when the engine's settings file names where they live (`access.grants: {from, unlisted, levels}`, `EngineFile.GrantsFrom`), and puts them
+  into the visibility's signature. An engine that reads grants refuses a request without them (`ENG-4001`). Specification 8.6 rule 8: filter
+  equivalence covers grants, so no answer varies with a row outside them. Engine API 0.1.12.
+- **One home for a person's grants.** `Engines.grants(engine, principal)` gives a module the grants the host builds for that engine
+  (`Engines.Grants`), so what a module shows from its own structure is cut by the same rule. Kernel API level 1.2.
+- **An input as a host file (signature).** `InputTable.mapped(columns)` (engine API 0.1.12): empty by default; a host that may hand the input's
+  file itself answers it for a worker that asks for mapped inputs.
+
 ## 1.1.0 (unreleased)
 
 - **Python engines without a JAR.** A module can declare its Python engines in its manifest and ship no JAR (specification 17.9). `EngineJar.python(...)` reads
