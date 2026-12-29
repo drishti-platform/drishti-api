@@ -14,6 +14,13 @@
   module shares between people and cuts for each before showing it, and for the official records; never for a person's figures.
 - **One home for a person's grants.** `Engines.grants(engine, principal)` gives a module the grants the host builds for that engine
   (`Engines.Grants`), so what a module shows from its own structure is cut by the same rule. Kernel API level 1.2.
+- **A leased file names its columns and can be held.** `MappedInput` gains `fields` (contract column to the file's field name), `constants` (a column the host supplies as one value), `release` with
+  `close()`, `held(..)` and the kind `MATRIX_FLOAT32`; the eight-argument constructor stays.
+  An input of several dates is one `MappedInput` with `more` (`several(..)`).
+- **Readiness without a build.** `SourcePlugin.hotReady(kind, asOf)` (false by default) says whether a date's file is built; and
+  `MappedInput.closeAll` closes every input, then rethrows the first failure.
+- **One route to a hot date's file.** `SourcePlugin.hotFile(request)` (empty by default) answers a `HotFile`: the file, what it holds, its
+  rows and date, held until closed.
 - **An input as a host file (signature).** `InputTable.mapped(columns)` (engine API 0.1.12): empty by default; a host that may hand the input's
   file itself answers it for a worker that asks for mapped inputs.
 - **Data quality for modules: kernel API level 1.2.** `Kernel.quality()` (a default method; a server without data quality answers
