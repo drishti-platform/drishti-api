@@ -1,6 +1,14 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## 1.3.0 (unreleased)
+
+- **Action contracts in a module manifest.** `actions:` in `module.yaml` declares the named changes a module offers to screens and generated
+  applications: `{id, title, about, kind, form: <sutra>#<panel>, input: [field ids], requires: [roles], confirm, approval: none|one|two, audit}`.
+  The JSON Schema is `spec/module/actions.schema.json`; the kernel API reads it with `preview.ActionContract.listOf` (a preview type: outside the
+  1.x promise until the applications level is released), refusing an unknown key, a malformed id, form or field, a missing `confirm`, an
+  approval other than none, one or two, and a repeated id.
+
 ## 1.2.0 (unreleased)
 
 - **The SDK archetype declares Elements `>=5.0 <6`** (the Elements 5.0.0 pin: grid options with their clearer names).

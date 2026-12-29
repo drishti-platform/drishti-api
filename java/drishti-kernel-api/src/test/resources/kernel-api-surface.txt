@@ -412,6 +412,23 @@
   module.PersonCache public abstract void com.ash.drishtiplatform.api.kernel.module.PersonCache.clear()
   official.OfficialResults public abstract java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.kernel.official.OfficialResults.kinds()
   official.OfficialResults public abstract java.util.Map<java.lang.String, java.lang.String> com.ash.drishtiplatform.api.kernel.official.OfficialResults.lakes()
+  preview.ActionContract public final boolean com.ash.drishtiplatform.api.kernel.preview.ActionContract.equals(java.lang.Object)
+  preview.ActionContract public final int com.ash.drishtiplatform.api.kernel.preview.ActionContract.hashCode()
+  preview.ActionContract public final java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.toString()
+  preview.ActionContract public int com.ash.drishtiplatform.api.kernel.preview.ActionContract.approval()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.about()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.approvalWord()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.audit()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.confirm()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.form()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.id()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.kind()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.panel()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.sutra()
+  preview.ActionContract public java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionContract.title()
+  preview.ActionContract public java.util.List<java.lang.String> com.ash.drishtiplatform.api.kernel.preview.ActionContract.input()
+  preview.ActionContract public java.util.List<java.lang.String> com.ash.drishtiplatform.api.kernel.preview.ActionContract.requires()
+  preview.ActionContract public static java.util.List<com.ash.drishtiplatform.api.kernel.preview.ActionContract> com.ash.drishtiplatform.api.kernel.preview.ActionContract.listOf(java.lang.Object,java.lang.String)
   preview.Freshness public abstract java.util.Optional<java.time.Instant> com.ash.drishtiplatform.api.kernel.preview.Freshness.staleSince(java.lang.String)
   preview.Freshness public static com.ash.drishtiplatform.api.kernel.preview.Freshness com.ash.drishtiplatform.api.kernel.preview.Freshness.of(com.ash.drishtiplatform.api.kernel.services.Kernel)
   preview.FreshnessSource public abstract com.ash.drishtiplatform.api.kernel.preview.Freshness com.ash.drishtiplatform.api.kernel.preview.FreshnessSource.freshness()
@@ -692,6 +709,7 @@ module.ModuleContext$Kinds
 module.ModuleSettings
 module.PersonCache
 official.OfficialResults
+preview.ActionContract
 preview.Freshness
 preview.FreshnessSource
 quality.Finding
