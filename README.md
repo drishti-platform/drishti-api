@@ -173,7 +173,7 @@ Every engine, and every pack and connector the host runs, implements the five li
 `shutdown`; specification 7.1) and two observability methods: `health()` (UP, DEGRADED, DOWN or SUSPENDED, in agreement with the lifecycle,
 reasons in words; 7.4) and `stats()` (typed counters: requests by outcome, latency p50/p95/p99, rows, bytes, caches, sessions, queue,
 last activity; 7.5). Both are cheap, never block and never do I/O; `EngineMeter` records the counters. The kit's observability law
-proves them. Every engine in drishti-engines and in drishti-risk implements both.
+proves them. Every engine in drishti-platform-engines and in drishti-risk implements both.
 
 ## Python client
 
