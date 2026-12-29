@@ -606,14 +606,16 @@ public record WorkerSpec(String name, Kind kind /* PYTHON, JAVA */, String entry
    keeps and maps it (19.8). A caller whose view masks or hides any column of a leased file, or whose rows are cut by a row rule for
    the whole table, gets copies or an index lease, never the whole table (`Ctx.mapped` refuses a row subset).
 10. (API 0.1.12) **A module engine's inputs in place.** A worker engine whose descriptor sets the option `worker-inputs: mapped` asks each
-    input with `InputTable.mapped(columns)`. A host answers with its own file only when all of these hold: the date is held as a file (hot),
-    the input is one kind on one date, the caller sees every row of the kind (no row rule, no site `where`) and no field the file holds
+    input with `InputTable.mapped(columns)`. A host answers with its own file only when all of these hold: the input is one kind,
+    each date it reads is held as a file (hot), the caller sees every row of the kind (no row rule, no site `where`) and no field the file holds
     (asked for or not: numbers, texts and vectors) is masked for them. The file holds every row and field of the kind, so any doubt
     answers empty and the caller's rows are written for the worker.
     The answer is a `MappedInput` with `fields` (contract column to the file's field name); closing it lets go of the hold. The column
     bound to the field the kind's data contract names `dated-by` is not asked of the file: the host supplies it in `constants` (its `fields` entry
     is `c:<path>`), and the worker SDK gives it as a column of that one value. Any other column the file does not hold (and every such column of a kind with no `dated-by`) means no lease.
-    A column the
+    An input read over several dates (`per: []`) is one file a date, oldest first (`MappedInput.more`), each with its own constants and
+    the rules above applied to each; if any date does not pass, or the files together exceed `max-input-mb`, the whole input is written
+    (never a mix). On the wire the further files are the leases `name#1`, `name#2`, and `name` says how many (`parts`). A column the
     file keeps as another kind of value than the descriptor declares (text for a number, or the reverse) is written instead. A vector
     column is the file's own list column, or, on the written path, a matrix file of the caller's rows with each row's length (int32, -1
     for a row without a vector). Hosts write `MATRIX_FLOAT64` only; `MATRIX_FLOAT32` is reserved for a host that holds floats. The worker

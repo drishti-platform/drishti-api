@@ -11,8 +11,10 @@
 - **One home for a person's grants.** `Engines.grants(engine, principal)` gives a module the grants the host builds for that engine
   (`Engines.Grants`), so what a module shows from its own structure is cut by the same rule. Kernel API level 1.2.
 - **A leased file names its columns and can be held.** `MappedInput` gains `fields` (contract column to the file's field name), `constants` (a column the host supplies as one value), `release` with
-  `close()`, `held(..)` and the kind `MATRIX_FLOAT32`; the eight-argument constructor stays. `BulkRead` gains `file`, the host's mapped file
-  behind a hot answer (null otherwise), and `filePaths`, every path that file holds; the earlier constructor stays.
+  `close()`, `held(..)` and the kind `MATRIX_FLOAT32`; the eight-argument constructor stays.
+  An input of several dates is one `MappedInput` with `more` (`several(..)`).
+- **One route to a hot date's file.** `SourcePlugin.hotFile(request)` (empty by default) answers a `HotFile`: the file, what it holds, its
+  rows and date, held until closed.
 - **An input as a host file (signature).** `InputTable.mapped(columns)` (engine API 0.1.12): empty by default; a host that may hand the input's
   file itself answers it for a worker that asks for mapped inputs.
 

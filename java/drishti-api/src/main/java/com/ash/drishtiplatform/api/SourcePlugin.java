@@ -218,6 +218,14 @@ public interface SourcePlugin extends AutoCloseable {
     }
 
     /**
+     * The file this source holds the request's date in, when that date is hot and the file holds every asked column: the one route to a hot
+     * date's file, for a reader that maps it itself. Empty by default. PREVIEW (0.12.0).
+     */
+    default Optional<HotFile> hotFile(BulkRequest request) throws Exception {
+        return Optional.empty();
+    }
+
+    /**
      * How the bulk answer for {@code request} is handed to another process for {@code caller}: a mapped file (only for a worker the host
      * launched, unmasked columns) or a Flight ticket served as the caller. Empty by default and when this source cannot hand over. PREVIEW (0.12.0).
      */
