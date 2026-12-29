@@ -611,8 +611,8 @@ public record WorkerSpec(String name, Kind kind /* PYTHON, JAVA */, String entry
     (asked for or not: numbers, texts and vectors) is masked for them. The file holds every row and field of the kind, so any doubt
     answers empty and the caller's rows are written for the worker.
     The answer is a `MappedInput` with `fields` (contract column to the file's field name); closing it lets go of the hold. The column
-    bound to the kind's dated-by path (`business_date`) is not asked of the file: the host supplies it in `constants` (its `fields` entry
-    is `c:<path>`), and the worker SDK gives it as a column of that one value. Any other column the file does not hold means no lease.
+    bound to the field the kind's data contract names `dated-by` is not asked of the file: the host supplies it in `constants` (its `fields` entry
+    is `c:<path>`), and the worker SDK gives it as a column of that one value. Any other column the file does not hold (and every such column of a kind with no `dated-by`) means no lease.
     A column the
     file keeps as another kind of value than the descriptor declares (text for a number, or the reverse) is written instead. A vector
     column is the file's own list column, or, on the written path, a matrix file of the caller's rows with each row's length (int32, -1
