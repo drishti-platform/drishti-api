@@ -132,6 +132,7 @@ GET /api/v1/admin/engines/{id}/impact  preview
 GET /api/v1/admin/engines/{id}/lifecycle  preview
 POST /api/v1/admin/engines/{id}/lifecycle/{action}  preview
 GET /api/v1/admin/engines/{id}/template  preview
+GET /api/v1/admin/events  console
 GET /api/v1/admin/feeds  preview
 POST /api/v1/admin/feeds/{feed}/run  preview
 GET /api/v1/admin/health  preview
@@ -429,6 +430,7 @@ GET /api/v1/engines/{id}/outputs/{output}/live  preview
 GET /api/v1/engines/{id}/stats  preview
 GET /api/v1/entities/{kind}/{id}/history  preview
 GET /api/v1/entities/{kind}/{id}/raw  stable
+POST /api/v1/events/ticket  console
 GET /api/v1/explain  preview
 POST /api/v1/explain  preview
 GET /api/v1/explain/kinds  preview
