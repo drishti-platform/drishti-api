@@ -46,3 +46,8 @@ com.ash.drishtiplatform.api.engine.EngineContext frames 0.1.11
 com.ash.drishtiplatform.api.engine.Visibility grants 0.1.12
 com.ash.drishtiplatform.api.engine.Visibility$Grants 0.1.12
 com.ash.drishtiplatform.api.engine.InputTable mapped 0.1.12
+com.ash.drishtiplatform.api.engine.MappedInput fields 0.1.12
+com.ash.drishtiplatform.api.engine.MappedInput release 0.1.12
+com.ash.drishtiplatform.api.engine.MappedInput held 0.1.12
+com.ash.drishtiplatform.api.engine.MappedInput close 0.1.12
+com.ash.drishtiplatform.api.engine.MappedInput$Kind MATRIX_FLOAT32 0.1.12

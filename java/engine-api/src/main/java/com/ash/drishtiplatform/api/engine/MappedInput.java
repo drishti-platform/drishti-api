@@ -17,6 +17,10 @@ package com.ash.drishtiplatform.api.engine;
 
 import java.nio.IntBuffer;
 import java.nio.file.Path;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * API 0.1.7: a host-owned file a pack function may read in place, without a copy (specification 5.4). Two kinds: an Arrow IPC file
@@ -24,6 +28,10 @@ import java.nio.file.Path;
  * rows of {@code width} doubles from byte {@code offset}). A lease may name a row range ({@link #rows}) or an ascending row index
  * ({@link #select}); both are copies of this record with the one member changed. The path is absolute; the host checks the file's identity
  * before it hands the lease on, and the worker checks it again as it opens the file.
+ *
+ * <p>API 0.1.12: a host that answers {@link InputTable#mapped} also says which field of the file holds each contract column
+ * ({@link #fields}), and may hold the file for the reader ({@link #release}, run by {@link #close}). {@link Kind#MATRIX_FLOAT32} is the
+ * matrix of a store that holds floats.
  *
  * @param kind which file layout
  * @param file the absolute path of the host's file
@@ -33,11 +41,14 @@ import java.nio.file.Path;
  * @param from first row of the range, -1 for the whole file
  * @param to end (exclusive) of the range
  * @param index ascending row numbers to read (null: every row of the range)
+ * @param fields contract column to the file's field name, in the column order (empty: the file's own names are the columns)
+ * @param release lets go of the host's hold on the file (null: there is none); run once by {@link #close}
  */
-public record MappedInput(Kind kind, Path file, long offset, int rows, int width, long from, long to, IntBuffer index) {
+public record MappedInput(Kind kind, Path file, long offset, int rows, int width, long from, long to, IntBuffer index,
+        Map<String, String> fields, Runnable release) implements AutoCloseable {
 
     /** The file layouts. */
-    public enum Kind { ARROW_FILE, MATRIX_FLOAT64 }
+    public enum Kind { ARROW_FILE, MATRIX_FLOAT64, MATRIX_FLOAT32 }
 
     public MappedInput {
         if (kind == null || file == null) {
@@ -49,13 +60,13 @@ public record MappedInput(Kind kind, Path file, long offset, int rows, int width
         if (offset < 0 || rows < 0 || width < 0) {
             throw new IllegalArgumentException("a mapped input's offset, rows and width must not be negative");
         }
-        if (kind == Kind.MATRIX_FLOAT64 && width < 1) {
+        if (kind != Kind.ARROW_FILE && width < 1) {
             throw new IllegalArgumentException("a matrix input needs a width of at least 1");
         }
         if (from != -1 && (from < 0 || to < from)) {
             throw new IllegalArgumentException("the row range " + from + ".." + to + " is not valid");
         }
-        if (kind == Kind.MATRIX_FLOAT64 && from != -1 && to > rows) {
+        if (kind != Kind.ARROW_FILE && from != -1 && to > rows) {
             throw new IllegalArgumentException("the row range " + from + ".." + to + " passes the " + rows + " rows of the matrix");
         }
         if (index != null) {
@@ -66,12 +77,40 @@ public record MappedInput(Kind kind, Path file, long offset, int rows, int width
                 if (v <= last) {
                     throw new IllegalArgumentException("a row index must be ascending and without repeats (" + v + " follows " + last + ")");
                 }
-                if (kind == Kind.MATRIX_FLOAT64 && v >= rows) {
+                if (kind != Kind.ARROW_FILE && v >= rows) {
                     throw new IllegalArgumentException("row " + v + " of the index passes the " + rows + " rows of the matrix");
                 }
                 last = v;
             }
             index = index.asReadOnlyBuffer();
+        }
+        fields = fields == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(fields));
+        if (release != null) {
+            Runnable once = release;
+            AtomicBoolean done = new AtomicBoolean();
+            release = () -> {
+                if (done.compareAndSet(false, true)) {
+                    once.run();
+                }
+            };
+        }
+    }
+
+    /** A file without a column map and without a hold (API 0.1.7). */
+    public MappedInput(Kind kind, Path file, long offset, int rows, int width, long from, long to, IntBuffer index) {
+        this(kind, file, offset, rows, width, from, to, index, Map.of(), null);
+    }
+
+    /** An Arrow IPC file the host holds, its fields under the contract's column names ({@code fields}); {@code release} lets go. */
+    public static MappedInput held(Path file, Map<String, String> fields, Runnable release) {
+        return new MappedInput(Kind.ARROW_FILE, file, 0, 0, 0, -1, -1, null, fields, release);
+    }
+
+    /** Lets go of the host's hold on the file; idempotent, and nothing without one. */
+    @Override
+    public void close() {
+        if (release != null) {
+            release.run();
         }
     }
 
@@ -87,11 +126,11 @@ public record MappedInput(Kind kind, Path file, long offset, int rows, int width
 
     /** The same file, rows {@code [from, to)} only. */
     public MappedInput rows(long from, long to) {
-        return new MappedInput(kind, file, offset, rows, width, from, to, index);
+        return new MappedInput(kind, file, offset, rows, width, from, to, index, fields, release);
     }
 
     /** The same file, only the rows of {@code index} (ascending, each below the matrix's rows). */
     public MappedInput select(IntBuffer index) {
-        return new MappedInput(kind, file, offset, rows, width, from, to, index);
+        return new MappedInput(kind, file, offset, rows, width, from, to, index, fields, release);
     }
 }
