@@ -203,7 +203,8 @@ public record Missing(String input, String contract, Snapshot snapshot, List<Str
 }
 
 /** tables: one per output answered, in the order asked. COMPLETE: missing is empty. NOT_FOUND: tables is empty. */
-public record Answer(Status status, List<Table> tables, List<Missing> missing, Stamp stamp, List<String> notes) {}
+public record Answer(Status status, List<Table> tables, List<Missing> missing, Stamp stamp, List<String> notes, List<Finding> findings) {}
+// findings: engine API 0.1.12, optional (empty for none); the five-argument constructor stays (section 19.10)
 
 public record Stamp(String engine, String version, String descriptor, String options, SortedMap<String, String> inputs,
         String request, long seed) {
@@ -2039,7 +2040,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.11"`: `Frames`, `FrameResult`, `EngineContext.frames()`; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`; `"0.1.12"`: `Visibility.grants`, `InputTable.mapped`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.11"`: `Frames`, `FrameResult`, `EngineContext.frames()`; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`; `"0.1.12"`: `Visibility.grants`, `InputTable.mapped`, `Finding`, `Answer.findings()`, `Answers.withFindings`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
    for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor
@@ -2257,3 +2258,19 @@ One service, `Frames` (`EngineContext.frames()`), through which an engine runs a
 - **Run.** `run()` answers a `FrameResult`. A source the plan names but the run does not give, a type error and a schema error are `ENG-3009`, reported before any data moves. A failure while the plan runs is `ENG-5xxx`, as the host maps it.
 - **Answer.** `FrameResult.table()` is read in place (`Table.columns()`); `mapped()` is present when the answer is a host file, so an engine hands it to `Functions.Call.mapped` or to another run's `source` without a copy; `engine()` names the engine that ran it (`java` or `polars`); `close()` releases the result's folder and is safe to call twice.
 - **The host owns** the engine choice (`compute.frames.engine`), who may read what, and writes one audit line per run (kind `frame-run`: the person, the sources by name, the rows out, the engine, the milliseconds; never a value). A host without frames answers `Frames.NONE`, whose every call is `ENG-7012` in words.
+
+### 19.10 Findings (engine API 0.1.12)
+
+An answer may carry `findings`: what the engine's intake found wrong in its inputs (rows refused or left out, by reason). Additive and optional:
+an answer without findings is as before, and the five-argument `Answer` constructor stays.
+
+- **The value.** `Finding(kind, date, rule, onFail, checked, failing, words, sampleKeys)`: the input kind, the ISO business date (null: the
+  answer's snapshot date), a stable rule name (lower-case letters, digits and `. _ : -`), `warn` (the default) or `hold`, the rows looked at,
+  the rows that failed, one sentence, and at most 20 sample keys (more are cut). Facts about the load, never rows.
+- **Building.** `Answers.withFindings(answer, findings)`; `Answers.withNotes` keeps an answer's findings.
+- **A Python engine** adds `meta["findings"] = [{kind, date, rule, onFail, checked, failing, words, sampleKeys}]` to its result; the worker
+  host maps them to `Answer.findings`. A malformed entry is left out with a note.
+- **The host** hands each finding to the server's data quality (a result of source `engine`, kernel API 1.2 `Quality.report`). The engine's
+  own refusal rules are unchanged; findings only report them. Sample keys are shown to a person only through that person's row rules and masks.
+- **The kit** proves each finding of a case's answer well formed (law `findings`: rule name, ISO date when given, failing not above checked,
+  words present). [K]

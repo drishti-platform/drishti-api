@@ -46,3 +46,6 @@ com.ash.drishtiplatform.api.engine.EngineContext frames 0.1.11
 com.ash.drishtiplatform.api.engine.Visibility grants 0.1.12
 com.ash.drishtiplatform.api.engine.Visibility$Grants 0.1.12
 com.ash.drishtiplatform.api.engine.InputTable mapped 0.1.12
+com.ash.drishtiplatform.api.engine.Finding 0.1.12
+com.ash.drishtiplatform.api.engine.Answer findings 0.1.12
+com.ash.drishtiplatform.api.engine.Answers withFindings 0.1.12

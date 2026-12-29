@@ -48,7 +48,7 @@ public final class Laws {
 
     /** Every law, in the order a run reports them. */
     public static final List<String> ALL = List.of("repeat", "threads", "batching", "order", "filter-equivalence", "interleaving",
-            "incremental", "additivity", "binding", "absence", "seed", "explain", "overlay", "pushdown", "interim", "isolation", "image");
+            "incremental", "additivity", "binding", "absence", "seed", "explain", "overlay", "pushdown", "interim", "isolation", "image", "findings");
 
     private final KitHost host;
     private final Descriptor d;
@@ -117,10 +117,41 @@ public final class Laws {
         if (c.laws().runs("image")) {                                  // specification 18 rule 8: equal whether its images were built or found
             out.add(compare(c, "image", base, List.of(p.images(true), p.images(true)), "the host's kept images built, then found by a new instance"));
         }
+        if (c.laws().runs("findings") && !refusal && !base.answer().findings().isEmpty()) {   // specification 19.10: findings are well formed
+            String bad = base.answer().findings().stream().map(Laws::findingProblem).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+            out.add(bad == null ? Result.ok("laws", c.name(), "findings", base.answer().findings().size() + " finding(s), each well formed")
+                    : Result.fail("laws", c.name(), "findings", bad));
+        }
         if (c.laws().why() != null) {
             out.add(Result.ok("laws", c.name(), "skipped", c.laws().skip() + ": " + c.laws().why()));
         }
         return out;
+    }
+
+    private static final java.util.regex.Pattern RULE_NAME = java.util.regex.Pattern.compile("[a-z0-9][a-z0-9._:-]{0,99}");
+
+    /**
+     * What is wrong with one finding of an answer (specification 19.10), or null: a rule name of lower-case letters, digits and {@code . _ : -},
+     * a date that is ISO when given, no more failing rows than rows checked, and words a person can read.
+     */
+    public static String findingProblem(com.ash.drishtiplatform.api.engine.Finding f) {
+        if (!RULE_NAME.matcher(f.rule()).matches()) {
+            return "the finding's rule '" + f.rule() + "' is not a stable name (lower-case letters, digits and . _ : -, up to 100)";
+        }
+        if (f.date() != null) {
+            try {
+                java.time.LocalDate.parse(f.date());
+            } catch (java.time.format.DateTimeParseException e) {
+                return "the finding " + f.rule() + " has the date '" + f.date() + "', not an ISO date (2026-12-24)";
+            }
+        }
+        if (f.checked() > 0 && f.failing() > f.checked()) {
+            return "the finding " + f.rule() + " says " + f.failing() + " rows fail of " + f.checked() + " checked";
+        }
+        if (f.words().isBlank()) {
+            return "the finding " + f.rule() + " has no words: say in one sentence what is wrong";
+        }
+        return null;
     }
 
     private Result compare(Cases.Case c, String law, Outcome base, List<KitHost.Variation> vs, String words) {

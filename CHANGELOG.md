@@ -16,6 +16,16 @@
   (`Engines.Grants`), so what a module shows from its own structure is cut by the same rule. Kernel API level 1.2.
 - **An input as a host file (signature).** `InputTable.mapped(columns)` (engine API 0.1.12): empty by default; a host that may hand the input's
   file itself answers it for a worker that asks for mapped inputs.
+- **Data quality for modules: kernel API level 1.2.** `Kernel.quality()` (a default method; a server without data quality answers
+  `Quality.NONE`) gives `Quality`: `state(kind, date)` (passed, warned, failed, held, checking, not-checked), `report(Finding)` (what a
+  module's intake found wrong, by reason, with counts and at most 20 sample keys) and `requirePublishable(inputKinds, date)` (refuses with
+  `DRS-4091` while an input kind of the date is under a data hold). Additive: modules that say `kernel: '>=1.1 <2.0'` keep working.
+- **Engines report what their intake found (engine API 0.1.12).** `Answer` gains an optional `findings` list of `Finding` (kind, date,
+  rule, warn or hold, rows checked and failing, words, sample keys); `Answers.withFindings` adds them and `Answers.withNotes` keeps them.
+  The five-argument `Answer` constructor stays, so earlier engines and hosts are unaffected. The kit's new law `findings` proves each
+  finding well formed. Specification 19.10.
+- **Four error codes for data quality.** `DRS-4091` (an official result not published under a data hold), `DRS-4092` (a data hold cannot
+  be placed or released as asked), `DRS-4093` (an issue cannot move to the state asked), `DRS-4094` (a check cannot run as asked).
 
 ## 1.1.0 (unreleased)
 
