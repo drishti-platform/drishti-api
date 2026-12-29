@@ -3,6 +3,10 @@
 
 ## 1.3.0 (unreleased)
 
+- **Promoted applications in a module manifest.** `apps:` in `module.yaml` names the approved applications a module ships, each a folder
+  `apps/<name>/` (the application document, its pages and scenarios, `app.lock`, `review.json`, and the bundles of its code panels by hash). The
+  JSON Schema is `spec/module/apps.schema.json`; the server's module verifier refuses a named folder that is missing and a folder that is not
+  named.
 - **Action contracts in a module manifest.** `actions:` in `module.yaml` declares the named changes a module offers to screens and generated
   applications: `{id, title, about, kind, form: <sutra>#<panel>, input: [field ids], requires: [roles], confirm, approval: none|one|two, audit}`.
   The JSON Schema is `spec/module/actions.schema.json`; the kernel API reads it with `preview.ActionContract.listOf` (a preview type: outside the
