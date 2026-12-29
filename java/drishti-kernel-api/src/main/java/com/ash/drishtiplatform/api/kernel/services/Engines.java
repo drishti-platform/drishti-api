@@ -71,6 +71,17 @@ public interface Engines {
             Map<String, String> snapshot, Map<String, String> rowRules);
 
     /**
+     * An ask as the server itself: every row and every node, no person's limits (specification 8.6 rule 8: the grants are all). For what a
+     * module shares between people and cuts for each before it shows anything (a date's structure, ids and names) and for the official
+     * records the server writes; never for a person's figures. Audited as {@code system:<module>}.
+     *
+     * @throws Kernel.Refused the engine is not installed, not running or refuses the ask
+     */
+    default EngineAnswer askAsServer(String module, String engine, List<String> outputs, Map<String, Object> params, Map<String, String> snapshot) {
+        throw new Kernel.Refused(501, "ENG-7012", "this server does not answer an ask as the server itself");
+    }
+
+    /**
      * The node grants {@code p} holds on {@code engine} (specification 8.6 rule 8), as the host builds them into the engine's visibility: from the
      * settings key the engine's file names ({@code access.grants.from}), the union over the person's roles (the wider level wins), and for a
      * person none of whose roles has an entry {@code access.grants.unlisted} ({@code none}: no node; {@code all}: every node); security off

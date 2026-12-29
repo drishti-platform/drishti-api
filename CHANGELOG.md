@@ -8,6 +8,10 @@
   roles when the engine's settings file names where they live (`access.grants: {from, unlisted, levels}`, `EngineFile.GrantsFrom`), and puts them
   into the visibility's signature. An engine that reads grants refuses a request without them (`ENG-4001`). Specification 8.6 rule 8: filter
   equivalence covers grants, so no answer varies with a row outside them. Engine API 0.1.12.
+- **An engine declares that it reads grants.** The capability `grants` in its descriptor: the kit gives such an engine every node unless a case's
+  `visibility` names `grants` (`all`, or node to level), and the engine's command line gives every node.
+- **A module asks as the server itself.** `Engines.askAsServer(module, engine, outputs, params, snapshot)`: every row and every node, for the structure a
+  module shares between people and cuts for each before showing it, and for the official records; never for a person's figures.
 - **One home for a person's grants.** `Engines.grants(engine, principal)` gives a module the grants the host builds for that engine
   (`Engines.Grants`), so what a module shows from its own structure is cut by the same rule. Kernel API level 1.2.
 - **An input as a host file (signature).** `InputTable.mapped(columns)` (engine API 0.1.12): empty by default; a host that may hand the input's

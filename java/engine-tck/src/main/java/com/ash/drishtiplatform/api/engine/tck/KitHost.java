@@ -304,7 +304,7 @@ public final class KitHost {
         Object spec = v.visibility() != null ? v.visibility() : c.request().visibility();
         Map<String, Filter> f = filters(d, spec);
         f.replaceAll((k, x) -> v.perViewer() || asViewer(d, k) ? Filter.ALL : x);
-        return new Request(c.id(), c.request().outputs(), p, new Visibility(Cases.signature(spec), f, java.util.Set.of()), "kit",
+        return new Request(c.id(), c.request().outputs(), p, new Visibility(Cases.signature(spec), f, java.util.Set.of(), grants(d, spec)), "kit",
                 v.seed() != null ? v.seed() : c.request().seed(), RequestClass.INTERACTIVE);
     }
 
@@ -322,8 +322,30 @@ public final class KitHost {
     }
 
     /** The filters of a visibility spec, per input with scope columns ({@code all}: every one {@link Filter#ALL}). */
+    /**
+     * The grants of a case (specification 8.6 rule 8): the visibility's {@code grants} key ({@code all}, or node to level), else every node
+     * for an engine with the capability {@code grants}, else none (null).
+     */
+    static Visibility.Grants grants(Descriptor d, Object spec) {
+        Object g = spec instanceof Map<?, ?> m ? m.get("grants") : null;
+        if (g == null) {
+            return d.has("grants") ? Visibility.Grants.ALL : null;
+        }
+        if ("all".equals(g)) {
+            return Visibility.Grants.ALL;
+        }
+        java.util.SortedMap<String, String> levels = new TreeMap<>();
+        Cases.map("visibility.grants", g).forEach((node, level) -> levels.put(node, String.valueOf(level)));
+        return new Visibility.Grants(false, levels);
+    }
+
     static Map<String, Filter> filters(Descriptor d, Object spec) {
         Map<String, Filter> out = new TreeMap<>();
+        if (spec instanceof Map<?, ?> m && m.containsKey("grants")) {
+            Map<Object, Object> rest = new java.util.LinkedHashMap<>(m);
+            rest.remove("grants");
+            spec = rest.isEmpty() ? "all" : rest;
+        }
         if ("all".equals(spec)) {
             d.inputs().forEach((n, in) -> {
                 if (!in.scopeColumns().isEmpty()) {

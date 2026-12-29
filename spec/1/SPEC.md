@@ -673,7 +673,7 @@ not name the engine's class: the JAR's `META-INF/services/com.ash.drishtiplatfor
 | `options` | | map of name to a typed declaration (3.2) |
 | `params` | | map of name to a typed declaration (3.2), shared by outputs |
 | `outputs` | yes | map of name to output (6.2.2); at least one |
-| `capabilities` | | list of `explain`, `workbook`, `incremental`, `partition`, `process`, `supplier`, `progressive` |
+| `capabilities` | | list of `explain`, `workbook`, `incremental`, `partition`, `process`, `supplier`, `progressive`, `grants` (API 0.1.12: the engine reads `Visibility.grants` and refuses a request without them, 8.6 rule 8) |
 | `partition` | with the capability | `{ input, unit }`: the column whose values a shard is made of |
 | `uses` | | map of port name to `{ contract, about }`: an output of another engine it may ask |
 | `limits` | | `{ memory: { fixed-bytes, per-row-bytes: { <input>: n } }, cancel-latency: 1s }` |
@@ -756,7 +756,7 @@ handed through unchanged (a host masks it for a viewer who has that input column
     "outputs": { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/$defs/name" },
                  "additionalProperties": { "$ref": "#/$defs/output" } },
     "capabilities": { "type": "array", "uniqueItems": true,
-                      "items": { "enum": ["explain", "workbook", "incremental", "partition", "process", "supplier", "progressive"] } },
+                      "items": { "enum": ["explain", "workbook", "incremental", "partition", "process", "supplier", "progressive", "grants"] } },
     "partition": { "type": "object", "additionalProperties": false, "required": ["input", "unit"],
                    "properties": { "input": { "$ref": "#/$defs/name" }, "unit": { "type": "string" } } },
     "uses": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false,
@@ -1484,6 +1484,7 @@ cases:
       outputs: [ <output>, … ]
       params: { … }
       visibility: all | { <input>: <filter> }                # filter: { eq: [COL, v] } { in: [COL, [..]] } { and: [..] } …
+                                                              # grants: all | { <node>: aggregate | positions } (API 0.1.12; default all for an engine with the capability grants)
       seed: 0
     expect:                                                  # exactly one of the three forms
       status: complete | partial
