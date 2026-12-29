@@ -37,14 +37,17 @@ import java.util.Map;
  * @param stamp        the truth about a hot answer (as of, built, checked); null for a cold one
  * @param release      what {@link #close()} runs once, or null
  * @param file         the host's file the views are mapped from, held until {@link #close()}; null for a heap answer
+ * @param filePaths    every document path {@code file} holds (numbers, texts, vectors), asked for or not: whoever hands the file to
+ *                     another process checks access against all of them; empty when there is no file
  */
 public record BulkRead(Columns columns, Map<String, Object> vectors, String idColumn, LocalDate businessDate, String incomplete,
-        Map<String, Object[]> mixed, HotStamp stamp, Runnable release, java.nio.file.Path file) implements AutoCloseable {
+        Map<String, Object[]> mixed, HotStamp stamp, Runnable release, java.nio.file.Path file,
+        java.util.Set<String> filePaths) implements AutoCloseable {
 
     /** An answer without a file of its own ({@link #file} null). */
     public BulkRead(Columns columns, Map<String, Object> vectors, String idColumn, LocalDate businessDate, String incomplete,
             Map<String, Object[]> mixed, HotStamp stamp, Runnable release) {
-        this(columns, vectors, idColumn, businessDate, incomplete, mixed, stamp, release, null);
+        this(columns, vectors, idColumn, businessDate, incomplete, mixed, stamp, release, null, java.util.Set.of());
     }
 
     /** The column of {@link ColumnSet#view()} that holds the ids. */
@@ -53,6 +56,7 @@ public record BulkRead(Columns columns, Map<String, Object> vectors, String idCo
     public BulkRead {
         vectors = vectors == null ? Map.of() : Map.copyOf(vectors);
         mixed = mixed == null ? Map.of() : mixed;
+        filePaths = filePaths == null ? java.util.Set.of() : java.util.Set.copyOf(filePaths);
         idColumn = idColumn == null ? ID_COLUMN : idColumn;
         if (release != null) {
             Runnable once = release;

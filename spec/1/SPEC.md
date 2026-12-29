@@ -607,12 +607,14 @@ public record WorkerSpec(String name, Kind kind /* PYTHON, JAVA */, String entry
    the whole table, gets copies or an index lease, never the whole table (`Ctx.mapped` refuses a row subset).
 10. (API 0.1.12) **A module engine's inputs in place.** A worker engine whose descriptor sets the option `worker-inputs: mapped` asks each
     input with `InputTable.mapped(columns)`. A host answers with its own file only when all of these hold: the date is held as a file (hot),
-    the input is one kind on one date, the caller sees every row of the kind (no row rule, no site `where`) and no asked column is masked
-    for them. The file holds every row and field of the kind, so any doubt answers empty and the caller's rows are written for the worker.
+    the input is one kind on one date, the caller sees every row of the kind (no row rule, no site `where`) and no field the file holds
+    (asked for or not: numbers, texts and vectors) is masked for them. The file holds every row and field of the kind, so any doubt
+    answers empty and the caller's rows are written for the worker.
     The answer is a `MappedInput` with `fields` (contract column to the file's field name); closing it lets go of the hold. A column the
     file keeps as another kind of value than the descriptor declares (text for a number, or the reverse) is written instead. A vector
-    column is the file's own list column, or, on the written path, a matrix file of the caller's rows (`MATRIX_FLOAT64`, or
-    `MATRIX_FLOAT32` for a host that holds floats) with each row's length (int32, -1 for a row without a vector). The worker SDK reads both
+    column is the file's own list column, or, on the written path, a matrix file of the caller's rows with each row's length (int32, -1
+    for a row without a vector). Hosts write `MATRIX_FLOAT64` only; `MATRIX_FLOAT32` is reserved for a host that holds floats. The worker
+    SDK reads both forms
     with `inputs.columns(name)` and `inputs.vectors(name, column)`.
 
 ### 5.5 `TableFiles` (engine API 0.1.3)
