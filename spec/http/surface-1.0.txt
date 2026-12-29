@@ -691,7 +691,7 @@ GET /api/v1/sutras/{name}/{version}  preview
 GET /api/v1/sutras/{name}/{version}/source  preview
 POST /api/v1/tables/editor/access  preview
 POST /api/v1/tables/editor/check  preview
-POST /api/v1/tables/editor/dax  preview
+POST /api/v1/tables/editor/formula  preview
 GET /api/v1/tables/editor/history  preview
 GET /api/v1/tables/editor/impact  preview
 GET /api/v1/tables/editor/object  preview
