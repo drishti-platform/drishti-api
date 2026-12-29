@@ -127,7 +127,29 @@ public record MappedInput(Kind kind, Path file, long offset, int rows, int width
         java.util.List<MappedInput> all = java.util.List.copyOf(files);
         MappedInput head = all.get(0);
         return new MappedInput(head.kind, head.file, head.offset, head.rows, head.width, head.from, head.to, head.index, head.fields, head.constants,
-                all.subList(1, all.size()), () -> all.forEach(MappedInput::close));
+                all.subList(1, all.size()), () -> closeAll(all));
+    }
+
+    /** Closes each input, also after one of them fails to; then the first failure is rethrown, the later ones suppressed under it. */
+    public static void closeAll(java.util.List<MappedInput> inputs) {
+        Throwable first = null;
+        for (MappedInput input : inputs) {
+            try {
+                input.close();
+            } catch (RuntimeException | Error e) {
+                if (first == null) {
+                    first = e;
+                } else if (first != e) {
+                    first.addSuppressed(e);
+                }
+            }
+        }
+        if (first instanceof RuntimeException e) {
+            throw e;
+        }
+        if (first instanceof Error e) {
+            throw e;
+        }
     }
 
     /** Lets go of the host's hold on the file; idempotent, and nothing without one. */

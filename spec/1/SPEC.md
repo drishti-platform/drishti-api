@@ -614,8 +614,9 @@ public record WorkerSpec(String name, Kind kind /* PYTHON, JAVA */, String entry
     bound to the field the kind's data contract names `dated-by` is not asked of the file: the host supplies it in `constants` (its `fields` entry
     is `c:<path>`), and the worker SDK gives it as a column of that one value. Any other column the file does not hold (and every such column of a kind with no `dated-by`) means no lease.
     An input read over several dates (`per: []`) is one file a date, oldest first (`MappedInput.more`), each with its own constants and
-    the rules above applied to each; if any date does not pass, or the files together exceed `max-input-mb`, the whole input is written
-    (never a mix). On the wire the further files are the leases `name#1`, `name#2`, and `name` says how many (`parts`). A column the
+    the rules above applied to each; if any date does not pass, the whole input is written (never a mix), and so is an input of several dates
+    that has a vector column (its matrix is one file, written and mapped). Files read in place are not counted against `max-input-mb`,
+    however many. A host asks whether every date is built before it takes any, so that asking builds nothing. On the wire the further files are the leases `name#1`, `name#2`, and `name` says how many (`parts`). A column the
     file keeps as another kind of value than the descriptor declares (text for a number, or the reverse) is written instead. A vector
     column is the file's own list column, or, on the written path, a matrix file of the caller's rows with each row's length (int32, -1
     for a row without a vector). Hosts write `MATRIX_FLOAT64` only; `MATRIX_FLOAT32` is reserved for a host that holds floats. The worker

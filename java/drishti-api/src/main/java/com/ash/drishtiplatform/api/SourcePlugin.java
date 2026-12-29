@@ -226,6 +226,14 @@ public interface SourcePlugin extends AutoCloseable {
     }
 
     /**
+     * True when {@link #hotFile} can answer the request's date from a file already built: it builds nothing and warms nothing, so a reader
+     * of several dates asks it for every date before taking any. A source that overrides {@link #hotFile} overrides this too. PREVIEW (0.12.0).
+     */
+    default boolean hotReady(String kind, AsOf asOf) {
+        return false;
+    }
+
+    /**
      * How the bulk answer for {@code request} is handed to another process for {@code caller}: a mapped file (only for a worker the host
      * launched, unmasked columns) or a Flight ticket served as the caller. Empty by default and when this source cannot hand over. PREVIEW (0.12.0).
      */

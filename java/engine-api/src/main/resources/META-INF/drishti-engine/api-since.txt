@@ -53,4 +53,5 @@ com.ash.drishtiplatform.api.engine.MappedInput more 0.1.12
 com.ash.drishtiplatform.api.engine.MappedInput several 0.1.12
 com.ash.drishtiplatform.api.engine.MappedInput held 0.1.12
 com.ash.drishtiplatform.api.engine.MappedInput close 0.1.12
+com.ash.drishtiplatform.api.engine.MappedInput closeAll 0.1.12
 com.ash.drishtiplatform.api.engine.MappedInput$Kind MATRIX_FLOAT32 0.1.12
