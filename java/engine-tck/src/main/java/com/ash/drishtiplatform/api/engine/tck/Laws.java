@@ -243,7 +243,9 @@ public final class Laws {
                 params.put(name, rows.stream().filter(r -> r instanceof Map<?, ?> m && of.test(col -> RowInputs.text(m.get(col)))).toList());
             }
         });
-        Outcome physical = host.run(c, KitHost.Variation.PLAIN.rows(reduced(c, v)).visibility("all").params(params));
+        // the node grants are no row filter: the physical run keeps them (the rows reduced by the row rules, the same nodes granted)
+        Object grantsOnly = v instanceof Map<?, ?> m && m.get("grants") != null ? Map.of("grants", m.get("grants")) : "all";
+        Outcome physical = host.run(c, KitHost.Variation.PLAIN.rows(reduced(c, v)).visibility(grantsOnly).params(params));
         String diff = Compare.same(underV, physical);
         return Result.of("laws", c.name(), "filter-equivalence", diff == null ? null : "under the visibility and over rows reduced to it: " + diff, underV.hash());
     }

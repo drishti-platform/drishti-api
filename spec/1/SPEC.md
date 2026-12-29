@@ -1529,7 +1529,7 @@ is exact: all rows, in order, all listed columns; an unlisted column of the outp
 | `threads` | executor sizes 1, 4, all | yes |
 | `batching` | batch sizes 1, 7, 4,096 | yes |
 | `order` | input rows reversed and shuffled (seeded) | yes, unless `ordered-by` |
-| `filter-equivalence` | for the case's visibility V: inputs reduced to V, asked under `all`; and for `all` cases, a V the kit derives from the first scope column's values | the case under V |
+| `filter-equivalence` | for the case's visibility V: inputs reduced to V's row filters, asked under `all` (with V's node grants, when V names `grants`: the grants are no row filter); and for `all` cases, a V the kit derives from the first scope column's values | the case under V |
 | `interleaving` | two visibilities asked from 8 threads, 200 asks | each its solo answer |
 | `incremental` | half of each `changes: rows` input withheld, session opened, the rest applied | yes (capability) |
 | `additivity` | the partition unit's values split 1, 2 and 3 ways, partials assembled | yes (capability) |
