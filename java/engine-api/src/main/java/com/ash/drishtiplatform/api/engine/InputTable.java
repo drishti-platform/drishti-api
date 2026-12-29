@@ -70,6 +70,15 @@ public interface InputTable {
         return VectorViews.copied(this, columns);
     }
 
+    /**
+     * The input as a host-owned file read in place (specification 18.3, engine API 0.1.12), for the worker of a module engine whose
+     * descriptor asks for mapped inputs: empty unless the host may hand the file itself (the caller sees every row and field of the kind).
+     * The default, for hosts that give no file, is empty: the engine reads {@link #columns} or a written copy.
+     */
+    default java.util.Optional<MappedInput> mapped(java.util.List<String> columns) throws EngineException {
+        return java.util.Optional.empty();
+    }
+
     /** Push-down. true: the source can answer this grouped scan exactly; then {@link #groups} MAY be called. Cheap. */
     boolean offers(GroupScan scan);
 

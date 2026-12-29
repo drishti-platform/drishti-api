@@ -48,7 +48,7 @@ public final class Descriptors {
     private static final Pattern LATENCY = Pattern.compile("(\\d+)(ms|s)");
     private static final Set<String> TYPED = Set.of("text", "int", "number", "decimal", "bool", "date", "enum", "list", "records", "document", "table");
     private static final Set<String> COLUMN_TYPES = Set.of("string", "integer", "number", "decimal", "boolean", "date", "timestamp", "time", "list");
-    private static final Set<String> CAPABILITIES = Set.of("explain", "workbook", "incremental", "partition", "process", "supplier", "progressive");
+    private static final Set<String> CAPABILITIES = Set.of("explain", "workbook", "incremental", "partition", "process", "supplier", "progressive", "grants");
 
     private Descriptors() {
     }

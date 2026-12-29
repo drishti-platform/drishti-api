@@ -66,6 +66,14 @@ public interface Kernel {
     }
 
     /**
+     * The server's data quality (kernel API 1.2): a kind's state on a date, a module's findings, the data-hold check before an official
+     * publish. A server without it answers {@link com.ash.drishtiplatform.api.kernel.quality.Quality#NONE}.
+     */
+    default com.ash.drishtiplatform.api.kernel.quality.Quality quality() {
+        return com.ash.drishtiplatform.api.kernel.quality.Quality.NONE;
+    }
+
+    /**
      * A new {@link PersonCache} for what the module works out per person: at most {@code size} answers, each kept {@code ttlMillis}.
      * Every key holds the person's {@link Person#key()}.
      */

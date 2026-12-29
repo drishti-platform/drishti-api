@@ -642,6 +642,8 @@
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.DATASET_INVALID
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.DATASET_NOT_BUILT
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.DATASET_RELATION
+  error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.DATA_HOLD_PUBLISH_REFUSED
+  error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.DATA_HOLD_REFUSED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.DESIGN_NOT_FOUND
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.DISK_GUARD
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.EDITION_COMMAND_HIDDEN
@@ -699,6 +701,7 @@
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.INFERENCE_FAILED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.INVALID_JSON
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.INVALID_USER
+  error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.ISSUE_STATE_REFUSED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.LAKE_MAINTENANCE_CONFLICT
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.LAKE_MAINTENANCE_NOT_FOUND
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.LAKE_MAINTENANCE_OFF
@@ -784,6 +787,7 @@
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.PYTHON_LIMIT
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.PYTHON_SANDBOX
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.PYTHON_TESTS
+  error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.QUALITY_RUN_REFUSED
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.QUERY_BUSY
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.QUERY_BYTES
   error.ErrorCode public static final com.ash.drishtiplatform.api.error.ErrorCode com.ash.drishtiplatform.api.error.ErrorCode.QUERY_COST

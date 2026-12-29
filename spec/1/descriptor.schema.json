@@ -32,7 +32,7 @@
     "outputs": { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/$defs/name" },
                  "additionalProperties": { "$ref": "#/$defs/output" } },
     "capabilities": { "type": "array", "uniqueItems": true,
-                      "items": { "enum": ["explain", "workbook", "incremental", "partition", "process", "supplier", "progressive"] } },
+                      "items": { "enum": ["explain", "workbook", "incremental", "partition", "process", "supplier", "progressive", "grants"] } },
     "partition": { "type": "object", "additionalProperties": false, "required": ["input", "unit"],
                    "properties": { "input": { "$ref": "#/$defs/name" }, "unit": { "type": "string" } } },
     "uses": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false,

@@ -51,7 +51,14 @@ public final class Answers {
     public static Answer withNotes(Answer a, List<String> notes) {
         List<String> n = new ArrayList<>(a.notes());
         n.addAll(notes);
-        return new Answer(a.status(), a.tables(), a.missing(), a.stamp(), n);
+        return new Answer(a.status(), a.tables(), a.missing(), a.stamp(), n, a.findings());
+    }
+
+    /** The same answer with findings added (engine API 0.1.12): what the engine's intake found wrong in its inputs. */
+    public static Answer withFindings(Answer a, List<Finding> findings) {
+        List<Finding> f = new ArrayList<>(a.findings());
+        f.addAll(findings == null ? List.of() : findings);
+        return new Answer(a.status(), a.tables(), a.missing(), a.stamp(), a.notes(), f);
     }
 
     /** The note of an answer that holds outputs answered without an input they declare optional (8.2 rule 5). */

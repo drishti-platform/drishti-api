@@ -749,7 +749,15 @@ public enum ErrorCode {
     /** Virtual tables: a read refused (a date the source does not hold, known-at without history, too many rows, a condition on a masked column, a reader no rule names). */
     TABLE_READ("DRS-9615", 422),
     /** Virtual tables: a table named like a stored table (names are unique across virtual and stored tables). */
-    TABLE_NAME_CLASH("DRS-9616", 409);
+    TABLE_NAME_CLASH("DRS-9616", 409),
+    /** Data quality: an official result of a date is not published while one of its input kinds is under a data hold (or still being checked); the words name the hold and who can release it. */
+    DATA_HOLD_PUBLISH_REFUSED("DRS-4091", 409),
+    /** Data quality: a data hold cannot be released or placed as asked (no reason given, already released, or four-eyes: the person who placed it cannot release it). */
+    DATA_HOLD_REFUSED("DRS-4092", 409),
+    /** Data quality: an issue cannot move to the state asked from the state it is in (open, acknowledged, resolved, waived). */
+    ISSUE_STATE_REFUSED("DRS-4093", 409),
+    /** Data quality: a check cannot run as asked (the kind has no rules, the kind or date is unknown, or a run of the same kind and date is already running). */
+    QUALITY_RUN_REFUSED("DRS-4094", 409);
 
     private final String code;
     private final int httpStatus;

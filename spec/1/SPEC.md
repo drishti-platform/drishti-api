@@ -178,8 +178,13 @@ public sealed interface Filter {
  * What a request may be computed from. signature: equal for two visibilities exactly when they are the same rule
  * (an engine keys any per-viewer cache by it). rows: input name to filter, for every input that declares scope columns.
  * masked: columns of outputs the host will mask (an engine MAY skip computing them).
+ * grants (engine API 0.1.12): the caller's node grants (8.6 rule 8), null when the host declares none.
  */
-public record Visibility(String signature, Map<String, Filter> rows, Set<String> masked) {}
+public record Visibility(String signature, Map<String, Filter> rows, Set<String> masked, Grants grants) {
+    public Visibility(String signature, Map<String, Filter> rows, Set<String> masked) { this(signature, rows, masked, null); }
+    /** all: every node at every level (levels empty). Else node id to "aggregate" or "positions"; an empty map sees nothing. */
+    public record Grants(boolean all, SortedMap<String, String> levels) {}
+}
 
 public enum RequestClass { INTERACTIVE, EVENT, BATCH }
 
@@ -198,7 +203,8 @@ public record Missing(String input, String contract, Snapshot snapshot, List<Str
 }
 
 /** tables: one per output answered, in the order asked. COMPLETE: missing is empty. NOT_FOUND: tables is empty. */
-public record Answer(Status status, List<Table> tables, List<Missing> missing, Stamp stamp, List<String> notes) {}
+public record Answer(Status status, List<Table> tables, List<Missing> missing, Stamp stamp, List<String> notes, List<Finding> findings) {}
+// findings: engine API 0.1.12, optional (empty for none); the five-argument constructor stays (section 19.10)
 
 public record Stamp(String engine, String version, String descriptor, String options, SortedMap<String, String> inputs,
         String request, long seed) {
@@ -457,6 +463,9 @@ public interface InputTable {
     /** One vector column with some text columns, a row at a time, in a stable order. */
     void vectors(VectorScan scan, VectorSink sink) throws EngineException;
 
+    /** API 0.1.12: the input as a host file read in place, for a worker that asks for mapped inputs; empty unless the caller sees every row and field. */
+    default Optional<MappedInput> mapped(List<String> columns) throws EngineException { return Optional.empty(); }
+
     /** Push-down. true: the source can answer this grouped scan exactly; then groups(..) MAY be called. Cheap. */
     boolean offers(GroupScan scan);
 
@@ -665,7 +674,7 @@ not name the engine's class: the JAR's `META-INF/services/com.ash.drishtiplatfor
 | `options` | | map of name to a typed declaration (3.2) |
 | `params` | | map of name to a typed declaration (3.2), shared by outputs |
 | `outputs` | yes | map of name to output (6.2.2); at least one |
-| `capabilities` | | list of `explain`, `workbook`, `incremental`, `partition`, `process`, `supplier`, `progressive` |
+| `capabilities` | | list of `explain`, `workbook`, `incremental`, `partition`, `process`, `supplier`, `progressive`, `grants` (API 0.1.12: the engine reads `Visibility.grants` and refuses a request without them, 8.6 rule 8) |
 | `partition` | with the capability | `{ input, unit }`: the column whose values a shard is made of |
 | `uses` | | map of port name to `{ contract, about }`: an output of another engine it may ask |
 | `limits` | | `{ memory: { fixed-bytes, per-row-bytes: { <input>: n } }, cancel-latency: 1s }` |
@@ -748,7 +757,7 @@ handed through unchanged (a host masks it for a viewer who has that input column
     "outputs": { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/$defs/name" },
                  "additionalProperties": { "$ref": "#/$defs/output" } },
     "capabilities": { "type": "array", "uniqueItems": true,
-                      "items": { "enum": ["explain", "workbook", "incremental", "partition", "process", "supplier", "progressive"] } },
+                      "items": { "enum": ["explain", "workbook", "incremental", "partition", "process", "supplier", "progressive", "grants"] } },
     "partition": { "type": "object", "additionalProperties": false, "required": ["input", "unit"],
                    "properties": { "input": { "$ref": "#/$defs/name" }, "unit": { "type": "string" } } },
     "uses": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false,
@@ -1118,6 +1127,13 @@ carries or is given.
    holds a row its caller may not see. By rule 2 this gives the same answers as a shared session, so an engine MUST NOT
    assume either. A host SHOULD run an engine shared only when it has evidence of rules 2 and 3 for that JAR (Drishti: 9.1).
    Open inputs are always read as the caller.
+8. **Node grants (engine API 0.1.12).** An engine whose host file names `access.grants` (9.1) reads the caller's node grants from
+   `Visibility.grants`; the host builds them from the caller's own roles (never from a parameter), and they are part of
+   `Visibility.signature`, so no state, kept rows or cached answer crosses two grant sets (rule 3). Such an engine MUST refuse a request
+   whose grants are null (`ENG-4001`): nothing is implied. Filter equivalence (rule 2) covers grants: the answer under grants MUST equal
+   the answer of a session whose inputs hold only the rows of the granted nodes, so no answer may vary with a row outside them. In
+   particular a count of rows outside the grants is never answered (it reads 0), and a node or id outside them is answered exactly
+   as one that does not exist. [K]
 
 ### 8.7 Incremental and partition
 
@@ -1166,7 +1182,7 @@ Normative for Drishti; another host MAY use the same schema.
 | `asks.<name>` | | a named request for triggers: `{ outputs, params, snapshot, as, prepare }`; `prepare: true` opens and caches without publishing (9.3 rule 4). The snapshot's date may be the word `recent-<n>` (0 to 366; 0 runs nothing): the ask runs for each of the `n` newest dates its inputs hold, newest first, each date one preparation |
 | `outputs.<name>` | | `enabled`, `serve: [protocol, flight]`, `live: true`, `store: { lake, table, mode }`, `access` |
 | `uses.<port>` | | `{ engine, output }` |
-| `access` | yes | `opens: [..]`, `visibility: <host rule>`, `isolation`: `per-viewer` or `shared` (8.6 rule 7). Default: `shared` when a certificate beside the JAR lists the `filter-equivalence` and `interleaving` laws, else `per-viewer`; `shared` without that certificate refuses the start. `direct`: `all` (the default) or `admin`: with `admin` the host's own engine routes (an output, a live output) answer administrators only and refuse everyone else with `ENG-4003`; an ask in process by the module that owns the engine is not affected. Set it when the module applies limits the host does not know. Any other value refuses the file |
+| `access` | yes | `opens: [..]`, `visibility: <host rule>`, `isolation`: `per-viewer` or `shared` (8.6 rule 7). Default: `shared` when a certificate beside the JAR lists the `filter-equivalence` and `interleaving` laws, else `per-viewer`; `shared` without that certificate refuses the start. `direct`: `all` (the default) or `admin`: with `admin` the host's own engine routes (an output, a live output) answer administrators only and refuse everyone else with `ENG-4003`; an ask in process by the module that owns the engine is not affected. Set it when the module applies limits the host does not know. Any other value refuses the file. `grants` (API 0.1.12): `{from: <settings key>, unlisted: none \| all, levels: [aggregate, positions]}`: the host builds `Visibility.grants` from the entries `<from>.<role>[<node>]: <level>` of the caller's roles (the union; the wider level wins), gives a caller none of whose roles has an entry no node (`none`, the default) or every node (`all`), and every node with security off or to the server itself (8.6 rule 8) |
 | `limits` | | `memory-mb`, `threads`, `request-seconds`, `concurrent: { interactive, event, batch }`, `disk-gb` (the kept images' bytes on disk, 18 rule 8; 0: the host's own bound), `disk-dates` (the most business dates of kept images on disk; default 60, 0 none; 18 rule 8), `stuck-requests` (default 2, min 1: requests stuck at once that quarantine the instance, 5.3), `refusal-ttl-seconds`, `open-wait-seconds` (default 2: how long an interactive request waits for an opening session before `ENG-5025`, 7.2 rule 5), `start-timeout` (seconds or a duration such as `2m`, default 60: the bound of each lifecycle call, 7.1 rule 9), `memory-share` (a fraction of the heap in (0, 1]: the engine's floor in the engines pool, 8.5 rule 6; with it `memory-mb` is a ceiling, alone `memory-mb` is the slice) |
 | `placement` | | `roles`, `nodes`, `shards: { count }` |
 
@@ -1469,6 +1485,7 @@ cases:
       outputs: [ <output>, … ]
       params: { … }
       visibility: all | { <input>: <filter> }                # filter: { eq: [COL, v] } { in: [COL, [..]] } { and: [..] } …
+                                                              # grants: all | { <node>: aggregate | positions } (API 0.1.12; default all for an engine with the capability grants)
       seed: 0
     expect:                                                  # exactly one of the three forms
       status: complete | partial
@@ -1512,7 +1529,7 @@ is exact: all rows, in order, all listed columns; an unlisted column of the outp
 | `threads` | executor sizes 1, 4, all | yes |
 | `batching` | batch sizes 1, 7, 4,096 | yes |
 | `order` | input rows reversed and shuffled (seeded) | yes, unless `ordered-by` |
-| `filter-equivalence` | for the case's visibility V: inputs reduced to V, asked under `all`; and for `all` cases, a V the kit derives from the first scope column's values | the case under V |
+| `filter-equivalence` | for the case's visibility V: inputs reduced to V's row filters, asked under `all` (with V's node grants, when V names `grants`: the grants are no row filter); and for `all` cases, a V the kit derives from the first scope column's values | the case under V |
 | `interleaving` | two visibilities asked from 8 threads, 200 asks | each its solo answer |
 | `incremental` | half of each `changes: rows` input withheld, session opened, the rest applied | yes (capability) |
 | `additivity` | the partition unit's values split 1, 2 and 3 ways, partials assembled | yes (capability) |
@@ -2023,7 +2040,7 @@ security boundary: an engine loaded in process runs with the host's rights (17.6
 1. A descriptor's `api` MUST name the `engine-api` whose API its JAR uses: `major.minor`, or below 1.0 `major.minor.patch` when
    the patch added what it uses (`"0.1.1"`: `EngineBase`, `Health`'s roll-up, `Columns`, `length` and the views of
    `VectorViews`; `"0.1.2"`: `Table.inPlace()`, `Table.columns()`, `Columns.list`; `"0.1.3"`: `TableFiles`, `EngineContext.tableFiles()`,
-   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.11"`: `Frames`, `FrameResult`, `EngineContext.frames()`; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
+   `Worker.Progress`; `"0.1.4"`: the descriptor key `platform.math`; `"0.1.5"`: `MathViews`, the Drishti Math views of host vectors; `"0.1.11"`: `Frames`, `FrameResult`, `EngineContext.frames()`; `"0.1.6"`: `Functions`, `FunctionInfo`, `FunctionResult`, `EngineContext.functions()`, `Worker.HostCalls`; `"0.1.7"`: `MappedInput`, `Columns.listValues`; `"0.1.10"`: `ImageWriter.scratch`, `Scratch`; `"0.1.12"`: `Visibility.grants`, `InputTable.mapped`, `Finding`, `Answer.findings()`, `Answers.withFindings`). An engine that uses nothing added after `"0.1"` may keep `"0.1"` and runs on a 0.1 and a 0.1.1 host; one that
    says `"0.1.1"` is blocked by a 0.1 host (rule 3) instead of failing on a missing class. `platform` MUST state `major.minor`
    for each of `tools`, `lake`, `rachana` and `math` (API 0.1.4; a descriptor that states it says `api` 0.1.4 or later) whose classes the JAR references. [K]
 2. A host provides one version of each. For each, the JAR is compatible exactly when the majors are equal and the host's minor
@@ -2241,3 +2258,19 @@ One service, `Frames` (`EngineContext.frames()`), through which an engine runs a
 - **Run.** `run()` answers a `FrameResult`. A source the plan names but the run does not give, a type error and a schema error are `ENG-3009`, reported before any data moves. A failure while the plan runs is `ENG-5xxx`, as the host maps it.
 - **Answer.** `FrameResult.table()` is read in place (`Table.columns()`); `mapped()` is present when the answer is a host file, so an engine hands it to `Functions.Call.mapped` or to another run's `source` without a copy; `engine()` names the engine that ran it (`java` or `polars`); `close()` releases the result's folder and is safe to call twice.
 - **The host owns** the engine choice (`compute.frames.engine`), who may read what, and writes one audit line per run (kind `frame-run`: the person, the sources by name, the rows out, the engine, the milliseconds; never a value). A host without frames answers `Frames.NONE`, whose every call is `ENG-7012` in words.
+
+### 19.10 Findings (engine API 0.1.12)
+
+An answer may carry `findings`: what the engine's intake found wrong in its inputs (rows refused or left out, by reason). Additive and optional:
+an answer without findings is as before, and the five-argument `Answer` constructor stays.
+
+- **The value.** `Finding(kind, date, rule, onFail, checked, failing, words, sampleKeys)`: the input kind, the ISO business date (null: the
+  answer's snapshot date), a stable rule name (lower-case letters, digits and `. _ : -`), `warn` (the default) or `hold`, the rows looked at,
+  the rows that failed, one sentence, and at most 20 sample keys (more are cut). Facts about the load, never rows.
+- **Building.** `Answers.withFindings(answer, findings)`; `Answers.withNotes` keeps an answer's findings.
+- **A Python engine** adds `meta["findings"] = [{kind, date, rule, onFail, checked, failing, words, sampleKeys}]` to its result; the worker
+  host maps them to `Answer.findings`. A malformed entry is left out with a note.
+- **The host** hands each finding to the server's data quality (a result of source `engine`, kernel API 1.2 `Quality.report`). The engine's
+  own refusal rules are unchanged; findings only report them. Sample keys are shown to a person only through that person's row rules and masks.
+- **The kit** proves each finding of a case's answer well formed (law `findings`: rule name, ISO date when given, failing not above checked,
+  words present). [K]

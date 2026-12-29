@@ -211,7 +211,7 @@ public final class Main {
             String[] p = spec.split("[:=]", 3);
             rows.put(p[0], new Filter.Eq(p[1], p[2]));
         }
-        return new Visibility(spec, rows, java.util.Set.of());
+        return new Visibility(spec, rows, java.util.Set.of(), d.has("grants") ? Visibility.Grants.ALL : null);   // the operator's own files: every node
     }
 
     static Cell cell(String spec) {
