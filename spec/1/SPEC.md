@@ -15,23 +15,18 @@
 -->
 # The Drishti engine specification, `engine: 1`
 
-**Status: draft 4 (sections 18 and 19: zero copy, the computation contract, declared functions; EN-56 to EN-74). Draft 3, amended 2026-11-22 in the drishti-engine repository (this copy is now the one that changes): `product` and the licence check (6.2, 17.8, `ENG-1014`), and the exact-path option declared by `forces: exact-path` (6.4 rule 9). The kit and the API of 0.1 implement it; the copy in Drishti's `docs/specs/` is superseded by this one.** Draft 2 put the owner's acceptance test into the text: an engine is
-built and proven with no host, delivered as one JAR, found by `ServiceLoader`, checked for compatibility and refused in words
-(section 17). Draft 3 widens the scope to every computation (the owner's direction of the same day): query, live, what-if and
-explain run on the same two interfaces, with the declarations and host methods of sections 2.1, 3.2, 5 and 8.8 added and no
-engine interface added. Keys of draft 1 that are superseded are marked DELETED where they stood. Normative once the owner approves it and the first kit is cut. The
-design it is made from is the framework's `docs/plans/ENGINE_INTEGRATION_DESIGN.md`; where the two differ,
-this text wins. It moves to the `drishti-engine` repository (`spec/1/`) when that repository exists, with the machine-readable
-files beside it.
+**Status: draft 4 (sections 18 and 19: zero copy, the computation contract, declared functions; EN-56 to EN-74).** This copy is the normative one. The engine API and the kit in this repository implement it. An engine is built and proven with no host, delivered as one JAR, found by
+`ServiceLoader`, checked for compatibility and refused in words (section 17). Query, live, what-if and explain run on the same two interfaces (sections 2.1, 3.2, 5 and 8.8). Keys that are superseded are marked DELETED where they stood. The design it is made from is the framework's `docs/plans/ENGINE_INTEGRATION_DESIGN.md`; where the two differ,
+this text wins.
 
 | File | Normative for | State |
 |---|---|---|
-| this text | meaning: the model, obligations, errors, versions, delivery | draft 3 |
-| `descriptor.schema.json` (section 6.3) | the descriptor's structure | draft, printed here |
-| `config.schema.json` (section 9.2) | a host's engine file | draft, printed here |
-| `case.schema.json` (section 12.2) | kit cases | draft, summarised here |
-| `engine-api` sources | the Java signatures of sections 4 and 5 | to be generated into this text from the sources once they exist |
-| `tck/laws/` | the laws of section 12.4 as executable cases | to be written |
+| this text | meaning: the model, obligations, errors, versions, delivery | draft 4 |
+| `descriptor.schema.json` (section 6.3) | the descriptor's structure | in this folder |
+| `config.schema.json` (section 9.2) | a host's engine file | printed here |
+| `case.schema.json` (section 12.2) | kit cases | summarised here |
+| `engine-api` sources (`java/engine-api`) | the Java signatures of sections 4 and 5 | where this text and the sources differ in a signature, the sources hold |
+| the laws of section 12.4 | what the kit proves | implemented in `java/engine-tck` (`Laws`, `FunctionLaws`) |
 
 ## Contents
 
