@@ -455,6 +455,10 @@ GET /api/v1/homes/{home}/status  preview
 GET /api/v1/homes/{home}/tables/{table}  preview
 GET /api/v1/homes/{home}/why  preview
 GET /api/v1/impact/{kind}/{id}  stable
+GET /api/v1/issues  preview
+POST /api/v1/issues  preview
+GET /api/v1/issues/{id}  preview
+POST /api/v1/issues/{id}/{action}  preview
 DELETE /api/v1/me/arrange/{sutra}  preview
 GET /api/v1/me/arrange/{sutra}  preview
 PUT /api/v1/me/arrange/{sutra}  preview
@@ -616,6 +620,13 @@ GET /api/v1/pivot/views/{owner}/{name}/diff  preview
 GET /api/v1/pivot/views/{owner}/{name}/versions  preview
 GET /api/v1/pivot/views/{owner}/{name}/versions/{version}  preview
 POST /api/v1/pivot/whatif  preview
+GET /api/v1/quality/holds  preview
+POST /api/v1/quality/holds  preview
+DELETE /api/v1/quality/holds/{id}  preview
+GET /api/v1/quality/results  preview
+GET /api/v1/quality/rules  preview
+POST /api/v1/quality/run  preview
+GET /api/v1/quality/state  preview
 GET /api/v1/rachana/blocks  preview
 GET /api/v1/rachana/blocks/{name}/{version}  preview
 GET /api/v1/rachana/schema  preview

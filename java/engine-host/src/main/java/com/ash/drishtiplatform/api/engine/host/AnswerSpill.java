@@ -96,7 +96,7 @@ public final class AnswerSpill {
             }
             AnswerFiles.write(file, a.tables());
             List<Table> mapped = AnswerFiles.open(file, a.tables(), mapper);
-            return new Answer(a.status(), mapped, a.missing(), a.stamp(), a.notes());
+            return new Answer(a.status(), mapped, a.missing(), a.stamp(), a.notes(), a.findings());
         } catch (IOException | RuntimeException e) {
             failures.incrementAndGet();
             try {

@@ -72,6 +72,7 @@ class public final record com.ash.drishtiplatform.api.engine.ColumnSchema
 class public final record com.ash.drishtiplatform.api.engine.Descriptor
 class public final record com.ash.drishtiplatform.api.engine.EngineStats
 class public final record com.ash.drishtiplatform.api.engine.Explanation
+class public final record com.ash.drishtiplatform.api.engine.Finding
 class public final record com.ash.drishtiplatform.api.engine.FunctionInfo
 class public final record com.ash.drishtiplatform.api.engine.GroupScan
 class public final record com.ash.drishtiplatform.api.engine.Health
@@ -132,12 +133,14 @@ com.ash.drishtiplatform.api.engine.Aggregate$Fn :: public static final com.ash.d
 com.ash.drishtiplatform.api.engine.Aggregate$Fn :: public static final com.ash.drishtiplatform.api.engine.Aggregate$Fn com.ash.drishtiplatform.api.engine.Aggregate$Fn.MIN
 com.ash.drishtiplatform.api.engine.Aggregate$Fn :: public static final com.ash.drishtiplatform.api.engine.Aggregate$Fn com.ash.drishtiplatform.api.engine.Aggregate$Fn.SUM
 com.ash.drishtiplatform.api.engine.Answer :: public com.ash.drishtiplatform.api.engine.Answer(com.ash.drishtiplatform.api.engine.Status,java.util.List<com.ash.drishtiplatform.api.engine.Table>,java.util.List<com.ash.drishtiplatform.api.engine.Missing>,com.ash.drishtiplatform.api.engine.Stamp,java.util.List<java.lang.String>)
+com.ash.drishtiplatform.api.engine.Answer :: public com.ash.drishtiplatform.api.engine.Answer(com.ash.drishtiplatform.api.engine.Status,java.util.List<com.ash.drishtiplatform.api.engine.Table>,java.util.List<com.ash.drishtiplatform.api.engine.Missing>,com.ash.drishtiplatform.api.engine.Stamp,java.util.List<java.lang.String>,java.util.List<com.ash.drishtiplatform.api.engine.Finding>)
 com.ash.drishtiplatform.api.engine.Answer :: public com.ash.drishtiplatform.api.engine.Stamp com.ash.drishtiplatform.api.engine.Answer.stamp()
 com.ash.drishtiplatform.api.engine.Answer :: public com.ash.drishtiplatform.api.engine.Status com.ash.drishtiplatform.api.engine.Answer.status()
 com.ash.drishtiplatform.api.engine.Answer :: public com.ash.drishtiplatform.api.engine.Table com.ash.drishtiplatform.api.engine.Answer.table(java.lang.String)
 com.ash.drishtiplatform.api.engine.Answer :: public final boolean com.ash.drishtiplatform.api.engine.Answer.equals(java.lang.Object)
 com.ash.drishtiplatform.api.engine.Answer :: public final int com.ash.drishtiplatform.api.engine.Answer.hashCode()
 com.ash.drishtiplatform.api.engine.Answer :: public final java.lang.String com.ash.drishtiplatform.api.engine.Answer.toString()
+com.ash.drishtiplatform.api.engine.Answer :: public java.util.List<com.ash.drishtiplatform.api.engine.Finding> com.ash.drishtiplatform.api.engine.Answer.findings()
 com.ash.drishtiplatform.api.engine.Answer :: public java.util.List<com.ash.drishtiplatform.api.engine.Missing> com.ash.drishtiplatform.api.engine.Answer.missing()
 com.ash.drishtiplatform.api.engine.Answer :: public java.util.List<com.ash.drishtiplatform.api.engine.Table> com.ash.drishtiplatform.api.engine.Answer.tables()
 com.ash.drishtiplatform.api.engine.Answer :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.Answer.notes()
@@ -145,6 +148,7 @@ com.ash.drishtiplatform.api.engine.Answers :: public static com.ash.drishtiplatf
 com.ash.drishtiplatform.api.engine.Answers :: public static com.ash.drishtiplatform.api.engine.Answer com.ash.drishtiplatform.api.engine.Answers.interim(com.ash.drishtiplatform.api.engine.EngineContext,com.ash.drishtiplatform.api.engine.Session,com.ash.drishtiplatform.api.engine.Request,java.util.List<com.ash.drishtiplatform.api.engine.Table>,java.lang.String)
 com.ash.drishtiplatform.api.engine.Answers :: public static com.ash.drishtiplatform.api.engine.Answer com.ash.drishtiplatform.api.engine.Answers.notFound(com.ash.drishtiplatform.api.engine.EngineContext,com.ash.drishtiplatform.api.engine.Session,com.ash.drishtiplatform.api.engine.Request,java.util.List<com.ash.drishtiplatform.api.engine.Missing>)
 com.ash.drishtiplatform.api.engine.Answers :: public static com.ash.drishtiplatform.api.engine.Answer com.ash.drishtiplatform.api.engine.Answers.of(com.ash.drishtiplatform.api.engine.EngineContext,com.ash.drishtiplatform.api.engine.Session,com.ash.drishtiplatform.api.engine.Request,java.util.List<com.ash.drishtiplatform.api.engine.Table>,java.util.List<com.ash.drishtiplatform.api.engine.Missing>)
+com.ash.drishtiplatform.api.engine.Answers :: public static com.ash.drishtiplatform.api.engine.Answer com.ash.drishtiplatform.api.engine.Answers.withFindings(com.ash.drishtiplatform.api.engine.Answer,java.util.List<com.ash.drishtiplatform.api.engine.Finding>)
 com.ash.drishtiplatform.api.engine.Answers :: public static com.ash.drishtiplatform.api.engine.Answer com.ash.drishtiplatform.api.engine.Answers.withNotes(com.ash.drishtiplatform.api.engine.Answer,java.util.List<java.lang.String>)
 com.ash.drishtiplatform.api.engine.Answers :: public static com.ash.drishtiplatform.api.engine.Answer com.ash.drishtiplatform.api.engine.Answers.withoutOptional(com.ash.drishtiplatform.api.engine.Answer,com.ash.drishtiplatform.api.engine.Descriptor,java.util.Collection<java.lang.String>)
 com.ash.drishtiplatform.api.engine.Answers :: public static java.lang.String com.ash.drishtiplatform.api.engine.Answers.withoutNote(java.lang.String,java.util.List<java.lang.String>)
@@ -552,6 +556,19 @@ com.ash.drishtiplatform.api.engine.Filter$Range :: public java.lang.String com.a
 com.ash.drishtiplatform.api.engine.Filter$Range :: public java.lang.String com.ash.drishtiplatform.api.engine.Filter$Range.fromInclusive()
 com.ash.drishtiplatform.api.engine.Filter$Range :: public java.lang.String com.ash.drishtiplatform.api.engine.Filter$Range.toInclusive()
 com.ash.drishtiplatform.api.engine.Filter$Range :: public java.util.Set<java.lang.String> com.ash.drishtiplatform.api.engine.Filter$Range.columns()
+com.ash.drishtiplatform.api.engine.Finding :: public com.ash.drishtiplatform.api.engine.Finding(java.lang.String,java.lang.String,java.lang.String,java.lang.String,long,long,java.lang.String,java.util.List<java.lang.String>)
+com.ash.drishtiplatform.api.engine.Finding :: public final boolean com.ash.drishtiplatform.api.engine.Finding.equals(java.lang.Object)
+com.ash.drishtiplatform.api.engine.Finding :: public final int com.ash.drishtiplatform.api.engine.Finding.hashCode()
+com.ash.drishtiplatform.api.engine.Finding :: public final java.lang.String com.ash.drishtiplatform.api.engine.Finding.toString()
+com.ash.drishtiplatform.api.engine.Finding :: public java.lang.String com.ash.drishtiplatform.api.engine.Finding.date()
+com.ash.drishtiplatform.api.engine.Finding :: public java.lang.String com.ash.drishtiplatform.api.engine.Finding.kind()
+com.ash.drishtiplatform.api.engine.Finding :: public java.lang.String com.ash.drishtiplatform.api.engine.Finding.onFail()
+com.ash.drishtiplatform.api.engine.Finding :: public java.lang.String com.ash.drishtiplatform.api.engine.Finding.rule()
+com.ash.drishtiplatform.api.engine.Finding :: public java.lang.String com.ash.drishtiplatform.api.engine.Finding.words()
+com.ash.drishtiplatform.api.engine.Finding :: public java.util.List<java.lang.String> com.ash.drishtiplatform.api.engine.Finding.sampleKeys()
+com.ash.drishtiplatform.api.engine.Finding :: public long com.ash.drishtiplatform.api.engine.Finding.checked()
+com.ash.drishtiplatform.api.engine.Finding :: public long com.ash.drishtiplatform.api.engine.Finding.failing()
+com.ash.drishtiplatform.api.engine.Finding :: public static final int com.ash.drishtiplatform.api.engine.Finding.MAX_KEYS
 com.ash.drishtiplatform.api.engine.FloatVectors :: public abstract com.ash.drishtiplatform.api.engine.Lease com.ash.drishtiplatform.api.engine.FloatVectors.lease()
 com.ash.drishtiplatform.api.engine.FloatVectors :: public abstract float com.ash.drishtiplatform.api.engine.FloatVectors.value(int,int)
 com.ash.drishtiplatform.api.engine.FloatVectors :: public abstract int com.ash.drishtiplatform.api.engine.FloatVectors.rows()

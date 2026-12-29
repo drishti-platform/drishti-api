@@ -415,6 +415,23 @@
   preview.Freshness public abstract java.util.Optional<java.time.Instant> com.ash.drishtiplatform.api.kernel.preview.Freshness.staleSince(java.lang.String)
   preview.Freshness public static com.ash.drishtiplatform.api.kernel.preview.Freshness com.ash.drishtiplatform.api.kernel.preview.Freshness.of(com.ash.drishtiplatform.api.kernel.services.Kernel)
   preview.FreshnessSource public abstract com.ash.drishtiplatform.api.kernel.preview.Freshness com.ash.drishtiplatform.api.kernel.preview.FreshnessSource.freshness()
+  quality.Finding public final boolean com.ash.drishtiplatform.api.kernel.quality.Finding.equals(java.lang.Object)
+  quality.Finding public final int com.ash.drishtiplatform.api.kernel.quality.Finding.hashCode()
+  quality.Finding public final java.lang.String com.ash.drishtiplatform.api.kernel.quality.Finding.toString()
+  quality.Finding public java.lang.String com.ash.drishtiplatform.api.kernel.quality.Finding.kind()
+  quality.Finding public java.lang.String com.ash.drishtiplatform.api.kernel.quality.Finding.onFail()
+  quality.Finding public java.lang.String com.ash.drishtiplatform.api.kernel.quality.Finding.rule()
+  quality.Finding public java.lang.String com.ash.drishtiplatform.api.kernel.quality.Finding.words()
+  quality.Finding public java.time.LocalDate com.ash.drishtiplatform.api.kernel.quality.Finding.date()
+  quality.Finding public java.util.List<java.lang.String> com.ash.drishtiplatform.api.kernel.quality.Finding.sampleKeys()
+  quality.Finding public long com.ash.drishtiplatform.api.kernel.quality.Finding.checked()
+  quality.Finding public long com.ash.drishtiplatform.api.kernel.quality.Finding.failing()
+  quality.Quality public abstract com.ash.drishtiplatform.api.kernel.quality.Quality$State com.ash.drishtiplatform.api.kernel.quality.Quality.state(java.lang.String,java.time.LocalDate)
+  quality.Quality public abstract void com.ash.drishtiplatform.api.kernel.quality.Quality.report(com.ash.drishtiplatform.api.kernel.quality.Finding)
+  quality.Quality public abstract void com.ash.drishtiplatform.api.kernel.quality.Quality.requirePublishable(java.util.Collection<java.lang.String>,java.time.LocalDate)
+  quality.Quality$State public java.lang.String com.ash.drishtiplatform.api.kernel.quality.Quality$State.word()
+  quality.Quality$State public static com.ash.drishtiplatform.api.kernel.quality.Quality$State com.ash.drishtiplatform.api.kernel.quality.Quality$State.valueOf(java.lang.String)
+  quality.Quality$State public static com.ash.drishtiplatform.api.kernel.quality.Quality$State[] com.ash.drishtiplatform.api.kernel.quality.Quality$State.values()
   security.Principal public final boolean com.ash.drishtiplatform.api.kernel.security.Principal.equals(java.lang.Object)
   security.Principal public final int com.ash.drishtiplatform.api.kernel.security.Principal.hashCode()
   security.Principal public final java.lang.String com.ash.drishtiplatform.api.kernel.security.Principal.toString()
@@ -502,6 +519,7 @@
   services.Kernel public abstract com.ash.drishtiplatform.api.kernel.services.PersonSettings com.ash.drishtiplatform.api.kernel.services.Kernel.settings()
   services.Kernel public abstract com.ash.drishtiplatform.api.kernel.services.Pivots com.ash.drishtiplatform.api.kernel.services.Kernel.pivots()
   services.Kernel public abstract com.ash.drishtiplatform.api.kernel.services.Records com.ash.drishtiplatform.api.kernel.services.Kernel.records()
+  services.Kernel public default com.ash.drishtiplatform.api.kernel.quality.Quality com.ash.drishtiplatform.api.kernel.services.Kernel.quality()
   services.Kernel public default com.ash.drishtiplatform.api.kernel.services.Engines com.ash.drishtiplatform.api.kernel.services.Kernel.engines()
   services.Kernel$Refused public int com.ash.drishtiplatform.api.kernel.services.Kernel$Refused.status()
   services.Kernel$Refused public java.lang.String com.ash.drishtiplatform.api.kernel.services.Kernel$Refused.code()
@@ -676,6 +694,9 @@ module.PersonCache
 official.OfficialResults
 preview.Freshness
 preview.FreshnessSource
+quality.Finding
+quality.Quality
+quality.Quality$State
 security.Principal
 services.Access
 services.BusinessDates
