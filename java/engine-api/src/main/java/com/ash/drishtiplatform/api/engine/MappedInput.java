@@ -42,10 +42,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @param to end (exclusive) of the range
  * @param index ascending row numbers to read (null: every row of the range)
  * @param fields contract column to the file's field name, in the column order (empty: the file's own names are the columns)
+ * @param constants contract column to the one value every row has in it, for a column the host supplies and the file does not hold (the
+ *        business date of a one-date file); such a column's entry in {@code fields} is {@code c:<path>}
  * @param release lets go of the host's hold on the file (null: there is none); run once by {@link #close}
  */
 public record MappedInput(Kind kind, Path file, long offset, int rows, int width, long from, long to, IntBuffer index,
-        Map<String, String> fields, Runnable release) implements AutoCloseable {
+        Map<String, String> fields, Map<String, String> constants, Runnable release) implements AutoCloseable {
 
     /** The file layouts. */
     public enum Kind { ARROW_FILE, MATRIX_FLOAT64, MATRIX_FLOAT32 }
@@ -85,6 +87,7 @@ public record MappedInput(Kind kind, Path file, long offset, int rows, int width
             index = index.asReadOnlyBuffer();
         }
         fields = fields == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(fields));
+        constants = constants == null ? Map.of() : Map.copyOf(constants);
         if (release != null) {
             Runnable once = release;
             AtomicBoolean done = new AtomicBoolean();
@@ -98,12 +101,17 @@ public record MappedInput(Kind kind, Path file, long offset, int rows, int width
 
     /** A file without a column map and without a hold (API 0.1.7). */
     public MappedInput(Kind kind, Path file, long offset, int rows, int width, long from, long to, IntBuffer index) {
-        this(kind, file, offset, rows, width, from, to, index, Map.of(), null);
+        this(kind, file, offset, rows, width, from, to, index, Map.of(), Map.of(), null);
     }
 
     /** An Arrow IPC file the host holds, its fields under the contract's column names ({@code fields}); {@code release} lets go. */
     public static MappedInput held(Path file, Map<String, String> fields, Runnable release) {
-        return new MappedInput(Kind.ARROW_FILE, file, 0, 0, 0, -1, -1, null, fields, release);
+        return held(file, fields, Map.of(), release);
+    }
+
+    /** {@link #held(Path, Map, Runnable)} with columns the host supplies as one value each ({@code constants}). */
+    public static MappedInput held(Path file, Map<String, String> fields, Map<String, String> constants, Runnable release) {
+        return new MappedInput(Kind.ARROW_FILE, file, 0, 0, 0, -1, -1, null, fields, constants, release);
     }
 
     /** Lets go of the host's hold on the file; idempotent, and nothing without one. */
@@ -126,11 +134,11 @@ public record MappedInput(Kind kind, Path file, long offset, int rows, int width
 
     /** The same file, rows {@code [from, to)} only. */
     public MappedInput rows(long from, long to) {
-        return new MappedInput(kind, file, offset, rows, width, from, to, index, fields, release);
+        return new MappedInput(kind, file, offset, rows, width, from, to, index, fields, constants, release);
     }
 
     /** The same file, only the rows of {@code index} (ascending, each below the matrix's rows). */
     public MappedInput select(IntBuffer index) {
-        return new MappedInput(kind, file, offset, rows, width, from, to, index, fields, release);
+        return new MappedInput(kind, file, offset, rows, width, from, to, index, fields, constants, release);
     }
 }
