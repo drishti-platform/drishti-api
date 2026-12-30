@@ -20,8 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * How a Java module raises the notices its {@code module.yaml} declares ({@code notices:}, {@link NoticeContract}; KV-D1 D1-12, KG-2 fixes 13
- * and 14). The kernel gives each started module its own instance as a bean of the module's context (inject {@code Notices}); it is bound to that
+ * How a Java module raises the notices its {@code module.yaml} declares ({@code notices:}, {@link NoticeContract}). The kernel gives each started module its own instance as a bean of the module's context (inject {@code Notices}); it is bound to that
  * module, so a module raises only its own kinds. A raised notice is one inbox row of the person it is for, read as the live table
  * {@code kernel.notices}. The same rules hold as for a manifest's notices: the kind is declared by this module; the fields are only the declared
  * ones, of their types, at most {@value NoticeContract#MAX_FIELD_BYTES} bytes as JSON, keys and small facts, never a row value or a masked column;
