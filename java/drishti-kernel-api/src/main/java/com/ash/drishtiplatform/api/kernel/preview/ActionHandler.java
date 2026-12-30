@@ -178,6 +178,22 @@ public interface ActionHandler {
     }
 
     /**
+     * A file a {@code file} input names, as the handler is handed it: the server has checked the handle (the person's, for one of the input's
+     * {@code from} contracts, alive, not used) and replaced it with this. Never the handle, never the content's hash.
+     *
+     * @param name      the client's name as cleaned text (never a path to open)
+     * @param bytes     its size
+     * @param mediaType the media type the server found by content
+     * @param path      where the bytes are, to read only (the server keeps them until the run ends or the upload's keep has passed)
+     */
+    record UploadedFile(String name, long bytes, String mediaType, java.nio.file.Path path) {
+        @Override
+        public String toString() {
+            return "UploadedFile[" + bytes + " bytes, " + mediaType + "]";
+        }
+    }
+
+    /**
      * A request's inputs, read against the declaration: only declared names, each of its declared type (text, Boolean, BigDecimal, a list of
      * text, a record as a mapping, records as a list of mappings). {@link #toString} names the inputs given, never a value.
      */
@@ -247,6 +263,23 @@ public interface ActionHandler {
                     m.forEach((k, v) -> r.put(String.valueOf(k), v));
                 }
                 out.add(Collections.unmodifiableMap(r));
+            }
+            return List.copyOf(out);
+        }
+
+        /** The files a {@code file} input names (one or several), or an empty list. */
+        public List<UploadedFile> files(String name) {
+            Object v = values.get(name);
+            if (v instanceof UploadedFile f) {
+                return List.of(f);
+            }
+            List<UploadedFile> out = new ArrayList<>();
+            if (v instanceof List<?> l) {
+                l.forEach(o -> {
+                    if (o instanceof UploadedFile f) {
+                        out.add(f);
+                    }
+                });
             }
             return List.copyOf(out);
         }
