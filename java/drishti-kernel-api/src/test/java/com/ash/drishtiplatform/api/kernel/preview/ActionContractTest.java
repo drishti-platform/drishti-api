@@ -75,7 +75,9 @@ class ActionContractTest {
     void refusesWhatTheSchemaRefuses() {
         List<Map<String, Object>> bad = new ArrayList<>();
         Map<String, Object> m;
-        m = explain(); m.put("handler", "x"); bad.add(m);                          // unknown key: no code, no URL, no query
+        m = explain(); m.put("handler", "x.y"); bad.add(m);                        // two targets: a form or a handler, never both
+        m = explain(); m.put("url", "/x"); bad.add(m);                             // unknown key: no code, no URL, no query
+        m = explain(); m.put("mode", "compute"); bad.add(m);                       // a form action is a write
         m = explain(); m.put("id", "explain"); bad.add(m);                         // not dotted
         m = explain(); m.remove("confirm"); bad.add(m);                            // a person always confirms with words
         m = explain(); m.put("form", "var-limit"); bad.add(m);                     // no panel
@@ -98,15 +100,74 @@ class ActionContractTest {
         String s = Files.readString(schema);
         int at = s.indexOf("\"action\"");
         assertThat(at).as("the schema defines one action").isPositive();
-        String action = s.substring(at);
+        String action = s.substring(at, s.indexOf("\n    \"input\": {"));
         assertThat(action).contains("\"additionalProperties\": false");
         TreeSet<String> keys = new TreeSet<>();
-        Matcher m = Pattern.compile("\\n {8}\"([a-z]+)\": \\{").matcher(action);
+        Matcher m = Pattern.compile("\\n {8}\"([a-z-]+)\": \\{").matcher(action);
         while (m.find()) {
             keys.add(m.group(1));
         }
         assertThat(keys).isEqualTo(new TreeSet<>(ActionContract.KEYS));
-        assertThat(action).contains("\"required\": [\"id\", \"title\", \"kind\", \"form\", \"input\", \"confirm\"]");
+        assertThat(action).contains("\"required\": [\"id\", \"title\", \"input\", \"confirm\"]");
+        assertThat(action).contains("{ \"required\": [\"form\", \"kind\"], \"not\": { \"required\": [\"handler\"] } }");
         assertThat(action).contains("\"maxItems\": " + ActionContract.MAX_INPUT);
+    }
+
+    private static Map<String, Object> setRoles() {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("id", "kernel.users.set-roles");
+        m.put("title", "Change a user's roles");
+        m.put("handler", "identity.users.set-roles");
+        Map<String, Object> in = new LinkedHashMap<>();
+        in.put("username", Map.of("type", "text", "required", true));
+        in.put("roles", Map.of("type", "list", "required", true, "values-from", "kernel.roles"));
+        m.put("input", in);
+        m.put("requires", List.of("admin"));
+        m.put("confirm", "Change the roles of this user");
+        m.put("approval", "one");
+        return m;
+    }
+
+    @Test
+    void readsAServiceAction() {
+        ActionContract a = ActionContract.listOf(List.of(setRoles()), "kernel").get(0);
+        assertThat(a.serviceAction()).isTrue();
+        assertThat(a.handler()).isEqualTo("identity.users.set-roles");
+        assertThat(a.mode()).isEqualTo("write");
+        assertThat(a.form()).isNull();
+        assertThat(a.kind()).isNull();
+        assertThat(a.input()).containsExactly("username", "roles");
+        assertThat(a.inputs().get("roles").valuesFrom()).isEqualTo("kernel.roles");
+        assertThat(a.approveRequires()).as("the action's requires when absent").containsExactly("admin");
+        assertThat(a.secretInputs()).isEmpty();
+        ActionContract form = ActionContract.listOf(List.of(explain()), "banking").get(0);
+        assertThat(form.serviceAction()).isFalse();
+        assertThat(form.mode()).isEqualTo("write");
+        assertThat(form.inputs()).isEmpty();
+    }
+
+    @Test
+    void aSecretAsksForNoApprovalAndLaterModesWait() {
+        Map<String, Object> reset = setRoles();
+        reset.put("id", "kernel.users.reset-password");
+        reset.put("handler", "identity.users.reset-password");
+        reset.put("input", Map.of("username", Map.of("type", "text", "required", true), "password", Map.of("type", "secret", "required", true)));
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(reset), "kernel")).hasMessageContaining("secret input asks for no approval");
+        reset.put("approval", "none");
+        assertThat(ActionContract.listOf(List.of(reset), "kernel").get(0).secretInputs()).containsExactly("password");
+        for (String mode : List.of("job", "upload")) {
+            Map<String, Object> m = setRoles();
+            m.put("mode", mode);
+            assertThatThrownBy(() -> ActionContract.listOf(List.of(m), "kernel")).hasMessageContaining("comes with level 1.13");
+        }
+        Map<String, Object> compute = setRoles();
+        compute.put("mode", "compute");
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(compute), "kernel")).hasMessageContaining("asks for no approval");
+        Map<String, Object> neither = setRoles();
+        neither.remove("handler");
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(neither), "kernel")).hasMessageContaining("exactly one target");
+        Map<String, Object> list = setRoles();
+        list.put("input", List.of("username"));
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(list), "kernel")).hasMessageContaining("is a mapping");
     }
 }

@@ -46,20 +46,42 @@ import java.util.regex.Pattern;
  * @param id       the action's id: dotted lower-case words ({@code var-limit.explain-breach}), unique on the server
  * @param title    what a person reads on the button and in the list of actions
  * @param about    one sentence on what the action does (may be empty)
- * @param kind     the record kind it changes
- * @param sutra    the Sutra of the form it goes through ({@code form: <sutra>#<panel>})
- * @param panel    the panel of that form
- * @param input    the form's field ids the action takes, in order (1 to 50); a request naming any other field is refused
+ * @param kind     the record kind it changes (optional for a handler action: null when not written)
+ * @param sutra    the Sutra of the form it goes through ({@code form: <sutra>#<panel>}); null for a handler action
+ * @param panel    the panel of that form; null for a handler action
+ * @param input    the form's field ids the action takes, in order (1 to 50), or a handler action's input names; a request naming any other is refused
  * @param requires the roles of which a person must hold one (empty: the form's own roles decide)
  * @param confirm  the words the host shows above the server's summary before a person confirms
  * @param approval the approvals it needs: 0, 1 or 2 ({@code none}, {@code one}, {@code two}); equal to the form's {@code save.approval}
  * @param audit    the name its audit events carry (the id when absent)
+ * @param mode     {@code write} (the default) or {@code compute} (a handler that changes nothing: no confirmation, no approval); {@code job} and
+ *                 {@code upload} are read and refused: they come with level 1.13
+ * @param handler  the {@link ActionHandler#id} of a service action ({@code handler: identity.users.set-roles}), or null for a form action;
+ *                 an action has exactly one target, {@code form:} or {@code handler:}
+ * @param inputs   a handler action's typed inputs by name ({@link ActionInput}), in order; empty for a form action (its form types them)
+ * @param approveRequires the roles of which an approver must hold one ({@code approve-requires}; the action's {@code requires} when absent)
+ *
+ * <p>A service action (the KV-D1 design, D1-2 to D1-7):
+ * <pre>
+ *   - id: kernel.users.set-roles
+ *     title: Change a user's roles
+ *     handler: identity.users.set-roles
+ *     input: { username: {type: text, required: true}, roles: {type: list, required: true, values-from: kernel.roles} }
+ *     requires: [admin]
+ *     confirm: "Change the roles of this user"
+ *     approval: one
+ * </pre>
+ * A handler action with a {@code secret} input asks for no approval (a waiting request would have to keep it).
  */
 public record ActionContract(String id, String title, String about, String kind, String sutra, String panel, List<String> input,
-        List<String> requires, String confirm, int approval, String audit) {
+        List<String> requires, String confirm, int approval, String audit, String mode, String handler, Map<String, ActionInput> inputs,
+        List<String> approveRequires) {
 
     /** The keys of one action, as {@code module.yaml} writes them. */
-    public static final Set<String> KEYS = Set.of("id", "title", "about", "kind", "form", "input", "requires", "confirm", "approval", "audit");
+    public static final Set<String> KEYS = Set.of("id", "title", "about", "kind", "form", "handler", "mode", "input", "requires", "approve-requires",
+            "confirm", "approval", "audit");
+    /** The modes: {@code write} and {@code compute} are served; {@code job} and {@code upload} are read and refused until level 1.13. */
+    public static final List<String> MODES = List.of("write", "compute", "job", "upload");
     /** The approval words, by count. */
     public static final List<String> APPROVALS = List.of("none", "one", "two");
     /** The most fields an action takes. */
@@ -76,6 +98,15 @@ public record ActionContract(String id, String title, String about, String kind,
         input = List.copyOf(input);
         requires = requires == null ? List.of() : List.copyOf(requires);
         audit = audit == null || audit.isBlank() ? id : audit;
+        mode = mode == null || mode.isBlank() ? "write" : mode;
+        inputs = inputs == null ? Map.of() : java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(inputs));
+        approveRequires = approveRequires == null || approveRequires.isEmpty() ? requires : List.copyOf(approveRequires);
+    }
+
+    /** A form action, as the first actions were declared: mode {@code write}, no handler, the approvers those who may use it. */
+    public ActionContract(String id, String title, String about, String kind, String sutra, String panel, List<String> input, List<String> requires,
+            String confirm, int approval, String audit) {
+        this(id, title, about, kind, sutra, panel, input, requires, confirm, approval, audit, "write", null, Map.of(), List.of());
     }
 
     /** The approval in words: none, one or two. */
@@ -83,9 +114,24 @@ public record ActionContract(String id, String title, String about, String kind,
         return APPROVALS.get(approval);
     }
 
-    /** {@code <sutra>#<panel>}, as the manifest writes it. */
+    /** {@code <sutra>#<panel>}, as the manifest writes it; null for a handler action. */
     public String form() {
-        return sutra + "#" + panel;
+        return handler == null ? sutra + "#" + panel : null;
+    }
+
+    /** Whether the action runs a service handler ({@code handler:}) rather than a record edit through a form. */
+    public boolean serviceAction() {
+        return handler != null;
+    }
+
+    /** The names of its {@code secret} inputs (empty for a form action). */
+    public List<String> secretInputs() {
+        return inputs.values().stream().filter(ActionInput::secret).map(ActionInput::name).toList();
+    }
+
+    /** Whether one of its inputs has the type ({@code records}, {@code file}, {@code secret}). */
+    public boolean takes(String type) {
+        return inputs.values().stream().anyMatch(i -> i.type().equals(type));
     }
 
     /**
@@ -101,7 +147,7 @@ public record ActionContract(String id, String title, String about, String kind,
             return List.of();
         }
         if (!(raw instanceof List<?> items)) {
-            throw new IllegalArgumentException(where + ": `actions` is a list of actions ({id, title, kind, form, input, confirm, ...})");
+            throw new IllegalArgumentException(where + ": `actions` is a list of actions ({id, title, form or handler, input, confirm, ...})");
         }
         List<ActionContract> out = new ArrayList<>();
         Set<String> ids = new HashSet<>();
@@ -117,7 +163,7 @@ public record ActionContract(String id, String title, String about, String kind,
 
     private static ActionContract one(Object raw, String where) {
         if (!(raw instanceof Map<?, ?> m)) {
-            throw new IllegalArgumentException(where + ": an action is a mapping {id, title, kind, form, input, confirm, ...}");
+            throw new IllegalArgumentException(where + ": an action is a mapping {id, title, form or handler, input, confirm, ...}");
         }
         for (Object k : m.keySet()) {
             if (!KEYS.contains(String.valueOf(k))) {
@@ -127,25 +173,57 @@ public record ActionContract(String id, String title, String about, String kind,
         String id = text(m, "id", where, ID, "dotted lower-case words such as var-limit.explain-breach");
         String at = where + " (" + id + ")";
         String title = text(m, "title", at, null, null);
-        String kind = text(m, "kind", at, NAME, "a record kind (lower case, digits and -)");
-        String form = text(m, "form", at, FORM, "<sutra>#<panel>, the form with save: the action goes through");
-        var f = FORM.matcher(form);
-        f.matches();
-        String confirm = text(m, "confirm", at, null, null);
-        List<String> input = names(m.get("input"), at, "input", FIELD, true);
-        if (input.size() > MAX_INPUT) {
-            throw new IllegalArgumentException(at + ": `input` names at most " + MAX_INPUT + " fields");
+        boolean byForm = m.containsKey("form");
+        if (byForm == m.containsKey("handler")) {
+            throw new IllegalArgumentException(at + ": an action has exactly one target: `form` (a record edit) or `handler` (a service action)");
         }
+        String mode = m.get("mode") == null ? "write" : String.valueOf(m.get("mode")).strip();
+        if (!MODES.contains(mode)) {
+            throw new IllegalArgumentException(at + ": `mode` is write or compute (found " + mode + ")");
+        }
+        if (mode.equals("job") || mode.equals("upload")) {
+            throw new IllegalArgumentException(at + ": mode " + mode + " comes with level 1.13");
+        }
+        String confirm = text(m, "confirm", at, null, null);
         List<String> requires = names(m.get("requires"), at, "requires", ROLE, false);
+        List<String> approvers = names(m.get("approve-requires"), at, "approve-requires", ROLE, false);
         Object ap = m.get("approval");
         int approval = ap == null ? 0 : APPROVALS.indexOf(String.valueOf(ap).strip());
         if (approval < 0) {
             throw new IllegalArgumentException(at + ": `approval` is none, one or two (found " + ap + ")");
         }
+        if (mode.equals("compute") && approval > 0) {
+            throw new IllegalArgumentException(at + ": a compute action changes nothing and asks for no approval");
+        }
         String audit = m.get("audit") == null ? null : text(m, "audit", at, NAME, "lower case, digits and -");
-        Object about = m.get("about");
-        return new ActionContract(id, title, about == null ? "" : String.valueOf(about).strip(), kind, f.group(1), f.group(2), input, requires,
-                confirm, approval, audit);
+        String about = m.get("about") == null ? "" : String.valueOf(m.get("about")).strip();
+        if (byForm) {
+            if (!mode.equals("write")) {
+                throw new IllegalArgumentException(at + ": a form action is a write (mode " + mode + " needs a handler)");
+            }
+            String kind = text(m, "kind", at, NAME, "a record kind (lower case, digits and -)");
+            String form = text(m, "form", at, FORM, "<sutra>#<panel>, the form with save: the action goes through");
+            var f = FORM.matcher(form);
+            f.matches();
+            List<String> input = names(m.get("input"), at, "input", FIELD, true);
+            if (input.size() > MAX_INPUT) {
+                throw new IllegalArgumentException(at + ": `input` names at most " + MAX_INPUT + " fields");
+            }
+            return new ActionContract(id, title, about, kind, f.group(1), f.group(2), input, requires, confirm, approval, audit, mode, null, Map.of(),
+                    approvers);
+        }
+        String handler = text(m, "handler", at, ID, "dotted lower-case words such as identity.users.set-roles");
+        String kind = m.get("kind") == null ? null : text(m, "kind", at, NAME, "a record kind (lower case, digits and -)");
+        Map<String, ActionInput> inputs = ActionInput.mapOf(m.get("input"), at);
+        boolean secret = inputs.values().stream().anyMatch(ActionInput::secret);
+        if (secret && approval > 0) {
+            throw new IllegalArgumentException(at + ": an action with a secret input asks for no approval (a waiting request would keep the secret)");
+        }
+        if (mode.equals("compute") && secret) {
+            throw new IllegalArgumentException(at + ": a compute action takes no secret");
+        }
+        return new ActionContract(id, title, about, kind, null, null, List.copyOf(inputs.keySet()), requires, confirm, approval, audit, mode, handler,
+                inputs, approvers);
     }
 
     private static String text(Map<?, ?> m, String key, String where, Pattern p, String form) {
