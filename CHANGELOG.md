@@ -10,6 +10,11 @@
   page runs it in the browser (Drishti Elements' `drishti-python`, preview): `problems(folder, manifest)`, `source_problems` and
   `declaration_problems`. The console serves only the functions they accept, and `drishti.py module check|verify` says what a module folder
   breaks, both from this one home. The wheel's version is 1.3.0.
+- **Notices for Java modules, a value shown once (preview).** `preview.Notices` raises a notice kind the module's manifest declares
+  (`raise(kind, to, fields)`, the notice's number or empty when the person turned the kind off; refused with `ACT-403`, `ACT-404`, `ACT-422`,
+  `ACT-429` or `ACT-503`); the host gives each started module its own, bound to its id, as a bean of its context; `Notices.NONE` refuses.
+  `ActionHandler.Outcome` carries `once`, a value shown to the person once (`Outcome.shownOnce(words, value)`: a new API token's text), never
+  in its words, its output or `toString()`. The surface file now lists the whole preview package.
 - **Job, upload and notice contracts (preview, level 1.13).** `mode: job` is a handler action that takes long: it declares `timeout`
   (refused without one), may say `changes`, `cancel` and `watch` (roles), `output` (a typed record; undeclared keys dropped), `result` and
   `resources`, takes no `secret` and is never repeated; its handler reports through `preview.RunContext` (`runId`, `runAs`, `cancelled`,

@@ -113,11 +113,32 @@ public interface ActionHandler {
      * What an {@link #apply} did: {@code done} with the words the person reads ("alice now has the roles admin, analyst") and, for a
      * {@code compute} action, a typed output record; or refused with the problems (nothing changed).
      */
-    record Outcome(boolean done, List<Problem> problems, String words, Map<String, Object> output) {
+    record Outcome(boolean done, List<Problem> problems, String words, Map<String, Object> output, String once) {
         public Outcome {
             problems = problems == null ? List.of() : List.copyOf(problems);
             words = words == null ? "" : words;
             output = output == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(output));
+        }
+
+        /** An outcome with nothing shown once (every outcome but {@link #shownOnce}). */
+        public Outcome(boolean done, List<Problem> problems, String words, Map<String, Object> output) {
+            this(done, problems, words, output, null);
+        }
+
+        /**
+         * Done, with a secret the person sees exactly once ({@code once}): a new API token's text. The server hands it to the person's host in
+         * the submit answer only, outside the form answer and the changes; it is never written to a log, the audit, a draft, page or application
+         * state, an event or a model, and it is not kept: asked again, it is gone. A {@code job} or {@code compute} outcome carries none.
+         */
+        public static Outcome shownOnce(String words, String once) {
+            return new Outcome(true, List.of(), words, Map.of(), once);
+        }
+
+        /** Names the outcome; never the value shown once. */
+        @Override
+        public String toString() {
+            return "Outcome[done=" + done + ", problems=" + problems.size() + ", words=" + words + ", output=" + output.keySet()
+                    + (once == null ? "" : ", once=(hidden)") + "]";
         }
 
         public static Outcome done(String words) {
