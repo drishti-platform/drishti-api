@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## 1.2.0 (unreleased)
+## 1.2.0 (2026-12-30)
 
 - **The SDK archetype declares Elements `>=5.0 <6`** (the Elements 5.0.0 pin: grid options with their clearer names).
 - Documentation checked against the code: the specification's status and file table, and the module map of the README.
@@ -91,9 +91,9 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
   `com/ash/drishtiplatform/api/http/surface-1.0.txt`, where the framework's `HttpSurfaceGuardTest` reads it. Written by the framework's
   `tools/api_surface.py --write` from the server's OpenAPI document: 14 stable, 695 preview, 6 console. Stable: `/api/v1/version` and the
   entity, view, search, BI query and export routes the reference lists and a Java test calls (`GET /history/{kind}/~` with its `{id}`
-  twin), except the four that i12/i13 work still moves (Fable ruling 3a-b): `POST /views/{kind}/{id}/ask`, `GET /views/{kind}/{id}/explain`,
+  twin), except the four that i12/i13 work still moves (review ruling 3a-b): `POST /views/{kind}/{id}/ask`, `GET /views/{kind}/{id}/explain`,
   `GET /search/compare` and `POST /bi/mq/subscribe` are `preview`.
-- **Breaking: `Freshness` moves to the package `api.kernel.preview` (Fable ruling 2, 2026-12-19).** `Kernel.freshness()` is removed from the
+- **Breaking: `Freshness` moves to the package `api.kernel.preview` (review ruling 2, 2026-12-19).** `Kernel.freshness()` is removed from the
   frozen `services.Kernel`; a module reads `Freshness.of(kernel).staleSince(kind)` (a kernel that says how fresh its data is implements
   `preview.FreshnessSource`, else nothing is stale). The frozen packages never import `preview` (`ApiSurfaceTest`), and the 1.0 record is
   the live pin without the `preview` lines. `kernel-api-surface.txt` rewritten with `-Dsurface.write=true`: the `services.Freshness` and
@@ -102,7 +102,7 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
 - **Removed: `ErrorCode.SIMM_NOT_INSTALLED` (`DRS-5333`) (item ap).** Retired with ISDA SIMM (owner decision 2026-12-17) and raised by
   nothing since; API 1.0 drops it rather than freeze it. `drishti-api-surface.txt` loses that one line (regenerated with
   `-Dsurface.write=true`). Breaking for a caller that names the constant.
-- **One reproducible wheel; the launchers' names leave the frozen surface (Fable rulings 1 and 3d, 2026-12-19).** `python/pyproject.toml`
+- **One reproducible wheel; the launchers' names leave the frozen surface (review rulings 1 and 3d, 2026-12-19).** `python/pyproject.toml`
   builds with `hatchling==1.32.3` (as Drishti Lake): `uv build --wheel --offline python` gives the same bytes every time, the wheel the
   framework pins by SHA-256 (`lib/api-wheel.pin`). One wheel, three top-level names (`drishti_client`, `drishti_flight`, `drishti_sdk` with
   `surface.txt`); the distribution name `drishti-client` is part of the 1.0 promise (`tests/test_sdk_wheel.py`). `pop_option`, `pop_profile`,
@@ -133,9 +133,9 @@ API 1.0 in one paragraph (i12, C5): the Java surfaces (plugin SPI, module API, A
   empty otherwise. `api.kernel.hot` is PREVIEW; the constructor without it stays.
 - **`HotAccess.problems()` (i12 H12).** What is wrong with the hot memory now, in words (default empty); a plugin adds it to its own health as DEGRADED.
 
-- **Bulk door over the engine API's views (i12 H7, Fable A2).** `SourcePlugin.bulk(BulkRequest)` returns `BulkRead` (`Columns`, `DoubleVectors`/`FloatVectors`, ids, mixed side field, hot stamp; closed with the lease); the default is built from `columns`/`vectors` so every connector answers it unchanged; `ColumnSet.view()` is the no-copy `Columns` over its arrays; `BulkRequest.mappedOnly` asks for a mapped answer only; `api.hot.HotStamping` lets a source entry builder name its day stamps. Additive.
+- **Bulk door over the engine API's views (i12 H7, review A2).** `SourcePlugin.bulk(BulkRequest)` returns `BulkRead` (`Columns`, `DoubleVectors`/`FloatVectors`, ids, mixed side field, hot stamp; closed with the lease); the default is built from `columns`/`vectors` so every connector answers it unchanged; `ColumnSet.view()` is the no-copy `Columns` over its arrays; `BulkRequest.mappedOnly` asks for a mapped answer only; `api.hot.HotStamping` lets a source entry builder name its day stamps. Additive.
 
-- **Hot types move to the plugin API (Fable A1).** `api.hot` (drishti-plugin-api): HotBuilder, HotInputs, HotView, HotMapper, HotMapping, HotLease, HotStamp, HotSpec, HotTarget, Tier and the new HotAccess (register, lease, warm); `SourceContext.hot()` (default empty). `api.kernel.hot` keeps the admin side; `HotMemory extends HotAccess`. Never released under 0.11.0.
+- **Hot types move to the plugin API (review A1).** `api.hot` (drishti-plugin-api): HotBuilder, HotInputs, HotView, HotMapper, HotMapping, HotLease, HotStamp, HotSpec, HotTarget, Tier and the new HotAccess (register, lease, warm); `SourceContext.hot()` (default empty). `api.kernel.hot` keeps the admin side; `HotMemory extends HotAccess`. Never released under 0.11.0.
 
 - **Hot memory API (i12 H2).** `drishti-kernel-api`: package `api.kernel.hot` (PREVIEW): `HotMemory` (register, lease, warm, status, pin, unpin, schedule, delete, health), `HotSpec`, `HotBuilder`, `HotInputs`, `HotLease`, `HotView`, `HotStamp`, `HotFilter`, `HotStatus`, `Tier`, `HotMapper`, `HotMapping`, `ScheduleId`, `DeleteResult`, `HotHealth`. The entry key is (target, date, variant): a variant is a currency or a shard (`[a-z0-9-]{1,32}`, `""` the base book); `lease`/`warm` take a variant, `HotFilter.variant`, `HotBuilder.variants(date)` says what warm-up builds, window, roll, pins and tier are per date. The development version is 0.12.0-SNAPSHOT (additive over 0.11.0; 0.12.0 also carries the S7 hand-over API). A query leases a (target, date) and never sees the tier; the implementation is the server's.
 
@@ -220,7 +220,7 @@ Upgrade: take the i10a tags with `python clone_all.py --release i10a` and `build
 
 ## 0.1.3 (2026-12-03)
 
-Table files and worker progress (i9c, Fable plan i9c-engine-013-arrow). Additive; a 0.1.3 host runs engines built for 0.1.0, 0.1.1 and
+Table files and worker progress (i9c, plan i9c-engine-013-arrow). Additive; a 0.1.3 host runs engines built for 0.1.0, 0.1.1 and
 0.1.2 unchanged (proved: `engine-sample` built at v0.1.2.1 passes the 0.1.3 kit, 0 failures, loaded through `EngineJarLoader`). Every
 artefact is 0.1.3, `engine-api` included: the 0.1.2.1 / 0.1.2 split ends; import `engine-bom` 0.1.3 alone.
 What changes for an engine author: the kit gains the check `table files`, only for an engine whose descriptor says `api` 0.1.3 or later,
@@ -248,13 +248,13 @@ that wants Arrow files asks the host (`context.tableFiles()`); it never links Ar
 - Gate fixes: two reads of one file at once no longer share a spill folder or image (a number in each name); a record batch (read) or one
   row (write) over a call's limit is `ENG-7008` LIMIT in words, not `ENG-7007` "ask again" (a write first halves its batch); the
   table-file reservation is documented as direct memory on the budget the host names (not a heap slice).
-- Deferred to 0.1.4: E8c (demote small answers evicted for bytes into the spill) and the bounds Fable listed (E-L1 to E-L6).
+- Deferred to 0.1.4: E8c (demote small answers evicted for bytes into the spill) and the bounds the review listed (E-L1 to E-L6).
 - Not in this lane: compressed table files (refused in words), list columns; a read result is counted when an answer that carries it is
   kept; one that is not kept is not bounded (0.1.4).
 
 ## 0.1.2.1 (2026-12-03)
 
-The ask pool and the watchdog (i9c MK-2, Fable plan i9c-kernel-specs 2.1). Additive; `engine-api` is unchanged. The artefacts are 0.1.2.1 except `engine-api`, which stays 0.1.2 (the engine API version); import `engine-bom` 0.1.2.1 or pin the two separately.
+The ask pool and the watchdog (i9c MK-2, plan i9c-kernel-specs 2.1). Additive; `engine-api` is unchanged. The artefacts are 0.1.2.1 except `engine-api`, which stays 0.1.2 (the engine API version); import `engine-bom` 0.1.2.1 or pin the two separately.
 There is no separate v0.1.2 tag: 0.1.2.1 is the first release that carries the 0.1.2 content below.
 What changes for an engine author: the kit gains the law `interrupt`, so an engine that passed kit 0.1.2 can fail kit 0.1.2.1.
 
@@ -274,7 +274,7 @@ What changes for an engine author: the kit gains the law `interrupt`, so an engi
 
 ## 0.1.2 (2026-12-03; not tagged on its own, shipped inside 0.1.2.1)
 
-Answers off the heap (i9c, Fable plan i9c-kernel-specs 1.4). Additive; a 0.1.2 host runs engines built for 0.1.1 and 0.1 unchanged.
+Answers off the heap (i9c, plan i9c-kernel-specs 1.4). Additive; a 0.1.2 host runs engines built for 0.1.1 and 0.1 unchanged.
 
 - `engine-api`: `Table.inPlace()` (true when the host reads the table's cells from mapped memory; the five array accessors of such a table
   copy the column), `Table.columns()` (the table as `Columns`, a view over the arrays for a heap table), `Columns.list(column, row)` (a list
@@ -291,7 +291,7 @@ Answers off the heap (i9c, Fable plan i9c-kernel-specs 1.4). Additive; a 0.1.2 h
 
 The artefact version is the engine API version (`EngineApi.VERSION` is read from a filtered resource); engines declaring `api: "0.1.1"` need a 0.1.1 host.
 
-Kit laws (2026-12-01, i9b, Fable plan kit-laws-0.1.1; what changes for an engine author):
+Kit laws (2026-12-01, i9b, plan kit-laws-0.1.1; what changes for an engine author):
 
 - The workbook names its row by key. Besides `OUT_<OUTPUT>_<COLUMN>` per measure (now `Cell.outName(output, column)`, the one place that
   builds the string) it defines `KEY_<OUTPUT>_<KEYCOLUMN>` (`Cell.keyName`) per key column on a cell holding the named row's key value as text
