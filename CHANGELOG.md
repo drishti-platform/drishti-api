@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## 1.2.0 (unreleased)
+## 1.2.0 (2026-12-29)
 
 - **The SDK archetype declares Elements `>=5.0 <6`** (the Elements 5.0.0 pin: grid options with their clearer names).
 - Documentation checked against the code: the specification's status and file table, and the module map of the README.
