@@ -2,17 +2,19 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:drishti:module:1:actions",
   "title": "actions: in a module manifest (module.yaml)",
-  "description": "The action contracts a module offers: named changes a screen or a generated application may ask for. Each has exactly one target: form: (a record edit the server maps onto the write-back front door through one Sutra form with save:) or handler: (a service action run by the named handler through the same pipeline: typed inputs, the person's checks, the server's confirmation words, approvals, audit). Copyright (c) 2026 Ashutosh Sinha. All rights reserved.",
+  "description": "The action contracts a module offers: named changes a screen or a generated application may ask for. Each write, compute or job has exactly one target: form: (a record edit the server maps onto the write-back front door through one Sutra form with save:) or handler: (a service action run by the named handler through the same pipeline: typed inputs, the person's checks, the server's confirmation words, approvals, audit). An upload has no target: the server keeps the bytes and answers a handle. Copyright (c) 2026 Ashutosh Sinha. All rights reserved.",
   "type": "array",
   "items": { "$ref": "#/$defs/action" },
   "$defs": {
     "action": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "input", "confirm"],
+      "required": ["id", "title"],
       "oneOf": [
-        { "required": ["form", "kind"], "not": { "required": ["handler"] } },
-        { "required": ["handler"], "not": { "required": ["form"] } }
+        { "required": ["form", "kind", "input", "confirm"], "not": { "anyOf": [ { "required": ["handler"] }, { "required": ["accept"] } ] } },
+        { "required": ["handler", "confirm"], "not": { "anyOf": [ { "required": ["form"] }, { "required": ["accept"] } ] } },
+        { "required": ["mode", "accept", "max-bytes", "keep"], "properties": { "mode": { "const": "upload" } },
+          "not": { "anyOf": [ { "required": ["form"] }, { "required": ["handler"] }, { "required": ["input"] } ] } }
       ],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}(\\.[a-z][a-z0-9-]{0,63}){1,3}$",
@@ -25,7 +27,7 @@
         "handler": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}(\\.[a-z][a-z0-9-]{0,63}){1,3}$",
                      "description": "The service handler that runs the action (a bean of a capability or a Java module)" },
         "mode": { "enum": ["write", "compute", "job", "upload"], "default": "write",
-                  "description": "write: a change a person confirms; compute: a handler that changes nothing (no confirmation, no approval); job and upload come with level 1.13 and are refused until then" },
+                  "description": "write: a change a person confirms; compute: a handler that changes nothing (no confirmation, no approval); job: a handler that takes long (its start answers a run id, its progress is the read kernel.job-runs; it declares timeout, takes no secret and is never repeated); upload: no target, the server keeps the bytes for keep and answers a handle that a file input names" },
         "input": { "oneOf": [
                      { "type": "array", "minItems": 1, "maxItems": 50, "uniqueItems": true,
                        "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$" },
@@ -41,16 +43,38 @@
         "confirm": { "type": "string", "minLength": 1, "description": "The words the host shows above the server's summary before a person confirms" },
         "approval": { "enum": ["none", "one", "two"], "default": "none",
                       "description": "The approvals the change needs; with form: equal to the form's save.approval (the server refuses the action otherwise); with a secret input: none" },
-        "audit": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$", "description": "The name its audit events carry; the id when absent" }
+        "audit": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$", "description": "The name its audit events carry; the id when absent" },
+        "timeout": { "type": "string", "pattern": "^[1-9][0-9]{0,6}(s|m|h|d)$",
+                     "description": "job (required): how long a run may take before it is failed; the site's drishti.jobs.max-timeout caps it" },
+        "changes": { "type": "boolean", "default": false, "description": "job: a run changes data (a person confirms the start; approvals apply)" },
+        "cancel": { "$ref": "#/$defs/roles", "description": "job: roles that may cancel another's run (the starter and an administrator always may)" },
+        "watch": { "$ref": "#/$defs/roles", "description": "job: roles that may see others' runs (by, words and output)" },
+        "output": { "type": "object", "minProperties": 1, "maxProperties": 50, "propertyNames": { "pattern": "^[a-z][a-z0-9_-]{0,63}$" },
+                    "additionalProperties": { "enum": ["text", "integer", "number", "boolean", "date", "timestamp", "list"] },
+                    "description": "job: the typed record a run answers; keys a handler gives beyond it are dropped" },
+        "result": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}(\\.[a-z][a-z0-9-]{0,63}){1,3}$", "description": "job: a published table the run writes to" },
+        "resources": { "enum": ["light", "io", "heavy", "worker"], "default": "light", "description": "job: its resource class" },
+        "accept": { "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true,
+                    "items": { "enum": [".csv", ".tsv", ".txt", ".json", ".jsonl", ".ndjson", ".parquet", ".gz", ".zip", ".xlsx", ".pdf", ".png", ".jpg", ".jpeg",
+                                        "text/csv", "text/tab-separated-values", "text/plain", "application/json", "application/x-ndjson",
+                                        "application/vnd.apache.parquet", "application/gzip", "application/zip",
+                                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/pdf", "image/png", "image/jpeg"] },
+                    "description": "upload: the endings and media types the server checks by content; accept anything does not exist" },
+        "max-bytes": { "type": "integer", "minimum": 1, "description": "upload: the most bytes of one file; the site ceiling drishti.sources.max-file-mb cuts it" },
+        "max-files": { "type": "integer", "minimum": 1, "maximum": 64, "default": 1, "description": "upload: how many files one field holds" },
+        "scan": { "enum": ["none", "required"], "default": "none", "description": "upload: required refuses every upload on a server with no scanner installed" },
+        "keep": { "type": "string", "pattern": "^[1-9][0-9]{0,6}(s|m|h|d)$", "description": "upload (required): how long the bytes and the handle live unless an action uses them first" }
       }
     },
+    "roles": { "oneOf": [ { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$" },
+                          { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$" } } ] },
     "input": {
       "type": "object",
       "additionalProperties": false,
       "required": ["type"],
       "properties": {
         "type": { "enum": ["text", "integer", "number", "boolean", "date", "list", "record", "secret", "file", "records"],
-                  "description": "secret: never logged, audited, shown, kept or given to a model; file: an upload handle (level 1.13); records: a list of records typed by of, at most 200 per confirmation" },
+                  "description": "secret: never logged, audited, shown, kept or given to a model; file: an upload handle (or a list of handles), checked for owner, contract and life before the handler sees it; records: a list of records typed by of, at most 200 per confirmation" },
         "required": { "type": "boolean", "default": false },
         "values": { "type": "array", "uniqueItems": true, "items": { "type": "string" }, "description": "The closed list of a text or of a list's items" },
         "values-from": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}(\\.[a-z][a-z0-9_-]{0,63}){1,3}$",

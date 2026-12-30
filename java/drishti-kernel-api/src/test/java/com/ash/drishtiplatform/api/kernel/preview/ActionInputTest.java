@@ -125,4 +125,17 @@ class ActionInputTest {
         assertThat(in.withoutSecrets().has("password")).isFalse();
         assertThat(in.text("password")).isEqualTo(secret);
     }
+
+    @Test
+    void aFileInputTakesTheHandlesAnUploadAnswered() {
+        ActionInput f = inputs(m("file", m("type", "file", "required", true, "from", List.of("loads.file")))).get("file");
+        String handle = "u-" + "A".repeat(32);
+        assertThat(f.problem(handle)).isNull();
+        assertThat(f.problem(List.of(handle, "u-" + "b".repeat(40)))).isNull();
+        assertThat(f.problem("trades.jsonl")).as("a file name is no handle").isEqualTo("is a file: the handle the upload answered");
+        assertThat(f.problem("u-short")).isEqualTo("is a file: the handle the upload answered");
+        assertThat(f.problem(List.of())).isEqualTo("is a file (1 to 64 handles)");
+        assertThat(f.problem(null)).isEqualTo("is required");
+        assertThat(f.problem(handle + "../x")).as("never a path").isNotNull();
+    }
 }

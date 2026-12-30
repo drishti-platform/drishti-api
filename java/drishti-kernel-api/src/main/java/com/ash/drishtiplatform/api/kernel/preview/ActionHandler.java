@@ -133,13 +133,48 @@ public interface ActionHandler {
         }
     }
 
-    /** Where a long action reports its steps (job mode, level 1.13). A write ignores it. */
-    interface Run {
-        /** A run that records nothing. */
-        Run NONE = (step, of, words) -> { };
+    /**
+     * Where a long action reports its steps (job mode, level 1.13): the run's {@link RunContext}, with the step in words as level 1.12 wrote it.
+     * A write ignores it ({@link #NONE}).
+     */
+    interface Run extends RunContext {
+        /** A run that records nothing (a write, a compute, a dry run). */
+        Run NONE = new Run() {
+            @Override
+            public void step(int step, int of, String words) {
+            }
+        };
 
         /** Step {@code step} of {@code of}, in the handler's words (no row values). */
         void step(int step, int of, String words);
+
+        @Override
+        default String runId() {
+            return "";
+        }
+
+        @Override
+        default String runAs() {
+            return "";
+        }
+
+        @Override
+        default boolean cancelled() {
+            return false;
+        }
+
+        @Override
+        default void progress(String words, double fraction) {
+        }
+
+        @Override
+        default void step(int n, int of) {
+            step(n, of, "");
+        }
+
+        @Override
+        default void log(String line) {
+        }
     }
 
     /**

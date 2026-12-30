@@ -41,7 +41,8 @@ import java.util.regex.Pattern;
  * <p>Types: {@code text}, {@code integer}, {@code number}, {@code boolean}, {@code date} (ISO {@code yyyy-mm-dd}), {@code list} (of text),
  * {@code record} (a mapping typed by {@code of}), and three a form does not have: {@code secret} (text that is never written to a log, the audit,
  * a confirmation, a dry-run answer, a queue entry, a draft, a page's state, an event, a scenario, a model or an agent), {@code file} (an upload
- * handle; {@code from} names the upload contracts it accepts; refused until level 1.13) and {@code records} (a list of records typed by
+ * handle, or a list of handles when the upload holds several files; {@code from} names the upload contracts it accepts; the server checks owner,
+ * contract and life of each before the handler sees it) and {@code records} (a list of records typed by
  * {@code of}, 1 to {@code max}, at most {@value #MAX_RECORDS}: one confirmation never covers more). PREVIEW, as {@link ActionContract}.
  *
  * @param name       the input's name, as the request writes it
@@ -75,6 +76,8 @@ public record ActionInput(String name, String type, boolean required, List<Strin
     public static final int MAX_INPUTS = 50;
 
     private static final Pattern NAME = Pattern.compile("^[a-z][a-z0-9_-]{0,63}$");
+    /** The shape of an upload handle: {@code u-} and at least 32 URL-safe characters (192 random bits and more). Opaque otherwise. */
+    public static final Pattern HANDLE = Pattern.compile("^u-[A-Za-z0-9_-]{32,64}$");
     private static final Pattern READ = Pattern.compile("^[a-z][a-z0-9_-]{0,63}(\\.[a-z][a-z0-9_-]{0,63}){1,3}$");
 
     public ActionInput {
@@ -279,7 +282,18 @@ public record ActionInput(String name, String type, boolean required, List<Strin
                 }
                 yield null;                                                   // each record is checked by recordProblems, addressed records[i].field
             }
-            case "file" -> "file inputs come with level 1.13";
+            case "file" -> {
+                List<?> handles = value instanceof List<?> l ? l : List.of(value);
+                if (handles.isEmpty() || handles.size() > 64) {
+                    yield "is a file (1 to 64 handles)";
+                }
+                for (Object h : handles) {
+                    if (!(h instanceof String s) || !HANDLE.matcher(s).matches()) {
+                        yield "is a file: the handle the upload answered";
+                    }
+                }
+                yield null;
+            }
             default -> "has an unknown type";
         };
     }

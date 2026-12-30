@@ -10,6 +10,14 @@
   page runs it in the browser (Drishti Elements' `drishti-python`, preview): `problems(folder, manifest)`, `source_problems` and
   `declaration_problems`. The console serves only the functions they accept, and `drishti.py module check|verify` says what a module folder
   breaks, both from this one home. The wheel's version is 1.3.0.
+- **Job, upload and notice contracts (preview, level 1.13).** `mode: job` is a handler action that takes long: it declares `timeout`
+  (refused without one), may say `changes`, `cancel` and `watch` (roles), `output` (a typed record; undeclared keys dropped), `result` and
+  `resources`, takes no `secret` and is never repeated; its handler reports through `preview.RunContext` (`runId`, `runAs`, `cancelled`,
+  `progress`, `step`, `log`), which `ActionHandler.Run` now extends. `mode: upload` has no target: `accept` (1 to 16 endings or media types,
+  each checked by content on the server: `ActionContract.SNIFFED`; "accept anything" does not exist), `max-bytes`, `max-files`, `scan`
+  (`none` or `required`) and `keep`. A `file` input takes the handle (or handles) an upload answered. `notices:` in `module.yaml` declares the
+  notice kinds a module may raise (`preview.NoticeContract`: id, title, typed fields, requires; JSON Schema `spec/module/notices.schema.json`).
+  `preview.UploadScan` is the scan hook a site may install.
 - **Service actions and published reads (preview).** An action contract has exactly one target: `form:` (a record edit, as before) or
   `handler:` (a service action: `preview.ActionHandler`, a bean of a capability or a Java module, with `check`, `summary`, `apply`). A handler
   action types its inputs (`input: {name: {type, required?, values?, values-from?, min?, max?, max-length?, of?, from?, doc?}}`,
