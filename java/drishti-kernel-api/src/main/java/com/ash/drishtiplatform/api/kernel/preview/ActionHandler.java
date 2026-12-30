@@ -1,0 +1,224 @@
+/*
+ * Project Drishti · Any data. Any domain. One grammar.
+ *
+ * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+ * All rights reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL.
+ *
+ * This file is the confidential and proprietary property of Ashutosh Sinha.
+ * Unauthorised copying, use, modification, distribution or disclosure of this
+ * file, via any medium, is strictly prohibited except with the express prior
+ * written permission of the copyright holder.
+ *
+ * See the LICENSE file in the root of this repository for the full terms.
+ */
+package com.ash.drishtiplatform.api.kernel.preview;
+
+import com.ash.drishtiplatform.api.kernel.security.Principal;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * A service action: what runs when a person confirms an action whose contract names this handler ({@code handler: <id>} in a module's
+ * {@code actions:}, {@link ActionContract}). The server's one action pipeline calls it; nothing else does. In order: the server resolves the
+ * action as offered to the person and reads the request against the declared inputs ({@link ActionInput}: names, types, limits); then
+ * {@link #check} as the person (every rule of the service, self-guards included); then {@link #summary}, the words the person confirms; then,
+ * after the confirmation (and the approvals, when the contract asks for them), {@link #check} again and {@link #apply}. When an approver decides,
+ * {@link #check} runs once more with the requester's rights as they are then.
+ *
+ * <p><b>Secrets.</b> A {@code secret} input reaches {@link #check} and {@link #apply} only; a handler never puts one in a problem, a summary, an
+ * outcome's words or output, a log line or an exception message. {@link Input#toString} names the inputs, never a value.
+ *
+ * <p>A handler is a bean of a capability or a Java module. It is offered only while a manifest declares an action naming it; a handler no
+ * manifest names is never called. PREVIEW, as {@link ActionContract}.
+ */
+public interface ActionHandler {
+
+    /** The handler's id, as an action's {@code handler:} names it: dotted lower-case words ({@code identity.users.set-roles}). */
+    String id();
+
+    /**
+     * Every rule of the service for this request, as the person: empty when the change may go ahead. Never changes anything.
+     *
+     * @param who   the person (the requester again when an approver decides)
+     * @param input the request's inputs, already read against the declaration
+     */
+    List<Problem> check(Principal who, Input input);
+
+    /**
+     * The words the person confirms, in plain text, naming the subject and the change ("Give alice the roles admin, analyst; remove viewer").
+     * Never a secret, never a stored value the person may not see.
+     */
+    String summary(Principal who, Input input);
+
+    /**
+     * Makes the change, as the person, after the confirmation (and the approvals). The server has called {@link #check} just before; the
+     * service's own rules still hold here (a rule that fails now answers {@link Outcome#refused}).
+     *
+     * @param run where a long action reports its steps ({@link Run#NONE} for a write)
+     */
+    Outcome apply(Principal who, Input input, Run run);
+
+    /** The record the request concerns, for the audit and the approvals queue ({@code alice}); null when it names none. */
+    default String entity(Input input) {
+        return null;
+    }
+
+    /**
+     * The approvals this site asks for, given the contract's: the contract's by default. A handler may lower it by a site setting it names in
+     * {@link #approvalSetting} (said in the start-up log and in each audit event); never raise it above two.
+     */
+    default int approval(int declared) {
+        return declared;
+    }
+
+    /** The site setting that lowered {@link #approval}, for the audit's words; null when the contract's approval holds. */
+    default String approvalSetting() {
+        return null;
+    }
+
+    /**
+     * One problem: the input it concerns ({@code username}, {@code changes[3].roles}) or null for the whole request, and the words (plain
+     * text; never a secret).
+     */
+    record Problem(String field, String message) {
+        public static Problem of(String field, String message) {
+            return new Problem(field, message);
+        }
+    }
+
+    /**
+     * What an {@link #apply} did: {@code done} with the words the person reads ("alice now has the roles admin, analyst") and, for a
+     * {@code compute} action, a typed output record; or refused with the problems (nothing changed).
+     */
+    record Outcome(boolean done, List<Problem> problems, String words, Map<String, Object> output) {
+        public Outcome {
+            problems = problems == null ? List.of() : List.copyOf(problems);
+            words = words == null ? "" : words;
+            output = output == null ? Map.of() : Collections.unmodifiableMap(new LinkedHashMap<>(output));
+        }
+
+        public static Outcome done(String words) {
+            return new Outcome(true, List.of(), words, Map.of());
+        }
+
+        public static Outcome done(String words, Map<String, Object> output) {
+            return new Outcome(true, List.of(), words, output);
+        }
+
+        public static Outcome refused(List<Problem> problems) {
+            return new Outcome(false, problems, "", Map.of());
+        }
+    }
+
+    /** Where a long action reports its steps (job mode, level 1.13). A write ignores it. */
+    interface Run {
+        /** A run that records nothing. */
+        Run NONE = (step, of, words) -> { };
+
+        /** Step {@code step} of {@code of}, in the handler's words (no row values). */
+        void step(int step, int of, String words);
+    }
+
+    /**
+     * A request's inputs, read against the declaration: only declared names, each of its declared type (text, Boolean, BigDecimal, a list of
+     * text, a record as a mapping, records as a list of mappings). {@link #toString} names the inputs given, never a value.
+     */
+    final class Input {
+        private final Map<String, Object> values;
+        private final Set<String> secrets;
+
+        /**
+         * @param values  the inputs by name (null values are left out)
+         * @param secrets the names of the {@code secret} inputs
+         */
+        public Input(Map<String, Object> values, Set<String> secrets) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            values.forEach((k, v) -> {
+                if (v != null) {
+                    m.put(k, v);
+                }
+            });
+            this.values = Collections.unmodifiableMap(m);
+            this.secrets = Set.copyOf(secrets);
+        }
+
+        /** Whether the request gives the input. */
+        public boolean has(String name) {
+            return values.containsKey(name);
+        }
+
+        /** The names given, in the request's order. */
+        public List<String> names() {
+            return List.copyOf(values.keySet());
+        }
+
+        /** The value, or null when not given. */
+        public Object get(String name) {
+            return values.get(name);
+        }
+
+        /** A text or secret input, or null. */
+        public String text(String name) {
+            return values.get(name) instanceof String s ? s : null;
+        }
+
+        /** A boolean input, or null. */
+        public Boolean bool(String name) {
+            return values.get(name) instanceof Boolean b ? b : null;
+        }
+
+        /** A list input (of text), or null. */
+        public List<String> list(String name) {
+            if (!(values.get(name) instanceof List<?> l)) {
+                return null;
+            }
+            List<String> out = new ArrayList<>();
+            l.forEach(o -> out.add(String.valueOf(o)));
+            return List.copyOf(out);
+        }
+
+        /** A records input, each record a mapping by field name, or null. */
+        public List<Map<String, Object>> records(String name) {
+            if (!(values.get(name) instanceof List<?> l)) {
+                return null;
+            }
+            List<Map<String, Object>> out = new ArrayList<>();
+            for (Object o : l) {
+                Map<String, Object> r = new LinkedHashMap<>();
+                if (o instanceof Map<?, ?> m) {
+                    m.forEach((k, v) -> r.put(String.valueOf(k), v));
+                }
+                out.add(Collections.unmodifiableMap(r));
+            }
+            return List.copyOf(out);
+        }
+
+        /** The names of the secret inputs. */
+        public Set<String> secrets() {
+            return secrets;
+        }
+
+        /** The same inputs without the secrets: what may be kept while a request waits, or shown in a dry run. */
+        public Input withoutSecrets() {
+            Map<String, Object> m = new LinkedHashMap<>(values);
+            secrets.forEach(m::remove);
+            return new Input(m, secrets);
+        }
+
+        /** The inputs that are not secret, as a mapping (what the approvals queue holds). */
+        public Map<String, Object> plain() {
+            return withoutSecrets().values;
+        }
+
+        @Override
+        public String toString() {
+            return "Input" + values.keySet();
+        }
+    }
+}
