@@ -34,13 +34,20 @@ import java.util.Set;
  * <p><b>Secrets.</b> A {@code secret} input reaches {@link #check} and {@link #apply} only; a handler never puts one in a problem, a summary, an
  * outcome's words or output, a log line or an exception message. {@link Input#toString} names the inputs, never a value.
  *
- * <p>A handler is a bean of a capability or a Java module. It is offered only while a manifest declares an action naming it; a handler no
+ * <p>A handler is a bean of a capability or a Java module. It is offered only while its own module's manifest declares an action naming it
+ * ({@link #owner}): another module's contract naming it is not offered, so no manifest re-publishes a handler with looser rules. A handler no
  * manifest names is never called. PREVIEW, as {@link ActionContract}.
  */
 public interface ActionHandler {
 
     /** The handler's id, as an action's {@code handler:} names it: dotted lower-case words ({@code identity.users.set-roles}). */
     String id();
+
+    /**
+     * The module whose manifest may name this handler ({@code core} for the kernel's own declarations). An action of any other module naming
+     * it is not offered. No default: a handler says whose it is.
+     */
+    String owner();
 
     /**
      * Every rule of the service for this request, as the person: empty when the change may go ahead. Never changes anything.
@@ -70,8 +77,18 @@ public interface ActionHandler {
     }
 
     /**
+     * Everyone the request changes (the {@link #entity} by default): none of them may approve it, and a request that names one of them while
+     * another request naming them waits is refused.
+     */
+    default List<String> subjects(Input input) {
+        String e = entity(input);
+        return e == null ? List.of() : List.of(e);
+    }
+
+    /**
      * The approvals this site asks for, given the contract's: the contract's by default. A handler may lower it by a site setting it names in
-     * {@link #approvalSetting} (said in the start-up log and in each audit event); never raise it above two.
+     * {@link #approvalSetting} (said in the start-up log and in each audit event); never raise it above two. A handler whose change needs four
+     * eyes by rule holds its own floor here (a contract's {@code approval: none} does not lower it).
      */
     default int approval(int declared) {
         return declared;
