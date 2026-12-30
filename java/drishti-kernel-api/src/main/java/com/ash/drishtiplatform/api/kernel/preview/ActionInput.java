@@ -75,7 +75,8 @@ public record ActionInput(String name, String type, boolean required, List<Strin
     /** The most inputs of one action, and fields of one record. */
     public static final int MAX_INPUTS = 50;
 
-    private static final Pattern NAME = Pattern.compile("^[a-z][a-z0-9_-]{0,63}$");
+    /** An input's name: snake_case, the names both the server and a Sutra's {@code with:} accept (no hyphen: a form field id has none). */
+    public static final Pattern NAME = Pattern.compile("^[a-z][a-z0-9_]{0,31}$");
     /** The shape of an upload handle: {@code u-} and at least 32 URL-safe characters (192 random bits and more). Opaque otherwise. */
     public static final Pattern HANDLE = Pattern.compile("^u-[A-Za-z0-9_-]{32,64}$");
     private static final Pattern READ = Pattern.compile("^[a-z][a-z0-9_-]{0,63}(\\.[a-z][a-z0-9_-]{0,63}){1,3}$");
@@ -112,7 +113,7 @@ public record ActionInput(String name, String type, boolean required, List<Strin
         for (Map.Entry<?, ?> e : m.entrySet()) {
             String name = String.valueOf(e.getKey()).strip();
             if (!NAME.matcher(name).matches()) {
-                throw new IllegalArgumentException(where + ": input name '" + name + "' is not lower case, digits, _ and -");
+                throw new IllegalArgumentException(where + ": input name '" + name + "' is not snake_case (lower case, digits and _, at most 32 characters)");
             }
             out.put(name, one(name, e.getValue(), where + " input " + name, top));
         }

@@ -176,6 +176,58 @@ class ActionContractTest {
         assertThatThrownBy(() -> ActionContract.listOf(List.of(list), "kernel")).hasMessageContaining("is a mapping");
     }
 
+    // ---------------------------------------------------------------------------------------------------- a value shown once
+
+    private static Map<String, Object> issue() {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("id", "kernel.tokens.issue");
+        m.put("title", "Make an API token");
+        m.put("handler", "kernel.tokens.issue");
+        m.put("input", new LinkedHashMap<>(Map.of("name", Map.of("type", "text", "required", true))));
+        m.put("confirm", "Make a token");
+        m.put("once", "The token's text");
+        return m;
+    }
+
+    @Test
+    void aValueShownOnceOnlyFromAnUnapprovedHandlerWrite() {
+        ActionContract a = ActionContract.listOf(List.of(issue()), "kernel").get(0);
+        assertThat(a.once()).isEqualTo("The token's text");
+        assertThat(a.showsOnce()).isTrue();
+        assertThat(ActionContract.listOf(List.of(setRoles()), "kernel").get(0).showsOnce()).isFalse();
+        for (String mode : List.of("job", "compute")) {
+            Map<String, Object> m = issue();
+            m.put("mode", mode);
+            if (mode.equals("job")) {
+                m.put("timeout", "1h");
+            }
+            assertThatThrownBy(() -> ActionContract.listOf(List.of(m), "kernel")).as(mode).hasMessageContaining("shown once comes only from a write");
+        }
+        Map<String, Object> upload = loadFile();
+        upload.put("once", "x");
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(upload), "kernel")).hasMessageContaining("an upload has no `once`");
+        Map<String, Object> form = explain();
+        form.put("once", "x");
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(form), "kernel")).hasMessageContaining("shown once comes only from a write");
+        Map<String, Object> approved = issue();
+        approved.put("approval", "one");
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(approved), "kernel")).hasMessageContaining("`approval: none`");
+        Map<String, Object> records = issue();
+        records.put("input", Map.of("changes", Map.of("type", "records", "max", 10, "of", Map.of("username", Map.of("type", "text")))));
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(records), "kernel")).hasMessageContaining("`records` input shows no value once");
+        for (Object label : java.util.Arrays.asList("", " ", "x".repeat(81), null)) {
+            Map<String, Object> m = issue();
+            m.put("once", label);
+            assertThatThrownBy(() -> ActionContract.listOf(List.of(m), "kernel")).as(String.valueOf(label)).hasMessageContaining("1 to 80 characters");
+        }
+        Map<String, Object> kebab = issue();
+        kebab.put("input", Map.of("display-name", Map.of("type", "text")));
+        assertThatThrownBy(() -> ActionContract.listOf(List.of(kebab), "kernel")).as("a Sutra's with: takes no hyphen").hasMessageContaining("snake_case");
+        Map<String, Object> snake = issue();
+        snake.put("input", Map.of("display_name", Map.of("type", "text")));
+        assertThat(ActionContract.listOf(List.of(snake), "kernel").get(0).input()).containsExactly("display_name");
+    }
+
     // ---------------------------------------------------------------------------------------------------- level 1.13: job and upload
 
     private static Map<String, Object> loadRun() {

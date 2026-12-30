@@ -33,7 +33,7 @@
                        "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$" },
                        "description": "With form: the form's field ids the action takes; the types, limits and options are the form's" },
                      { "type": "object", "minProperties": 1, "maxProperties": 50,
-                       "propertyNames": { "pattern": "^[a-z][a-z0-9_-]{0,63}$" },
+                       "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,31}$" },
                        "additionalProperties": { "$ref": "#/$defs/input" },
                        "description": "With handler: the typed inputs by name" } ] },
         "requires": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$" },
@@ -63,7 +63,9 @@
         "max-bytes": { "type": "integer", "minimum": 1, "description": "upload: the most bytes of one file; the site ceiling drishti.sources.max-file-mb cuts it" },
         "max-files": { "type": "integer", "minimum": 1, "maximum": 64, "default": 1, "description": "upload: how many files one field holds" },
         "scan": { "enum": ["none", "required"], "default": "none", "description": "upload: required refuses every upload on a server with no scanner installed" },
-        "keep": { "type": "string", "pattern": "^[1-9][0-9]{0,6}(s|m|h|d)$", "description": "upload (required): how long the bytes and the handle live unless an action uses them first" }
+        "keep": { "type": "string", "pattern": "^[1-9][0-9]{0,6}(s|m|h|d)$", "description": "upload (required): how long the bytes and the handle live unless an action uses them first" },
+        "once": { "type": "string", "minLength": 1, "maxLength": 80,
+                  "description": "The label of a value the action shows the person exactly once (a new API token's text): only with mode write, a handler and approval none, and no records input. The value comes back once in the confirmed submit answer as once: {label, value} and is kept nowhere" }
       }
     },
     "roles": { "oneOf": [ { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$" },

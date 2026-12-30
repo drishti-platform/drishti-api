@@ -62,6 +62,9 @@ import java.util.regex.Pattern;
  * @param approveRequires the roles of which an approver must hold one ({@code approve-requires}; the action's {@code requires} when absent)
  * @param job      a {@code job} action's run keys ({@link Job}: timeout, changes, cancel, watch, output, result, resources); null for any other mode
  * @param upload   an {@code upload} action's keys ({@link Upload}: accept, max-bytes, max-files, scan, keep); null for any other mode
+ * @param once     the label of a value the action shows the person exactly once ({@code once:}, plain text 1 to 80 characters: a new API
+ *                 token's text); null when it shows none. Only with {@code mode: write}, a {@code handler:} target, {@code approval: none} and
+ *                 no {@code records} input; any other combination is refused at load
  *
  * <p>A service action (the KV-D1 design, D1-2 to D1-7):
  * <pre>
@@ -90,12 +93,12 @@ import java.util.regex.Pattern;
  */
 public record ActionContract(String id, String title, String about, String kind, String sutra, String panel, List<String> input,
         List<String> requires, String confirm, int approval, String audit, String mode, String handler, Map<String, ActionInput> inputs,
-        List<String> approveRequires, Job job, Upload upload) {
+        List<String> approveRequires, Job job, Upload upload, String once) {
 
     /** The keys of one action, as {@code module.yaml} writes them. */
     public static final Set<String> KEYS = Set.of("id", "title", "about", "kind", "form", "handler", "mode", "input", "requires", "approve-requires",
             "confirm", "approval", "audit", "timeout", "changes", "cancel", "watch", "output", "result", "resources", "accept", "max-bytes",
-            "max-files", "scan", "keep");
+            "max-files", "scan", "keep", "once");
     /** The keys only a {@code job} takes. */
     public static final Set<String> JOB_KEYS = Set.of("timeout", "changes", "cancel", "watch", "output", "result", "resources");
     /** The keys only an {@code upload} takes. */
@@ -123,6 +126,8 @@ public record ActionContract(String id, String title, String about, String kind,
     public static final Set<String> OUTPUT_TYPES = Set.of("text", "integer", "number", "boolean", "date", "timestamp", "list");
     /** The approval words, by count. */
     public static final List<String> APPROVALS = List.of("none", "one", "two");
+    /** The most characters of a {@code once} label. */
+    public static final int ONCE_MAX = 80;
     /** The most fields an action takes. */
     public static final int MAX_INPUT = 50;
 
@@ -146,13 +151,25 @@ public record ActionContract(String id, String title, String about, String kind,
     /** A form action, as the first actions were declared: mode {@code write}, no handler, the approvers those who may use it. */
     public ActionContract(String id, String title, String about, String kind, String sutra, String panel, List<String> input, List<String> requires,
             String confirm, int approval, String audit) {
-        this(id, title, about, kind, sutra, panel, input, requires, confirm, approval, audit, "write", null, Map.of(), List.of(), null, null);
+        this(id, title, about, kind, sutra, panel, input, requires, confirm, approval, audit, "write", null, Map.of(), List.of(), null, null, null);
     }
 
     /** A form, write or compute action as level 1.12 declared them (no job or upload keys). */
     public ActionContract(String id, String title, String about, String kind, String sutra, String panel, List<String> input, List<String> requires,
             String confirm, int approval, String audit, String mode, String handler, Map<String, ActionInput> inputs, List<String> approveRequires) {
-        this(id, title, about, kind, sutra, panel, input, requires, confirm, approval, audit, mode, handler, inputs, approveRequires, null, null);
+        this(id, title, about, kind, sutra, panel, input, requires, confirm, approval, audit, mode, handler, inputs, approveRequires, null, null, null);
+    }
+
+    /** Any action that shows no value once (level 1.13 before {@code once:}). */
+    public ActionContract(String id, String title, String about, String kind, String sutra, String panel, List<String> input, List<String> requires,
+            String confirm, int approval, String audit, String mode, String handler, Map<String, ActionInput> inputs, List<String> approveRequires,
+            Job job, Upload upload) {
+        this(id, title, about, kind, sutra, panel, input, requires, confirm, approval, audit, mode, handler, inputs, approveRequires, job, upload, null);
+    }
+
+    /** Whether the action shows a value once ({@code once:}). */
+    public boolean showsOnce() {
+        return once != null;
     }
 
     /**
@@ -303,6 +320,17 @@ public record ActionContract(String id, String title, String about, String kind,
         if (mode.equals("upload")) {
             return upload(m, id, at, title, about, requires, approval, audit);
         }
+        String once = null;
+        if (m.containsKey("once")) {
+            once = m.get("once") == null ? "" : String.valueOf(m.get("once")).strip();
+            if (once.isEmpty() || once.length() > ONCE_MAX || once.chars().anyMatch(Character::isISOControl)) {
+                throw new IllegalArgumentException(at + ": `once` is the label of the value shown once, plain text of 1 to " + ONCE_MAX + " characters");
+            }
+            if (!mode.equals("write") || !m.containsKey("handler") || approval > 0) {
+                throw new IllegalArgumentException(at + ": a value shown once comes only from a write with a `handler` and `approval: none` "
+                        + "(a job, a compute, a form or a waiting request would never show it, or would have to keep it)");
+            }
+        }
         boolean byForm = m.containsKey("form");
         if (byForm == m.containsKey("handler")) {
             throw new IllegalArgumentException(at + ": an action has exactly one target: `form` (a record edit) or `handler` (a service action)");
@@ -347,8 +375,11 @@ public record ActionContract(String id, String title, String about, String kind,
                 throw new IllegalArgumentException(at + ": a job that changes nothing (changes: false) asks for no approval");
             }
         }
+        if (once != null && inputs.values().stream().anyMatch(i -> i.type().equals("records"))) {
+            throw new IllegalArgumentException(at + ": an action with a `records` input shows no value once");
+        }
         return new ActionContract(id, title, about, kind, null, null, List.copyOf(inputs.keySet()), requires, confirm, approval, audit, mode, handler,
-                inputs, approvers, job, null);
+                inputs, approvers, job, null, once);
     }
 
     private static Job job(Map<?, ?> m, String at) {
@@ -388,7 +419,7 @@ public record ActionContract(String id, String title, String about, String kind,
     }
 
     private static ActionContract upload(Map<?, ?> m, String id, String at, String title, String about, List<String> requires, int approval, String audit) {
-        for (String k : List.of("form", "handler", "input", "approve-requires", "kind")) {
+        for (String k : List.of("form", "handler", "input", "approve-requires", "kind", "once")) {
             if (m.containsKey(k)) {
                 throw new IllegalArgumentException(at + ": an upload has no `" + k + "`: it keeps the bytes and answers a handle that another action's file input names");
             }

@@ -126,9 +126,12 @@ public interface ActionHandler {
         }
 
         /**
-         * Done, with a secret the person sees exactly once ({@code once}): a new API token's text. The server hands it to the person's host in
-         * the submit answer only, outside the form answer and the changes; it is never written to a log, the audit, a draft, page or application
-         * state, an event or a model, and it is not kept: asked again, it is gone. A {@code job} or {@code compute} outcome carries none.
+         * Done, with a secret the person sees exactly once ({@code once}): a new API token's text. Only for a contract that declares
+         * {@code once:} (a write with a handler and no approval, {@link ActionContract#once()}). The server hands it to the person's host in the
+         * confirmed submit answer only, as {@code once: {label, value}} beside the form answer and the changes; it is never written to a log, the
+         * audit, a draft, page or application state, an event or a model, and it is not kept: a lost answer means the value was never seen. A
+         * value answered for a contract that does not declare {@code once:} (or by a job, a compute or an approved request) is dropped, and the
+         * log and the audit say so by the action's name.
          */
         public static Outcome shownOnce(String words, String once) {
             return new Outcome(true, List.of(), words, Map.of(), once);

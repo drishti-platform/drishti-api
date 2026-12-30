@@ -15,6 +15,9 @@
   `ACT-429` or `ACT-503`); the host gives each started module its own, bound to its id, as a bean of its context; `Notices.NONE` refuses.
   `ActionHandler.Outcome` carries `once`, a value shown to the person once (`Outcome.shownOnce(words, value)`: a new API token's text), never
   in its words, its output or `toString()`. The surface file now lists the whole preview package.
+- **`once:` on an action contract; input names are snake_case.** A contract declares the value it shows once (`once: <label>`, 1 to 80
+  characters), only on a write with a `handler`, `approval: none` and no `records` input; anything else is refused at load. An input's
+  name is `^[a-z][a-z0-9_]{0,31}$` (no hyphen: a Sutra's `with:` and a form field id take none); `actions.schema.json` says the same.
 - **Job, upload and notice contracts (preview, level 1.13).** `mode: job` is a handler action that takes long: it declares `timeout`
   (refused without one), may say `changes`, `cancel` and `watch` (roles), `output` (a typed record; undeclared keys dropped), `result` and
   `resources`, takes no `secret` and is never repeated; its handler reports through `preview.RunContext` (`runId`, `runAs`, `cancelled`,
