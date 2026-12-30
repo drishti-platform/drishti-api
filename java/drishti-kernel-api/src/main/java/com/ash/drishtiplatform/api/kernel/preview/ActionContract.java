@@ -66,7 +66,7 @@ import java.util.regex.Pattern;
  *                 token's text); null when it shows none. Only with {@code mode: write}, a {@code handler:} target, {@code approval: none} and
  *                 no {@code records} input; any other combination is refused at load
  *
- * <p>A service action (the KV-D1 design, D1-2 to D1-7):
+ * <p>A service action:
  * <pre>
  *   - id: kernel.users.set-roles
  *     title: Change a user's roles
@@ -78,7 +78,7 @@ import java.util.regex.Pattern;
  * </pre>
  * A handler action with a {@code secret} input asks for no approval (a waiting request would have to keep it).
  *
- * <p>Level 1.13 (KV-D1 D1-10, D1-11, amended by KG-2): a {@code job} is a handler action that takes long; its start answers a run id, its
+ * <p>Level 1.13: a {@code job} is a handler action that takes long; its start answers a run id, its
  * progress is the read {@code kernel.job-runs}, it declares a {@code timeout} (refused without one), takes no {@code secret} (a queue would hold
  * it) and is never repeated. An {@code upload} has no target: the server keeps the bytes for {@code keep} and answers a handle that a
  * {@code file} input of another action names ({@code from:}); every ending of {@code accept} has a content sniffer on the server
@@ -106,7 +106,7 @@ public record ActionContract(String id, String title, String about, String kind,
     /** The modes (level 1.13 serves all four). */
     public static final List<String> MODES = List.of("write", "compute", "job", "upload");
     /**
-     * The file endings the server sniffs by content (an {@code accept} ending outside this list is refused at load: KG-2 fix 8). The server's
+     * The file endings the server sniffs by content (an {@code accept} ending outside this list is refused at load). The server's
      * sniffer table holds exactly these (a test of the server compares the two).
      */
     public static final List<String> SNIFFED = List.of(".csv", ".tsv", ".txt", ".json", ".jsonl", ".ndjson", ".parquet", ".gz", ".zip", ".xlsx",
@@ -120,7 +120,7 @@ public record ActionContract(String id, String title, String about, String kind,
     /** The most entries of an {@code accept} list, and files of one upload field. */
     public static final int MAX_ACCEPT = 16;
     public static final int MAX_FILES = 64;
-    /** The resource classes a job may name (the budgets of the Jobs design; S16 admits by person and contract only). */
+    /** The resource classes a job may name (the budgets of the Jobs design; the server admits by person and contract only for now). */
     public static final List<String> RESOURCES = List.of("light", "io", "heavy", "worker");
     /** The types of a job's {@code output:} record. */
     public static final Set<String> OUTPUT_TYPES = Set.of("text", "integer", "number", "boolean", "date", "timestamp", "list");

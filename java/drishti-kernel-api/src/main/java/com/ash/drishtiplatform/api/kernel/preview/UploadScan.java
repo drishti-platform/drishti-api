@@ -19,7 +19,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 
 /**
- * The scan hook of the upload door (KV-D1 D1-11, KG-2 fix 9): a site installs at most one scanner as a bean of this type. It runs on the
+ * The scan hook of the upload door: a site installs at most one scanner as a bean of this type. It runs on the
  * stored bytes before a handle exists, within a time limit; a scanner error or timeout refuses the upload ({@code ACT-415}) and the bytes are
  * deleted at once. An upload contract with {@code scan: required} on a server without a scanner refuses every upload. The audit names the
  * scanner ({@link #id}) and its verdict, never a byte. No scanner ships with Drishti. PREVIEW.

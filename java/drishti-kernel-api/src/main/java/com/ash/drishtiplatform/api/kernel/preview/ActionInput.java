@@ -66,7 +66,7 @@ public record ActionInput(String name, String type, boolean required, List<Strin
     public static final Set<String> FIELD_TYPES = Set.of("text", "integer", "number", "boolean", "date", "list");
     /** The keys of one input. */
     public static final Set<String> KEYS = Set.of("type", "required", "values", "values-from", "min", "max", "max-length", "of", "from", "doc");
-    /** The most records one request carries, and so one confirmation covers (owner decision: bulk at most 200 per confirmation). */
+    /** The most records one request carries, and so one confirmation covers (a bulk change covers at most 200 records per confirmation). */
     public static final int MAX_RECORDS = 200;
     /** The most characters of a text when the input says no {@code max-length}. */
     public static final int TEXT_MAX = 4000;

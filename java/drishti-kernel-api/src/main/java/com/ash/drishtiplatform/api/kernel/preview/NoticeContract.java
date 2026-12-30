@@ -25,7 +25,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * One notice kind a module may raise ({@code notices:} in its {@code module.yaml}; KV-D1 D1-12, amended by KG-2 fixes 13 and 14). The inbox is
+ * One notice kind a module may raise ({@code notices:} in its {@code module.yaml}). The inbox is
  * the one store: a raised notice is one inbox row of the person it is for, read as the live table {@code kernel.notices} and marked read through
  * {@code kernel.notices.mark-read}. A module raises only its own kinds; the person must hold one of {@link #requires} when it is raised and
  * again when it is read. Fields hold keys and small facts of the declared types, never a row value or a masked column. PREVIEW.
