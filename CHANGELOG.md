@@ -3,6 +3,8 @@
 
 ## 1.3.0 (unreleased)
 
+- **A new module is built for Drishti Elements 5.1.** The module archetype writes `elements: ">=5.1 <6"`, the range of the Elements
+  Drishti vendors.
 - **The review rules of a browser function in the SDK.** `drishti_sdk._browser_python` (standard library only; internal to the framework's
   console and tools, outside the API 1.0 promise) holds the rules a module's `browser.python` declaration and its `.py` file must meet before a
   page runs it in the browser (Drishti Elements' `drishti-python`, preview): `problems(folder, manifest)`, `source_problems` and
