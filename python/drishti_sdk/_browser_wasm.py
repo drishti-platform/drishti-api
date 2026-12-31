@@ -584,6 +584,9 @@ def pack_step(folder, manifest, target_dir, *, write: bool = True, require_verif
         return False, bad
     lines, ok = [], True
     rust = manifest.get("rust") or {}
+    if rust and (folder / rust["crate"] / "target").exists():
+        return False, [f"{rust['crate']}/target is a build folder inside the module: remove it (the packer would carry it); the step builds "
+                       "in a folder of its own"]
     cargo = cargo if cargo is not None else shutil.which("cargo")
     for row in rows:
         name, data = row["file"], (folder / row["file"]).read_bytes()

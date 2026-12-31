@@ -248,6 +248,15 @@ def test_no_toolchain_packs_the_committed_file_but_never_for_a_release(tmp_path)
     assert not ok and "a release needs it verified: install Rust 1.98.1 with the target wasm32-unknown-unknown" in lines[-1]
 
 
+def test_a_build_folder_inside_the_crate_stops_the_step(tmp_path):
+    folder = _module(tmp_path, MANIFEST)
+    _crate(folder)
+    (folder / "rust" / "target").mkdir()
+    ok, lines = W.pack_step(folder, RUST_MANIFEST, tmp_path / "target", cargo="")
+    assert not ok and lines == ["rust/target is a build folder inside the module: remove it (the packer would carry it); the step builds "
+                                "in a folder of its own"]
+
+
 def test_a_module_without_browser_kernels_is_left_alone(tmp_path):
     assert W.pack_step(tmp_path, {"id": "plain", "engines": {"python": []}}, tmp_path / "t") == (True, [])
 
