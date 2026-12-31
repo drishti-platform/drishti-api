@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:drishti:module:1:apps",
+  "title": "apps: in a module manifest (module.yaml)",
+  "description": "The promoted applications a module ships: each the name of an application approved by two people on a Drishti server and exported with its lock and review record into the folder apps/<name>/ of the module (the application document <name>.app.yaml, pages/, tests/, app.lock, review.json and, for code panels, bundles/<sha-256>.js). The module is packed by the one module packager and installed by the normal module release path; the server serves each application with the AI layer off and refuses one whose lock no longer matches the installed contracts. Copyright (c) 2026 Ashutosh Sinha. All rights reserved.",
+  "type": "array",
+  "uniqueItems": true,
+  "maxItems": 64,
+  "items": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9-]{1,63}$",
+    "description": "The application's name: its folder apps/<name>/ and the app: of its document"
+  }
+}
