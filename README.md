@@ -49,6 +49,15 @@ Build order: tools, Rachana, Lake, **drishti-api**, then the framework (`mvnw` i
 | call a running Drishti from a script or notebook | the Python client below |
 
 
+## Version 1.3.0
+
+Drishti API 1.3.0 is the API of Drishti s15 (framework 2.9.11.i15), built with Rachana 1.12.0, Drishti Math 0.4.0 and Drishti Tools 1.3.1. For a module author:
+
+- A new module from the archetype is built for Drishti Elements 5.1 (`elements: ">=5.1 <6"`).
+- `module.yaml` can declare **actions** (the named changes a module offers to screens and generated applications, with roles, approval and audit) and
+  ship approved **applications** (`apps:`). Schemas: `spec/module/`. Both are previews, outside the 1.x promise.
+- The HTTP surface lists the person's ticket for Drishti Events and the administrator's Events health line.
+
 ## API 1.0: what is promised
 
 API 1.0 is three surfaces, each pinned by a file a test keeps equal to the code:
