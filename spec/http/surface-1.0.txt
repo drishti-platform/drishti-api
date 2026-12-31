@@ -176,6 +176,7 @@ GET /api/v1/admin/modules/access  preview
 DELETE /api/v1/admin/modules/activation/{user}  preview
 POST /api/v1/admin/modules/add  preview
 GET /api/v1/admin/modules/available  preview
+GET /api/v1/admin/modules/doors  preview
 POST /api/v1/admin/modules/remove  preview
 GET /api/v1/admin/modules/status  preview
 GET /api/v1/admin/modules/{id}/settings  preview
@@ -519,11 +520,14 @@ DELETE /api/v1/me/workspaces/{name}/share  preview
 GET /api/v1/me/workspaces/{name}/share  preview
 PUT /api/v1/me/workspaces/{name}/share  preview
 GET /api/v1/modules  preview
+GET /api/v1/modules/doors  preview
+GET /api/v1/modules/doors/open  preview
 PUT /api/v1/modules/mine/{id}  preview
 POST /api/v1/modules/needs  preview
 GET /api/v1/modules/route  preview
 POST /api/v1/modules/word  preview
 GET /api/v1/modules/{id}/commands  preview
+GET /api/v1/modules/{id}/first-use  preview
 GET /api/v1/net/access  preview
 PUT /api/v1/net/access  preview
 GET /api/v1/net/capabilities  preview
