@@ -1,0 +1,91 @@
+/*
+ * Project Drishti · Any data. Any domain. One grammar.
+ *
+ * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+ * All rights reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL.
+ *
+ * This file is the confidential and proprietary property of Ashutosh Sinha.
+ * Unauthorised copying, use, modification, distribution or disclosure of this
+ * file, via any medium, is strictly prohibited except with the express prior
+ * written permission of the copyright holder.
+ *
+ * See the LICENSE file in the root of this repository for the full terms.
+ */
+package com.ash.drishtiplatform.api.kernel.preview;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.time.Duration;
+import java.time.ZoneId;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+
+/** The scheduled-job contract: defaults, refusals in words, and the schedule record's rules. */
+@Tag("kernel")
+class JobDefinitionTest {
+
+    @Test
+    void aJobWithOnlyItsTargetTakesTheDefaults() {
+        JobDefinition d = JobDefinition.of("banking/var-prewarm", "Warm the VaR window",
+                JobSchedule.cron("0 30 2 * * *", ZoneId.of("America/New_York")), JobDefinition.Target.engine("market-risk", "prewarm-index"));
+        assertThat(d.module()).isEqualTo("banking");
+        assertThat(d.where()).isEqualTo(JobDefinition.Where.CLUSTER_ONCE);
+        assertThat(d.concurrency()).isEqualTo(JobDefinition.Concurrency.SKIP_SELF);
+        assertThat(d.resources()).isEqualTo(JobDefinition.Resources.LIGHT);
+        assertThat(d.misfire()).isEqualTo(JobDefinition.Misfire.SKIP);
+        assertThat(d.retries()).isEqualTo(JobDefinition.Retries.NONE);
+        assertThat(d.timeout()).isNull();
+        assertThat(d.runAs()).isEqualTo("system");
+        assertThat(d.enabled()).isTrue();
+        assertThat(d.onDisable()).isEqualTo(JobDefinition.OnDisable.FINISH);
+        assertThat(d.when().timed()).isTrue();
+    }
+
+    @Test
+    void theCopyMethodsChangeOneFieldEach() {
+        JobDefinition d = JobDefinition.of("host/data-feeds", null, JobSchedule.every(Duration.ofSeconds(60)), JobDefinition.Target.host("feeds"))
+                .where(JobDefinition.Where.EVERY_NODE).concurrency(new JobDefinition.Concurrency(JobDefinition.Overlap.SKIP, "feeds", 4))
+                .resources(JobDefinition.Resources.IO).alsoOn(List.of("load-ready:trades")).timeout(Duration.ofMinutes(5))
+                .misfire(JobDefinition.Misfire.RUN_ONCE, Duration.ofHours(6));
+        assertThat(d.title()).isEqualTo("host/data-feeds");
+        assertThat(d.where()).isEqualTo(JobDefinition.Where.EVERY_NODE);
+        assertThat(d.concurrency().max()).isEqualTo(4);
+        assertThat(d.alsoOn()).containsExactly("load-ready:trades");
+        assertThat(d.grace()).isEqualTo(Duration.ofHours(6));
+        assertThat(d.resources()).isEqualTo(JobDefinition.Resources.IO);
+    }
+
+    @Test
+    void mistakesAreRefusedInWords() {
+        JobDefinition.Target t = JobDefinition.Target.host("purge");
+        assertThatThrownBy(() -> JobDefinition.of("no-slash", null, null, t)).hasMessageContaining("<module>/<job>");
+        assertThatThrownBy(() -> JobDefinition.of("Banking/X", null, null, t)).hasMessageContaining("lower case");
+        assertThatThrownBy(() -> new JobDefinition.Target("shell", "rm", null, Map.of())).hasMessageContaining("engine, feed, host or command");
+        assertThatThrownBy(() -> new JobDefinition.Target("engine", "market-risk", null, Map.of())).hasMessageContaining("names an ask");
+        assertThatThrownBy(() -> new JobDefinition.Target("host", "purge", "x", Map.of())).hasMessageContaining("only an engine target");
+        assertThatThrownBy(() -> new JobDefinition.Concurrency(JobDefinition.Overlap.SKIP, "g", 0)).hasMessageContaining("at least 1");
+        assertThatThrownBy(() -> new JobDefinition.Retries(11, Duration.ofMinutes(1), 2)).hasMessageContaining("0 to 10");
+        assertThatThrownBy(() -> JobDefinition.of("a/b", null, null, t).timeout(Duration.ZERO)).hasMessageContaining("longer than zero");
+    }
+
+    @Test
+    void aScheduleIsCronOrEveryNeverBoth() {
+        assertThatThrownBy(() -> new JobSchedule("hourly", null, Duration.ofMinutes(1), null, null)).hasMessageContaining("not both");
+        assertThatThrownBy(() -> JobSchedule.every(Duration.ZERO)).hasMessageContaining("longer than zero");
+        assertThatThrownBy(() -> new JobSchedule("daily 07:00", null, null, "weekends", null)).hasMessageContaining("business or nothing");
+        assertThat(JobSchedule.none().timed()).isFalse();
+        assertThat(new JobSchedule("  ", null, null, " ", null)).isEqualTo(JobSchedule.none());
+    }
+
+    @Test
+    void aResultIsOneOfFourStates() {
+        assertThat(JobResult.ok("3 files", 120).rows()).isEqualTo(120);
+        assertThat(JobResult.refused("the module is off").state()).isEqualTo("refused");
+        assertThatThrownBy(() -> new JobResult("done", "", 0, null)).hasMessageContaining("ok, skipped, failed or refused");
+    }
+}
