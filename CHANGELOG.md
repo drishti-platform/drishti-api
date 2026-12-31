@@ -3,6 +3,11 @@
 
 ## 1.3.0 (unreleased)
 
+- **The review rules of a browser function in the SDK.** `drishti_sdk._browser_python` (standard library only; internal to the framework's
+  console and tools, outside the API 1.0 promise) holds the rules a module's `browser.python` declaration and its `.py` file must meet before a
+  page runs it in the browser (Drishti Elements' `drishti-python`, preview): `problems(folder, manifest)`, `source_problems` and
+  `declaration_problems`. The console serves only the functions they accept, and `drishti.py module check|verify` says what a module folder
+  breaks, both from this one home. The wheel's version is 1.3.0.
 - **Action contracts in a module manifest.** `actions:` in `module.yaml` declares the named changes a module offers to screens and generated
   applications: `{id, title, about, kind, form: <sutra>#<panel>, input: [field ids], requires: [roles], confirm, approval: none|one|two, audit}`.
   The JSON Schema is `spec/module/actions.schema.json`; the kernel API reads it with `preview.ActionContract.listOf` (a preview type: outside the
