@@ -27,7 +27,7 @@ How to extend Drishti. Everything here is a contract or a kit; the framework imp
 | `java/drishti-api` (artefact `drishti-plugin-api`) | the plugin and connector SPI and the shared types it uses (`SourcePlugin`, `EntityRef`, errors, lifecycle, resolution, pools); also `Extensions` and `NumberText`, the two helpers the module API needs | `com.ash.drishtiplatform.framework:drishti-api` |
 | `java/engine-*` | the engine API, its kit (TCK), the reference host the kit runs on, the command line and the sample | `com.ash.drishtiplatform.api.engine:*` |
 | `python/` | the Python client: `drishti_client.py` (REST) and `drishti_flight.py` (Arrow Flight), one file each; the Python SDK `drishti_sdk/` (settings, version; frozen names in `surface.txt`); package metadata in `pyproject.toml` (`drishti-client`) | |
-| `spec/` | the engine specification (`spec/1`), the published HTTP surface (`spec/http/surface-1.0.txt`) and the module manifest's `actions:` and `apps:` schemas (`spec/module/actions.schema.json`, `spec/module/apps.schema.json`) | |
+| `spec/` | the engine specification (`spec/1`), the published HTTP surface (`spec/http/surface-1.0.txt`) and the module manifest's `actions:`, `reads:` and `apps:` schemas (`spec/module/actions.schema.json`, `spec/module/reads.schema.json`, `spec/module/apps.schema.json`) | |
 
 Install the Python client only if you want it: `pip install ./python` (add `[flight]` for Arrow Flight, `[pandas]` for `to_pandas`). Drishti never installs it.
 
@@ -58,7 +58,8 @@ API 1.0 is three surfaces, each pinned by a file a test keeps equal to the code:
 | Java: the plugin SPI, the module API, the Analytics API and the engine API | `drishti-api-surface.txt`, `kernel-api-surface.txt` (and `-1.0`), `analytics-api-surface.txt`, each engine module's `api-surface.txt` | `ApiSurfaceTest` of each module |
 | Python: the distribution `drishti-client` (one wheel), `drishti_sdk.settings`, `drishti_sdk.version`, and `DrishtiError` and `entity_path` of `drishti_sdk.client` | `python/drishti_sdk/surface.txt` | `python/tests/test_sdk_surface.py` |
 | HTTP: every route under `/api/v1` with its stability | `spec/http/surface-1.0.txt` ([spec/http/README.md](spec/http/README.md)) | the framework's `HttpSurfaceGuardTest` |
-| a module's action contracts (`actions:` in `module.yaml`) | `spec/module/actions.schema.json`, read by `preview.ActionContract` (preview) | `ActionContractTest` |
+| a module's action contracts (`actions:` in `module.yaml`; `form:` or `handler:` targets) | `spec/module/actions.schema.json`, read by `preview.ActionContract`, `preview.ActionInput`; handlers implement `preview.ActionHandler` (preview) | `ActionContractTest`, `ActionInputTest` |
+| a module's published reads (`reads:` in `module.yaml`) | `spec/module/reads.schema.json`, read by `preview.ReadContract`; providers implement `preview.ReadProvider` (preview) | `ReadContractTest` |
 | a module's promoted applications (`apps:` in `module.yaml`) | `spec/module/apps.schema.json` (names only; the server reads the folders) | the server's module verifier tests |
 
 Within 1.x a name or route of the promise is never removed or changed; a minor release only adds. **Outside the promise:** the `…preview`
