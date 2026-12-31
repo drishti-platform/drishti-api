@@ -10,6 +10,30 @@
   page runs it in the browser (Drishti Elements' `drishti-python`, preview): `problems(folder, manifest)`, `source_problems` and
   `declaration_problems`. The console serves only the functions they accept, and `drishti.py module check|verify` says what a module folder
   breaks, both from this one home. The wheel's version is 1.3.0.
+- **Notices for Java modules, a value shown once (preview).** `preview.Notices` raises a notice kind the module's manifest declares
+  (`raise(kind, to, fields)`, the notice's number or empty when the person turned the kind off; refused with `ACT-403`, `ACT-404`, `ACT-422`,
+  `ACT-429` or `ACT-503`); the host gives each started module its own, bound to its id, as a bean of its context; `Notices.NONE` refuses.
+  `ActionHandler.Outcome` carries `once`, a value shown to the person once (`Outcome.shownOnce(words, value)`: a new API token's text), never
+  in its words, its output or `toString()`. The surface file now lists the whole preview package.
+- **`once:` on an action contract; input names are snake_case.** A contract declares the value it shows once (`once: <label>`, 1 to 80
+  characters), only on a write with a `handler`, `approval: none` and no `records` input; anything else is refused at load. An input's
+  name is `^[a-z][a-z0-9_]{0,31}$` (no hyphen: a Sutra's `with:` and a form field id take none); `actions.schema.json` says the same.
+- **Job, upload and notice contracts (preview, level 1.13).** `mode: job` is a handler action that takes long: it declares `timeout`
+  (refused without one), may say `changes`, `cancel` and `watch` (roles), `output` (a typed record; undeclared keys dropped), `result` and
+  `resources`, takes no `secret` and is never repeated; its handler reports through `preview.RunContext` (`runId`, `runAs`, `cancelled`,
+  `progress`, `step`, `log`), which `ActionHandler.Run` now extends. `mode: upload` has no target: `accept` (1 to 16 endings or media types,
+  each checked by content on the server: `ActionContract.SNIFFED`; "accept anything" does not exist), `max-bytes`, `max-files`, `scan`
+  (`none` or `required`) and `keep`. A `file` input takes the handle (or handles) an upload answered. `notices:` in `module.yaml` declares the
+  notice kinds a module may raise (`preview.NoticeContract`: id, title, typed fields, requires; JSON Schema `spec/module/notices.schema.json`).
+  `preview.UploadScan` is the scan hook a site may install.
+- **Service actions and published reads (preview).** An action contract has exactly one target: `form:` (a record edit, as before) or
+  `handler:` (a service action: `preview.ActionHandler`, a bean of a capability or a Java module, with `check`, `summary`, `apply`). A handler
+  action types its inputs (`input: {name: {type, required?, values?, values-from?, min?, max?, max-length?, of?, from?, doc?}}`,
+  `preview.ActionInput`): `text`, `integer`, `number`, `boolean`, `date`, `list`, `record`, and `secret` (never logged, audited, shown, kept or
+  given to a model; an action with one asks for no approval), `file` (level 1.13) and `records` (at most 200 per confirmation). New keys: `mode`
+  (`write`, `compute`; `job` and `upload` are refused until level 1.13), `approve-requires`. `reads:` in `module.yaml` declares tables whose rows
+  come from a service (`preview.ReadContract`, `preview.ReadProvider`), answered as the person; JSON Schema `spec/module/reads.schema.json`.
+  Form actions read exactly as before.
 - **Action contracts in a module manifest.** `actions:` in `module.yaml` declares the named changes a module offers to screens and generated
   applications: `{id, title, about, kind, form: <sutra>#<panel>, input: [field ids], requires: [roles], confirm, approval: none|one|two, audit}`.
   The JSON Schema is `spec/module/actions.schema.json`; the kernel API reads it with `preview.ActionContract.listOf` (a preview type: outside the
