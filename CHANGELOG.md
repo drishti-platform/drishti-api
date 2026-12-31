@@ -1,6 +1,14 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## Unreleased
+
+- **Desktop data sources (preview).** `preview.DesktopSource`: a module names columns a person may analyse in their own browser (`id`, `title`,
+  `kinds`, `attributeKinds` (kinds whose columns ride beside the source's own: their `desktop: never`, masks and row rules apply too), `columns(viewer)` with `masked` and `never`, `estimate(viewer, ask, atMost)` that counts no further than one past the cap,
+  `write` returning `Written(asOf, dataVersion)` read before its first batch, into a `Sink` of typed column batches of at most 65 536 rows and ~32 MB:
+  float64, int64, boolean, text, fixed-width float64 vectors). The kernel applies the site's switch, the steward's list, `desktop: never`, the
+  masks, the caps and the audit line, and sends one Arrow stream per grant. Outside the 1.0 promise (package `preview`): no minor raised.
+
 ## 1.3.0 (unreleased)
 
 - **A new module is built for Drishti Elements 5.1.** The module archetype writes `elements: ">=5.1 <6"`, the range of the Elements
