@@ -1,6 +1,21 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
+## 1.3.0 (unreleased)
+
+- **Action contracts in a module manifest.** `actions:` in `module.yaml` declares the named changes a module offers to screens and generated
+  applications: `{id, title, about, kind, form: <sutra>#<panel>, input: [field ids], requires: [roles], confirm, approval: none|one|two, audit}`.
+  The JSON Schema is `spec/module/actions.schema.json`; the kernel API reads it with `preview.ActionContract.listOf` (a preview type: outside the
+  1.x promise until the applications level is released), refusing an unknown key, a malformed id, form or field, a missing `confirm`, an
+  approval other than none, one or two, and a repeated id.
+- **Promoted applications in a module manifest.** `apps:` in `module.yaml` names the approved applications a module ships, each a folder
+  `apps/<name>/` (the application document, its pages and scenarios, `app.lock`, `review.json`, and the bundles of its code panels by hash). The
+  JSON Schema is `spec/module/apps.schema.json`; the server's module verifier refuses a named folder that is missing and a folder that is not
+  named.
+- **A person's ticket for Drishti Events.** The published HTTP surface lists `POST /api/v1/events/ticket` (console): the signed-in person's short ticket
+  for the Events server, asked by the console for its Events button; off (404) until the server joins Drishti Events. `GET /api/v1/admin/events`
+  (console, administrators): the Events line of Admin, Health (off, connected or unreachable).
+
 ## 1.2.0 (2026-12-30)
 
 - **The SDK archetype declares Elements `>=5.0 <6`** (the Elements 5.0.0 pin: grid options with their clearer names).
@@ -46,9 +61,6 @@
   Python engines that way says `kernel: '>=1.1 <2.0'`, so an older server refuses it in words instead of loading it without its engines.
 - **One live stream adds and drops its subscriptions while it stays open.** The published HTTP surface lists `POST /api/v1/bi/mq/stream/{stream}` (preview):
   the stream opened with `GET /api/v1/bi/mq/stream` names itself in its first `status`, and this route adds and removes subscriptions on it.
-- **A person's ticket for Drishti Events.** The published HTTP surface lists `POST /api/v1/events/ticket` (console): the signed-in person's short ticket
-  for the Events server, asked by the console for its Events button; off (404) until the server joins Drishti Events. `GET /api/v1/admin/events`
-  (console, administrators): the Events line of Admin, Health (off, connected or unreachable).
 - **The hot memory's window, date by date.** The published HTTP surface lists `GET /api/v1/admin/hot/window?target=` (preview, administrators): each date of a
   target's window with its state (built, building, failed with why and the next try, waiting, on request).
 
