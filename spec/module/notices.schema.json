@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:drishti:module:1:notices",
+  "title": "notices: in a module manifest (module.yaml)",
+  "description": "The notice kinds a module may raise: each one inbox row of the person it is for, read as kernel.notices and marked read through kernel.notices.mark-read. A module raises only its own kinds; the person holds one of requires when it is raised and when it is read; fields hold keys and small facts, never a row value or a masked column. Copyright (c) 2026 Ashutosh Sinha. All rights reserved.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "title"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,63}(\\.[a-z][a-z0-9-]{0,63}){1,3}$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "fields": {
+        "type": "object",
+        "maxProperties": 20,
+        "propertyNames": {
+          "pattern": "^[a-z][a-zA-Z0-9_]{0,63}$"
+        },
+        "additionalProperties": {
+          "enum": [
+            "text",
+            "integer",
+            "number",
+            "boolean",
+            "date",
+            "timestamp"
+          ]
+        }
+      },
+      "requires": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+        }
+      }
+    }
+  }
+}

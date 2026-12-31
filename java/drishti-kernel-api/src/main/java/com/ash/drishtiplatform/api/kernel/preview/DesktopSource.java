@@ -66,6 +66,8 @@ public interface DesktopSource {
      * Writes the rows of {@code ask}, as the person (row rules applied here, on the whole record as the kernel's own reads apply them), in
      * batches of at most {@link #MAX_BATCH_ROWS} rows and about 32 MB each (a wide vector column sends fewer rows a batch: the heap holds one
      * batch), the columns in the order of {@link Ask#columns()}. Stops at once when {@link Sink#batch} answers false (a cap was passed).
+     * The kernel cannot check that a source applies row rules, so for now it never asks a module's source for a person limited on one of its
+     * kinds (a row rule, a limited role or node grants): such a person is refused before this is called.
      *
      * @return the business date and the data version the rows were read at, resolved <em>before</em> the first batch
      */
