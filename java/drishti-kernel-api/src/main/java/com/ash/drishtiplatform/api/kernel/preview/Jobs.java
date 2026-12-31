@@ -24,7 +24,8 @@ import java.util.Optional;
  * PREVIEW. A module's door to the node's scheduler: it declares, replaces and removes <em>its own</em> jobs and reads them. The instance
  * {@link #of(Kernel)} hands a module is bound to that module: an id outside {@code <module>/…} is refused in words. Running, pausing,
  * resuming, skipping and cancelling are the operators' (the Jobs page, the CLI, the published actions, after the rights check) and are
- * not on this door; history and logs come from the read contract of the run journal.
+ * not on this door; history and logs come from the read contract of the run journal. In this release the door is not handed out
+ * ({@link JobsSource}): host only.
  */
 public interface Jobs {
 

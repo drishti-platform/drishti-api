@@ -15,7 +15,11 @@
  */
 package com.ash.drishtiplatform.api.kernel.preview;
 
-/** PREVIEW. A kernel that has a scheduler: {@link Jobs#of} reads it. The door it gives is bound to the calling module. */
+/**
+ * PREVIEW. A kernel that has a scheduler: {@link Jobs#of} reads it. The door it gives is bound to the calling module. In this release no
+ * kernel implements it, so {@link Jobs#of} is empty and only the host registers jobs; a module's schedules go through the fields its
+ * manifest already has (an engine's schedule triggers, the module's feed refresh).
+ */
 public interface JobsSource {
 
     /** The calling module's door to the node's scheduler. */
