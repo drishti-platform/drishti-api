@@ -130,6 +130,11 @@ The **harness** is for an author's own unit tests: `EngineHarness.of(MyEngine.cl
 session to ask, explain and apply changes to, with no JAR and no case file. `EngineHarness.kit(MyEngine.class, cases, out)` runs every
 group but delivery on the class path.
 
+**An engine with no case fails the kit** (`gates / cases`): a run that matches no case proves nothing, and there is no third verdict. Add a
+case file under the cases folder (`<engine>/<suite>.yaml`) whose `engine:` is the descriptor's id. A package released before this rule may carry
+engines with no case: check the ones that have cases one at a time with Drishti's `module kit --id <engine>`, and add the missing cases at the
+package's next release.
+
 ## Writing an engine
 
 1. Write the descriptor at `src/main/resources/META-INF/drishti-engine/<id>.engine.yaml` (`product:` the product id a licence grants; `api:` the engine API version it is built against (`engine.api.contract.version`); `platform:` for each family
