@@ -38,7 +38,8 @@ class KitNoCasesTest extends KitFixture {
         Files.createDirectories(out);
         KitRun.Report r = KitRun.type(KeyedEngine.class, new KitRun.Settings(empty, out, null, null));
         assertThat(r.cases()).isZero();
-        fails(r.results(), "gates", "cases", "no kit case names engine keyed", "a case file's engine: must be the descriptor's id");
+        fails(r.results(), "gates", "cases", "no kit case names engine keyed", "a case file's engine: must be the descriptor's id",
+                "add a case file there with engine: keyed", "module kit --id <engine>");
     }
 
     @Test

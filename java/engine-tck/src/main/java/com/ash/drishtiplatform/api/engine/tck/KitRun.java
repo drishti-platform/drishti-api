@@ -147,7 +147,8 @@ public final class KitRun {
         }
         if (cases.isEmpty()) {
             all.add(Result.fail("gates", d.id(), "cases", "no kit case names engine " + d.id() + " under " + s.cases()
-                    + ": a case file's engine: must be the descriptor's id"));   // a run that matches no case proves nothing
+                    + ": add a case file there with engine: " + d.id() + " (a case file's engine: must be the descriptor's id); to check only the "
+                    + "engines of a released package that have cases: module kit --id <engine>"));   // a run that matches no case proves nothing
         }
         all.add(Result.of("gates", d.id(), "stable", diff, null));
         KitHost.deleteTree(work);

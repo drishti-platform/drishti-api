@@ -3,6 +3,9 @@
 
 ## Unreleased
 
+- **The kit's "no case" line says what to do.** `gates / cases` now names the case file to add (`engine: <id>`) and, for a released package,
+  `module kit --id <engine>`; the README's kit section says the same. The rule is unchanged.
+
 - **The server's schedule reader (preview).** `preview.ScheduleTexts`: a module asks the server whether a schedule text reads in the
   dialect of its place (`REPORT`, `SUBSCRIPTION`, `REFRESH`, `JOB`) and gets that place's words when it does not; `ScheduleTexts.server()`
   finds the server's one implementation. A module keeps no schedule parser of its own.
