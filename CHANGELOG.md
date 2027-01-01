@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## 1.3.0 (unreleased)
+## 1.3.0 (2027-01-01)
 
 - **A new module is built for Drishti Elements 5.1.** The module archetype writes `elements: ">=5.1 <6"`, the range of the Elements
   Drishti vendors.
