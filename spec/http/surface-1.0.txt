@@ -146,6 +146,13 @@ POST /api/v1/admin/hot/pin  preview
 GET /api/v1/admin/hot/schedules  preview
 POST /api/v1/admin/hot/unpin  preview
 GET /api/v1/admin/hot/window  preview
+GET /api/v1/admin/jobs  preview
+POST /api/v1/admin/jobs/runs/{runId}/cancel  preview
+GET /api/v1/admin/jobs/{module}/{name}  preview
+POST /api/v1/admin/jobs/{module}/{name}/pause  preview
+POST /api/v1/admin/jobs/{module}/{name}/resume  preview
+POST /api/v1/admin/jobs/{module}/{name}/run  preview
+POST /api/v1/admin/jobs/{module}/{name}/skip-next  preview
 GET /api/v1/admin/lakes/files  preview
 GET /api/v1/admin/lakes/maintenance  preview
 POST /api/v1/admin/lakes/maintenance/command  preview
@@ -466,6 +473,9 @@ GET /api/v1/issues  preview
 POST /api/v1/issues  preview
 GET /api/v1/issues/{id}  preview
 POST /api/v1/issues/{id}/{action}  preview
+GET /api/v1/lookup  preview
+GET /api/v1/lookup/offer  preview
+POST /api/v1/lookup/{kind}/{id}  preview
 DELETE /api/v1/me/arrange/{sutra}  preview
 GET /api/v1/me/arrange/{sutra}  preview
 PUT /api/v1/me/arrange/{sutra}  preview
