@@ -799,6 +799,10 @@
   preview.RunContext public abstract void com.ash.drishtiplatform.api.kernel.preview.RunContext.log(java.lang.String)
   preview.RunContext public abstract void com.ash.drishtiplatform.api.kernel.preview.RunContext.progress(java.lang.String,double)
   preview.RunContext public abstract void com.ash.drishtiplatform.api.kernel.preview.RunContext.step(int,int)
+  preview.ScheduleTexts public abstract java.util.Optional<java.lang.String> com.ash.drishtiplatform.api.kernel.preview.ScheduleTexts.problem(java.lang.String,com.ash.drishtiplatform.api.kernel.preview.ScheduleTexts$Place)
+  preview.ScheduleTexts public static com.ash.drishtiplatform.api.kernel.preview.ScheduleTexts com.ash.drishtiplatform.api.kernel.preview.ScheduleTexts.server()
+  preview.ScheduleTexts$Place public static com.ash.drishtiplatform.api.kernel.preview.ScheduleTexts$Place com.ash.drishtiplatform.api.kernel.preview.ScheduleTexts$Place.valueOf(java.lang.String)
+  preview.ScheduleTexts$Place public static com.ash.drishtiplatform.api.kernel.preview.ScheduleTexts$Place[] com.ash.drishtiplatform.api.kernel.preview.ScheduleTexts$Place.values()
   preview.UploadScan public abstract com.ash.drishtiplatform.api.kernel.preview.UploadScan$Verdict com.ash.drishtiplatform.api.kernel.preview.UploadScan.scan(java.nio.file.Path,java.lang.String,java.time.Duration) throws java.lang.Exception
   preview.UploadScan public abstract java.lang.String com.ash.drishtiplatform.api.kernel.preview.UploadScan.id()
   preview.UploadScan$Verdict public boolean com.ash.drishtiplatform.api.kernel.preview.UploadScan$Verdict.clean()
@@ -1137,6 +1141,8 @@ preview.ReadProvider$Page
 preview.ReadProvider$Query
 preview.ReadProvider$Sort
 preview.RunContext
+preview.ScheduleTexts
+preview.ScheduleTexts$Place
 preview.UploadScan
 preview.UploadScan$Verdict
 quality.Finding

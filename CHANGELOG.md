@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+- **The server's schedule reader (preview).** `preview.ScheduleTexts`: a module asks the server whether a schedule text reads in the
+  dialect of its place (`REPORT`, `SUBSCRIPTION`, `REFRESH`, `JOB`) and gets that place's words when it does not; `ScheduleTexts.server()`
+  finds the server's one implementation. A module keeps no schedule parser of its own.
+
 - **HTTP surface: jobs and live lookup routes (preview).** `spec/http/surface-1.0.txt` lists the Drishti Jobs administration routes
   (`GET /api/v1/admin/jobs`, `GET /api/v1/admin/jobs/{module}/{name}`, `POST` `run`, `pause`, `resume`, `skip-next` and
   `POST /api/v1/admin/jobs/runs/{runId}/cancel`) and the live lookup (`GET /api/v1/lookup`, `GET /api/v1/lookup/offer`,
