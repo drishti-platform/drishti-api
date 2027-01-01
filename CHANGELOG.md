@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti API. Proprietary: see LICENSE. -->
 # Changelog
 
-## 1.3.0 (2027-01-01)
+## Unreleased
 
 - **Desktop data sources (preview).** `preview.DesktopSource`: a module names columns a person may analyse in their own browser (`id`, `title`,
   `kinds`, `attributeKinds` (kinds whose columns ride beside the source's own: their `desktop: never`, masks and row rules apply too), `columns(viewer)` with `masked` and `never`, `estimate(viewer, ask, atMost)` that counts no further than one past the cap,
@@ -9,13 +9,6 @@
   float64, int64, boolean, text, fixed-width float64 vectors). The kernel applies the site's switch, the steward's list, `desktop: never`, the
   masks, the caps and the audit line, and sends one Arrow stream per grant. Outside the 1.0 promise (package `preview`): no minor raised.
 
-- **A new module is built for Drishti Elements 5.1.** The module archetype writes `elements: ">=5.1 <6"`, the range of the Elements
-  Drishti vendors.
-- **The review rules of a browser function in the SDK.** `drishti_sdk._browser_python` (standard library only; internal to the framework's
-  console and tools, outside the API 1.0 promise) holds the rules a module's `browser.python` declaration and its `.py` file must meet before a
-  page runs it in the browser (Drishti Elements' `drishti-python`, preview): `problems(folder, manifest)`, `source_problems` and
-  `declaration_problems`. The console serves only the functions they accept, and `drishti.py module check|verify` says what a module folder
-  breaks, both from this one home. The wheel's version is 1.3.0.
 - **Notices for Java modules, a value shown once (preview).** `preview.Notices` raises a notice kind the module's manifest declares
   (`raise(kind, to, fields)`, the notice's number or empty when the person turned the kind off; refused with `ACT-403`, `ACT-404`, `ACT-422`,
   `ACT-429` or `ACT-503`); the host gives each started module its own, bound to its id, as a bean of its context; `Notices.NONE` refuses.
@@ -40,6 +33,16 @@
   (`write`, `compute`; `job` and `upload` are refused until level 1.13), `approve-requires`. `reads:` in `module.yaml` declares tables whose rows
   come from a service (`preview.ReadContract`, `preview.ReadProvider`), answered as the person; JSON Schema `spec/module/reads.schema.json`.
   Form actions read exactly as before.
+
+## 1.3.0 (2027-01-01)
+
+- **A new module is built for Drishti Elements 5.1.** The module archetype writes `elements: ">=5.1 <6"`, the range of the Elements
+  Drishti vendors.
+- **The review rules of a browser function in the SDK.** `drishti_sdk._browser_python` (standard library only; internal to the framework's
+  console and tools, outside the API 1.0 promise) holds the rules a module's `browser.python` declaration and its `.py` file must meet before a
+  page runs it in the browser (Drishti Elements' `drishti-python`, preview): `problems(folder, manifest)`, `source_problems` and
+  `declaration_problems`. The console serves only the functions they accept, and `drishti.py module check|verify` says what a module folder
+  breaks, both from this one home. The wheel's version is 1.3.0.
 - **Action contracts in a module manifest.** `actions:` in `module.yaml` declares the named changes a module offers to screens and generated
   applications: `{id, title, about, kind, form: <sutra>#<panel>, input: [field ids], requires: [roles], confirm, approval: none|one|two, audit}`.
   The JSON Schema is `spec/module/actions.schema.json`; the kernel API reads it with `preview.ActionContract.listOf` (a preview type: outside the
