@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+- **HTTP surface: jobs and live lookup routes (preview).** `spec/http/surface-1.0.txt` lists the Drishti Jobs administration routes
+  (`GET /api/v1/admin/jobs`, `GET /api/v1/admin/jobs/{module}/{name}`, `POST` `run`, `pause`, `resume`, `skip-next` and
+  `POST /api/v1/admin/jobs/runs/{runId}/cancel`) and the live lookup (`GET /api/v1/lookup`, `GET /api/v1/lookup/offer`,
+  `POST /api/v1/lookup/{kind}/{id}`), each `preview`.
+
 - **Desktop data sources (preview).** `preview.DesktopSource`: a module names columns a person may analyse in their own browser (`id`, `title`,
   `kinds`, `attributeKinds` (kinds whose columns ride beside the source's own: their `desktop: never`, masks and row rules apply too), `columns(viewer)` with `masked` and `never`, `estimate(viewer, ask, atMost)` that counts no further than one past the cap,
   `write` returning `Written(asOf, dataVersion)` read before its first batch, into a `Sink` of typed column batches of at most 65 536 rows and ~32 MB:
