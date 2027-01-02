@@ -3,6 +3,9 @@
 
 ## Unreleased
 
+- **A new module is built for Drishti Elements 5.3.** The module archetype writes `elements: ">=5.3 <6"`, the range of the Elements
+  Drishti vendors.
+
 - **The kit's "no case" line says what to do.** `gates / cases` now names the case file to add (`engine: <id>`) and, for a released package,
   `module kit --id <engine>`; the README's kit section says the same. The rule is unchanged.
 
