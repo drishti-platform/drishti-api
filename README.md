@@ -17,6 +17,8 @@ licence: proprietary (LICENSE)
 
 # Drishti API
 
+> Part of **Drishti 2027.1**, limited availability (internal and partner sites): [release page](https://github.com/drishti-platform/drishti-platform/releases) · [known limitations](https://github.com/drishti-platform/drishti/blob/main/docs/KNOWN_LIMITATIONS.md).
+
 How to extend Drishti. Everything here is a contract or a kit; the framework implements it and lives in the `drishti` repository.
 
 | Folder | What | Coordinates |
