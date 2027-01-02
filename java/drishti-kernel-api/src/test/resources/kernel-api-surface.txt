@@ -468,8 +468,6 @@
   preview.ActionHandler public abstract java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionHandler.owner()
   preview.ActionHandler public abstract java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionHandler.summary(com.ash.drishtiplatform.api.kernel.security.Principal,com.ash.drishtiplatform.api.kernel.preview.ActionHandler$Input)
   preview.ActionHandler public abstract java.util.List<com.ash.drishtiplatform.api.kernel.preview.ActionHandler$Problem> com.ash.drishtiplatform.api.kernel.preview.ActionHandler.check(com.ash.drishtiplatform.api.kernel.security.Principal,com.ash.drishtiplatform.api.kernel.preview.ActionHandler$Input)
-  preview.ActionHandler public default int com.ash.drishtiplatform.api.kernel.preview.ActionHandler.approval(int)
-  preview.ActionHandler public default java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionHandler.approvalSetting()
   preview.ActionHandler public default java.lang.String com.ash.drishtiplatform.api.kernel.preview.ActionHandler.entity(com.ash.drishtiplatform.api.kernel.preview.ActionHandler$Input)
   preview.ActionHandler public default java.util.List<java.lang.String> com.ash.drishtiplatform.api.kernel.preview.ActionHandler.subjects(com.ash.drishtiplatform.api.kernel.preview.ActionHandler$Input)
   preview.ActionHandler$Input public boolean com.ash.drishtiplatform.api.kernel.preview.ActionHandler$Input.has(java.lang.String)

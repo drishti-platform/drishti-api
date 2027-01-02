@@ -86,20 +86,6 @@ public interface ActionHandler {
     }
 
     /**
-     * The approvals this site asks for, given the contract's: the contract's by default. A handler may lower it by a site setting it names in
-     * {@link #approvalSetting} (said in the start-up log and in each audit event); never raise it above two. A handler whose change needs four
-     * eyes by rule holds its own floor here (a contract's {@code approval: none} does not lower it).
-     */
-    default int approval(int declared) {
-        return declared;
-    }
-
-    /** The site setting that lowered {@link #approval}, for the audit's words; null when the contract's approval holds. */
-    default String approvalSetting() {
-        return null;
-    }
-
-    /**
      * One problem: the input it concerns ({@code username}, {@code changes[3].roles}) or null for the whole request, and the words (plain
      * text; never a secret).
      */
