@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+- **Scheduled jobs (preview).** `preview.Jobs` and `JobDefinition`: a module's job has an id `<module>/<job>`, a schedule (a cron text or
+  an interval, in a zone), events that also start it, a target (never a shell command), where it runs, overlap rules, a time limit, retries,
+  misfire handling and health marks. In this release the door is for the server alone: a module's `Jobs.of` is empty, and module
+  schedules go through the manifest's triggers and feed refresh.
+
 - **The kit's "no case" line says what to do.** `gates / cases` now names the case file to add (`engine: <id>`) and, for a released package,
   `module kit --id <engine>`; the README's kit section says the same. The rule is unchanged.
 
