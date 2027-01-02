@@ -18,12 +18,6 @@
   `POST /api/v1/admin/jobs/runs/{runId}/cancel`) and the live lookup (`GET /api/v1/lookup`, `GET /api/v1/lookup/offer`,
   `POST /api/v1/lookup/{kind}/{id}`), each `preview`.
 
-- **Desktop data sources (preview).** `preview.DesktopSource`: a module names columns a person may analyse in their own browser (`id`, `title`,
-  `kinds`, `attributeKinds` (kinds whose columns ride beside the source's own: their `desktop: never`, masks and row rules apply too), `columns(viewer)` with `masked` and `never`, `estimate(viewer, ask, atMost)` that counts no further than one past the cap,
-  `write` returning `Written(asOf, dataVersion)` read before its first batch, into a `Sink` of typed column batches of at most 65 536 rows and ~32 MB:
-  float64, int64, boolean, text, fixed-width float64 vectors). The kernel applies the site's switch, the steward's list, `desktop: never`, the
-  masks, the caps and the audit line, and sends one Arrow stream per grant. Outside the 1.0 promise (package `preview`): no minor raised.
-
 - **Notices for Java modules, a value shown once (preview).** `preview.Notices` raises a notice kind the module's manifest declares
   (`raise(kind, to, fields)`, the notice's number or empty when the person turned the kind off; refused with `ACT-403`, `ACT-404`, `ACT-422`,
   `ACT-429` or `ACT-503`); the host gives each started module its own, bound to its id, as a bean of its context; `Notices.NONE` refuses.

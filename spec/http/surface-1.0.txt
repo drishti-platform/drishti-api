@@ -109,7 +109,6 @@ POST /api/v1/admin/dataload/undo  preview
 POST /api/v1/admin/dataload/upload  preview
 POST /api/v1/admin/dataload/upload/part  preview
 DELETE /api/v1/admin/dataload/upload/{id}  preview
-GET /api/v1/admin/desktop  preview
 GET /api/v1/admin/distributions  preview
 GET /api/v1/admin/edits  preview
 POST /api/v1/admin/edits/connectors/{name}  preview
@@ -417,9 +416,6 @@ GET /api/v1/data/{kind}  preview
 GET /api/v1/data/{kind}/count  preview
 GET /api/v1/data/{kind}/rows  preview
 GET /api/v1/datamap  preview
-POST /api/v1/desktop/estimates  preview
-POST /api/v1/desktop/grants  preview
-GET /api/v1/desktop/policy  preview
 GET /api/v1/directory  preview
 GET /api/v1/distribution/status  preview
 GET /api/v1/drafts  preview
